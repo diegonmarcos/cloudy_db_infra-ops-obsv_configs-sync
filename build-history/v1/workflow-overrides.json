@@ -1,0 +1,9 @@
+{
+ "_doc": "Ship workflows of cloudy-u-android that are NOT in the fleet manifest (the app list Cloud Store uses), declared one by one. A ship workflow that is in neither fails the history run loudly. Edit by hand; the script only reads this.",
+ "ship-cloud-keyboard-libs.yml": {"app": "keyboard-libs", "reason": "the keyboard's libs are built by their own workflow and have no fleet row"},
+ "ship-firestack-aar.yml": {"app": "firestack-aar", "reason": "an AAR for the network engine, not an installable app"},
+ "ship-garmin-watchface.yml": {"app": "garmin-watchface", "reason": "a watch face, not an Android app of the fleet"},
+ "ship-lib-calc-native.yml": {"app": "lib-calc-native", "reason": "native library of Cloud Calc, built alone"},
+ "ship-superapp-data-regen.yml": {"app": "superapp-data-regen", "reason": "regenerates the SuperApp datasets, publishes no app"},
+ "ship.yml": {"app": "ship", "reason": "the generic ship workflow"}
+}

@@ -1,0 +1,46 @@
+name: build-history
+
+# #2141 Per-app build history of cloudy-u-android, PULLED by this repo: no PAT, no deploy key, no self-hosted runner, nothing pushes in.
+# The job reads the public Actions API with this workflow's own GITHUB_TOKEN and commits build-history/v1 straight to main.
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: 'Most API requests this run may spend (the hourly quota is 1000; a backfill resumes next run)'
+        required: false
+        default: '450'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-history
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: The script still holds its contract (idempotent, reruns, in-progress, unmapped)
+        run: python3 -W error::SyntaxWarning -m unittest discover -s build-history/tests -v
+      - name: Pull the completed runs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUDGET: ${{ inputs.budget || '450' }}
+        run: python3 build-history/scripts/build_history.py --out build-history/v1
+      - name: Commit to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build-history/v1
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "build-history: $(git diff --cached --numstat | wc -l) file(s) updated from cloudy-u-android Actions"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
