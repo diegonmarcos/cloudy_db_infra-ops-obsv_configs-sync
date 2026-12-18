@@ -4,6 +4,7 @@ name: configs-sync
 # no container on oci-apps (its 12 GB deploy floor cannot be met), no PAT, no deploy key, no self-hosted runner. The engine of
 # cloudy-u-containers infra-obs_configs-sync (src/code) is built on the runner and run once, with this workflow's own GITHUB_TOKEN
 # (contents: write on THIS repo; the two source repos are public). It commits to main, or logs "no change".
+# Cron registered by a push of this file (GitHub registers a schedule on the first push after the file exists on the default branch).
 
 on:
   schedule:
