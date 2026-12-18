@@ -161,10 +161,10 @@
   },
   "capital-stack-finterminal": {
    "counts": {
-    "cancelled": 6,
-    "failure": 10,
-    "success": 59,
-    "total": 75
+    "cancelled": 10,
+    "failure": 13,
+    "success": 92,
+    "total": 115
    },
    "latest": {
     "completed_at": "2026-12-18T14:48:54Z",
@@ -184,9 +184,10 @@
   },
   "cg-omniverse": {
    "counts": {
-    "cancelled": 2,
-    "success": 12,
-    "total": 14
+    "cancelled": 6,
+    "failure": 2,
+    "success": 54,
+    "total": 62
    },
    "latest": {
     "completed_at": "2026-12-18T14:47:49Z",
@@ -500,19 +501,19 @@
    "counts": {
     "cancelled": 1,
     "failure": 14,
-    "success": 10,
-    "total": 25
+    "success": 12,
+    "total": 27
    },
    "latest": {
-    "completed_at": "2026-12-18T15:44:06Z",
+    "completed_at": "2026-12-18T19:56:21Z",
     "conclusion": "success",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50326166547",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50368936158",
     "release_tag": "latest",
     "run_attempt": 1,
-    "run_id": 50326166547,
-    "run_number": 1305,
-    "version_code": 33381889,
-    "version_name": "1.5.30381889 (sha-393e1089)",
+    "run_id": 50368936158,
+    "run_number": 1308,
+    "version_code": 33395590,
+    "version_name": "1.5.30395590 (sha-36102dec)",
     "workflow": "ship-cloud-mail.yml"
    },
    "years": [
@@ -589,10 +590,10 @@
   },
   "morpheus": {
    "counts": {
-    "cancelled": 25,
-    "failure": 19,
-    "success": 270,
-    "total": 314
+    "cancelled": 41,
+    "failure": 22,
+    "success": 350,
+    "total": 413
    },
    "latest": {
     "completed_at": "2026-12-18T14:49:38Z",
@@ -970,10 +971,10 @@
   },
   "watchdog": {
    "counts": {
-    "cancelled": 13,
-    "failure": 11,
-    "success": 189,
-    "total": 213
+    "cancelled": 29,
+    "failure": 18,
+    "success": 265,
+    "total": 312
    },
    "latest": {
     "completed_at": "2026-12-18T14:57:50Z",
@@ -993,10 +994,10 @@
   },
   "watchtower": {
    "counts": {
-    "cancelled": 9,
-    "failure": 10,
-    "success": 110,
-    "total": 129
+    "cancelled": 13,
+    "failure": 11,
+    "success": 189,
+    "total": 213
    },
    "latest": {
     "completed_at": "2026-12-18T14:36:04Z",
@@ -1040,19 +1041,19 @@
  "backfill": {
   "ship-c3-morpheus.yml": {
    "done": false,
-   "floor": "2026-10-31T12:31:06Z"
+   "floor": "2026-10-22T08:53:45Z"
   },
   "ship-c3-watchdog.yml": {
    "done": false,
-   "floor": "2026-11-06T02:24:02Z"
+   "floor": "2026-10-31T12:31:42Z"
   },
   "ship-c3-watchtower.yml": {
    "done": false,
-   "floor": "2026-11-17T07:43:08Z"
+   "floor": "2026-11-05T21:23:52Z"
   },
   "ship-capital-stack-finterminal.yml": {
    "done": false,
-   "floor": "2026-12-17T06:47:54Z"
+   "floor": "2026-11-20T08:19:11Z"
   },
   "ship-cg-omniverse.yml": {
    "done": false,
@@ -1303,8 +1304,8 @@
    "floor": "2026-12-17T07:25:07Z"
   }
  },
- "cursor": "2026-12-18T15:24:57Z",
- "generated_at": "2026-12-18T16:44:36Z",
+ "cursor": "2026-12-18T19:13:17Z",
+ "generated_at": "2026-12-18T21:05:50Z",
  "schema": 1,
  "source": "diegonmarcos/cloudy-u-android",
  "workflows": {
