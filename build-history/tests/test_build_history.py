@@ -27,18 +27,23 @@ class FakeApi(bh.Api):
     def get(self, path, **q):
         self._spend()
         w = self.w
-        if path.endswith("/actions/runs"):
-            runs = [r for r in w["runs"] if r["status"] == q.get("status", r["status"])]
-            c = q.get("created")
-            if c:
-                if c.startswith("<"):
-                    runs = [r for r in runs if r["created_at"] < c[1:]]
-                else:
-                    lo, hi = c.split("..")
-                    runs = [r for r in runs if lo <= r["created_at"] <= hi]
+        if path.endswith("/actions/workflows"):
+            files = sorted({r["path"] for r in w["runs"]} | set(w.get("extra_workflows", [])))
+            return {"workflows": [{"path": f, "state": "active"} for f in files]}
+        if "/actions/workflows/" in path and path.endswith("/runs"):
+            wf = path.split("/actions/workflows/")[1].split("/")[0]
+            runs = [r for r in w["runs"] if r["path"].endswith("/" + wf) and r["status"] == q.get("status", r["status"])]
+            c = q["created"]
+            if c.startswith(">="):
+                runs = [r for r in runs if r["created_at"] >= c[2:]]
+            elif c.startswith("<="):
+                runs = [r for r in runs if r["created_at"] <= c[2:]]
+            else:
+                lo, hi = c.split("..")
+                runs = [r for r in runs if lo <= r["created_at"] <= hi]
             runs.sort(key=lambda r: (r["created_at"], r["id"]), reverse=True)
             n, p = q.get("per_page", 30), q.get("page", 1)
-            return {"total_count": len(runs), "workflow_runs": [] if p * n > 1000 and (p - 1) * n >= 1000 else runs[(p - 1) * n:p * n]}
+            return {"total_count": len(runs), "workflow_runs": [] if p > 10 else runs[(p - 1) * n:p * n]}
         if "/attempts/" in path and path.endswith("/jobs"):
             rid, att = int(path.split("/runs/")[1].split("/")[0]), int(path.split("/attempts/")[1].split("/")[0])
             return {"jobs": w["jobs"].get((rid, att), w["jobs"].get(rid, [])) if q.get("page", 1) == 1 else []}
@@ -220,28 +225,31 @@ class T(unittest.TestCase):
             self.assertEqual(bh.ship_workflow(f), rule if "a_solutions" not in f else bh.ship_workflow(f))
 
     # API limits
-    def test_a_window_over_the_1000_cap_is_split_until_complete(self):
+    def test_a_range_over_the_1000_cap_is_split_until_complete(self):
         w = world()
-        w["runs"] = [other_run(i, created="2026-12-17T10:%02d:%02dZ" % (i // 60 % 60, i % 60)) for i in range(1, 1201)]
-        for r in w["runs"]:
-            r["path"] = ".github/workflows/guard.yml"
-        got = bh.list_window(FakeApi(w), bh.ts("2026-12-17T00:00:00Z"), bh.ts("2026-12-17T23:59:59Z"))
+        w["runs"] = [other_run(i, created="2026-12-17T%02d:%02d:%02dZ" % (10 + i // 3600, i // 60 % 60, i % 60)) for i in range(1, 1201)]
+        got = bh.list_since(FakeApi(w), "ship-cloud-calc.yml", bh.ts("2026-12-17T00:00:00Z"), bh.ts("2026-12-18T00:00:00Z"))
         self.assertEqual(len({r["id"] for r in got}), 1200)
 
     def test_backfill_walks_back_resumes_after_the_budget_and_ends(self):
         w = world()
-        w["runs"] = [other_run(i, created="2026-12-%02dT10:00:00Z" % (17 - i)) for i in range(1, 6)] + w["runs"]
-        for i in range(1, 6):
+        # 230 calc runs, one an hour, the newest 18 h before "now": the forward day finds none of them, the backfill pages 100 at a time
+        w["runs"] = [other_run(i, created=(bh.ts("2026-12-17T10:00:00Z") - timedelta(hours=i)).strftime(bh.ISO)) for i in range(1, 231)] + w["runs"]
+        for i in range(1, 231):
             w["jobs"][900000 + i] = [job()]
-        self.run_it(w, budget=12)                                   # not enough for all: stops cleanly
-        self.assertFalse(json.load(open(os.path.join(self.out, "index.json")))["backfill"]["done"])
-        self.assertLess(len(self.lines("calc")), 5)
+
+        def done():
+            return all(b["done"] for b in json.load(open(os.path.join(self.out, "index.json")))["backfill"].values())
+        self.run_it(w, budget=60)                                   # not enough for all: stops cleanly, the index says where it is
+        self.assertFalse(done())
+        self.assertLess(len(self.lines("calc")), 230)
         for _ in range(12):
-            self.run_it(w, budget=40)
-        self.assertEqual(len(self.lines("calc")), 5)
-        self.assertTrue(json.load(open(os.path.join(self.out, "index.json")))["backfill"]["done"])
+            self.run_it(w, budget=80)
+        self.assertEqual(len(self.lines("calc")), 230)
+        self.assertEqual(len({l["run_id"] for l in self.lines("calc")}), 230)
+        self.assertTrue(done())
         snap = tree_bytes(self.out)
-        self.run_it(w, budget=40)
+        self.run_it(w, budget=80)
         self.assertEqual(snap, tree_bytes(self.out))
 
     def test_index_has_latest_counts_cursor_and_the_workflow_map(self):

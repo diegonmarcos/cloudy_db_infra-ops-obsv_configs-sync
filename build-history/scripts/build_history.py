@@ -12,8 +12,10 @@ App map: read, never copied, from the app list Cloud Store itself uses (aa_cloud
          nothing of that window is written. Workflows that are not Ship workflows (guards, tests) are not builds and are not in scope.
 Dedupe key: run_id + run_attempt. A line is never rewritten; a rerun is a new attempt and so a new line. An in-progress run is skipped
 (only status=completed is read; its attempt is written once it completes).
-Reads: a forward pass (cursor minus a re-read overlap, so a rerun of a recent run is seen) then, with the budget left, a backfill that walks
-back in time as far as the API still lists runs (the API serves 1000 results a query, so windows are split until each fits).
+Reads: the repo makes about 12,000 runs a day, nearly all guards, so the listing is per Ship workflow (GET actions/workflows/<file>/runs, the same
+runs narrowed to the workflow; the Ship workflow list comes from GET actions/workflows). A forward pass reads each since the cursor minus a
+12 h overlap (so a rerun of a recent run is seen); then, with the request budget left, a backfill walks each workflow back one page of 100 at a
+time, newest first, as far as the API still lists runs. A workflow whose file was deleted is not in the API's list and is out of scope.
 Runs are deterministic: same input, same bytes (generated_at only moves when the content does).
 """
 import argparse, json, os, re, sys, time, urllib.error, urllib.request
@@ -23,7 +25,7 @@ SCHEMA = 1
 SOURCE = "diegonmarcos/cloudy-u-android"
 FLEET_PATH = "aa_cloud-superapp/data/constellation-fleet.json"
 FLOOR_PATH = "1_cicd/src/data/version-floor.json"
-OVERLAP = timedelta(hours=48)       # a rerun of a run created up to this long ago is still seen
+OVERLAP = timedelta(hours=12)       # a rerun of a run created up to this long ago is still seen
 WINDOW = timedelta(hours=6)         # backfill window
 ISO = "%Y-%m-%dT%H:%M:%SZ"
 EPOCH = datetime(2026, 1, 1, tzinfo=timezone.utc)   # the version rule counts seconds from here
@@ -279,23 +281,41 @@ def make_line(api, res, appmap, run):
 
 # ── listing ──────────────────────────────────────────────────────────────────
 
-def list_window(api, lo, hi):
-    """Completed runs created in [lo, hi]; the API serves 1000 a query, so a full window is split in two until each fits."""
-    runs, full = [], False
+def ship_workflows(api):
+    """Every Ship workflow file the repo has right now (GET actions/workflows): the list the app map must cover."""
+    out, page = [], 1
+    while True:
+        r = api.get("repos/%s/actions/workflows" % SOURCE, per_page=100, page=page).get("workflows", [])
+        out += [w["path"].split("@")[0].rsplit("/", 1)[-1] for w in r if is_ship({"path": w["path"]}) and w.get("state") != "deleted"]
+        if len(r) < 100:
+            return sorted(set(out))
+        page += 1
+
+
+def runs_of(api, wf, created, page=1):
+    """One page (newest first) of one workflow's completed runs. The repo makes some 12,000 runs a day, nearly all guards, so the Ship workflows
+    are read one by one: GET actions/workflows/<file>/runs is the same listing as actions/runs, narrowed to the workflow."""
+    return api.get("repos/%s/actions/workflows/%s/runs" % (SOURCE, wf), status="completed", created=created, per_page=100, page=page).get("workflow_runs", [])
+
+
+def list_since(api, wf, lo, now):
+    """All completed runs of [wf] created at or after [lo]; at most 10 pages of 100 (the API's 1000-a-query cap), so a full range is halved."""
+    return _split(api, wf, lo, None, now)
+
+
+def _split(api, wf, lo, hi, now):
+    rng = ">=%s" % fmt(lo) if hi is None else "%s..%s" % (fmt(lo), fmt(hi))
+    runs = []
     for page in range(1, 11):
-        r = api.get("repos/%s/actions/runs" % SOURCE, status="completed", created="%s..%s" % (fmt(lo), fmt(hi)), per_page=100, page=page)
-        got = r.get("workflow_runs", [])
+        got = runs_of(api, wf, rng, page)
         runs += got
         if len(got) < 100:
-            break
-    else:
-        full = True
-    if full:
-        if hi - lo < timedelta(seconds=2):
-            raise RuntimeError("more than 1000 runs in one second at %s" % fmt(lo))
-        mid = lo + (hi - lo) // 2
-        return list_window(api, lo, mid) + list_window(api, mid + timedelta(seconds=1), hi)
-    return runs
+            return runs
+    hi = hi or now
+    if hi - lo < timedelta(seconds=2):
+        raise RuntimeError("more than 1000 runs of %s in one second" % wf)
+    mid = lo + (hi - lo) // 2
+    return _split(api, wf, lo, mid, now) + _split(api, wf, mid + timedelta(seconds=1), hi, now)
 
 
 def process(api, res, store, appmap, runs):
@@ -358,7 +378,7 @@ def write_index(out, idx, now):
 
 # ── main ─────────────────────────────────────────────────────────────────────
 
-def run_once(api, out, now, max_backfill_windows=10**6):
+def run_once(api, out, now):
     os.makedirs(out, exist_ok=True)
     fleet = api.raw("main", FLEET_PATH)
     if not fleet or not fleet.get("apps"):
@@ -367,40 +387,48 @@ def run_once(api, out, now, max_backfill_windows=10**6):
     overrides = json.load(open(ov_path)) if os.path.exists(ov_path) else {}
     appmap = AppMap(fleet, overrides)
     store = Store(out)
-    old = json.load(open(os.path.join(out, "index.json"))) if os.path.exists(os.path.join(out, "index.json")) else {}
-    cursor = old.get("cursor")
-    backfill = old.get("backfill") or None
+    idx_path = os.path.join(out, "index.json")
+    old = json.load(open(idx_path)) if os.path.exists(idx_path) else {}
+    cursor, backfill = old.get("cursor"), dict(old.get("backfill") or {})
     res = Resolver(api, api.raw("main", FLOOR_PATH))
     added = 0
     try:
-        # forward: everything created since the cursor (minus the overlap), newest the cursor
-        start = (ts(cursor) - OVERLAP) if cursor else now - timedelta(days=2)
-        if not backfill:
-            backfill = {"floor": fmt(start), "done": False}
-        runs = list_window(api, start, now)
-        added += process(api, res, store, appmap, runs)
-        newest = max([r["created_at"] for r in runs] + ([cursor] if cursor else []), default=cursor)
-        cursor = newest
-        store.flush()
-        # backfill: walk back from the floor while the API still lists runs and the budget lasts
-        win = 0
-        while not backfill["done"] and win < max_backfill_windows:
-            floor = ts(backfill["floor"])
-            probe = api.get("repos/%s/actions/runs" % SOURCE, status="completed", created="<%s" % fmt(floor), per_page=1).get("workflow_runs", [])
-            if not probe:
-                backfill["done"] = True
-                break
-            hi = ts(probe[0]["created_at"])
-            lo = hi - WINDOW
-            added += process(api, res, store, appmap, list_window(api, lo, hi))
+        wfs = ship_workflows(api)
+        bad = [w for w in wfs if _unmapped(appmap, w)]
+        if bad:
+            raise Unmapped(", ".join(bad))
+        # forward: each Ship workflow's runs created since the cursor (minus the overlap, so a rerun of a recent run is seen)
+        start = (ts(cursor) - OVERLAP) if cursor else now - timedelta(days=1)
+        newest = cursor
+        for wf in wfs:
+            runs = list_since(api, wf, start, now)
+            added += process(api, res, store, appmap, runs)
+            newest = max([r["created_at"] for r in runs] + ([newest] if newest else []), default=newest)
+            if wf not in backfill:
+                backfill[wf] = {"done": False, "floor": fmt(start)}
             store.flush()
-            backfill["floor"] = fmt(lo)
-            win += 1
+        cursor = newest
+        # backfill: one page per workflow per round, newest first, as far back as the API lists runs, while the budget lasts
+        while any(not b["done"] for b in backfill.values()):
+            for wf in wfs:
+                b = backfill[wf]
+                if b["done"]:
+                    continue
+                page = runs_of(api, wf, "<=%s" % b["floor"])
+                added += process(api, res, store, appmap, page)
+                store.flush()
+                if len(page) < 100:
+                    b["done"] = True
+                else:
+                    lowest = min(r["created_at"] for r in page)
+                    if lowest >= b["floor"]:
+                        raise RuntimeError("100 runs of %s share one second: cannot page past %s" % (wf, lowest))
+                    b["floor"] = lowest
     except BudgetExceeded as e:
         print("budget: %s; the next run continues" % e)
     finally:
         store.flush()
-        write_index(out, build_index(store, appmap, cursor, backfill), now)
+        write_index(out, build_index(store, appmap, cursor, dict(sorted(backfill.items()))), now)
     return added
 
 
