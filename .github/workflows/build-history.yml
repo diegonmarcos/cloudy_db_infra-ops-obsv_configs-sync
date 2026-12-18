@@ -5,6 +5,7 @@ name: build-history
 
 on:
   schedule:
+    # every 30 minutes, off the :00/:30 rush (re-pushed 2026-12-18 so GitHub registers the cron)
     - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
