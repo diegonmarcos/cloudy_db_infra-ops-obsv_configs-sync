@@ -5,8 +5,8 @@ name: build-history
 
 on:
   schedule:
-    # every 30 minutes, off the :00/:30 rush (re-pushed 2026-12-18 so GitHub registers the cron)
-    - cron: '7,37 * * * *'
+    # every 30 minutes at :11 and :41, off the :00/:30 rush (cron string changed 2026-12-18 because a re-push alone did not register it)
+    - cron: '11,41 * * * *'
   workflow_dispatch:
     inputs:
       budget:
