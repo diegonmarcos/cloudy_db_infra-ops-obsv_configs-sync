@@ -1,0 +1,2387 @@
+{
+  "_warning": "DO NOT EDIT — AUTO-GENERATED FILE. Source of truth lives in a_solutions/*/build.json + config.json + b_infra/*/build.json. Edits here are overwritten on every `bash 9_others/build.sh all`.",
+  "_meta": {
+    "description": "Full SuperApp configuration for user 'diego'. Served bearer-gated at https://api.diegonmarcos.com/pub/superapp/config/diego. Each top-level section maps 1:1 onto an app prefs store.",
+    "format_version": 1,
+    "user": "diego",
+    "secrets_included": false,
+    "private_key_source": "file_import — the WireGuard PrivateKey is the device's own identity and is never served",
+    "generated_at": "",
+    "generated_by": "1_cloud-configs/src/derive/cloud-data-config-derive.ts",
+    "pipeline": {
+      "description": "Two-stage build: consolidator merges all build.json + config.json sources into the master file; derive emits per-container + archived split files from the master.",
+      "source_inputs": [
+        "a_solutions/*/build.json (per-service declarations)",
+        "config.json (global topology + vms + dns + wireguard)",
+        "b_infra/*/build.json (per-VM HM config)",
+        "vault/secrets.yaml (sops-encrypted secrets per service, key names extracted)"
+      ],
+      "engines": {
+        "consolidator": "1_cloud-configs/src/derive/cloud-data-config-consolidated.ts",
+        "derive": "1_cloud-configs/src/derive/cloud-data-config-derive.ts (THIS engine)"
+      },
+      "outputs": {
+        "master": "1_cloud-configs/dist/_cloud-data-consolidated.json (consolidator output)",
+        "per_container": "1_cloud-configs/dist/build-{container_or_service_name}.json (one per container, plus one per container-less service — derive output)",
+        "archived": "1_cloud-configs/dist/z_archive/cloud-data-{slice}.json (deprecated split files — kept for soft-transition fallbacks; consumers should read consolidated instead)"
+      },
+      "rebuild_command": "bash 9_others/build.sh all"
+    }
+  },
+  "_generated": "",
+  "_source": "1_cloud-configs/src/inputs/superapp-users.json + superapp-wireguard-profiles.json + _cloud-data-consolidated.json + derive-mesh-snapshot.build() via cloud-data-config-derive.ts/superapp-config",
+  "profile": {
+    "name": "Diego Coelho Marcos",
+    "email": "me@diegonmarcos.com",
+    "initials": "DCM",
+    "company": "LEAFY",
+    "location": "Berlin/DE",
+    "website": "linktree.diegonmarcos.com",
+    "titles_v2": "| Product Engineering  💾 | Venture Capital n' Portfolio Management 🎩 | Civil Structural Engineer B.Sc. 🏗️ | Brazilian/Spanish @BERlin.de 🏛️ |",
+    "picture_uri": "",
+    "banner_uri": ""
+  },
+  "identities": [
+    {
+      "email": "me@diegonmarcos.com",
+      "primary": true,
+      "label": "personal"
+    },
+    {
+      "email": "42@diegonmarcos.com",
+      "label": "42"
+    },
+    {
+      "email": "admin@diegonmarcos.com",
+      "label": "admin"
+    },
+    {
+      "email": "x@diegonmarcos.com",
+      "label": "x"
+    }
+  ],
+  "peers": {
+    "surface-8-pro": {
+      "label": "Surface Pro 8",
+      "kind": "notebook",
+      "primary": false,
+      "vault_device": "surface",
+      "wg_client": "surface",
+      "wg0": {
+        "wg_ip": "10.0.0.5",
+        "wg_ipv6": "fd0c:1d00::5"
+      },
+      "wg_public": {
+        "wg_ip": "10.1.0.5",
+        "wg_ipv6": "fd0c:1d01::5"
+      },
+      "wireguard": {}
+    },
+    "samsung-s21plus": {
+      "label": "Samsung Galaxy S21+",
+      "kind": "phone",
+      "primary": true,
+      "vault_device": "galaxy",
+      "wg_client": "termux",
+      "wg0": {
+        "wg_ip": "10.0.0.9",
+        "wg_ipv6": "fd0c:1d00::9"
+      },
+      "wg_public": {
+        "wg_ip": "10.1.0.9",
+        "wg_ipv6": "fd0c:1d01::9"
+      },
+      "wireguard": {
+        "v4-full": {
+          "name": "wg-v4-full",
+          "config_text": "# wg-v4-full — IPv4 wifi, FULL tunnel (v4 via gcp-proxy, v6 via oci-analytics)\n# Identity: termux (10.0.0.9 + fd0c:1d00::9 wg0 / 10.1.0.9 + fd0c:1d01::9 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.0.0.9/24, 10.1.0.9/24, fd0c:1d00::9/64, fd0c:1d01::9/64\nMTU = 1380\nDNS = 10.0.0.1, 10.1.0.1\n\n[Peer]\n# oci-analytics — wg-public mesh + ALL IPv6 (it has v6 egress + NAT64)\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = 129.151.228.66:51821\nAllowedIPs = 0.0.0.0/1, 128.0.0.0/8, 129.0.0.0/9, 129.128.0.0/12, 129.144.0.0/14, 129.148.0.0/15, 129.150.0.0/16, 129.151.0.0/17, 129.151.128.0/18, 129.151.192.0/19, 129.151.224.0/22, 129.151.228.0/26, 129.151.228.64/31, 129.151.228.67/32, 129.151.228.68/30, 129.151.228.72/29, 129.151.228.80/28, 129.151.228.96/27, 129.151.228.128/25, 129.151.229.0/24, 129.151.230.0/23, 129.151.232.0/21, 129.151.240.0/20, 129.152.0.0/13, 129.160.0.0/11, 129.192.0.0/10, 130.0.0.0/7, 132.0.0.0/6, 136.0.0.0/5, 144.0.0.0/4, 160.0.0.0/3, 192.0.0.0/2, fd0c:1d00::/64, 10.1.0.0/24, fd0c:1d01::/64, ::/0\nPersistentKeepalive = 25\n",
+          "parsed": {
+            "interface": {
+              "address": [
+                "10.0.0.9/24",
+                "10.1.0.9/24",
+                "fd0c:1d00::9/64",
+                "fd0c:1d01::9/64"
+              ],
+              "dns": [
+                "10.0.0.1",
+                "10.1.0.1"
+              ],
+              "mtu": 1380,
+              "private_key": null
+            },
+            "peers": [
+              {
+                "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+                "endpoint": "129.151.228.66:51821",
+                "allowed_ips": [
+                  "0.0.0.0/1",
+                  "128.0.0.0/8",
+                  "129.0.0.0/9",
+                  "129.128.0.0/12",
+                  "129.144.0.0/14",
+                  "129.148.0.0/15",
+                  "129.150.0.0/16",
+                  "129.151.0.0/17",
+                  "129.151.128.0/18",
+                  "129.151.192.0/19",
+                  "129.151.224.0/22",
+                  "129.151.228.0/26",
+                  "129.151.228.64/31",
+                  "129.151.228.67/32",
+                  "129.151.228.68/30",
+                  "129.151.228.72/29",
+                  "129.151.228.80/28",
+                  "129.151.228.96/27",
+                  "129.151.228.128/25",
+                  "129.151.229.0/24",
+                  "129.151.230.0/23",
+                  "129.151.232.0/21",
+                  "129.151.240.0/20",
+                  "129.152.0.0/13",
+                  "129.160.0.0/11",
+                  "129.192.0.0/10",
+                  "130.0.0.0/7",
+                  "132.0.0.0/6",
+                  "136.0.0.0/5",
+                  "144.0.0.0/4",
+                  "160.0.0.0/3",
+                  "192.0.0.0/2",
+                  "fd0c:1d00::/64",
+                  "10.1.0.0/24",
+                  "fd0c:1d01::/64",
+                  "::/0"
+                ],
+                "persistent_keepalive": 25
+              }
+            ]
+          }
+        },
+        "v4-split": {
+          "name": "wg-v4-split",
+          "config_text": "# wg-v4-split — IPv4 wifi, SPLIT tunnel (mesh subnets only)\n# Identity: termux (10.0.0.9 + fd0c:1d00::9 wg0 / 10.1.0.9 + fd0c:1d01::9 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.0.0.9/24, 10.1.0.9/24, fd0c:1d00::9/64, fd0c:1d01::9/64\nMTU = 1380\nDNS = 10.0.0.1, 10.1.0.1\n\n[Peer]\n# oci-analytics — wg-public hub (+NAT64 prefix so DNS64 answers route in-mesh)\n# #2052 + ::/0: this is the IPv4-wifi profile, so the uplink has no IPv6 and public\n# IPv6 left by the underlay died with ENETUNREACH. It now rides the hub, which has\n# v6 egress (its /128 + NAT66 masquerade for fd0c:1d01::/64), as in v4-full. Safe\n# for the handshake: this peer's endpoint is IPv4. IPv4 routes are unchanged (split).\n# fd0c:1d00::/64 stays on the gcp-proxy peer: more specific than ::/0, so wg0 mesh\n# v6 still reaches its own hub.\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = 129.151.228.66:51821\nAllowedIPs = 10.0.0.0/24, fd0c:1d00::/64, 10.1.0.0/24, fd0c:1d01::/64, 2603:c026:c104:8f00:ff9b::/96, ::/0\nPersistentKeepalive = 25\n",
+          "parsed": {
+            "interface": {
+              "address": [
+                "10.0.0.9/24",
+                "10.1.0.9/24",
+                "fd0c:1d00::9/64",
+                "fd0c:1d01::9/64"
+              ],
+              "dns": [
+                "10.0.0.1",
+                "10.1.0.1"
+              ],
+              "mtu": 1380,
+              "private_key": null
+            },
+            "peers": [
+              {
+                "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+                "endpoint": "129.151.228.66:51821",
+                "allowed_ips": [
+                  "10.0.0.0/24",
+                  "fd0c:1d00::/64",
+                  "10.1.0.0/24",
+                  "fd0c:1d01::/64",
+                  "2603:c026:c104:8f00:ff9b::/96",
+                  "::/0"
+                ],
+                "persistent_keepalive": 25
+              }
+            ]
+          }
+        },
+        "v6-full": {
+          "name": "wg-v6-full",
+          "config_text": "# wg-v6-full — IPv6-only wifi, FULL tunnel for IPv4 (everything v4 via oci-analytics)\n# NOT ::/0. A v6 default route covers this peer's own v6 endpoint, so the\n# handshake packet is routed into the tunnel it is trying to establish and the\n# peer never comes up (#523: last handshake 457s old under keepalive=25 — a\n# total outage, worse than no VPN). Controlled A/B: same key, same endpoint,\n# v6-split handshakes 5/5 and differs ONLY in AllowedIPs.\n# Nothing is lost: on a v6-only uplink native-v6 sites are directly reachable,\n# and IPv4-only hosts (github.com has no AAAA) ride 0.0.0.0/0 through the\n# tunnel, which itself travels over IPv6 to the hub.\n# Identity: termux (10.0.0.9 + fd0c:1d00::9 wg0 / 10.1.0.9 + fd0c:1d01::9 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# Address ORDER is load-bearing (#522): Android installs VPN routes with no\n# preferred source, so the kernel sources EVERY IPv4 packet from the tun's\n# FIRST IPv4 address. With 10.0.0.9 first, packets to 10.1.0.1 (and, in\n# v6-full, all of 0.0.0.0/0) left as 10.0.0.9 and the wg-public hub dropped\n# them as \"unallowed src IP\" (it allows 10.1.0.9/32 only) — 10.1.0.1 0/5\n# while fd0c:1d01::1 was 5/5 (IPv6 picks its source by longest prefix, so\n# it was never affected). oci-analytics is the only hub reachable on a\n# v6-only uplink, so its address goes first; wg0 v4 (10.0.0.0/24) can only\n# originate from here on dual-stack, which v4-* profiles are for.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.1.0.9/24, 10.0.0.9/24, fd0c:1d01::9/64, fd0c:1d00::9/64\nMTU = 1380\nDNS = fd0c:1d01::1, 10.1.0.1\n\n[Peer]\n# oci-analytics — ALL IPv4 traffic; DNS64/NAT64 reaches IPv4-only sites over v6.\n# The v6 side is deliberately three specific prefixes, never ::/0: mesh\n# (fd0c:1d01::/64, which is also the DNS64 resolver fd0c:1d01::1) and the\n# NAT64 prefix the resolver synthesises into. Oracle's NAT64 prefix here is\n# CUSTOM, not the well-known 64:ff9b::/96.\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = [2603:c026:c104:8f00:0:c704:63b:6eee]:51821\nAllowedIPs = fd0c:1d00::/64, 0.0.0.0/0, fd0c:1d01::/64, 2603:c026:c104:8f00:ff9b::/96\nPersistentKeepalive = 25\n",
+          "parsed": {
+            "interface": {
+              "address": [
+                "10.1.0.9/24",
+                "10.0.0.9/24",
+                "fd0c:1d01::9/64",
+                "fd0c:1d00::9/64"
+              ],
+              "dns": [
+                "fd0c:1d01::1",
+                "10.1.0.1"
+              ],
+              "mtu": 1380,
+              "private_key": null
+            },
+            "peers": [
+              {
+                "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+                "endpoint": "[2603:c026:c104:8f00:0:c704:63b:6eee]:51821",
+                "allowed_ips": [
+                  "fd0c:1d00::/64",
+                  "0.0.0.0/0",
+                  "fd0c:1d01::/64",
+                  "2603:c026:c104:8f00:ff9b::/96"
+                ],
+                "persistent_keepalive": 25
+              }
+            ]
+          }
+        },
+        "v6-split": {
+          "name": "wg-v6-split",
+          "config_text": "# wg-v6-split — IPv6-only wifi, SPLIT tunnel (mesh subnets only)\n# Identity: termux (10.0.0.9 + fd0c:1d00::9 wg0 / 10.1.0.9 + fd0c:1d01::9 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# Address ORDER is load-bearing (#522): Android installs VPN routes with no\n# preferred source, so the kernel sources EVERY IPv4 packet from the tun's\n# FIRST IPv4 address. With 10.0.0.9 first, packets to 10.1.0.1 (and, in\n# v6-full, all of 0.0.0.0/0) left as 10.0.0.9 and the wg-public hub dropped\n# them as \"unallowed src IP\" (it allows 10.1.0.9/32 only) — 10.1.0.1 0/5\n# while fd0c:1d01::1 was 5/5 (IPv6 picks its source by longest prefix, so\n# it was never affected). oci-analytics is the only hub reachable on a\n# v6-only uplink, so its address goes first; wg0 v4 (10.0.0.0/24) can only\n# originate from here on dual-stack, which v4-* profiles are for.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.1.0.9/24, 10.0.0.9/24, fd0c:1d01::9/64, fd0c:1d00::9/64\nMTU = 1380\nDNS = fd0c:1d01::1, 10.1.0.1\n\n[Peer]\n# oci-analytics over its Oracle v6 literal (+NAT64 prefix for DNS64 answers)\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = [2603:c026:c104:8f00:0:c704:63b:6eee]:51821\nAllowedIPs = 10.0.0.0/24, fd0c:1d00::/64, 10.1.0.0/24, fd0c:1d01::/64, 2603:c026:c104:8f00:ff9b::/96\nPersistentKeepalive = 25\n",
+          "parsed": {
+            "interface": {
+              "address": [
+                "10.1.0.9/24",
+                "10.0.0.9/24",
+                "fd0c:1d01::9/64",
+                "fd0c:1d00::9/64"
+              ],
+              "dns": [
+                "fd0c:1d01::1",
+                "10.1.0.1"
+              ],
+              "mtu": 1380,
+              "private_key": null
+            },
+            "peers": [
+              {
+                "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+                "endpoint": "[2603:c026:c104:8f00:0:c704:63b:6eee]:51821",
+                "allowed_ips": [
+                  "10.0.0.0/24",
+                  "fd0c:1d00::/64",
+                  "10.1.0.0/24",
+                  "fd0c:1d01::/64",
+                  "2603:c026:c104:8f00:ff9b::/96"
+                ],
+                "persistent_keepalive": 25
+              }
+            ]
+          }
+        }
+      }
+    },
+    "samsung-a37": {
+      "label": "Samsung Galaxy A37",
+      "kind": "phone",
+      "primary": false,
+      "vault_device": "samsung-a37",
+      "wg_client": "samsung-a37",
+      "wg0": {
+        "wg_ip": "10.0.0.10",
+        "wg_ipv6": "fd0c:1d00::10"
+      },
+      "wg_public": {
+        "wg_ip": "10.1.0.12",
+        "wg_ipv6": "fd0c:1d01::12"
+      },
+      "wireguard": {
+        "v4-full": {
+          "name": "wg-v4-full",
+          "config_text": "# wg-v4-full — IPv4 wifi, FULL tunnel (v4 via gcp-proxy, v6 via oci-analytics)\n# Identity: samsung-a37 (10.0.0.10 + fd0c:1d00::10 wg0 / 10.1.0.12 + fd0c:1d01::12 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.0.0.10/24, 10.1.0.12/24, fd0c:1d00::10/64, fd0c:1d01::12/64\nMTU = 1380\nDNS = 10.0.0.1, 10.1.0.1\n\n[Peer]\n# oci-analytics — wg-public mesh + ALL IPv6 (it has v6 egress + NAT64)\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = 129.151.228.66:51821\nAllowedIPs = 0.0.0.0/1, 128.0.0.0/8, 129.0.0.0/9, 129.128.0.0/12, 129.144.0.0/14, 129.148.0.0/15, 129.150.0.0/16, 129.151.0.0/17, 129.151.128.0/18, 129.151.192.0/19, 129.151.224.0/22, 129.151.228.0/26, 129.151.228.64/31, 129.151.228.67/32, 129.151.228.68/30, 129.151.228.72/29, 129.151.228.80/28, 129.151.228.96/27, 129.151.228.128/25, 129.151.229.0/24, 129.151.230.0/23, 129.151.232.0/21, 129.151.240.0/20, 129.152.0.0/13, 129.160.0.0/11, 129.192.0.0/10, 130.0.0.0/7, 132.0.0.0/6, 136.0.0.0/5, 144.0.0.0/4, 160.0.0.0/3, 192.0.0.0/2, fd0c:1d00::/64, 10.1.0.0/24, fd0c:1d01::/64, ::/0\nPersistentKeepalive = 25\n",
+          "parsed": {
+            "interface": {
+              "address": [
+                "10.0.0.10/24",
+                "10.1.0.12/24",
+                "fd0c:1d00::10/64",
+                "fd0c:1d01::12/64"
+              ],
+              "dns": [
+                "10.0.0.1",
+                "10.1.0.1"
+              ],
+              "mtu": 1380,
+              "private_key": null
+            },
+            "peers": [
+              {
+                "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+                "endpoint": "129.151.228.66:51821",
+                "allowed_ips": [
+                  "0.0.0.0/1",
+                  "128.0.0.0/8",
+                  "129.0.0.0/9",
+                  "129.128.0.0/12",
+                  "129.144.0.0/14",
+                  "129.148.0.0/15",
+                  "129.150.0.0/16",
+                  "129.151.0.0/17",
+                  "129.151.128.0/18",
+                  "129.151.192.0/19",
+                  "129.151.224.0/22",
+                  "129.151.228.0/26",
+                  "129.151.228.64/31",
+                  "129.151.228.67/32",
+                  "129.151.228.68/30",
+                  "129.151.228.72/29",
+                  "129.151.228.80/28",
+                  "129.151.228.96/27",
+                  "129.151.228.128/25",
+                  "129.151.229.0/24",
+                  "129.151.230.0/23",
+                  "129.151.232.0/21",
+                  "129.151.240.0/20",
+                  "129.152.0.0/13",
+                  "129.160.0.0/11",
+                  "129.192.0.0/10",
+                  "130.0.0.0/7",
+                  "132.0.0.0/6",
+                  "136.0.0.0/5",
+                  "144.0.0.0/4",
+                  "160.0.0.0/3",
+                  "192.0.0.0/2",
+                  "fd0c:1d00::/64",
+                  "10.1.0.0/24",
+                  "fd0c:1d01::/64",
+                  "::/0"
+                ],
+                "persistent_keepalive": 25
+              }
+            ]
+          }
+        },
+        "v4-split": {
+          "name": "wg-v4-split",
+          "config_text": "# wg-v4-split — IPv4 wifi, SPLIT tunnel (mesh subnets only)\n# Identity: samsung-a37 (10.0.0.10 + fd0c:1d00::10 wg0 / 10.1.0.12 + fd0c:1d01::12 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.0.0.10/24, 10.1.0.12/24, fd0c:1d00::10/64, fd0c:1d01::12/64\nMTU = 1380\nDNS = 10.0.0.1, 10.1.0.1\n\n[Peer]\n# oci-analytics — wg-public hub (+NAT64 prefix so DNS64 answers route in-mesh)\n# #2052 + ::/0: this is the IPv4-wifi profile, so the uplink has no IPv6 and public\n# IPv6 left by the underlay died with ENETUNREACH. It now rides the hub, which has\n# v6 egress (its /128 + NAT66 masquerade for fd0c:1d01::/64), as in v4-full. Safe\n# for the handshake: this peer's endpoint is IPv4. IPv4 routes are unchanged (split).\n# fd0c:1d00::/64 stays on the gcp-proxy peer: more specific than ::/0, so wg0 mesh\n# v6 still reaches its own hub.\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = 129.151.228.66:51821\nAllowedIPs = 10.0.0.0/24, fd0c:1d00::/64, 10.1.0.0/24, fd0c:1d01::/64, 2603:c026:c104:8f00:ff9b::/96, ::/0\nPersistentKeepalive = 25\n",
+          "parsed": {
+            "interface": {
+              "address": [
+                "10.0.0.10/24",
+                "10.1.0.12/24",
+                "fd0c:1d00::10/64",
+                "fd0c:1d01::12/64"
+              ],
+              "dns": [
+                "10.0.0.1",
+                "10.1.0.1"
+              ],
+              "mtu": 1380,
+              "private_key": null
+            },
+            "peers": [
+              {
+                "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+                "endpoint": "129.151.228.66:51821",
+                "allowed_ips": [
+                  "10.0.0.0/24",
+                  "fd0c:1d00::/64",
+                  "10.1.0.0/24",
+                  "fd0c:1d01::/64",
+                  "2603:c026:c104:8f00:ff9b::/96",
+                  "::/0"
+                ],
+                "persistent_keepalive": 25
+              }
+            ]
+          }
+        },
+        "v6-full": {
+          "name": "wg-v6-full",
+          "config_text": "# wg-v6-full — IPv6-only wifi, FULL tunnel for IPv4 (everything v4 via oci-analytics)\n# NOT ::/0. A v6 default route covers this peer's own v6 endpoint, so the\n# handshake packet is routed into the tunnel it is trying to establish and the\n# peer never comes up (#523: last handshake 457s old under keepalive=25 — a\n# total outage, worse than no VPN). Controlled A/B: same key, same endpoint,\n# v6-split handshakes 5/5 and differs ONLY in AllowedIPs.\n# Nothing is lost: on a v6-only uplink native-v6 sites are directly reachable,\n# and IPv4-only hosts (github.com has no AAAA) ride 0.0.0.0/0 through the\n# tunnel, which itself travels over IPv6 to the hub.\n# Identity: samsung-a37 (10.0.0.10 + fd0c:1d00::10 wg0 / 10.1.0.12 + fd0c:1d01::12 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# Address ORDER is load-bearing (#522): Android installs VPN routes with no\n# preferred source, so the kernel sources EVERY IPv4 packet from the tun's\n# FIRST IPv4 address. With 10.0.0.10 first, packets to 10.1.0.1 (and, in\n# v6-full, all of 0.0.0.0/0) left as 10.0.0.10 and the wg-public hub dropped\n# them as \"unallowed src IP\" (it allows 10.1.0.12/32 only) — 10.1.0.1 0/5\n# while fd0c:1d01::1 was 5/5 (IPv6 picks its source by longest prefix, so\n# it was never affected). oci-analytics is the only hub reachable on a\n# v6-only uplink, so its address goes first; wg0 v4 (10.0.0.0/24) can only\n# originate from here on dual-stack, which v4-* profiles are for.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.1.0.12/24, 10.0.0.10/24, fd0c:1d01::12/64, fd0c:1d00::10/64\nMTU = 1380\nDNS = fd0c:1d01::1, 10.1.0.1\n\n[Peer]\n# oci-analytics — ALL IPv4 traffic; DNS64/NAT64 reaches IPv4-only sites over v6.\n# The v6 side is deliberately three specific prefixes, never ::/0: mesh\n# (fd0c:1d01::/64, which is also the DNS64 resolver fd0c:1d01::1) and the\n# NAT64 prefix the resolver synthesises into. Oracle's NAT64 prefix here is\n# CUSTOM, not the well-known 64:ff9b::/96.\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = [2603:c026:c104:8f00:0:c704:63b:6eee]:51821\nAllowedIPs = fd0c:1d00::/64, 0.0.0.0/0, fd0c:1d01::/64, 2603:c026:c104:8f00:ff9b::/96\nPersistentKeepalive = 25\n",
+          "parsed": {
+            "interface": {
+              "address": [
+                "10.1.0.12/24",
+                "10.0.0.10/24",
+                "fd0c:1d01::12/64",
+                "fd0c:1d00::10/64"
+              ],
+              "dns": [
+                "fd0c:1d01::1",
+                "10.1.0.1"
+              ],
+              "mtu": 1380,
+              "private_key": null
+            },
+            "peers": [
+              {
+                "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+                "endpoint": "[2603:c026:c104:8f00:0:c704:63b:6eee]:51821",
+                "allowed_ips": [
+                  "fd0c:1d00::/64",
+                  "0.0.0.0/0",
+                  "fd0c:1d01::/64",
+                  "2603:c026:c104:8f00:ff9b::/96"
+                ],
+                "persistent_keepalive": 25
+              }
+            ]
+          }
+        },
+        "v6-split": {
+          "name": "wg-v6-split",
+          "config_text": "# wg-v6-split — IPv6-only wifi, SPLIT tunnel (mesh subnets only)\n# Identity: samsung-a37 (10.0.0.10 + fd0c:1d00::10 wg0 / 10.1.0.12 + fd0c:1d01::12 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# Address ORDER is load-bearing (#522): Android installs VPN routes with no\n# preferred source, so the kernel sources EVERY IPv4 packet from the tun's\n# FIRST IPv4 address. With 10.0.0.10 first, packets to 10.1.0.1 (and, in\n# v6-full, all of 0.0.0.0/0) left as 10.0.0.10 and the wg-public hub dropped\n# them as \"unallowed src IP\" (it allows 10.1.0.12/32 only) — 10.1.0.1 0/5\n# while fd0c:1d01::1 was 5/5 (IPv6 picks its source by longest prefix, so\n# it was never affected). oci-analytics is the only hub reachable on a\n# v6-only uplink, so its address goes first; wg0 v4 (10.0.0.0/24) can only\n# originate from here on dual-stack, which v4-* profiles are for.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.1.0.12/24, 10.0.0.10/24, fd0c:1d01::12/64, fd0c:1d00::10/64\nMTU = 1380\nDNS = fd0c:1d01::1, 10.1.0.1\n\n[Peer]\n# oci-analytics over its Oracle v6 literal (+NAT64 prefix for DNS64 answers)\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = [2603:c026:c104:8f00:0:c704:63b:6eee]:51821\nAllowedIPs = 10.0.0.0/24, fd0c:1d00::/64, 10.1.0.0/24, fd0c:1d01::/64, 2603:c026:c104:8f00:ff9b::/96\nPersistentKeepalive = 25\n",
+          "parsed": {
+            "interface": {
+              "address": [
+                "10.1.0.12/24",
+                "10.0.0.10/24",
+                "fd0c:1d01::12/64",
+                "fd0c:1d00::10/64"
+              ],
+              "dns": [
+                "fd0c:1d01::1",
+                "10.1.0.1"
+              ],
+              "mtu": 1380,
+              "private_key": null
+            },
+            "peers": [
+              {
+                "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+                "endpoint": "[2603:c026:c104:8f00:0:c704:63b:6eee]:51821",
+                "allowed_ips": [
+                  "10.0.0.0/24",
+                  "fd0c:1d00::/64",
+                  "10.1.0.0/24",
+                  "fd0c:1d01::/64",
+                  "2603:c026:c104:8f00:ff9b::/96"
+                ],
+                "persistent_keepalive": 25
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "auth_providers": [
+    "authelia",
+    "authelia_web",
+    "google"
+  ],
+  "wireguard": {
+    "v4-full": {
+      "name": "wg-v4-full",
+      "config_text": "# wg-v4-full — IPv4 wifi, FULL tunnel (v4 via gcp-proxy, v6 via oci-analytics)\n# Identity: termux (10.0.0.9 + fd0c:1d00::9 wg0 / 10.1.0.9 + fd0c:1d01::9 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.0.0.9/24, 10.1.0.9/24, fd0c:1d00::9/64, fd0c:1d01::9/64\nMTU = 1380\nDNS = 10.0.0.1, 10.1.0.1\n\n[Peer]\n# oci-analytics — wg-public mesh + ALL IPv6 (it has v6 egress + NAT64)\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = 129.151.228.66:51821\nAllowedIPs = 0.0.0.0/1, 128.0.0.0/8, 129.0.0.0/9, 129.128.0.0/12, 129.144.0.0/14, 129.148.0.0/15, 129.150.0.0/16, 129.151.0.0/17, 129.151.128.0/18, 129.151.192.0/19, 129.151.224.0/22, 129.151.228.0/26, 129.151.228.64/31, 129.151.228.67/32, 129.151.228.68/30, 129.151.228.72/29, 129.151.228.80/28, 129.151.228.96/27, 129.151.228.128/25, 129.151.229.0/24, 129.151.230.0/23, 129.151.232.0/21, 129.151.240.0/20, 129.152.0.0/13, 129.160.0.0/11, 129.192.0.0/10, 130.0.0.0/7, 132.0.0.0/6, 136.0.0.0/5, 144.0.0.0/4, 160.0.0.0/3, 192.0.0.0/2, fd0c:1d00::/64, 10.1.0.0/24, fd0c:1d01::/64, ::/0\nPersistentKeepalive = 25\n",
+      "parsed": {
+        "interface": {
+          "address": [
+            "10.0.0.9/24",
+            "10.1.0.9/24",
+            "fd0c:1d00::9/64",
+            "fd0c:1d01::9/64"
+          ],
+          "dns": [
+            "10.0.0.1",
+            "10.1.0.1"
+          ],
+          "mtu": 1380,
+          "private_key": null
+        },
+        "peers": [
+          {
+            "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+            "endpoint": "129.151.228.66:51821",
+            "allowed_ips": [
+              "0.0.0.0/1",
+              "128.0.0.0/8",
+              "129.0.0.0/9",
+              "129.128.0.0/12",
+              "129.144.0.0/14",
+              "129.148.0.0/15",
+              "129.150.0.0/16",
+              "129.151.0.0/17",
+              "129.151.128.0/18",
+              "129.151.192.0/19",
+              "129.151.224.0/22",
+              "129.151.228.0/26",
+              "129.151.228.64/31",
+              "129.151.228.67/32",
+              "129.151.228.68/30",
+              "129.151.228.72/29",
+              "129.151.228.80/28",
+              "129.151.228.96/27",
+              "129.151.228.128/25",
+              "129.151.229.0/24",
+              "129.151.230.0/23",
+              "129.151.232.0/21",
+              "129.151.240.0/20",
+              "129.152.0.0/13",
+              "129.160.0.0/11",
+              "129.192.0.0/10",
+              "130.0.0.0/7",
+              "132.0.0.0/6",
+              "136.0.0.0/5",
+              "144.0.0.0/4",
+              "160.0.0.0/3",
+              "192.0.0.0/2",
+              "fd0c:1d00::/64",
+              "10.1.0.0/24",
+              "fd0c:1d01::/64",
+              "::/0"
+            ],
+            "persistent_keepalive": 25
+          }
+        ]
+      }
+    },
+    "v4-split": {
+      "name": "wg-v4-split",
+      "config_text": "# wg-v4-split — IPv4 wifi, SPLIT tunnel (mesh subnets only)\n# Identity: termux (10.0.0.9 + fd0c:1d00::9 wg0 / 10.1.0.9 + fd0c:1d01::9 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.0.0.9/24, 10.1.0.9/24, fd0c:1d00::9/64, fd0c:1d01::9/64\nMTU = 1380\nDNS = 10.0.0.1, 10.1.0.1\n\n[Peer]\n# oci-analytics — wg-public hub (+NAT64 prefix so DNS64 answers route in-mesh)\n# #2052 + ::/0: this is the IPv4-wifi profile, so the uplink has no IPv6 and public\n# IPv6 left by the underlay died with ENETUNREACH. It now rides the hub, which has\n# v6 egress (its /128 + NAT66 masquerade for fd0c:1d01::/64), as in v4-full. Safe\n# for the handshake: this peer's endpoint is IPv4. IPv4 routes are unchanged (split).\n# fd0c:1d00::/64 stays on the gcp-proxy peer: more specific than ::/0, so wg0 mesh\n# v6 still reaches its own hub.\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = 129.151.228.66:51821\nAllowedIPs = 10.0.0.0/24, fd0c:1d00::/64, 10.1.0.0/24, fd0c:1d01::/64, 2603:c026:c104:8f00:ff9b::/96, ::/0\nPersistentKeepalive = 25\n",
+      "parsed": {
+        "interface": {
+          "address": [
+            "10.0.0.9/24",
+            "10.1.0.9/24",
+            "fd0c:1d00::9/64",
+            "fd0c:1d01::9/64"
+          ],
+          "dns": [
+            "10.0.0.1",
+            "10.1.0.1"
+          ],
+          "mtu": 1380,
+          "private_key": null
+        },
+        "peers": [
+          {
+            "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+            "endpoint": "129.151.228.66:51821",
+            "allowed_ips": [
+              "10.0.0.0/24",
+              "fd0c:1d00::/64",
+              "10.1.0.0/24",
+              "fd0c:1d01::/64",
+              "2603:c026:c104:8f00:ff9b::/96",
+              "::/0"
+            ],
+            "persistent_keepalive": 25
+          }
+        ]
+      }
+    },
+    "v6-full": {
+      "name": "wg-v6-full",
+      "config_text": "# wg-v6-full — IPv6-only wifi, FULL tunnel for IPv4 (everything v4 via oci-analytics)\n# NOT ::/0. A v6 default route covers this peer's own v6 endpoint, so the\n# handshake packet is routed into the tunnel it is trying to establish and the\n# peer never comes up (#523: last handshake 457s old under keepalive=25 — a\n# total outage, worse than no VPN). Controlled A/B: same key, same endpoint,\n# v6-split handshakes 5/5 and differs ONLY in AllowedIPs.\n# Nothing is lost: on a v6-only uplink native-v6 sites are directly reachable,\n# and IPv4-only hosts (github.com has no AAAA) ride 0.0.0.0/0 through the\n# tunnel, which itself travels over IPv6 to the hub.\n# Identity: termux (10.0.0.9 + fd0c:1d00::9 wg0 / 10.1.0.9 + fd0c:1d01::9 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# Address ORDER is load-bearing (#522): Android installs VPN routes with no\n# preferred source, so the kernel sources EVERY IPv4 packet from the tun's\n# FIRST IPv4 address. With 10.0.0.9 first, packets to 10.1.0.1 (and, in\n# v6-full, all of 0.0.0.0/0) left as 10.0.0.9 and the wg-public hub dropped\n# them as \"unallowed src IP\" (it allows 10.1.0.9/32 only) — 10.1.0.1 0/5\n# while fd0c:1d01::1 was 5/5 (IPv6 picks its source by longest prefix, so\n# it was never affected). oci-analytics is the only hub reachable on a\n# v6-only uplink, so its address goes first; wg0 v4 (10.0.0.0/24) can only\n# originate from here on dual-stack, which v4-* profiles are for.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.1.0.9/24, 10.0.0.9/24, fd0c:1d01::9/64, fd0c:1d00::9/64\nMTU = 1380\nDNS = fd0c:1d01::1, 10.1.0.1\n\n[Peer]\n# oci-analytics — ALL IPv4 traffic; DNS64/NAT64 reaches IPv4-only sites over v6.\n# The v6 side is deliberately three specific prefixes, never ::/0: mesh\n# (fd0c:1d01::/64, which is also the DNS64 resolver fd0c:1d01::1) and the\n# NAT64 prefix the resolver synthesises into. Oracle's NAT64 prefix here is\n# CUSTOM, not the well-known 64:ff9b::/96.\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = [2603:c026:c104:8f00:0:c704:63b:6eee]:51821\nAllowedIPs = fd0c:1d00::/64, 0.0.0.0/0, fd0c:1d01::/64, 2603:c026:c104:8f00:ff9b::/96\nPersistentKeepalive = 25\n",
+      "parsed": {
+        "interface": {
+          "address": [
+            "10.1.0.9/24",
+            "10.0.0.9/24",
+            "fd0c:1d01::9/64",
+            "fd0c:1d00::9/64"
+          ],
+          "dns": [
+            "fd0c:1d01::1",
+            "10.1.0.1"
+          ],
+          "mtu": 1380,
+          "private_key": null
+        },
+        "peers": [
+          {
+            "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+            "endpoint": "[2603:c026:c104:8f00:0:c704:63b:6eee]:51821",
+            "allowed_ips": [
+              "fd0c:1d00::/64",
+              "0.0.0.0/0",
+              "fd0c:1d01::/64",
+              "2603:c026:c104:8f00:ff9b::/96"
+            ],
+            "persistent_keepalive": 25
+          }
+        ]
+      }
+    },
+    "v6-split": {
+      "name": "wg-v6-split",
+      "config_text": "# wg-v6-split — IPv6-only wifi, SPLIT tunnel (mesh subnets only)\n# Identity: termux (10.0.0.9 + fd0c:1d00::9 wg0 / 10.1.0.9 + fd0c:1d01::9 wg-public)\n# DNS is MESH-ONLY (hickory 10.0.0.1 via gcp-proxy, unbound-DNS64 10.1.0.1 /\n# fd0c:1d01::1 via oci-analytics) — two resolvers over two hubs = in-mesh\n# redundancy, no external resolver ever.\n\n# Address ORDER is load-bearing (#522): Android installs VPN routes with no\n# preferred source, so the kernel sources EVERY IPv4 packet from the tun's\n# FIRST IPv4 address. With 10.0.0.9 first, packets to 10.1.0.1 (and, in\n# v6-full, all of 0.0.0.0/0) left as 10.0.0.9 and the wg-public hub dropped\n# them as \"unallowed src IP\" (it allows 10.1.0.9/32 only) — 10.1.0.1 0/5\n# while fd0c:1d01::1 was 5/5 (IPv6 picks its source by longest prefix, so\n# it was never affected). oci-analytics is the only hub reachable on a\n# v6-only uplink, so its address goes first; wg0 v4 (10.0.0.0/24) can only\n# originate from here on dual-stack, which v4-* profiles are for.\n\n# #2124 (2026-12-15): gcp-proxy (the wg0 hub, 35.226.147.64) was lost with its suspended GCP project and\n# the wg0 hub moved onto oci-analytics, next to the wg-public hub. Both meshes are now ONE peer: the\n# oci-analytics wg-public hub below also carries the wg0 ranges (10.0.0.0/24, fd0c:1d00::/64); the hub\n# accepts this identity's wg0 source addresses (extra_allowed_ips) and routes replies back over wg-public.\n# Mesh DNS 10.0.0.1 (hickory) now answers on oci-analytics. Re-import this file on the phone.\n[Interface]\nPrivateKey = <PROVIDED_BY_DEVICE>\nAddress = 10.1.0.9/24, 10.0.0.9/24, fd0c:1d01::9/64, fd0c:1d00::9/64\nMTU = 1380\nDNS = fd0c:1d01::1, 10.1.0.1\n\n[Peer]\n# oci-analytics over its Oracle v6 literal (+NAT64 prefix for DNS64 answers)\nPublicKey = Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=\nEndpoint = [2603:c026:c104:8f00:0:c704:63b:6eee]:51821\nAllowedIPs = 10.0.0.0/24, fd0c:1d00::/64, 10.1.0.0/24, fd0c:1d01::/64, 2603:c026:c104:8f00:ff9b::/96\nPersistentKeepalive = 25\n",
+      "parsed": {
+        "interface": {
+          "address": [
+            "10.1.0.9/24",
+            "10.0.0.9/24",
+            "fd0c:1d01::9/64",
+            "fd0c:1d00::9/64"
+          ],
+          "dns": [
+            "fd0c:1d01::1",
+            "10.1.0.1"
+          ],
+          "mtu": 1380,
+          "private_key": null
+        },
+        "peers": [
+          {
+            "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+            "endpoint": "[2603:c026:c104:8f00:0:c704:63b:6eee]:51821",
+            "allowed_ips": [
+              "10.0.0.0/24",
+              "fd0c:1d00::/64",
+              "10.1.0.0/24",
+              "fd0c:1d01::/64",
+              "2603:c026:c104:8f00:ff9b::/96"
+            ],
+            "persistent_keepalive": 25
+          }
+        ]
+      }
+    }
+  },
+  "mesh": {
+    "_meta": {
+      "generated_at": "",
+      "generated_by": "1_cloud-configs/src/derive/derive-mesh-snapshot.ts",
+      "schema": "wg-mesh/v1",
+      "sources": {
+        "consolidated": "1_cloud-configs/dist/_cloud-data-consolidated.json",
+        "ws_tunnel": "a_solutions/infra-net_wireguard-mesh-ws-tunnel/build.json"
+      }
+    },
+    "nodes": [
+      {
+        "name": "oci-E2-f_0",
+        "role": "spoke",
+        "alias": "oci-mail",
+        "public_ip": "130.110.251.193",
+        "wg_ip": "10.0.0.3",
+        "region": "eu-marseille-1",
+        "provider": "oci",
+        "os": "NixOS",
+        "public_key_fp": "8Fqo4…kQs=",
+        "ports_public": [],
+        "wstunnel_server": false,
+        "wstunnel_client": false
+      },
+      {
+        "name": "oci-E2-f_1",
+        "role": "hub",
+        "alias": "oci-analytics",
+        "public_ip": "129.151.228.66",
+        "wg_ip": "10.0.0.4",
+        "region": "eu-marseille-1",
+        "provider": "oci",
+        "os": "NixOS",
+        "public_key_fp": "ugc3Y…kC0=",
+        "ports_public": [
+          {
+            "port": 443,
+            "proto": "tcp",
+            "desc": "HTTPS (public ingress — caddy-public layer4 SNI mux: mail→maddy, public→L7, rest→gcp-proxy)",
+            "source": "0.0.0.0/0",
+            "owned_by": "caddy-public"
+          },
+          {
+            "port": 51821,
+            "proto": "udp",
+            "desc": "WireGuard wg-public hub — handshake ingress (declared peers only; mesh.json is the membership)",
+            "source": "0.0.0.0/0",
+            "owned_by": "wireguard-public",
+            "_doc": "Should be auto-derived by engine from wireguard_public.hub == this VM's alias AND wireguard_public.port. Until that engine refactor, declared explicitly here so the hub actually receives WG handshakes."
+          }
+        ],
+        "wstunnel_server": true,
+        "wstunnel_client": false
+      },
+      {
+        "name": "oci-A1-f_0",
+        "role": "spoke",
+        "alias": "oci-apps",
+        "public_ip": "82.70.229.129",
+        "wg_ip": "10.0.0.6",
+        "region": "eu-marseille-1",
+        "provider": "oci",
+        "os": "NixOS",
+        "public_key_fp": "+LHoO…xHQ=",
+        "ports_public": [],
+        "wstunnel_server": false,
+        "wstunnel_client": false
+      }
+    ],
+    "standby": [
+      "gcp-proxy"
+    ],
+    "peers": [
+      {
+        "from": "oci-E2-f_1",
+        "to": "oci-E2-f_0",
+        "allowed_ips": [
+          "10.0.0.3/32"
+        ],
+        "persistent_keepalive": 25
+      },
+      {
+        "from": "oci-E2-f_0",
+        "to": "oci-E2-f_1",
+        "allowed_ips": [
+          "10.0.0.0/24"
+        ],
+        "persistent_keepalive": 25
+      },
+      {
+        "from": "oci-E2-f_1",
+        "to": "oci-A1-f_0",
+        "allowed_ips": [
+          "10.0.0.6/32"
+        ],
+        "persistent_keepalive": 25
+      },
+      {
+        "from": "oci-A1-f_0",
+        "to": "oci-E2-f_1",
+        "allowed_ips": [
+          "10.0.0.0/24"
+        ],
+        "persistent_keepalive": 25
+      }
+    ],
+    "transports": [
+      {
+        "name": "wg0",
+        "label": "WireGuard direct (UDP)",
+        "protocol": "udp",
+        "port": 51820,
+        "endpoint": "129.151.228.66:51820",
+        "primary": true,
+        "fallback": false,
+        "active_peers": 2,
+        "use_case": "Default high-speed path. UDP-friendly networks."
+      },
+      {
+        "name": "wg0-tcp",
+        "label": "WireGuard via wstunnel (TCP/443)",
+        "protocol": "tcp",
+        "port": 443,
+        "endpoint": "",
+        "primary": false,
+        "fallback": true,
+        "active_peers": 0,
+        "use_case": "Hostile networks (airport, hotel) where UDP/51820 is blocked."
+      }
+    ],
+    "routes": [
+      {
+        "src_node": "oci-E2-f_0",
+        "dst_subnet": "10.0.0.0/24",
+        "via_transport": "wg0"
+      },
+      {
+        "src_node": "oci-A1-f_0",
+        "dst_subnet": "10.0.0.0/24",
+        "via_transport": "wg0"
+      }
+    ],
+    "health": {
+      "tls_expiries": [],
+      "last_snapshot_at": "",
+      "status": "healthy"
+    },
+    "bootstrap": {
+      "_doc": "Mesh bootstrap: what a client needs to reach the hubs and the TCP/443 relay without the local network's DNS (public Wi-Fi that blocks or hijacks port 53). pinned_hosts are the public answers the zone declares, a hosts-file equivalent (the SuperApp pins them, Linux renders etc_hosts); hubs are the WireGuard hubs by public key; relay is the wstunnel server and routes are its --restrict-to targets matched to the hub each reaches. The path prefix is a secret: only its name travels here.",
+      "sources": {
+        "zone": "c_vps/ba-clo_cloudflare/src/terraform.json",
+        "ws_tunnel": "a_solutions/infra-net_wireguard-mesh-ws-tunnel/build.json",
+        "consolidated": "1_cloud-configs/dist/_cloud-data-consolidated.json"
+      },
+      "zone": "diegonmarcos.com",
+      "pinned_hosts": [
+        {
+          "host": "vpn.diegonmarcos.com",
+          "v4": [
+            "129.151.228.66"
+          ],
+          "v6": [
+            "2603:c026:c104:8f00:0:c704:63b:6eee"
+          ],
+          "role": "relay",
+          "record": "*"
+        }
+      ],
+      "hubs": [
+        {
+          "name": "oci-analytics",
+          "mesh": "wg0",
+          "public_key": "ugc3YpOgw9DokiM8yqT0uADF8UUkSTGad9WSODX1kC0=",
+          "endpoints": [
+            "129.151.228.66:51820"
+          ]
+        },
+        {
+          "name": "oci-analytics",
+          "mesh": "wg-public",
+          "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+          "endpoints": [
+            "129.151.228.66:51821"
+          ]
+        }
+      ],
+      "relay": {
+        "host": "vpn.diegonmarcos.com",
+        "port": 443,
+        "scheme": "wss",
+        "path": "/{prefix}/events",
+        "prefix_secret": "WSTUNNEL_PATH_PREFIX",
+        "routes": [
+          {
+            "remote": "127.0.0.1:51820",
+            "hub": "oci-analytics",
+            "mesh": "wg0",
+            "public_key": "ugc3YpOgw9DokiM8yqT0uADF8UUkSTGad9WSODX1kC0="
+          }
+        ]
+      },
+      "etc_hosts": [
+        "129.151.228.66 vpn.diegonmarcos.com",
+        "2603:c026:c104:8f00:0:c704:63b:6eee vpn.diegonmarcos.com"
+      ]
+    }
+  },
+  "services": {
+    "public": [
+      {
+        "name": "languagetool",
+        "service": "languagetool",
+        "vm": "oci-A1-f_0",
+        "public_url": "languagetool.diegonmarcos.com",
+        "auth": "none",
+        "private_dns": "languagetool.mesh.diegonmarcos.com:8010",
+        "port": 8010,
+        "category": "tools"
+      },
+      {
+        "name": "c3-public-api",
+        "service": "c3-public-api",
+        "vm": "oci-A1-f_0",
+        "public_url": "api.diegonmarcos.com/pub",
+        "auth": "two_factor",
+        "private_dns": "c3-public-api.mesh.diegonmarcos.com:8087",
+        "port": 8087,
+        "category": "obs"
+      },
+      {
+        "name": "cloud-drive-mcp",
+        "service": "cloud-drive-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/cloud-drive-mcp",
+        "auth": "none",
+        "private_dns": "drive-mcp.mesh.diegonmarcos.com:3109",
+        "port": 3109,
+        "category": "app"
+      },
+      {
+        "name": "cloud-infra-mcp",
+        "service": "cloud-infra-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/c3-infra-mcp",
+        "auth": "none",
+        "private_dns": "c3-infra-mcp.mesh.diegonmarcos.com:3100",
+        "port": 3100,
+        "category": "sec"
+      },
+      {
+        "name": "cloud-mail-mcp",
+        "service": "cloud-mail-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/mail-mcp",
+        "auth": "none",
+        "private_dns": "mail-mcp.mesh.diegonmarcos.com:3103",
+        "port": 3103,
+        "category": "app"
+      },
+      {
+        "name": "cloud-mattermost-mcp",
+        "service": "cloud-mattermost-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/mattermost-mcp",
+        "auth": "none",
+        "private_dns": "mattermost-mcp.mesh.diegonmarcos.com:3102",
+        "port": 3102,
+        "category": "app"
+      },
+      {
+        "name": "cloud-services-mcp",
+        "service": "cloud-services-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/c3-services-mcp",
+        "auth": "none",
+        "private_dns": "c3-services-mcp.mesh.diegonmarcos.com:3101",
+        "port": 3101,
+        "category": "obs"
+      },
+      {
+        "name": "cloud-superapp-mcp",
+        "service": "cloud-superapp-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/cloud-superapp-mcp",
+        "auth": "none",
+        "private_dns": "superapp-mcp.mesh.diegonmarcos.com:3113",
+        "port": 3113,
+        "category": "app"
+      },
+      {
+        "name": "cloudy-all-api",
+        "service": "cloudy-all-api",
+        "vm": "oci-A1-f_0",
+        "public_url": "api.diegonmarcos.com/cloudy-all-api",
+        "auth": "two_factor",
+        "private_dns": "cloudy-all-api.mesh.diegonmarcos.com:8082",
+        "port": 8082,
+        "category": "obs"
+      },
+      {
+        "name": "cloudy-all-mcp",
+        "service": "cloudy-all-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/cloudy-all-mcp",
+        "auth": "none",
+        "private_dns": "cloudy-all-mcp.mesh.diegonmarcos.com:3112",
+        "port": 3112,
+        "category": "obs"
+      },
+      {
+        "name": "cloudy-apps-communication-mcp",
+        "service": "cloudy-apps-communication-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/cloudy-apps-communication-mcp",
+        "auth": "none",
+        "private_dns": "cloudy-apps-communication-mcp.mesh.diegonmarcos.com:3103",
+        "port": 3103,
+        "category": "app"
+      },
+      {
+        "name": "cloudy-apps-drive-mcp",
+        "service": "cloudy-apps-drive-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/cloudy-apps-drive-mcp",
+        "auth": "none",
+        "private_dns": "cloudy-apps-drive-mcp.mesh.diegonmarcos.com:3109",
+        "port": 3109,
+        "category": "app"
+      },
+      {
+        "name": "cloudy-c3-api",
+        "service": "cloudy-c3-api",
+        "vm": "oci-A1-f_0",
+        "public_url": "api.diegonmarcos.com/cloudy-c3-api",
+        "auth": "two_factor",
+        "private_dns": "cloudy-c3-api.mesh.diegonmarcos.com:8081",
+        "port": 8081,
+        "category": "sec"
+      },
+      {
+        "name": "cloudy-drive-git-proxy-api",
+        "service": "cloudy-drive-git-proxy-api",
+        "vm": "oci-E2-f_1",
+        "public_url": "api.diegonmarcos.com/git",
+        "auth": "two_factor",
+        "private_dns": "cloudy-drive-git-proxy-api.mesh.diegonmarcos.com:8123",
+        "port": 8123,
+        "category": "app"
+      },
+      {
+        "name": "cloudy-mail-http-to-smtp-api",
+        "service": "cloudy-mail-http-to-smtp-api",
+        "vm": "gcp-E2-f_0",
+        "public_url": "api.diegonmarcos.com/cloudy-mail-http-to-smtp-api",
+        "auth": "bearer",
+        "private_dns": "cloudy-mail-http-to-smtp-api.mesh.diegonmarcos.com:8090",
+        "port": 8090,
+        "category": "app"
+      },
+      {
+        "name": "google-personal-mcp",
+        "service": "google-personal-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/g-personal",
+        "auth": "none",
+        "private_dns": "g-personal-mcp.mesh.diegonmarcos.com:3106",
+        "port": 3106,
+        "category": "app"
+      },
+      {
+        "name": "google-workspace-mcp",
+        "service": "google-workspace-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/g-workspace",
+        "auth": "none",
+        "private_dns": "g-workspace-mcp.mesh.diegonmarcos.com:3104",
+        "port": 3104,
+        "category": "app"
+      },
+      {
+        "name": "gitea",
+        "service": "gitea",
+        "vm": "oci-A1-f_0",
+        "public_url": "git.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "gitea.mesh.diegonmarcos.com:3002",
+        "port": 3002,
+        "category": "data"
+      },
+      {
+        "name": "cloud-spec",
+        "service": "cloud-spec",
+        "vm": "oci-A1-f_0",
+        "public_url": "cloud.diegonmarcos.com/spec",
+        "auth": "two_factor",
+        "private_dns": "c3-spec.mesh.diegonmarcos.com:3080",
+        "port": 3080,
+        "category": "tools"
+      },
+      {
+        "name": "dagu",
+        "service": "dagu",
+        "vm": "oci-A1-f_0",
+        "public_url": "workflows.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "dagu.mesh.diegonmarcos.com:8070",
+        "port": 8070,
+        "category": "tools"
+      },
+      {
+        "name": "dbgate",
+        "service": "dbgate",
+        "vm": "oci-A1-f_0",
+        "public_url": "db.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "dbgate.mesh.diegonmarcos.com:8086",
+        "port": 8086,
+        "category": "tools"
+      },
+      {
+        "name": "matomo-hybrid",
+        "service": "matomo",
+        "vm": "oci-A1-f_0",
+        "public_url": "analytics.diegonmarcos.com/matomo",
+        "auth": "two_factor",
+        "private_dns": "matomo.mesh.diegonmarcos.com:8080",
+        "port": 8080,
+        "category": "tools"
+      },
+      {
+        "name": "ntfy",
+        "service": "ntfy",
+        "vm": "oci-A1-f_0",
+        "public_url": "rss.diegonmarcos.com",
+        "auth": "ntfy-3tier",
+        "private_dns": "ntfy.mesh.diegonmarcos.com:8090",
+        "port": 8090,
+        "category": "tools"
+      },
+      {
+        "name": "openobserve",
+        "service": "openobserve",
+        "vm": "oci-A1-f_0",
+        "public_url": "analytics.diegonmarcos.com/openobserve",
+        "auth": "two_factor",
+        "private_dns": "openobserve.mesh.diegonmarcos.com:5080",
+        "port": 5080,
+        "category": "tools"
+      },
+      {
+        "name": "umami",
+        "service": "umami",
+        "vm": "oci-A1-f_0",
+        "public_url": "analytics.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "umami.mesh.diegonmarcos.com:3006",
+        "port": 3006,
+        "category": "tools"
+      },
+      {
+        "name": "c3bot-relay",
+        "service": "c3bot-relay",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com",
+        "auth": "none",
+        "private_dns": "c3bot-relay.mesh.diegonmarcos.com:3119",
+        "port": 3119,
+        "category": "sec"
+      },
+      {
+        "name": "authelia",
+        "service": "authelia",
+        "vm": "oci-A1-f_0",
+        "public_url": "auth.diegonmarcos.com",
+        "auth": "bypass",
+        "private_dns": "authelia.mesh.diegonmarcos.com:9091",
+        "port": 9091,
+        "category": "sec"
+      },
+      {
+        "name": "crowdsec",
+        "service": "crowdsec",
+        "vm": "oci-A1-f_0",
+        "public_url": "crowdsec.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "crowdsec.mesh.diegonmarcos.com:8088",
+        "port": 8088,
+        "category": "sec"
+      },
+      {
+        "name": "cloud-cgc-pub-mcp",
+        "service": "cloud-cgc-pub-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/cloud-cgc-pub-mcp",
+        "auth": "none",
+        "private_dns": "cloud-cgc-pub-mcp.mesh.diegonmarcos.com:3105",
+        "port": 3105,
+        "category": "obs"
+      },
+      {
+        "name": "cloud-cgc-pvt-mcp",
+        "service": "cloud-cgc-pub-mcp",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com/cloud-cgc-pvt-mcp",
+        "auth": "none",
+        "private_dns": "cloud-cgc-pvt-mcp:3107",
+        "port": 3107,
+        "category": "obs"
+      },
+      {
+        "name": "mattermost",
+        "service": "chat-mattermost",
+        "vm": "oci-A1-f_0",
+        "public_url": "chat.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "mattermost.mesh.diegonmarcos.com:8065",
+        "port": 8065,
+        "category": "app"
+      },
+      {
+        "name": "continuwuity",
+        "service": "matrix-continuwuity",
+        "vm": "oci-A1-f_0",
+        "public_url": "matrix.diegonmarcos.com",
+        "auth": "none",
+        "private_dns": "matrix-continuwuity.mesh.diegonmarcos.com:8008",
+        "port": 8008,
+        "category": "app"
+      },
+      {
+        "name": "matrix-element",
+        "service": "matrix-element",
+        "vm": "oci-A1-f_0",
+        "public_url": "messenger.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "matrix-element.mesh.diegonmarcos.com:8083",
+        "port": 8083,
+        "category": "app"
+      },
+      {
+        "name": "stalwart",
+        "service": "stalwart",
+        "vm": "oci-A1-f_0",
+        "public_url": "jmap.diegonmarcos.com",
+        "auth": "none",
+        "private_dns": "stalwart.mesh.diegonmarcos.com:2443",
+        "port": 2443,
+        "category": "app"
+      },
+      {
+        "name": "cloudy-browser-headless",
+        "service": "cloudy-browser-headless",
+        "vm": "oci-A1-f_0",
+        "public_url": "mcp.diegonmarcos.com",
+        "auth": "none",
+        "private_dns": "cloudy-browser-headless.mesh.diegonmarcos.com:3118",
+        "port": 3118,
+        "category": "data"
+      },
+      {
+        "name": "cloudy-browser-scrapper-api",
+        "service": "cloudy-browser-scrapper-api",
+        "vm": "oci-A1-f_0",
+        "public_url": "api.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "cloudy-browser-scrapper-api.mesh.diegonmarcos.com:3020",
+        "port": 3020,
+        "category": "data"
+      },
+      {
+        "name": "capital-stack-finterm-api",
+        "service": "capital-stack-finterm-api",
+        "vm": "oci-A1-f_0",
+        "public_url": "api.diegonmarcos.com/capital-stack-finterm-api",
+        "auth": "two_factor",
+        "private_dns": "capital-stack-finterm-api.mesh.diegonmarcos.com:8340",
+        "port": 8340,
+        "category": "fin"
+      },
+      {
+        "name": "photoprism_app",
+        "service": "photoprism",
+        "vm": "oci-A1-f_0",
+        "public_url": "photos.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "photoprism.mesh.diegonmarcos.com:3013",
+        "port": 3013,
+        "category": "app"
+      },
+      {
+        "name": "playlist-syncer",
+        "service": "playlist-syncer",
+        "vm": "oci-A1-f_0",
+        "public_url": "playlist.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "playlist-syncer.mesh.diegonmarcos.com:8101",
+        "port": 8101,
+        "category": "app"
+      },
+      {
+        "name": "calendar-radicale",
+        "service": "calendar-radicale",
+        "vm": "oci-A1-f_0",
+        "public_url": "cal.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "calendar.mesh.diegonmarcos.com:5232",
+        "port": 5232,
+        "category": "app"
+      },
+      {
+        "name": "cloud-notes-sync",
+        "service": "cloud-notes-sync",
+        "vm": "oci-A1-f_0",
+        "public_url": "notes-sync.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "cloud-notes-sync.mesh.diegonmarcos.com:8098",
+        "port": 8098,
+        "category": "app"
+      },
+      {
+        "name": "cloud-notes-web",
+        "service": "cloud-notes-web",
+        "vm": "oci-A1-f_0",
+        "public_url": "notes.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "cloud-notes-web.mesh.diegonmarcos.com:8097",
+        "port": 8097,
+        "category": "app"
+      },
+      {
+        "name": "code-server",
+        "service": "code-server",
+        "vm": "oci-A1-f_0",
+        "public_url": "ide.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "code-server.mesh.diegonmarcos.com:8443",
+        "port": 8443,
+        "category": "app"
+      },
+      {
+        "name": "contacts-radicale",
+        "service": "contacts-radicale",
+        "vm": "oci-A1-f_0",
+        "public_url": "contacts.diegonmarcos.com",
+        "auth": "two_factor",
+        "private_dns": "contacts.mesh.diegonmarcos.com:5233",
+        "port": 5233,
+        "category": "app"
+      },
+      {
+        "name": "etherpad_app",
+        "service": "etherpad",
+        "vm": "oci-A1-f_0",
+        "public_url": "app.diegonmarcos.com/etherpad",
+        "auth": "two_factor",
+        "private_dns": "etherpad.mesh.diegonmarcos.com:3012",
+        "port": 3012,
+        "category": "app"
+      },
+      {
+        "name": "filebrowser_app",
+        "service": "filebrowser",
+        "vm": "oci-A1-f_0",
+        "public_url": "app.diegonmarcos.com/filebrowser",
+        "auth": "two_factor",
+        "private_dns": "filebrowser.mesh.diegonmarcos.com:3015",
+        "port": 3015,
+        "category": "app"
+      },
+      {
+        "name": "grist_app",
+        "service": "grist",
+        "vm": "oci-A1-f_0",
+        "public_url": "sheets.diegonmarcos.com",
+        "auth": "none",
+        "private_dns": "grist.mesh.diegonmarcos.com:3011",
+        "port": 3011,
+        "category": "app"
+      },
+      {
+        "name": "hedgedoc_app",
+        "service": "hedgedoc",
+        "vm": "oci-A1-f_0",
+        "public_url": "app.diegonmarcos.com/hedgedoc",
+        "auth": "two_factor",
+        "private_dns": "hedgedoc.mesh.diegonmarcos.com:3018",
+        "port": 3018,
+        "category": "app"
+      },
+      {
+        "name": "send_app",
+        "service": "send",
+        "vm": "oci-A1-f_0",
+        "public_url": "send.diegonmarcos.com",
+        "auth": "none",
+        "private_dns": "send.mesh.diegonmarcos.com:3016",
+        "port": 3016,
+        "category": "app"
+      },
+      {
+        "name": "vaultwarden",
+        "service": "vaultwarden",
+        "vm": "oci-A1-f_0",
+        "public_url": "vault.diegonmarcos.com",
+        "auth": "none",
+        "private_dns": "vaultwarden:8880",
+        "port": 8880,
+        "category": "mic"
+      }
+    ],
+    "private": [
+      {
+        "name": "alerts-api",
+        "service": "alerts-api",
+        "vm": "oci-E2-f_1",
+        "private_dns": "alerts-api.mesh.diegonmarcos.com:5000",
+        "port": 5000,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "am-api",
+        "service": "am-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "am-api.mesh.diegonmarcos.com:3114",
+        "port": 3114,
+        "protocol": "http",
+        "category": "agi",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-ai-api",
+        "service": "cloudy-ai-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-ai-api.mesh.diegonmarcos.com:4185",
+        "port": 4185,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-ai-embeddings-front",
+        "service": "cloudy-ai-embeddings-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-ai-embeddings-api.mesh.diegonmarcos.com:7997",
+        "port": 7997,
+        "protocol": "http",
+        "category": "agi",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-ai-embeddings-api",
+        "service": "cloudy-ai-embeddings-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-ai-embeddings-api:7997",
+        "port": 7997,
+        "protocol": "http",
+        "category": "agi",
+        "db_engine": null
+      },
+      {
+        "name": "jev-sidecar",
+        "service": "jev-sidecar",
+        "vm": "oci-A1-f_0",
+        "private_dns": "jev-sidecar.mesh.diegonmarcos.com:3110",
+        "port": 3110,
+        "protocol": "http",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "jev-sidecar-go",
+        "service": "jev-sidecar-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "jev-sidecar-go:3143",
+        "port": 3143,
+        "protocol": "http",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "c3-public-go-api",
+        "service": "c3-public-go-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "c3-public-go-api:8100",
+        "port": 8100,
+        "protocol": "http",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "cloud-me-api",
+        "service": "cloud-me-api",
+        "vm": "oci-E2-f_1",
+        "private_dns": "cloud-me-api.mesh.diegonmarcos.com:8124",
+        "port": 8124,
+        "protocol": "http",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "cloud-me-go-api",
+        "service": "cloud-me-go-api",
+        "vm": "oci-E2-f_1",
+        "private_dns": "cloud-me-go-api:8134",
+        "port": 8134,
+        "protocol": "http",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "cloud-vault-mcp",
+        "service": "cloud-vault-mcp",
+        "vm": "oci-A1-f_0",
+        "private_dns": "vault-mcp.mesh.diegonmarcos.com:3111",
+        "port": 3111,
+        "protocol": "http",
+        "category": "data",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-all-go-api",
+        "service": "cloudy-all-go-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-all-go-api:8096",
+        "port": 8096,
+        "protocol": "http",
+        "category": "obs",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-all-go-mcp",
+        "service": "cloudy-all-go-mcp",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-all-go-mcp:3140",
+        "port": 3140,
+        "protocol": "http",
+        "category": "obs",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-all-parity-sampler",
+        "service": "cloudy-all-go-mcp",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-all-parity-sampler:3141",
+        "port": 3141,
+        "protocol": "http",
+        "category": "obs",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-drive-git-proxy-go-api",
+        "service": "cloudy-drive-git-proxy-go-api",
+        "vm": "oci-E2-f_1",
+        "private_dns": "cloudy-drive-git-proxy-go-api:8133",
+        "port": 8133,
+        "protocol": "http",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "motis-api",
+        "service": "motis-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "motis-api.mesh.diegonmarcos.com:8093",
+        "port": 8093,
+        "protocol": "http",
+        "category": "data",
+        "db_engine": null
+      },
+      {
+        "name": "cloud-builder-x",
+        "service": "cloud-builder-x",
+        "vm": "local",
+        "private_dns": "cloud-builder-x",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "gha-runner",
+        "service": "gha-runner",
+        "vm": "oci-A1-f_0",
+        "private_dns": "gha-runner",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "oci-apps-arm64-unix",
+        "service": "gha-runner",
+        "vm": "oci-A1-f_0",
+        "private_dns": "oci-apps-arm64-unix",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "oci-apps-arm64-data",
+        "service": "gha-runner",
+        "vm": "oci-A1-f_0",
+        "private_dns": "oci-apps-arm64-data",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "oci-apps-arm64-cgc",
+        "service": "gha-runner",
+        "vm": "oci-A1-f_0",
+        "private_dns": "oci-apps-arm64-cgc",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "oci-apps-ship-infra-1",
+        "service": "gha-runner",
+        "vm": "oci-A1-f_0",
+        "private_dns": "oci-apps-ship-infra-1",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "oci-apps-ship-infra-2",
+        "service": "gha-runner",
+        "vm": "oci-A1-f_0",
+        "private_dns": "oci-apps-ship-infra-2",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "oci-apps-ship-infra-3",
+        "service": "gha-runner",
+        "vm": "oci-A1-f_0",
+        "private_dns": "oci-apps-ship-infra-3",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "oci-apps-ship-vault-1",
+        "service": "gha-runner",
+        "vm": "oci-A1-f_0",
+        "private_dns": "oci-apps-ship-vault-1",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "oci-apps-ship-data-1",
+        "service": "gha-runner",
+        "vm": "oci-A1-f_0",
+        "private_dns": "oci-apps-ship-data-1",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "cloudflare-worker",
+        "service": "cloudflare-worker",
+        "vm": "local",
+        "private_dns": "cloudflare-worker",
+        "port": null,
+        "protocol": "tcp",
+        "category": "cloud",
+        "db_engine": null
+      },
+      {
+        "name": "gcloud",
+        "service": "gcloud",
+        "vm": "local",
+        "private_dns": "gcloud",
+        "port": null,
+        "protocol": "tcp",
+        "category": "cloud",
+        "db_engine": null
+      },
+      {
+        "name": "google-apps-script-personal",
+        "service": "google-apps-script-personal",
+        "vm": "local",
+        "private_dns": "google-apps-script-personal",
+        "port": null,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "google-apps-script-workspace",
+        "service": "google-apps-script-workspace",
+        "vm": "local",
+        "private_dns": "google-apps-script-workspace",
+        "port": null,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "borg-server",
+        "service": "backup-borg",
+        "vm": "oci-A1-f_0",
+        "private_dns": "borg-server:2224",
+        "port": 2224,
+        "protocol": "http",
+        "category": "data",
+        "db_engine": null
+      },
+      {
+        "name": "bup-server",
+        "service": "backup-bup",
+        "vm": "oci-A1-f_0",
+        "private_dns": "bup-server:2223",
+        "port": 2223,
+        "protocol": "http",
+        "category": "data",
+        "db_engine": null
+      },
+      {
+        "name": "redis",
+        "service": "redis",
+        "vm": "oci-A1-f_0",
+        "private_dns": "redis.mesh.diegonmarcos.com:6379",
+        "port": 6379,
+        "protocol": "tcp",
+        "category": "data",
+        "db_engine": "redis"
+      },
+      {
+        "name": "cloudflared",
+        "service": "cloudflared",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudflared",
+        "port": null,
+        "protocol": "none",
+        "category": "infra-net",
+        "db_engine": null
+      },
+      {
+        "name": "hickory-dns",
+        "service": "hickory-dns",
+        "vm": "oci-E2-f_1",
+        "private_dns": "hickory-dns.mesh.diegonmarcos.com:53",
+        "port": 53,
+        "protocol": "udp",
+        "category": "cloud",
+        "db_engine": null
+      },
+      {
+        "name": "unbound-dns64",
+        "service": "unbound-dns64",
+        "vm": "oci-E2-f_1",
+        "private_dns": "unbound-dns64.mesh.diegonmarcos.com:53",
+        "port": 53,
+        "protocol": "udp",
+        "category": "infra-net",
+        "db_engine": null
+      },
+      {
+        "name": "wireguard-mesh",
+        "service": "wireguard-mesh",
+        "vm": "oci-A1-f_0",
+        "private_dns": "wireguard-mesh:8084",
+        "port": 8084,
+        "protocol": "http",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "wireguard-mesh-ws-tunnel",
+        "service": "wireguard-mesh-ws-tunnel",
+        "vm": "oci-E2-f_1",
+        "private_dns": "wireguard-mesh-ws-tunnel:8080",
+        "port": 8080,
+        "protocol": "http",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "wireguard-public",
+        "service": "wireguard-public",
+        "vm": "local",
+        "private_dns": "wireguard-public",
+        "port": null,
+        "protocol": "tcp",
+        "category": "net",
+        "db_engine": null
+      },
+      {
+        "name": "configs-sync",
+        "service": "configs-sync",
+        "vm": "oci-A1-f_0",
+        "private_dns": "configs-sync",
+        "port": null,
+        "protocol": "none",
+        "category": "obs",
+        "db_engine": null
+      },
+      {
+        "name": "syslog-bridge",
+        "service": "ntfy",
+        "vm": "oci-A1-f_0",
+        "private_dns": "syslog-bridge",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "capital-stack-news-rss-api",
+        "service": "ntfy",
+        "vm": "oci-A1-f_0",
+        "private_dns": "capital-stack-news-rss-api:8091",
+        "port": 8091,
+        "protocol": "http",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "capital-stack-news-github-rss-api",
+        "service": "ntfy",
+        "vm": "oci-A1-f_0",
+        "private_dns": "capital-stack-news-github-rss-api",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "ntfy-go-rss-gateway",
+        "service": "ntfy-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "ntfy-go-rss-gateway:8091",
+        "port": 8091,
+        "protocol": "http",
+        "category": "obs",
+        "db_engine": null
+      },
+      {
+        "name": "ntfy-go-topic-scanner",
+        "service": "ntfy-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "ntfy-go-topic-scanner:8192",
+        "port": 8192,
+        "protocol": "http",
+        "category": "obs",
+        "db_engine": null
+      },
+      {
+        "name": "ntfy-go-notify-broker",
+        "service": "ntfy-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "ntfy-go-notify-broker:8193",
+        "port": 8193,
+        "protocol": "http",
+        "category": "obs",
+        "db_engine": null
+      },
+      {
+        "name": "ntfy-go-github-rss",
+        "service": "ntfy-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "ntfy-go-github-rss",
+        "port": null,
+        "protocol": "tcp",
+        "category": "obs",
+        "db_engine": null
+      },
+      {
+        "name": "ntfy-go-syslog-bridge",
+        "service": "ntfy-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "ntfy-go-syslog-bridge",
+        "port": null,
+        "protocol": "tcp",
+        "category": "obs",
+        "db_engine": null
+      },
+      {
+        "name": "reports",
+        "service": "reports",
+        "vm": "local",
+        "private_dns": "reports",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "umami-db",
+        "service": "umami",
+        "vm": "oci-A1-f_0",
+        "private_dns": "umami-db.mesh.diegonmarcos.com:5442",
+        "port": 5442,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": "postgres"
+      },
+      {
+        "name": "umami-setup",
+        "service": "umami",
+        "vm": "oci-A1-f_0",
+        "private_dns": "umami-setup.mesh.diegonmarcos.com",
+        "port": null,
+        "protocol": "tcp",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "agents-tmp-reaper",
+        "service": "agents-tmp-reaper",
+        "vm": "oci-A1-f_0",
+        "private_dns": "agents-tmp-reaper",
+        "port": null,
+        "protocol": "none",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "c3-execd",
+        "service": "c3-execd",
+        "vm": "oci-A1-f_0",
+        "private_dns": "c3-execd:4187",
+        "port": 4187,
+        "protocol": "http",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "c3bot-relay-go",
+        "service": "c3bot-relay-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "c3bot-relay-go:3129",
+        "port": 3129,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "c3bot-relay-parity-sampler",
+        "service": "c3bot-relay-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "c3bot-relay-parity-sampler:3149",
+        "port": 3149,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "disk-janitor",
+        "service": "disk-janitor",
+        "vm": "oci-A1-f_0",
+        "private_dns": "disk-janitor",
+        "port": null,
+        "protocol": "none",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-auth-google-api",
+        "service": "auth-broker",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-auth-google-api:4180",
+        "port": 4180,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-auth-github-api",
+        "service": "auth-broker",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-auth-github-api:4181",
+        "port": 4181,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-auth-cloudflare-api",
+        "service": "auth-broker",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-auth-cloudflare-api:4182",
+        "port": 4182,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-auth-email-api",
+        "service": "auth-broker",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-auth-email-api:4183",
+        "port": 4183,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-auth-google-go-api",
+        "service": "auth-broker-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-auth-google-go-api:4280",
+        "port": 4280,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-auth-github-go-api",
+        "service": "auth-broker-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-auth-github-go-api:4281",
+        "port": 4281,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-auth-cloudflare-go-api",
+        "service": "auth-broker-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-auth-cloudflare-go-api:4282",
+        "port": 4282,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-auth-email-go-api",
+        "service": "auth-broker-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-auth-email-go-api:4283",
+        "port": 4283,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "authelia-redis",
+        "service": "authelia",
+        "vm": "oci-A1-f_0",
+        "private_dns": "authelia-redis.mesh.diegonmarcos.com:6380",
+        "port": 6380,
+        "protocol": "tcp",
+        "category": "sec",
+        "db_engine": "redis"
+      },
+      {
+        "name": "postlite-authelia",
+        "service": "authelia",
+        "vm": "oci-A1-f_0",
+        "private_dns": "postlite-authelia",
+        "port": null,
+        "protocol": "tcp",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "caddy",
+        "service": "caddy",
+        "vm": "oci-A1-f_0",
+        "private_dns": "caddy.mesh.diegonmarcos.com:443",
+        "port": 443,
+        "protocol": "https",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "caddy-l4-image",
+        "service": "caddy-l4-image",
+        "vm": "local",
+        "private_dns": "caddy-l4-image",
+        "port": null,
+        "protocol": "tcp",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "caddy-public",
+        "service": "caddy-public",
+        "vm": "oci-E2-f_1",
+        "private_dns": "caddy-public.mesh.diegonmarcos.com:443",
+        "port": 443,
+        "protocol": "https",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-ai-tokens-api",
+        "service": "cloudy-ai-tokens-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-ai-tokens-api.mesh.diegonmarcos.com:4184",
+        "port": 4184,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-ai-tokens-go-api",
+        "service": "cloudy-ai-tokens-go-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-ai-tokens-go-api:4188",
+        "port": 4188,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "introspect-proxy",
+        "service": "introspect-proxy",
+        "vm": "oci-A1-f_0",
+        "private_dns": "introspect-proxy.mesh.diegonmarcos.com:4192",
+        "port": 4192,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "introspect-proxy-go",
+        "service": "introspect-proxy-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "introspect-proxy-go:4186",
+        "port": 4186,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "mcp-oauth",
+        "service": "mcp-oauth",
+        "vm": "oci-A1-f_0",
+        "private_dns": "mcp-oauth.mesh.diegonmarcos.com:4191",
+        "port": 4191,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "mcp-oauth-go",
+        "service": "mcp-oauth-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "mcp-oauth-go:4189",
+        "port": 4189,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "steel-browser",
+        "service": "steel-browser",
+        "vm": "oci-A1-f_0",
+        "private_dns": "steel-browser.mesh.diegonmarcos.com:3000",
+        "port": 3000,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "steel-browser-auth",
+        "service": "steel-browser",
+        "vm": "oci-A1-f_0",
+        "private_dns": "steel-browser-auth:3000",
+        "port": 3000,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "zap",
+        "service": "zap",
+        "vm": "oci-A1-f_0",
+        "private_dns": "zap.mesh.diegonmarcos.com:8102",
+        "port": 8102,
+        "protocol": "http",
+        "category": "sec",
+        "db_engine": null
+      },
+      {
+        "name": "antigravity",
+        "service": "antigravity",
+        "vm": "oci-A1-f_0",
+        "private_dns": "antigravity.mesh.diegonmarcos.com:8450",
+        "port": 8450,
+        "protocol": "http",
+        "category": "agi",
+        "db_engine": null
+      },
+      {
+        "name": "cloud-me-cgc-pvt-graph-api",
+        "service": "cloud-me-cgc-pvt-graph-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloud-me-cgc-pvt-graph-api:8001",
+        "port": 8001,
+        "protocol": "http",
+        "category": "data",
+        "db_engine": "surrealdb"
+      },
+      {
+        "name": "cloud-agi-goose",
+        "service": "cloudy-ai-agents-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-ai-agents-api.mesh.diegonmarcos.com:3217",
+        "port": 3217,
+        "protocol": "http",
+        "category": "agi",
+        "db_engine": null
+      },
+      {
+        "name": "cloud-agi-claude",
+        "service": "cloudy-ai-claude-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "my-ai-claude-api.mesh.diegonmarcos.com:3117",
+        "port": 3117,
+        "protocol": "http",
+        "category": "agi",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-ai-memory-api",
+        "service": "cloudy-ai-memory-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-ai-memory-api.mesh.diegonmarcos.com:3108",
+        "port": 3108,
+        "protocol": "http",
+        "category": "agi",
+        "db_engine": null
+      },
+      {
+        "name": "cloudy-cgc-pub-graph-api",
+        "service": "cloudy-cgc-pub-graph-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloudy-cgc-pub-graph-api:8002",
+        "port": 8002,
+        "protocol": "http",
+        "category": "data",
+        "db_engine": "surrealdb"
+      },
+      {
+        "name": "db-agent",
+        "service": "db-agent",
+        "vm": "all",
+        "private_dns": "db-agent",
+        "port": null,
+        "protocol": "none",
+        "category": "data",
+        "db_engine": null
+      },
+      {
+        "name": "cloud-agi-hermes",
+        "service": "hermes-agent",
+        "vm": "oci-A1-f_0",
+        "private_dns": "hermes-agent.mesh.diegonmarcos.com:8642",
+        "port": 8642,
+        "protocol": "http",
+        "category": "agi",
+        "db_engine": null
+      },
+      {
+        "name": "cloud-agi-openclaw",
+        "service": "openclaw",
+        "vm": "oci-A1-f_0",
+        "private_dns": "openclaw.mesh.diegonmarcos.com:18789",
+        "port": 18789,
+        "protocol": "http",
+        "category": "agi",
+        "db_engine": null
+      },
+      {
+        "name": "mattermost-postgres",
+        "service": "chat-mattermost",
+        "vm": "oci-A1-f_0",
+        "private_dns": "mattermost-postgres.mesh.diegonmarcos.com:5435",
+        "port": 5435,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": "postgres"
+      },
+      {
+        "name": "mattermost-bots",
+        "service": "chat-mattermost",
+        "vm": "oci-A1-f_0",
+        "private_dns": "mattermost-bots.mesh.diegonmarcos.com",
+        "port": null,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "mattermost-bots-go",
+        "service": "chat-mattermost-go",
+        "vm": "oci-A1-f_0",
+        "private_dns": "mattermost-bots-go:8897",
+        "port": 8897,
+        "protocol": "http",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "cloud-webmail",
+        "service": "cloud-webmail",
+        "vm": "oci-A1-f_0",
+        "private_dns": "webmail.mesh.diegonmarcos.com:3000",
+        "port": 3000,
+        "protocol": "http",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "mail-puller",
+        "service": "mail-puller",
+        "vm": "oci-E2-f_0",
+        "private_dns": "mail-puller",
+        "port": null,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "mautrix-whatsapp",
+        "service": "matrix-mautrix-whatsapp",
+        "vm": "oci-A1-f_0",
+        "private_dns": "matrix-mautrix-whatsapp.mesh.diegonmarcos.com:29318",
+        "port": 29318,
+        "protocol": "http",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "maddy",
+        "service": "maddy",
+        "vm": "oci-E2-f_0",
+        "private_dns": "maddy.mesh.diegonmarcos.com",
+        "port": null,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "stalwart-sorter",
+        "service": "stalwart",
+        "vm": "oci-A1-f_0",
+        "private_dns": "stalwart-sorter",
+        "port": null,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "capital-stack-finterminal-web",
+        "service": "capital-stack-finterminal-web",
+        "vm": "oci-A1-f_0",
+        "private_dns": "capital-stack-finterminal-web.mesh.diegonmarcos.com:8341",
+        "port": 8341,
+        "protocol": "http",
+        "category": "fin",
+        "db_engine": null
+      },
+      {
+        "name": "photoprism_mariadb",
+        "service": "photoprism",
+        "vm": "oci-A1-f_0",
+        "private_dns": "photoprism_mariadb",
+        "port": null,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": "mariadb"
+      },
+      {
+        "name": "photoprism_rclone",
+        "service": "photoprism",
+        "vm": "oci-A1-f_0",
+        "private_dns": "photoprism_rclone",
+        "port": null,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "capital-stack-news-gdelt-api",
+        "service": "capital-stack-news-gdelt-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "capital-stack-news-gdelt-api:3019",
+        "port": 3019,
+        "protocol": "http",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "capital-stack-news-gdelt-go-api",
+        "service": "capital-stack-news-gdelt-go-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "capital-stack-news-gdelt-go-api:3142",
+        "port": 3142,
+        "protocol": "http",
+        "category": "tools",
+        "db_engine": null
+      },
+      {
+        "name": "etherpad_postgres",
+        "service": "etherpad",
+        "vm": "oci-A1-f_0",
+        "private_dns": "etherpad-db.mesh.diegonmarcos.com:5436",
+        "port": 5436,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": "postgres"
+      },
+      {
+        "name": "hedgedoc_postgres",
+        "service": "hedgedoc",
+        "vm": "oci-A1-f_0",
+        "private_dns": "hedgedoc-db.mesh.diegonmarcos.com:5439",
+        "port": 5439,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": "postgres"
+      },
+      {
+        "name": "revealmd_app",
+        "service": "revealmd",
+        "vm": "oci-A1-f_0",
+        "private_dns": "revealmd.mesh.diegonmarcos.com:3014",
+        "port": 3014,
+        "protocol": "http",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "send_redis",
+        "service": "send",
+        "vm": "oci-A1-f_0",
+        "private_dns": "send_redis",
+        "port": null,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "front-end",
+        "service": "front-end",
+        "vm": "local",
+        "private_dns": "front-end",
+        "port": null,
+        "protocol": "tcp",
+        "category": "app",
+        "db_engine": null
+      }
+    ]
+  }
+}

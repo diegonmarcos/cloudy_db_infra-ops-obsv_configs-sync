@@ -1,0 +1,208 @@
+{
+  "_meta": {
+    "generated_at": "",
+    "generated_by": "1_cloud-configs/src/derive/derive-mesh-snapshot.ts",
+    "schema": "wg-mesh/v1",
+    "sources": {
+      "consolidated": "1_cloud-configs/dist/_cloud-data-consolidated.json",
+      "ws_tunnel": "a_solutions/infra-net_wireguard-mesh-ws-tunnel/build.json"
+    }
+  },
+  "nodes": [
+    {
+      "name": "oci-E2-f_0",
+      "role": "spoke",
+      "alias": "oci-mail",
+      "public_ip": "130.110.251.193",
+      "wg_ip": "10.0.0.3",
+      "region": "eu-marseille-1",
+      "provider": "oci",
+      "os": "NixOS",
+      "public_key_fp": "8Fqo4…kQs=",
+      "ports_public": [],
+      "wstunnel_server": false,
+      "wstunnel_client": false
+    },
+    {
+      "name": "oci-E2-f_1",
+      "role": "hub",
+      "alias": "oci-analytics",
+      "public_ip": "129.151.228.66",
+      "wg_ip": "10.0.0.4",
+      "region": "eu-marseille-1",
+      "provider": "oci",
+      "os": "NixOS",
+      "public_key_fp": "ugc3Y…kC0=",
+      "ports_public": [
+        {
+          "port": 443,
+          "proto": "tcp",
+          "desc": "HTTPS (public ingress — caddy-public layer4 SNI mux: mail→maddy, public→L7, rest→gcp-proxy)",
+          "source": "0.0.0.0/0",
+          "owned_by": "caddy-public"
+        },
+        {
+          "port": 51821,
+          "proto": "udp",
+          "desc": "WireGuard wg-public hub — handshake ingress (declared peers only; mesh.json is the membership)",
+          "source": "0.0.0.0/0",
+          "owned_by": "wireguard-public",
+          "_doc": "Should be auto-derived by engine from wireguard_public.hub == this VM's alias AND wireguard_public.port. Until that engine refactor, declared explicitly here so the hub actually receives WG handshakes."
+        }
+      ],
+      "wstunnel_server": true,
+      "wstunnel_client": false
+    },
+    {
+      "name": "oci-A1-f_0",
+      "role": "spoke",
+      "alias": "oci-apps",
+      "public_ip": "82.70.229.129",
+      "wg_ip": "10.0.0.6",
+      "region": "eu-marseille-1",
+      "provider": "oci",
+      "os": "NixOS",
+      "public_key_fp": "+LHoO…xHQ=",
+      "ports_public": [],
+      "wstunnel_server": false,
+      "wstunnel_client": false
+    }
+  ],
+  "standby": [
+    "gcp-proxy"
+  ],
+  "peers": [
+    {
+      "from": "oci-E2-f_1",
+      "to": "oci-E2-f_0",
+      "allowed_ips": [
+        "10.0.0.3/32"
+      ],
+      "persistent_keepalive": 25
+    },
+    {
+      "from": "oci-E2-f_0",
+      "to": "oci-E2-f_1",
+      "allowed_ips": [
+        "10.0.0.0/24"
+      ],
+      "persistent_keepalive": 25
+    },
+    {
+      "from": "oci-E2-f_1",
+      "to": "oci-A1-f_0",
+      "allowed_ips": [
+        "10.0.0.6/32"
+      ],
+      "persistent_keepalive": 25
+    },
+    {
+      "from": "oci-A1-f_0",
+      "to": "oci-E2-f_1",
+      "allowed_ips": [
+        "10.0.0.0/24"
+      ],
+      "persistent_keepalive": 25
+    }
+  ],
+  "transports": [
+    {
+      "name": "wg0",
+      "label": "WireGuard direct (UDP)",
+      "protocol": "udp",
+      "port": 51820,
+      "endpoint": "129.151.228.66:51820",
+      "primary": true,
+      "fallback": false,
+      "active_peers": 2,
+      "use_case": "Default high-speed path. UDP-friendly networks."
+    },
+    {
+      "name": "wg0-tcp",
+      "label": "WireGuard via wstunnel (TCP/443)",
+      "protocol": "tcp",
+      "port": 443,
+      "endpoint": "",
+      "primary": false,
+      "fallback": true,
+      "active_peers": 0,
+      "use_case": "Hostile networks (airport, hotel) where UDP/51820 is blocked."
+    }
+  ],
+  "routes": [
+    {
+      "src_node": "oci-E2-f_0",
+      "dst_subnet": "10.0.0.0/24",
+      "via_transport": "wg0"
+    },
+    {
+      "src_node": "oci-A1-f_0",
+      "dst_subnet": "10.0.0.0/24",
+      "via_transport": "wg0"
+    }
+  ],
+  "health": {
+    "tls_expiries": [],
+    "last_snapshot_at": "",
+    "status": "healthy"
+  },
+  "bootstrap": {
+    "_doc": "Mesh bootstrap: what a client needs to reach the hubs and the TCP/443 relay without the local network's DNS (public Wi-Fi that blocks or hijacks port 53). pinned_hosts are the public answers the zone declares, a hosts-file equivalent (the SuperApp pins them, Linux renders etc_hosts); hubs are the WireGuard hubs by public key; relay is the wstunnel server and routes are its --restrict-to targets matched to the hub each reaches. The path prefix is a secret: only its name travels here.",
+    "sources": {
+      "zone": "c_vps/ba-clo_cloudflare/src/terraform.json",
+      "ws_tunnel": "a_solutions/infra-net_wireguard-mesh-ws-tunnel/build.json",
+      "consolidated": "1_cloud-configs/dist/_cloud-data-consolidated.json"
+    },
+    "zone": "diegonmarcos.com",
+    "pinned_hosts": [
+      {
+        "host": "vpn.diegonmarcos.com",
+        "v4": [
+          "129.151.228.66"
+        ],
+        "v6": [
+          "2603:c026:c104:8f00:0:c704:63b:6eee"
+        ],
+        "role": "relay",
+        "record": "*"
+      }
+    ],
+    "hubs": [
+      {
+        "name": "oci-analytics",
+        "mesh": "wg0",
+        "public_key": "ugc3YpOgw9DokiM8yqT0uADF8UUkSTGad9WSODX1kC0=",
+        "endpoints": [
+          "129.151.228.66:51820"
+        ]
+      },
+      {
+        "name": "oci-analytics",
+        "mesh": "wg-public",
+        "public_key": "Bnyf83VpvGY4BjcjQEXgutNEzx9OXMltHIcKNh7cKkc=",
+        "endpoints": [
+          "129.151.228.66:51821"
+        ]
+      }
+    ],
+    "relay": {
+      "host": "vpn.diegonmarcos.com",
+      "port": 443,
+      "scheme": "wss",
+      "path": "/{prefix}/events",
+      "prefix_secret": "WSTUNNEL_PATH_PREFIX",
+      "routes": [
+        {
+          "remote": "127.0.0.1:51820",
+          "hub": "oci-analytics",
+          "mesh": "wg0",
+          "public_key": "ugc3YpOgw9DokiM8yqT0uADF8UUkSTGad9WSODX1kC0="
+        }
+      ]
+    },
+    "etc_hosts": [
+      "129.151.228.66 vpn.diegonmarcos.com",
+      "2603:c026:c104:8f00:0:c704:63b:6eee vpn.diegonmarcos.com"
+    ]
+  }
+}

@@ -1,0 +1,2994 @@
+{
+  "_warning": "DO NOT EDIT — AUTO-GENERATED FILE. Source of truth lives in a_solutions/*/build.json + config.json + b_infra/*/build.json. Edits here are overwritten on every `bash 9_others/build.sh all`.",
+  "_meta": {
+    "description": "cloud-cgc-pub-mcp container config (service=cloud-cgc-pub-mcp, role=app)",
+    "format_version": 1,
+    "generated_at": "",
+    "generated_by": "1_cloud-configs/src/derive/cloud-data-config-derive.ts",
+    "pipeline": {
+      "description": "Two-stage build: consolidator merges all build.json + config.json sources into the master file; derive emits per-container + archived split files from the master.",
+      "source_inputs": [
+        "a_solutions/*/build.json (per-service declarations)",
+        "config.json (global topology + vms + dns + wireguard)",
+        "b_infra/*/build.json (per-VM HM config)",
+        "vault/secrets.yaml (sops-encrypted secrets per service, key names extracted)"
+      ],
+      "engines": {
+        "consolidator": "1_cloud-configs/src/derive/cloud-data-config-consolidated.ts",
+        "derive": "1_cloud-configs/src/derive/cloud-data-config-derive.ts (THIS engine)"
+      },
+      "outputs": {
+        "master": "1_cloud-configs/dist/_cloud-data-consolidated.json (consolidator output)",
+        "per_container": "1_cloud-configs/dist/build-{container_or_service_name}.json (one per container, plus one per container-less service — derive output)",
+        "archived": "1_cloud-configs/dist/z_archive/cloud-data-{slice}.json (deprecated split files — kept for soft-transition fallbacks; consumers should read consolidated instead)"
+      },
+      "rebuild_command": "bash 9_others/build.sh all"
+    }
+  },
+  "_generated": "",
+  "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/container-configs",
+  "container": {
+    "container_name": "cloud-cgc-pub-mcp",
+    "image": "ghcr.io/diegonmarcos/cloud-cgc-pub-mcp:latest",
+    "port": 3105,
+    "port_env": "MCP_HTTP_PORT",
+    "dns": "cloud-cgc-pub-mcp.mesh.diegonmarcos.com",
+    "public": true,
+    "proxy": {
+      "streaming": true,
+      "type": "path",
+      "parent_domain": "mcp.diegonmarcos.com",
+      "base_path": "/cloud-cgc-pub-mcp"
+    },
+    "healthcheck": "/mcp",
+    "monitoring": null,
+    "volumes": [
+      "./data:/data:ro"
+    ],
+    "env_file": false,
+    "depends_on": [],
+    "resources": null,
+    "read_only": false,
+    "protocol": "http"
+  },
+  "service": "cloud-cgc-pub-mcp",
+  "role": "app",
+  "vm": "oci-apps",
+  "services": {
+    "alerts-api": {
+      "ip": "10.0.0.4",
+      "ports": {
+        "app": 5000
+      },
+      "vm": "oci-analytics",
+      "healthcheck": "/api/health",
+      "description": "Security Alert Aggregation API",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/api/health"
+        ]
+      }
+    },
+    "am-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3114
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Agents Memory API (#2098): the SINGLE WRITER of the fleet's curated agent memory (cloud-me-pvt-my-ai 4___ASSETS___/4.3.Memory) for every remote client, and its read API. Container agents propose (status proposed), cloud sessions write and promote, the dagu lifecycle job sweeps, the phone (Cloud Me > Configs > Memory) reads. Every write = entry + ledger line + regenerated index in one commit, pushed with this container's own token; no deploy key and no credential in any agent shell. Optional semantic recall over the fleet's own embeddings service. Rules: _git-repos-master 0_claude-sot/agents-memory/memory.schema.json (byte copy in src/code). Stdlib Node 22, no dependencies.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 15,
+        "display_name": "am-api (Agents Memory single writer and read API)",
+        "description": "GET /health /schema /index /entries /entry /recall /ledger /review /health-report; POST /entry /promote /reject /supersede /rollback /sweep. Contract: memory.schema.json api.endpoints.",
+        "auth": "bearer"
+      }
+    },
+    "cloudy-ai-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 4185
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "AI gateway: /ai/{tokens,embeddings,agents,claude,memory} -> separate backend containers (cloudy-ai-*-api); legacy /<old-name>/ paths kept for one release.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/ai",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/ai",
+        "endpoint_count": 6,
+        "display_name": "Cloudy AI gateway",
+        "description": "One public prefix /ai/{tokens,embeddings,agents,claude,memory} in front of the five AI backend containers; legacy /<old-name>/ paths kept for one release; GET /health.",
+        "auth": "bearer"
+      }
+    },
+    "cloudy-ai-embeddings-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 7997,
+        "front": 7997
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Fleet embeddings + rerank + PDF text server, CPU, mesh-only on oci-apps. OpenAI-compatible POST /embeddings (BAAI/bge-m3) and POST /rerank (BAAI/bge-reranker-v2-m3) served by Infinity, plus POST /pdf (raw application/pdf body to plain text, pypdf), GET /models and GET /health. Consumers: Cloud SuperIntel Notebook retrieval and Cloud Tools Retrieval steps. Mesh address http://embeddings-api.mesh.diegonmarcos.com:7997 (direct, plain HTTP inside WireGuard); no public route. ON DEMAND (#2133): the model container is stopped by default; the always-on front on :7997 (cloudy-ai-embeddings-front, code/front.py) starts it on the first request that needs the models, holds that request until /ready, proxies it, and stops the container again after an idle period; the model volume is kept.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health",
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 5,
+        "display_name": "Fleet Embeddings, Rerank and PDF",
+        "description": "OpenAI-compatible embeddings, rerank, PDF to text; mesh-only, no auth (WireGuard is the gate).",
+        "auth": "none"
+      }
+    },
+    "jev-sidecar": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3110
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Jev decisions sidecar on oci-apps (#881) — `jev-gate serve`: POST /decide/<use> with {state, questions} on the WireGuard mesh for the sites that cannot carry a gate of their own (Dagu DAGs, journal-ntfy.sh, maddy post-hoc). One OPENROUTER_API_KEY, one answer cache, one daily USD cap and per-use hourly limits, one journal on stdout for the fleet's log-shipper (OpenObserve). Jev only suggests: every failure answers {ok:false, reason} and the caller keeps today's behaviour. Uses are declared in _shared/jev-gate/jev-gate.json, the same file the agent CLIs' gate reads. WG-only, never public.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ]
+      }
+    },
+    "jev-sidecar-go": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3143
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Go port of jev-gate (the Jev pre-flight gate: agent hooks, decide/outcome/precision and the sidecar `serve` with POST /decide/<use>, POST /outcome/<use>, GET /health, GET /precision), shadow stage: runs next to the Python jev-sidecar on its own port with no key, outcome journal and budget of its own, outside every request path (ticket #1879)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 4,
+        "display_name": "Jev gate sidecar (Go, shadow)",
+        "description": "Same contract as jev-sidecar: POST /decide/<use>, POST /outcome/<use>, GET /health, GET /precision.",
+        "auth": "none"
+      }
+    },
+    "languagetool": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8010
+      },
+      "vm": "oci-apps",
+      "domain": "languagetool.diegonmarcos.com",
+      "description": "LanguageTool grammar/spell-check HTTP API — rules-only, no n-grams, WG-only sidecar on oci-apps",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "c3-public-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8087
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "domain": "api.diegonmarcos.com/pub",
+      "description": "C3 Public API — single public-edge listener on oci-analytics. Consolidates http-to-smtp-proxy-api (Bearer-gated /mail/*) and c3-analytics-api passthrough (public /analytics/*). Replaces split listeners across gcp-proxy + oci-analytics so gcp-proxy becomes a pure wg0 spoke.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/pub",
+        "api_url": "https://api.diegonmarcos.com/pub/pub",
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/pub",
+        "endpoint_count": 7,
+        "display_name": "C3 Public API",
+        "description": "Single public-edge API on oci-analytics. /mail/http-to-smtp (Bearer) bridges CF Worker -> Maddy over WG (Maddy dual-writes to Stalwart). /analytics/{matomo|umami|openobserve}/* (public) passes through to first-party analytics backends.",
+        "auth": "mixed"
+      }
+    },
+    "c3-public-go-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8100
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Go port of c3-public-api (public API: analytics passthrough, Bearer-gated mail bridge with the delivery ledger, SuperApp config artifact, Profile > Connect with mailed one-time codes), shadow stage: runs next to the Node container on its own port, outside every request path (ticket #1882).",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/pub",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/pub",
+        "endpoint_count": 5,
+        "display_name": "C3 Public API (Go, shadow)",
+        "description": "Same contract as c3-public-api: /health, /ready, /analytics/<slug>, /mail/http-to-smtp, /superapp/config/:user, /profile/connect/{start,fetch}.",
+        "auth": "mixed"
+      }
+    },
+    "cloud-drive-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3109
+      },
+      "vm": "oci-apps",
+      "domain": "mcp.diegonmarcos.com",
+      "description": "Drive MCP server — one facade over every storage unit: repos, files, photos, sync, scrapes, S3 and conversion",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": "https://mcp.diegonmarcos.com/mcp",
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 1,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "Drive MCP",
+        "description": "One `drive` tool routing to repos (gitea), files (filebrowser), photos (photoprism), scrapes, syncthing, S3 and local conversion.",
+        "auth": "none",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0"
+      }
+    },
+    "cloud-infra-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3100
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/mcp",
+      "domain": "mcp.diegonmarcos.com/c3-infra-mcp",
+      "description": "C3 MCP Server — Cloud Control Center MCP transport (stdio + HTTP)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/mcp"
+        ]
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 182,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "C3 Infra MCP",
+        "description": "Cloud health, DevOps operations, workflows, cost tracking, security scanning, observability, front-end deployment, plus the peers-control phone tools (merged from cloudy-android-mcp). Tools are served as the legacy infra_* dispatchers and as the Cloud-C3 app's hierarchy (c3_infra, c3_containers, c3_home, c3_ops, c3_observ, c3_configs, c3_tree).",
+        "auth": "none",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0"
+      }
+    },
+    "cloud-mail-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3103
+      },
+      "vm": "oci-apps",
+      "domain": "mcp.diegonmarcos.com",
+      "description": "Mail MCP server — IMAP/SMTP/Admin via Stalwart REST API",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": "https://mcp.diegonmarcos.com/mcp",
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 28,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "Mail MCP",
+        "description": "IMAP/SMTP/Admin via Stalwart REST API; proxies google-personal-mcp tools.",
+        "auth": "none",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0"
+      }
+    },
+    "cloud-mattermost-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3102
+      },
+      "vm": "oci-apps",
+      "description": "Mattermost MCP server — chat tools via HTTP transport",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": null,
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 10,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "Mattermost MCP",
+        "description": "Mattermost chat read, post, react, channel management via Mattermost API.",
+        "auth": "bearer",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0"
+      }
+    },
+    "cloud-me-api": {
+      "ip": "10.0.0.4",
+      "ports": {
+        "app": 8124
+      },
+      "vm": "oci-analytics",
+      "healthcheck": "/health",
+      "description": "Cloud Me API: read-only, authenticated read path to the owner's private cloud-me-* repos. The service holds one READ-ONLY deploy key per repo server-side, keeps a shallow clone of each declared repo, and serves declared JSON datasets (and filtered config files) to fleet apps, so no app holds a GitHub credential (#1079). First consumer: the cloud-webapps c3-* sites (#1063).",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/me",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/me",
+        "endpoint_count": 6,
+        "display_name": "Cloud Me API",
+        "description": "Authenticated read-only access to declared datasets and config files of the owner's private cloud-me-* repos. Deploy keys stay server-side; secret-looking files are never served.",
+        "auth": "mixed"
+      }
+    },
+    "cloud-me-go-api": {
+      "ip": "10.0.0.4",
+      "ports": {
+        "app": 8134
+      },
+      "vm": "oci-analytics",
+      "healthcheck": "/me/health",
+      "description": "Go port of cloud-me-api (read-only, authenticated read path to the owner's private cloud-me-* repos: git deploy-key sync, file gate, builtin fleet datasets, autocomplete rows), shadow stage: runs next to the Node container on its own port, outside every request path (ticket #1882). Authorization is the shared Go authz package (_shared/go/authz).",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/me",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/me/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/me",
+        "endpoint_count": 6,
+        "display_name": "Cloud Me API (Go, shadow)",
+        "description": "Same contract as cloud-me-api (runtime block pinned by test).",
+        "auth": "mixed"
+      }
+    },
+    "cloud-services-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3101
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/mcp",
+      "description": "C3 Services MCP Server — service API gateway MCP transport (stdio + HTTP)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/mcp"
+        ]
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": null,
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 132,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "C3 Services MCP",
+        "description": "Unified service API gateway: Grafana, Matomo, Umami, Ntfy, Syncthing, Crawlee, Authelia, NocoDB, PhotoPrism, Gitea, Grist, HedgeDoc, Etherpad, Vaultwarden; proxies infra and user MCPs.",
+        "auth": "none",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0"
+      }
+    },
+    "cloud-superapp-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3113
+      },
+      "vm": "oci-apps",
+      "domain": "mcp.diegonmarcos.com",
+      "description": "MCP + HTTP faces over the Android constellation's on-device debug API (libs:devtools AppDebugServer, behind the SuperApp mesh gateway), reached over ssh. lib-api/lib-mcp shared, one module per app under mcps-apps/, one server process.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": "https://mcp.diegonmarcos.com/mcp",
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 6,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "Cloud SuperApp MCP",
+        "description": "Discovers every constellation app behind the phone's SuperApp mesh gateway (127.0.0.1:38080 /api/fleet/apps, each app at /app/<pkg>/api/<op> over Android IPC; a pre-gateway phone's apps on 38090-38389) and proxies its routes: logcat, crashes, docs, fleet wake, and any app-registered route via superapp_call. App aliases come from mcps-apps/<id>/, so cloud-mail resolves without asking the device.",
+        "auth": "none",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0",
+        "_doc_stdio": "How .mcp.json should launch this. Through mcp-local-launch.sh, not `npm start`: the entry is cloud-superapp-mcp/src/index.ts but it imports ../../lib-mcp/src/, and Node walks up from the IMPORTING file — so a node_modules beside the entry alone leaves lib-mcp and every mcps-apps module unresolved (ERR_MODULE_NOT_FOUND on the SDK). The launcher links the solution root, which the walk reaches from all of them, and self-heals if it is missing or dangling. Run through `sh -c` so ${VAR:-default} is expanded by a shell we know does it — the same trick headersHelper already uses in that file. MCP_LOCAL_LAUNCH and CLOUD_INFRA_DIR override the two paths.",
+        "stdio": {
+          "command": "sh",
+          "args": [
+            "-c",
+            "\"${MCP_LOCAL_LAUNCH:-$HOME/.claude/mcp-local-launch.sh}\" \"${CLOUD_INFRA_DIR:-$HOME/git/cloud-t-infra}/a_solutions/infra-api_cloud-superapp-mcp/src/code/cloud-superapp-mcp/src/index.ts\""
+          ]
+        }
+      }
+    },
+    "cloud-vault-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3111
+      },
+      "vm": "oci-apps",
+      "domain": "mcp.diegonmarcos.com",
+      "description": "MCP server — READ-ONLY personal data access (vault metadata, identity, comms, media, finance, health)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": "https://mcp.diegonmarcos.com/mcp",
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 17,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "Cloud Vault MCP",
+        "description": "READ-ONLY personal data access: vault metadata, identity docs, communications, media, finance, health (redacted).",
+        "auth": "none",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0"
+      }
+    },
+    "cloudy-all-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8082
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "domain": "api.diegonmarcos.com/c3-services-api",
+      "description": "C3 Services REST API — service API gateway Fastify API",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/docs/json",
+        "api_url": "https://api.diegonmarcos.com/c3-services-api/docs/json",
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "openapi",
+        "spec_path": "/docs/json",
+        "base_path": "/cloudy-all-api",
+        "endpoint_count": 25,
+        "display_name": "C3 Services API Gateway",
+        "description": "Unified service API gateway that proxies and wraps OpenAPI services and custom REST/protocol endpoints.",
+        "auth": "bearer"
+      }
+    },
+    "cloudy-all-go-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8096
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Go port of cloudy-all-api (the C3 Services gateway: service catalogue and reach/spec/proxy routes over the derived peer map, Matomo, Syncthing, Mailu, ntfy, Ollama and Radicale wrappers, Swagger UI with the generated OpenAPI document), shadow stage: runs next to the Node container on its own port and container, outside every request path (ticket #1882)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/docs/json",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "openapi",
+        "spec_path": "/docs/json",
+        "base_path": "/",
+        "endpoint_count": 25,
+        "display_name": "C3 Services API Gateway (Go, shadow)",
+        "description": "Same contract as cloudy-all-api: the service catalogue, reach/spec/proxy routes and the Matomo, Syncthing, Mailu, ntfy, Ollama and Radicale wrappers, with Swagger UI at /docs.",
+        "auth": "none"
+      }
+    },
+    "cloudy-all-go-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3140,
+        "sampler": 3141
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Go port of cloudy-all-mcp 2.0.0 (fleet MCP router: search-only surface search_tools, describe_tool, call_tool, list_servers over the embedded generated catalogue, hidden legacy list_tools/call, GET /probe, over stateless Streamable HTTP, mesh-first with public bearer fallback, 60 s tool cache, 55 s call timeout), shadow stage: runs next to the TypeScript container on its own port and container, outside every request path (ticket #1874)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health",
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 2,
+        "display_name": "Cloudy All MCP (Go, shadow)",
+        "description": "Same contract as cloudy-all-mcp: stateless Streamable HTTP POST /mcp with the 2.0.0 search surface (tools search_tools, describe_tool, call_tool, list_servers; list_tools and call stay callable but unlisted); GET /health; GET /probe.",
+        "auth": "none"
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": null,
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 3,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "Cloudy All MCP (Go, shadow)",
+        "description": "Fleet MCP router (3 tools), Go port.",
+        "auth": "none",
+        "sdk": "github.com/modelcontextprotocol/go-sdk@v1.8.0"
+      }
+    },
+    "cloudy-all-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3112
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/mcp",
+      "description": "Fleet MCP router (#2110): the ONE server agents load. tools/list = search_tools, describe_tool, call_tool, list_servers over a generated catalogue (src/catalogue, TOOLS.md); the old list_tools/call stay callable; GET /probe = deployed health of every backend",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/mcp"
+        ]
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": null,
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 3,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "Cloudy All MCP",
+        "description": "Fleet MCP router (3 tools).",
+        "auth": "none",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0"
+      }
+    },
+    "cloudy-apps-communication-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3103
+      },
+      "vm": "oci-apps",
+      "domain": "mcp.diegonmarcos.com",
+      "description": "Mail MCP server — IMAP/SMTP/Admin via Stalwart REST API",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": "https://mcp.diegonmarcos.com/mcp",
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 29,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "Mail MCP",
+        "description": "Mail (IMAP/SMTP/Stalwart/Resend) + Mattermost; proxies google-personal-mcp tools.",
+        "auth": "none",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0"
+      }
+    },
+    "cloudy-apps-drive-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3109
+      },
+      "vm": "oci-apps",
+      "domain": "mcp.diegonmarcos.com",
+      "description": "Drive MCP server — one facade over every storage unit: repos, files, photos, sync, scrapes, S3 and conversion",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": "https://mcp.diegonmarcos.com/mcp",
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 1,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "Drive MCP",
+        "description": "Drive facade; plus cloud_vault only on a direct mesh hit (gate.ts).",
+        "auth": "none",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0"
+      }
+    },
+    "cloudy-c3-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8081
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "domain": "api.diegonmarcos.com/c3-infra-api",
+      "description": "C3 REST API — Cloud Control Center Fastify API",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/docs/json",
+        "api_url": "https://api.diegonmarcos.com/c3-infra-api/docs/json",
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "openapi",
+        "spec_path": "/docs/json",
+        "base_path": "/cloudy-c3-api",
+        "endpoint_count": 100,
+        "display_name": "C3 Cloud Control Center API",
+        "description": "REST API for cloud infrastructure operations, lifecycle control, and observability across inventory, operations, security, and FinOps.",
+        "auth": "bearer"
+      }
+    },
+    "cloudy-drive-git-proxy-api": {
+      "ip": "10.0.0.4",
+      "ports": {
+        "app": 8123
+      },
+      "vm": "oci-analytics",
+      "healthcheck": "/health",
+      "domain": "api.diegonmarcos.com/git",
+      "description": "Git Proxy API — Authelia-fronted read path to GitHub so the phone holds NO GitHub credential (#647, route 3 of #646's fallback chain). The caller authenticates to US with the Authelia bearer it already has; this service holds the GitHub token server-side and streams the result back.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/git",
+        "api_url": "https://api.diegonmarcos.com/git/git",
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/git",
+        "endpoint_count": 9,
+        "display_name": "Git Proxy API",
+        "description": "Authelia-fronted read path to GitHub: list repos, stream a tarball, clone/fetch over smart HTTP, and read recent commits / workflow runs of declared repos (cached, to keep the Store's feeds off the anonymous quota). The GitHub credential stays server-side; the caller presents an Authelia bearer or an Authelia session cookie. Fleet APK release assets (Range-capable, sha256/source sidecars) are also mirrored for direct mesh callers without a credential (#837).",
+        "auth": "mixed"
+      }
+    },
+    "cloudy-drive-git-proxy-go-api": {
+      "ip": "10.0.0.4",
+      "ports": {
+        "app": 8133
+      },
+      "vm": "oci-analytics",
+      "healthcheck": "/health",
+      "description": "Go port of cloudy-drive-git-proxy-api (Authelia-fronted read path to GitHub: repos, tarball, git clone/fetch, commits/runs feeds, mesh release-asset mirror), shadow stage: runs next to the Node container on its own port, outside every request path (ticket #1882). Authorization is the shared Go authz package (_shared/go/authz).",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/git",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/git",
+        "endpoint_count": 9,
+        "display_name": "Git Proxy API (Go, shadow)",
+        "description": "Same contract as cloudy-drive-git-proxy-api (runtime block pinned by test).",
+        "auth": "mixed"
+      }
+    },
+    "google-personal-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3106
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "domain": "mcp.diegonmarcos.com",
+      "description": "Google Personal Account MCP server — Gmail (IMAP/SMTP via App Password) for personal Google accounts, multi-account",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ]
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": "https://mcp.diegonmarcos.com/mcp",
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 9,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "Google Personal MCP",
+        "description": "IMAP/SMTP access for personal Google accounts via App Password, multi-account support.",
+        "auth": "none",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0"
+      }
+    },
+    "google-workspace-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3104
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "domain": "mcp.diegonmarcos.com",
+      "description": "Google Workspace MCP server — Gmail, Calendar, Drive, Docs, Sheets via HTTP transport",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ]
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": "https://mcp.diegonmarcos.com/mcp",
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 114,
+        "resources_count": 0,
+        "prompts_count": 0,
+        "display_name": "Google Workspace MCP",
+        "description": "Gmail, Calendar, Drive, Docs, Sheets, Forms, Slides, Chat, Tasks, Contacts, Search, Apps Script via OAuth 2.0/2.1.",
+        "auth": "oidc",
+        "sdk": "fastmcp@3.1.1"
+      }
+    },
+    "motis-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8093
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/api/v1/health",
+      "description": "#2107 the fleet's own MOTIS 2 timetable service (official image, MIT) on open-licence GTFS / GTFS-RT feeds only: the SuperApp Mobility board's departures (/api/v6/stoptimes). Mesh motis-api.mesh.diegonmarcos.com:8093, public c3-pvt.diegonmarcos.com/motis-api behind the shared gate (fleet bearer). Held until oci-apps has the disk (#1994).",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/api",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/api/v1/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/api",
+        "display_name": "MOTIS timetable API",
+        "description": "MOTIS 2 REST API (OpenAPI: https://github.com/motis-project/motis/blob/v2.11.4/openapi.yaml); the SuperApp uses GET /api/v6/stoptimes. Health GET /api/v1/health.",
+        "auth": "bearer"
+      }
+    },
+    "gha-runner": {
+      "ip": "10.0.0.6",
+      "ports": {},
+      "vm": "oci-apps",
+      "description": "GitHub Actions self-hosted runner on oci-apps — ARM64, no 6h timeout cap",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "backup-borg": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 2224
+      },
+      "vm": "oci-apps",
+      "description": "Media Backups SSH Server (Borg deduplication)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "backup-bup": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 2223
+      },
+      "vm": "oci-apps",
+      "description": "Database Backups SSH Server (bup)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "gitea": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3002
+      },
+      "vm": "oci-apps",
+      "healthcheck": "curl -f http://localhost:3002/",
+      "domain": "git.diegonmarcos.com",
+      "description": "Self-hosted Git service",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/swagger.v1.json",
+        "api_url": "https://git.diegonmarcos.com/swagger.v1.json",
+        "healthcheck_paths": [],
+        "type": "openapi",
+        "spec_path": "/swagger.v1.json",
+        "base_path": "/api/v1",
+        "display_name": "Gitea",
+        "description": "Self-hosted Git service with REST API and repository management.",
+        "auth": "bearer"
+      }
+    },
+    "postlite": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "npm_rest": 8890,
+        "vaultwarden_rest": 8891,
+        "ntfy_rest": 8892,
+        "authelia_rest": 8893,
+        "npm_pg": 5433,
+        "vaultwarden_pg": 5434,
+        "ntfy_pg": 5435,
+        "authelia_pg": 5437
+      },
+      "vm": "oci-apps",
+      "description": "SQLite REST API (WireGuard only)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "redis": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 6379
+      },
+      "vm": "oci-apps",
+      "healthcheck": "redis-cli -a \"$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG",
+      "description": "In-memory data store",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "cloudflared": {
+      "ip": "10.0.0.6",
+      "ports": {},
+      "vm": "oci-apps",
+      "description": "Cloudflare Tunnel connector (remotely-managed tunnel 'fleet-edge') — the network half of the Cloudflare One (Zero Trust) edge. Outbound-only: no inbound port is opened anywhere. Hostnames, Access apps and ingress rules are declared in cloud-infra c_vps/ba-clo_cloudflare (terraform.json .zero_trust + zero-trust.tf); this container only carries the connector. Origins are reached over the WireGuard mesh (10.0.0.0/24), so one tunnel can front any VM. Design: cloud-infra a0_docs/eng-specs/cloudflare-zero-trust.md. Caddy + Authelia on gcp-proxy stay the fallback path and do not depend on this.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "hickory-dns": {
+      "ip": "10.0.0.4",
+      "ports": {
+        "dns": 53,
+        "app": 53
+      },
+      "vm": "oci-analytics",
+      "domain": "dns.internal",
+      "description": "Internal DNS server for WireGuard mesh (per-service mesh zone)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "unbound-dns64": {
+      "ip": "10.0.0.4",
+      "ports": {
+        "dns": 53,
+        "app": 53
+      },
+      "vm": "oci-analytics",
+      "domain": "dns64.internal",
+      "description": "DNS64 resolver for NAT64 — synthesises AAAA records for IPv4-only names so IPv6-only clients can reach the internet via the Tayga NAT64 translator",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "wireguard-mesh": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8084
+      },
+      "vm": "oci-apps",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "wget",
+          "-qO-",
+          "http://127.0.0.1:8080/"
+        ],
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3
+      },
+      "domain": "mesh.diegonmarcos.com",
+      "description": "Read-only data-driven control panel for the WireGuard mesh + wstunnel TCP/443 fallback. Mimics Headscale's UI shape but holds zero state and exposes zero mutations — pure observability over the existing declarative VPN data (cloud-data-topology.json + bb-net_vpn/build.json + terraform.json). Snapshot is frozen at deploy time; the page hydrates from PORTAL_DATA, no runtime fetch.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "wireguard-mesh-ws-tunnel": {
+      "ip": "10.0.0.4",
+      "ports": {
+        "ws": 8080,
+        "app": 8080
+      },
+      "vm": "oci-analytics",
+      "domain": "vpn.diegonmarcos.com",
+      "description": "WireGuard-over-TCP/443 fallback for hostile networks (airport / hotel / corporate guest Wi-Fi blocking UDP). Sibling to bb-net_wireguard-mesh (the panel) — this folder owns the wstunnel-server that terminates WSS on gcp-proxy and forwards UDP to the kernel WG listener at 127.0.0.1:51820. UDP/51820 remains the primary transport; this kicks in only when clients can't reach UDP.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "cloud-spec": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3080
+      },
+      "vm": "oci-apps",
+      "description": "Unified Cloud Documentation Portal",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "configs-sync": {
+      "ip": "10.0.0.6",
+      "ports": {},
+      "vm": "oci-apps",
+      "description": "configs-sync engine (#1148): the fleet's configs pipeline as its own container. On a schedule it checks out cloud-u-containers (the declared inputs) and cloud-t-infra (the derive code, 1_cloud-configs), regenerates the consolidated JSON, the per-app build-*.json and the C3 containers-declared.json, runs the containers guard, and commits the result to the public data repo cloud_db_infra-ops-obsv_configs-sync. c3-infra-api and cloud-infra-mcp serve those files from the data repo. CANONICAL: the derivation of containers-declared.json lives HERE (src/code/containers-declared.mjs); the consolidated and per-app derivation stays in cloud-t-infra 1_cloud-configs, which this engine runs. cloud-t-infra keeps generating into its own dist/ as a thin wrapper until this engine is live.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "dagu": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8070
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/",
+      "domain": "workflows.diegonmarcos.com",
+      "description": "Dagu - Lightweight DAG-based workflow scheduler",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/api/v1",
+        "api_url": "https://workflows.diegonmarcos.com/api/v1",
+        "healthcheck_paths": [
+          "/"
+        ],
+        "type": "custom-rest",
+        "base_path": "/api/v1",
+        "display_name": "Dagu Workflow Scheduler",
+        "description": "Lightweight DAG-based workflow scheduler for orchestrating cloud infrastructure automation.",
+        "auth": "none"
+      }
+    },
+    "dbgate": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8086
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/",
+      "domain": "db.diegonmarcos.com",
+      "description": "DBGate - Universal database manager for all cloud databases",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/"
+        ]
+      }
+    },
+    "matomo": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8080
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/",
+      "domain": "analytics.diegonmarcos.com/matomo",
+      "description": "Matomo hybrid analytics (oci-apps)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/?module=API",
+        "api_url": "https://analytics.diegonmarcos.com/matomo/?module=API",
+        "healthcheck_paths": [
+          "/"
+        ],
+        "type": "custom-rest",
+        "base_path": "/?module=API",
+        "display_name": "Matomo Reporting API",
+        "description": "Web analytics platform with Matomo Reporting API for tracking and admin operations.",
+        "auth": "api-key"
+      }
+    },
+    "ntfy": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8090,
+        "rss_gateway": 8091,
+        "rss_gateway_legacy_host": 8092,
+        "rss-gateway": 8091
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/",
+      "domain": "rss.diegonmarcos.com",
+      "description": "Push notification server",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/v1",
+        "api_url": "https://rss.diegonmarcos.com/v1",
+        "healthcheck_paths": [
+          "/"
+        ],
+        "type": "custom-rest",
+        "base_path": "/v1",
+        "display_name": "ntfy Push Notifications",
+        "description": "Push notification server with HTTP POST interface for sending messages to topics.",
+        "auth": "bearer"
+      }
+    },
+    "ntfy-go": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "rss_gateway": 8091,
+        "topic_scanner": 8192,
+        "notify_broker": 8193,
+        "app": 8091,
+        "topic-scanner": 8192,
+        "notify-broker": 8193
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/feed/health",
+      "description": "Go port of the six ntfy Python sidecars (syslog-bridge, rss-gateway, github-rss, notify-broker, digest, topic-scanner) as ONE static binary, shadow stage: runs next to the Python sidecars on its own ports and containers, every sender in dry-run, outside every request path (ticket #1878)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/feed/health",
+          "/health",
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 7,
+        "display_name": "ntfy sidecars (Go, shadow)",
+        "description": "Same contracts as the Python sidecars: rss-gateway /feed/*, topic-scanner / and /health, notify-broker /event /ack /health. Shadow stage: dry-run senders.",
+        "auth": "none"
+      }
+    },
+    "openobserve": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 5080
+      },
+      "vm": "oci-apps",
+      "domain": "analytics.diegonmarcos.com/openobserve",
+      "description": "OpenObserve - single-binary observability platform (logs + traces + metrics + RUM). Replaces LGTM stack.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/swagger/index.html",
+        "api_url": "https://analytics.diegonmarcos.com/openobserve/swagger/index.html",
+        "healthcheck_paths": [],
+        "type": "openapi",
+        "spec_path": "/swagger/index.html",
+        "base_path": "/api",
+        "display_name": "OpenObserve HTTP API",
+        "description": "Logs/metrics/traces/RUM ingest + SQL query API. OTLP-compatible. Auth via Bearer tokens (issued by OO admin).",
+        "auth": "bearer"
+      }
+    },
+    "umami": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3006,
+        "db": 5442
+      },
+      "vm": "oci-apps",
+      "healthcheck": "curl -sf http://localhost:3006/api/heartbeat || exit 1",
+      "domain": "analytics.diegonmarcos.com",
+      "description": "Umami Analytics - lightweight privacy-focused web analytics",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/umami",
+        "api_url": "https://analytics.diegonmarcos.com/umami",
+        "healthcheck_paths": [],
+        "type": "custom-rest",
+        "base_path": "/umami",
+        "display_name": "Umami Analytics API",
+        "description": "Lightweight privacy-focused web analytics with tracking API and admin interface.",
+        "auth": "bearer"
+      }
+    },
+    "agents-tmp-reaper": {
+      "ip": "10.0.0.6",
+      "ports": {},
+      "vm": "oci-apps",
+      "description": "Agent /tmp reaper — periodically clears stale agent scratch from the /tmp of the agent containers on oci-apps, so a runaway agent cache cannot fill the host root filesystem (task 442 / issue 410). Cron-driven maintenance container in the db-agent pattern: docker.sock (read-only) + docker exec, scope locked to the declared AGENT_CONTAINERS' /tmp and STALE_MINUTES of age.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "c3-execd": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 4187
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Go sidecar for cloud-infra-mcp / cloudy-c3-api / superapp-mcp: loopback exec with timeouts, pooled native SSH (x/crypto/ssh), policy-gated Docker unix-socket client and an audit log. Shadow stage: runs beside the Node helpers (shared/libs/exec.ts, ssh.ts), nothing calls it until switch-over (ticket #1875)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 4,
+        "display_name": "c3-execd (Go exec/ssh/docker sidecar, shadow)",
+        "description": "POST /v1/exec, /v1/ssh, /v1/docker, GET /health on loopback; allowlisted commands, pooled ssh sessions, allowlisted docker engine calls, audit line per call.",
+        "auth": "none"
+      }
+    },
+    "c3bot-relay": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3119
+      },
+      "vm": "oci-apps",
+      "healthcheck": "node -e \"fetch('http://'+(process.env.HTTP_HOST||'127.0.0.1')+':3119/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"",
+      "domain": "mcp.diegonmarcos.com",
+      "description": "c3bot-relay (#1579): Telegram <-> c3 relay on the c3-bot (Bot A, ONE token). Primary ingestion is webhook mode via the public c3-pub route /c3bot-webhook (secret_token checked). While the webhook is unhealthy the relay calls deleteWebhook and polls Bot A with getUpdates, then setWebhook again when the route recovers (never both at once, so no 409). Deduped by chat+message_id+date. Inbound events fan out over WebSocket (/ws), SSE (/events, Last-Event-ID resume) and long-poll (/poll, cursor). Outbound via POST /send or a WS send frame, sent as Bot A. Zero npm dependencies. API bearer-gated, mesh-only; only the webhook path is public.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/c3bot-relay",
+        "api_url": "https://mcp.diegonmarcos.com/c3bot-relay",
+        "healthcheck_paths": [],
+        "type": "rest",
+        "base_path": "/c3bot-relay",
+        "display_name": "c3bot Telegram relay",
+        "description": "Telegram <-> c3 relay: WS /ws, SSE /events, long-poll /poll, POST /send. #2092 the C3 Bot FEED (third independent delivery path): POST /feed/publish and /feed/publish/file (relay token) store each c3-bot message with its DM/group/topic/thread ids and polls; GET /feed?after=&wait= (long-poll cursor), GET /feed/file/<id>, POST /feed/answer, POST /feed/send for the feed token (C3BOT_FEED_TOKEN, header only); GET /feed/status (relay token) reports the feed, the dormant FCM wake and the ntfy push wake (devices count, never a topic). #2103 P6: POST /feed/edit (earlier texts kept in versions) and POST /feed/delete (a tombstone, nothing hard-deleted) for the author only (feed token = the owner's own items, relay token = the c3-bot's); POST /feed/react is multi-reactor (reactors [{emoji, by}], the relay token names its reactor in by). #2065: a read-and-claim-only token (C3BOT_RELAY_READ_TOKEN, header only) may use /poll, /events, /claim, /release; rate-limited and logged. POST /publish {nonce} (relay token only) publishes one relay.test event for the live end-to-end check e2e-longpoll.mjs (run in the container: node /app/e2e-longpoll.mjs; a waiting long-poll must return it in under 2 s); never a Telegram message.",
+        "auth": "bearer"
+      }
+    },
+    "c3bot-relay-go": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3129,
+        "sampler": 3149
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Go port of c3bot-relay (Telegram <-> c3 relay: WebSocket /ws, SSE /events, long-poll /poll, POST /send, /claim lease, webhook + getUpdates failover), shadow stage: runs next to the Node container on its own port, own container and own state, with ephemeral secrets and no Telegram access, outside every request path (ticket #1873)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health",
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 8,
+        "display_name": "c3bot Telegram relay (Go, shadow)",
+        "description": "Same contract as c3bot-relay: WS /ws, SSE /events, long-poll /poll, POST /send, /claim and /release lease, POST /webhook, GET /health. Shadow stage: ephemeral bearer, no Telegram.",
+        "auth": "bearer"
+      }
+    },
+    "disk-janitor": {
+      "ip": "10.0.0.6",
+      "ports": {},
+      "vm": "oci-apps",
+      "description": "oci-apps disk janitor (#811) — declared, scheduled cleanup so agents and ships never hit disk-full: unused images older than N hours (keeping every image a container references and the newest K per repository), build cache, ANONYMOUS dangling volumes only after an age + label safety check, finished dispatch _work slots via the dispatcher's own reap.sh (slots with unpushed or uncommitted work are kept and reported), and dispatch logs past retention. Alerts ntfy when root free space is below a threshold and writes a metrics JSON each pass. MODE=dry-run reports only; MODE=enforce deletes.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "auth-broker": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "google": 4180,
+        "github": 4181,
+        "cloudflare": 4182,
+        "email": 4183
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/oauth2/google/health",
+      "description": "Identity broker for the multi-SSO sign-in: GitHub (device flow + web), Google (web code flow + PKCE) and Cloudflare One (Access JWT) and Email code (one-time code), owner only (#1066, #1083, #1118)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/oauth2/google/health",
+          "/oauth2/github/health",
+          "/oauth2/cloudflare/health",
+          "/oauth2/email/health"
+        ]
+      }
+    },
+    "auth-broker-go": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "google": 4280,
+        "github": 4281,
+        "cloudflare": 4282,
+        "email": 4283
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/oauth2/google/health",
+      "description": "Go port of auth-broker (fleet sign-in: GitHub device flow, Google and GitHub web flow with PKCE S256 and a single-use browser-bound state, Cloudflare One / Access JWT verification, email one-time code, the shared HMAC-signed session cookie), shadow stage: one container per provider on its own port, reading the Python service's build.json, outside every request path (ticket #1877). Parity harness drives the Python original with identical requests against stub providers.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/oauth2/google/health",
+          "/oauth2/github/health",
+          "/oauth2/cloudflare/health",
+          "/oauth2/email/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 8,
+        "display_name": "Fleet Auth Broker (Go, shadow)",
+        "description": "Same contract as auth-broker: <prefix>/start, /device, /poll, /request, /verify, /callback, /auth, /cf-auth, /health per provider.",
+        "auth": "bearer"
+      }
+    },
+    "authelia": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 9091,
+        "redis": 6380
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/api/health",
+      "domain": "auth.diegonmarcos.com",
+      "description": "SSO and 2FA authentication portal",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/api",
+        "api_url": "https://auth.diegonmarcos.com/api",
+        "healthcheck_paths": [
+          "/api/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/api",
+        "display_name": "Authelia Auth API",
+        "description": "OpenID Connect/OAuth2 authorization and 2FA authentication server with WebAuthn support.",
+        "auth": "oidc"
+      }
+    },
+    "caddy": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 443
+      },
+      "vm": "oci-apps",
+      "domain": "proxy.diegonmarcos.com",
+      "description": "Caddy reverse proxy + security dashboard (gcp-proxy, wg0 bind)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      },
+      "extra_ports": {
+        "80": {
+          "protocol": "http",
+          "bind": null,
+          "desc": null,
+          "role": "app"
+        },
+        "2019": {
+          "protocol": "http",
+          "bind": null,
+          "desc": null,
+          "role": "app"
+        }
+      }
+    },
+    "caddy-public": {
+      "ip": "10.0.0.4",
+      "ports": {
+        "app": 443
+      },
+      "vm": "oci-analytics",
+      "description": "Caddy public-edge L7 allowlist on oci-analytics. Terminates TLS on :8443, serves ONLY the declared-public allowlist (build-caddy-public.json: gh-pages, no-auth subdomains, well-known, explicit public_paths), and FORWARDS everything else to the private hub gcp-proxy over wg-public (10.1.0.2:443). Fail-closed: any host/path not explicitly allowlisted is forwarded to gcp-proxy, whose @wg gate 403s public clients.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      },
+      "extra_ports": {
+        "2019": {
+          "protocol": "http",
+          "bind": null,
+          "desc": null,
+          "role": "app"
+        },
+        "8443": {
+          "protocol": "https",
+          "bind": null,
+          "desc": null,
+          "role": "app"
+        }
+      }
+    },
+    "cloudy-ai-tokens-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 4184
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Fleet token engine: lists, generates, reveals and revokes every fleet bearer token (fleet ft_ tokens and adopted Authelia JWTs); introspect-proxy asks it before accepting a Bearer, so a revoked token stops working within 60 seconds. Public address: c3-pvt.diegonmarcos.com/tokens-api (shared gate, #1104); mesh tokens-api.mesh.diegonmarcos.com",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 8,
+        "display_name": "Fleet Token Engine",
+        "description": "Owner-only token manager (list, reveal, generate, import, revoke, audit) and the mesh-only /v1/verify that introspect-proxy calls.",
+        "auth": "bearer"
+      }
+    },
+    "cloudy-ai-tokens-go-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 4188
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Go port of cloudy-ai-tokens-api (the fleet token engine: AES-256-GCM sealed token values, HMAC lookup index, verifier and owner API, audit trail), shadow stage: own sqlite file, own port, outside every request path (ticket #1877). Parity harness drives the Python original with identical requests.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 9,
+        "display_name": "Fleet Token Engine (Go, shadow)",
+        "description": "Same contract as cloudy-ai-tokens-api: POST /v1/verify for verifiers, the owner API under /v1/tokens and /v1/audit.",
+        "auth": "bearer"
+      }
+    },
+    "crowdsec": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "lapi": 8088,
+        "metrics": 6062,
+        "app": 8088
+      },
+      "vm": "oci-apps",
+      "healthcheck": "cmd",
+      "domain": "crowdsec.diegonmarcos.com",
+      "description": "CrowdSec behavioral IDS/IPS engine — DORMANT placeholder (Cloudflare-off fallback). Container runs but detects/remediates nothing: empty acquisition, online API (CAPI) disabled, no bouncers wired.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "introspect-proxy": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 4192
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "OIDC token introspection sidecar for Caddy Bearer auth",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 2,
+        "display_name": "JWT Introspection Proxy",
+        "description": "Validates bearer JWT tokens locally using Authelia JWKS public keys for Caddy forward_auth.",
+        "auth": "bearer"
+      }
+    },
+    "introspect-proxy-go": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 4186
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Go port of introspect-proxy (Caddy forward_auth Bearer check), shadow stage: runs next to the Python container on its own port, outside the request path, and logs a periodic decision comparison against it (ticket #1872)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 2,
+        "display_name": "JWT Introspection Proxy (Go, shadow)",
+        "description": "Same contract as introspect-proxy: validates bearer JWTs against the Authelia JWKS, ft_ tokens against tokens-api, mcpat_ tokens against mcp-oauth, for Caddy forward_auth.",
+        "auth": "bearer"
+      }
+    },
+    "mcp-oauth": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 4191
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "MCP OAuth 2.1 authorization server for mcp.diegonmarcos.com (option 31.1, approved 2026-10-28): RFC 8414/9728 discovery, RFC 7591 DCR, /authorize behind Authelia, PKCE S256 /token, opaque tokens introspected by introspect-proxy",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 9,
+        "display_name": "MCP OAuth Authorization Server",
+        "description": "OAuth 2.1 AS for MCP connectors (claude.ai, claude.com, localhost). Public paths are exactly the mcp.diegonmarcos.com entry of caddy_config.edge_auth.public_open; /introspect is mesh-only.",
+        "auth": "oauth2"
+      }
+    },
+    "mcp-oauth-go": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 4189
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Go port of mcp-oauth (MCP OAuth 2.1 authorization server: RFC 8414/9728 discovery, RFC 7591 registration, PKCE S256 authorization code with signed consent form, refresh rotation, RFC 7662 introspection), shadow stage: own sqlite file, own port, outside every request path (ticket #1877). Parity harness drives the Python original with identical requests.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 9,
+        "display_name": "MCP OAuth Authorization Server (Go, shadow)",
+        "description": "Same contract as mcp-oauth: discovery, /register, /authorize, /token, /revoke, mesh-only /introspect.",
+        "auth": "oauth2"
+      }
+    },
+    "steel-browser": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3000,
+        "app_host": 3010,
+        "auth_host": 3010,
+        "auth": 3000
+      },
+      "vm": "oci-apps",
+      "healthcheck": "wget -qO /dev/null http://127.0.0.1:13000/health || exit 1",
+      "description": "Steel Browser — owner-authorized ethical-hacking/security-testing headless browser (own services only). Private mesh, token-gated via a Caddy bearer sidecar, declared target allowlist enforced in the c3 MCP layer. Apache-2.0.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "zap": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8102
+      },
+      "vm": "oci-apps",
+      "healthcheck": "curl -fsS http://10.0.0.6:8102/ >/dev/null 2>&1 || exit 1",
+      "description": "OWASP ZAP — owner-authorized ethical-hacking/security scanner (own services only), headless daemon. Private mesh (bound to wg0), native API-key auth from vault, declared allowlist enforced as ZAP context/scope and in the c3 MCP layer. Apache-2.0.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "antigravity": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8450,
+        "ttyd_loopback": 7690
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/ping",
+      "description": "#2128 Google Antigravity (agy) as a browser terminal: ttyd behind oauth2-proxy (Google provider, one allowed email). Served from Cloud Run (us-central1) until the GCP project was suspended; it runs on oci-apps again, mesh 10.0.0.6:8450. The retired Cloud Run declaration stays as standby in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json cloud_run_services[agy].",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/ping"
+        ]
+      }
+    },
+    "cloud-cgc-pub-mcp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3105,
+        "pvt": 3107
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/mcp",
+      "description": "Cloud CGC Pub MCP — Code Graph Context: infra knowledge, specs, docs, semantic code search",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/mcp",
+          "/mcp"
+        ]
+      },
+      "mcp": {
+        "has_mcp": true,
+        "mcp_url": null,
+        "transport": "streamable-http",
+        "endpoint_path": "/mcp",
+        "tools_count": 16,
+        "resources_count": 2,
+        "prompts_count": 0,
+        "display_name": "Cloud CGC Pub MCP",
+        "description": "Code Graph Context: cloud specs, docs, inventory, configs, skills; Octocode semantic search; CodeGraph analysis (future).",
+        "auth": "none",
+        "sdk": "@modelcontextprotocol/sdk@^1.12.0"
+      }
+    },
+    "cloud-me-cgc-pvt-graph-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8001
+      },
+      "vm": "oci-apps",
+      "description": "SurrealDB Hybrid Knowledge Graph - Infrastructure topology + vector search",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "cloudy-ai-agents-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3217,
+        "ollama": 12436,
+        "headroom": 8890,
+        "goosed": 3227
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "my-ai API on oci-apps — one polyglot container: OpenAI /v1 + Ollama /api + Anthropic /v1/messages mimic backed by OpenRouter (no Claude subscription, no metered Anthropic key), with a vendored Headroom (Apache-2.0) compression hop and a savings dashboard. Sibling of claude-superset-api; the agent face for this stack is goose (my-ai wraps goose, claude-superset keeps claude-cli). Internal WG-only sidecar, never public.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ]
+      }
+    },
+    "cloudy-ai-claude-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3117,
+        "ollama": 11436,
+        "headroom": 8788,
+        "proxy": 8789
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Claude superset API on oci-apps — one polyglot container: OpenAI /v1 + Ollama /api + Anthropic /v1/messages mimic backed by the subscription `claude` CLI (no metered key), with a vendored Headroom (Apache-2.0) compression hop and a savings dashboard. Successor to kg-bridge; usable as a local/remote fallback. Internal WG-only sidecar, never public.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ]
+      }
+    },
+    "cloudy-ai-memory-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3108
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Central SQLite store of all Claude Code session transcripts — push/list/fetch so a session started on one device can be resumed from any other. WG-only sidecar on oci-apps; Node 22 built-in node:sqlite (phone-portable, no native deps).",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ]
+      }
+    },
+    "cloudy-cgc-pub-graph-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8002
+      },
+      "vm": "oci-apps",
+      "description": "SurrealDB Hybrid Knowledge Graph - Infrastructure topology + vector search",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "hermes-agent": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "api": 8642,
+        "dashboard": 9119,
+        "app": 8642
+      },
+      "vm": "oci-apps",
+      "description": "Nous Research Hermes Agent (autonomous, persistent-memory AI agent) on oci-apps. Messaging gateway (Telegram live, Mattermost scaffolded) backed by claude-superset-api (subscription CLI, no metered key). WG-internal, never public.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "openclaw": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 18789
+      },
+      "vm": "oci-apps",
+      "description": "OpenClaw (MIT, github.com/openclaw/openclaw) on oci-apps — the open-source personal agent gateway, as a fourth fleet agent next to hermes, goose and claude. Upstream's own image, unmodified. Its gateway listens on 127.0.0.1 only (host network, auth mode none, the documented trusted-loopback setup) with the OpenAI-compatible /v1/chat/completions enabled; the fleet reaches it ONLY through the agent gateway my-ai-api (X-Agent-Mode: openclaw). Its model calls go back through that same gateway's OpenRouter face, which holds the key, so this service has no secret at all. Never public, never on the mesh directly.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "chat-mattermost": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8065,
+        "db": 5435
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/api/v4/system/ping",
+      "domain": "chat.diegonmarcos.com",
+      "description": "Mattermost team chat (TE 11.x ESR) with ntfy bridge and C3 command bot",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/api/v4",
+        "api_url": "https://chat.diegonmarcos.com/api/v4",
+        "healthcheck_paths": [
+          "/api/v4/system/ping"
+        ],
+        "type": "custom-rest",
+        "base_path": "/api/v4",
+        "display_name": "Mattermost",
+        "description": "Open-source team chat platform with REST API.",
+        "auth": "bearer"
+      }
+    },
+    "chat-mattermost-go": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "c3_shadow": 8897,
+        "app": 8897
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Go port of the Mattermost ntfy bridge and C3 command bot (ntfy-bridge.py in chat-mattermost: bootstrap, ntfy to channel bridge, /c3 slash command, C3 bot over websocket), shadow stage: follows the ntfy stream and serves the /c3 handler read-only on its own port, holds no Mattermost credential and posts nothing, outside every request path (ticket #1880)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/",
+        "endpoint_count": 3,
+        "display_name": "Mattermost bridge (Go, shadow)",
+        "description": "Same slash contract as the Python bridge: POST /c3 (form) and POST /c3/action (JSON button callbacks), plus GET /health. Shadow stage: read-only C3 calls, dry-run webhook.",
+        "auth": "none"
+      }
+    },
+    "cloud-webmail": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3000
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/api/health",
+      "domain": "webmail.diegonmarcos.com",
+      "description": "Cloud Webmail — Stalwart-native JMAP webmail with multi-account/multi-server (webmail.diegonmarcos.com); OUR build of bulwarkmail/webmail 1.9.2. Replaces SnappyMail.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/api/health"
+        ]
+      }
+    },
+    "mail-puller": {
+      "ip": "10.0.0.3",
+      "ports": {},
+      "vm": "oci-mail",
+      "domain": "mail-puller.diegonmarcos.com",
+      "description": "Rust sidecar — IMAP-IDLE pulls from external providers (Gmail, Outlook/Live, …) and delivers into Maddy via SMTP submission (:465 implicit TLS; Maddy dual-writes to Stalwart). Declarative source list in src/sources.json; OAuth2 creds via sops.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "matrix-continuwuity": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8008
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/_matrix/client/versions",
+      "domain": "matrix.diegonmarcos.com",
+      "description": "Continuwuity Matrix homeserver (maintained conduwuit fork, Rust/RocksDB) — central hub for chat bridges. Federation enabled via .well-known delegation over :443.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/_matrix",
+        "api_url": "https://matrix.diegonmarcos.com/_matrix",
+        "healthcheck_paths": [
+          "/_matrix/client/versions"
+        ],
+        "type": "custom-rest",
+        "base_path": "/_matrix",
+        "display_name": "Matrix (Continuwuity)",
+        "description": "Matrix client-server + federation API served by the Continuwuity homeserver.",
+        "auth": "bearer"
+      }
+    },
+    "matrix-element": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8083
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/",
+      "domain": "messenger.diegonmarcos.com",
+      "description": "Element Web — browser Matrix client for the Continuwuity homeserver. Served at messenger.diegonmarcos.com behind Authelia 2FA.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/"
+        ],
+        "type": "no-api"
+      }
+    },
+    "matrix-mautrix-whatsapp": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 29318
+      },
+      "vm": "oci-apps",
+      "description": "mautrix-whatsapp bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links a WhatsApp account via QR into Matrix.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [],
+        "type": "no-api"
+      }
+    },
+    "maddy": {
+      "ip": "10.0.0.3",
+      "ports": {
+        "app": 993,
+        "smtp": 465,
+        "imap": 993
+      },
+      "vm": "oci-mail",
+      "domain": "mail.diegonmarcos.com",
+      "description": "Maddy Mail Server (mail.diegonmarcos.com)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      },
+      "users": {
+        "42": {
+          "name": "42",
+          "pass_env": "MAIL_DEFAULT_PASSWORD"
+        },
+        "admin": {
+          "name": "me",
+          "pass_env": "ME_PASSWORD"
+        },
+        "noreply": {
+          "name": "no-reply",
+          "pass_env": "NOREPLY_PASSWORD",
+          "aliases": [
+            "noreply"
+          ]
+        },
+        "mailadmin": {
+          "name": "admin",
+          "pass_env": "ADMIN_PASSWORD"
+        },
+        "yo": {
+          "name": "yo",
+          "pass_env": "MAIL_DEFAULT_PASSWORD"
+        }
+      },
+      "extra_ports": {
+        "25": {
+          "protocol": "tcp",
+          "bind": [
+            "10.0.0.3",
+            "10.1.0.3"
+          ],
+          "desc": "MX delivery endpoint — dual-bind wg0+wg-public; CF Worker → Caddy → http-to-smtp-proxy-api → SMTP over WG is the public bridge (Phase 5)",
+          "service": "smtp_mx",
+          "role": "app"
+        },
+        "143": {
+          "protocol": "tcp",
+          "bind": [
+            "10.0.0.3",
+            "10.1.0.3"
+          ],
+          "desc": "IMAP plain — dual-bind wg0+wg-public",
+          "service": "imap_plain",
+          "role": "app"
+        },
+        "465": {
+          "protocol": "tls",
+          "bind": [
+            "10.0.0.3",
+            "10.1.0.3"
+          ],
+          "desc": "SMTPS — dual-bind wg0+wg-public, reached via Caddy L4 from oci-analytics",
+          "service": "smtp_ssl",
+          "role": "app"
+        },
+        "993": {
+          "protocol": "tls",
+          "bind": [
+            "10.0.0.3",
+            "10.1.0.3"
+          ],
+          "desc": "IMAPS — dual-bind wg0+wg-public, reached via Caddy L4 from oci-analytics",
+          "service": "imap_ssl",
+          "role": "app"
+        },
+        "2526": {
+          "protocol": "tcp",
+          "bind": [
+            "10.0.0.3",
+            "10.1.0.3"
+          ],
+          "desc": "Direct inbound leg of the CF Worker parallel fan-out (#1811): stores in maddy only, no Stalwart mirror (Stalwart gets its own leg). WG-only.",
+          "service": "smtp_mx_direct",
+          "role": "app"
+        }
+      }
+    },
+    "stalwart": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 2443
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/",
+      "domain": "jmap.diegonmarcos.com",
+      "description": "Stalwart Mail Server — JMAP webmail backend (jmap.diegonmarcos.com)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/"
+        ]
+      },
+      "users": {
+        "42": {
+          "name": "42",
+          "pass_env": "MAIL_DEFAULT_PASSWORD"
+        },
+        "admin": {
+          "name": "me",
+          "pass_env": "ME_PASSWORD"
+        },
+        "noreply": {
+          "name": "no-reply",
+          "pass_env": "NOREPLY_PASSWORD",
+          "aliases": [
+            "noreply"
+          ]
+        },
+        "noreply-auth": {
+          "name": "noreply-auth",
+          "pass_env": "AUTH_NOREPLY_PASSWORD"
+        },
+        "mailadmin": {
+          "name": "admin",
+          "pass_env": "ADMIN_PASSWORD"
+        },
+        "yo": {
+          "name": "yo",
+          "pass_env": "MAIL_DEFAULT_PASSWORD"
+        }
+      },
+      "extra_ports": {
+        "2025": {
+          "protocol": "starttls",
+          "bind": [
+            "10.0.0.6",
+            "10.1.0.4"
+          ],
+          "desc": "SMTP shadow (host:2025 → stalwart:25)",
+          "service": "smtp_shadow",
+          "role": "app"
+        },
+        "2080": {
+          "protocol": "http",
+          "bind": [
+            "10.0.0.6",
+            "10.1.0.4"
+          ],
+          "desc": "Plain-HTTP JMAP on the MESH ONLY (host:2080 → stalwart:8080). Bound on wg0/wg-public, never on a public interface: .app is WireGuard-only and WG already encrypts, so the mesh endpoint stalwart.mesh.diegonmarcos.com is plain http (fleet convention, #1093). Cloud Mail and the fleet apps reach JMAP here first and fall back to the public jmap.diegonmarcos.com with the bearer.",
+          "service": "jmap_mesh_http",
+          "role": "app"
+        },
+        "2443": {
+          "protocol": "tls",
+          "bind": [
+            "10.0.0.6",
+            "10.1.0.4"
+          ],
+          "desc": "HTTPS admin/JMAP (host:2443 → stalwart:443)",
+          "service": "jmap_tls",
+          "role": "app"
+        },
+        "2465": {
+          "protocol": "tls",
+          "bind": [
+            "10.0.0.6",
+            "10.1.0.4"
+          ],
+          "desc": "SMTPS (host:2465 → stalwart:465)",
+          "service": "smtp_ssl",
+          "role": "app"
+        },
+        "2993": {
+          "protocol": "tls",
+          "bind": [
+            "10.0.0.6",
+            "10.1.0.4"
+          ],
+          "desc": "IMAPS (host:2993 → stalwart:993)",
+          "service": "imap_ssl",
+          "role": "app"
+        },
+        "3465": {
+          "protocol": "tls",
+          "bind": [
+            "10.0.0.6",
+            "10.1.0.4"
+          ],
+          "desc": "SMTPS for the hub's layer4 smtps. SNI route ONLY (host:3465 → stalwart:1465, listener submissions-proxy, #2027): every connection must start with a PROXY v2 header. Direct clients use 2465.",
+          "service": "smtp_ssl_proxy",
+          "role": "app"
+        },
+        "3993": {
+          "protocol": "tls",
+          "bind": [
+            "10.0.0.6",
+            "10.1.0.4"
+          ],
+          "desc": "IMAPS for the hub's layer4 imap. SNI route ONLY (host:3993 → stalwart:1993, listener imaps-proxy, #2027): every connection must start with a PROXY v2 header, so Stalwart sees the real client. Direct clients use 2993.",
+          "service": "imap_ssl_proxy",
+          "role": "app"
+        },
+        "6190": {
+          "protocol": "tls",
+          "bind": [
+            "10.0.0.6",
+            "10.1.0.4"
+          ],
+          "desc": "ManageSieve (host:6190 → stalwart:4190)",
+          "service": "manage_sieve",
+          "role": "app"
+        }
+      }
+    },
+    "cloudy-browser-headless": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3118
+      },
+      "vm": "oci-apps",
+      "healthcheck": "node -e \"fetch('http://'+(process.env.HTTP_HOST||'127.0.0.1')+':3118/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"",
+      "domain": "mcp.diegonmarcos.com",
+      "description": "Headless browser for agents: official Playwright image (Apache-2.0, not browserless/SSPL) plus a small Node server implementing the shared headless-api JSON command API (open/wait/eval/click/type/scroll/html/text/readable (markdown|json|xml)/screenshot/cookies/storage/network, run(steps), sessions). Bearer-gated, mesh-only.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/cloudy-browser-headless",
+        "api_url": "https://mcp.diegonmarcos.com/cloudy-browser-headless",
+        "healthcheck_paths": [],
+        "type": "rest",
+        "base_path": "/cloudy-browser-headless",
+        "display_name": "Headless Browser",
+        "description": "Agent headless browser (headless-api v1 command API, sessions, run(steps)).",
+        "auth": "bearer"
+      }
+    },
+    "cloudy-browser-scrapper-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3020
+      },
+      "vm": "oci-apps",
+      "healthcheck": "curl -fsS http://127.0.0.1:3020/health >/dev/null 2>&1 || exit 1",
+      "domain": "api.diegonmarcos.com",
+      "description": "Unified scrapers API (Instagram / Pinterest / LinkedIn / generic crawl) — retires crawlee-cloud. Lean single-container FastAPI, on-demand, flat-JSON output.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/openapi.json",
+        "api_url": "https://api.diegonmarcos.com/openapi.json",
+        "healthcheck_paths": [],
+        "type": "openapi",
+        "spec_path": "/openapi.json",
+        "base_path": "/cloudy-browser-scrapper-api",
+        "display_name": "Scrapers API",
+        "description": "Unified profile-scrape + generic-crawl API. Replaces crawlee-cloud.",
+        "auth": "two_factor"
+      }
+    },
+    "capital-stack-finterm-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8340
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "domain": "api.diegonmarcos.com/capital-stack-finterminal-api",
+      "description": "Fincept Terminal backend (capital-stack-finterminal-api) — REST + WebSocket over DataHub, 35 data connectors, 7 analytics, 17 brokers, 6 investor personas, MCP tools",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/capital-stack-finterm-api",
+        "api_url": "https://api.diegonmarcos.com/capital-stack-finterminal-api/capital-stack-finterm-api",
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/capital-stack-finterm-api",
+        "display_name": "Fincept Terminal (Rust)",
+        "description": "Bloomberg-class financial intelligence platform with 35 data connectors, 7 analytics modules, 17 brokers, and 6 investor personas.",
+        "auth": "bearer"
+      }
+    },
+    "capital-stack-finterminal-web": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8341
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/healthz",
+      "description": "Capital-Stack-FinTerminal web (#1351, design 3.5): the FinTerm pages of the SvelteKit webapps site served as static files behind the shared c3-pvt gate (Authelia 2FA session or fleet bearer) at c3-pvt.diegonmarcos.com/capital-stack-finterminal-web/. Same origin as c3-pvt.diegonmarcos.com/capital-stack-finterm-api (renamed in #1450; the pinned bundle may still carry the pre-rename mesh name, which is rewritten to the same route), so the page reads the /v1 API with the gate's session: no CORS, no token in the page. Built by cloudy-h-webapps-mob (ghcr.io/diegonmarcos/capital-stack-finterminal-web).",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/healthz"
+        ],
+        "type": "no-api"
+      }
+    },
+    "photoprism": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3013
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/api/v1/status",
+      "domain": "photos.diegonmarcos.com",
+      "description": "PhotoPrism AI-powered photo management (oci-flex-1)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/api/v1",
+        "api_url": "https://photos.diegonmarcos.com/api/v1",
+        "healthcheck_paths": [
+          "/api/v1/status"
+        ],
+        "type": "custom-rest",
+        "base_path": "/api/v1",
+        "display_name": "PhotoPrism",
+        "description": "AI-powered photo management system with REST API.",
+        "auth": "bearer"
+      }
+    },
+    "playlist-syncer": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8101
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/api/health",
+      "domain": "playlist.diegonmarcos.com",
+      "description": "Spotube — bidirectional Spotify <-> YouTube Music playlist sync (playlist.diegonmarcos.com). Self-hosted Soundiiz alternative.",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/api",
+        "api_url": "https://playlist.diegonmarcos.com/api",
+        "healthcheck_paths": [
+          "/api/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/api",
+        "display_name": "Playlist Syncer",
+        "description": "Bidirectional Spotify / YouTube Music playlist sync (Spotube fork). REST API + web UI.",
+        "auth": "bearer"
+      }
+    },
+    "capital-stack-news-gdelt-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3019
+      },
+      "vm": "oci-apps",
+      "description": "GDELT News Aggregator — Fastify API with SQLite cache",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "capital-stack-news-gdelt-go-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3142
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Go port of capital-stack-news-gdelt-api (GDELT news aggregator: fetch worker + SQLite cache + read API /news/articles /timeline /tone /topics), shadow stage: runs next to the Node container on its own port and its own cache, outside every request path (ticket #1882)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/news",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/news",
+        "endpoint_count": 5,
+        "display_name": "GDELT News Aggregator (Go, shadow)",
+        "description": "Same contract as capital-stack-news-gdelt-api: GET /health, /news/articles, /news/timeline, /news/tone, /news/topics.",
+        "auth": "none"
+      }
+    },
+    "calendar-radicale": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 5232
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/.web/",
+      "domain": "cal.diegonmarcos.com",
+      "description": "Radicale CalDAV server (calendars only) — cal.diegonmarcos.com",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/.well-known/caldav",
+        "api_url": "https://cal.diegonmarcos.com/.well-known/caldav",
+        "healthcheck_paths": [
+          "/.web/"
+        ],
+        "type": "custom-protocol",
+        "base_path": "/.well-known/caldav",
+        "display_name": "Radicale CalDAV Server (Calendars)",
+        "description": "WebDAV-based CalDAV server for calendar synchronization.",
+        "auth": "basic"
+      }
+    },
+    "cloud-notes-sync": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8098
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/healthz",
+      "domain": "notes-sync.diegonmarcos.com",
+      "description": "Cloud Notes sync server: Yjs documents (Hocuspocus) and the HTTP delta API at notes-sync.diegonmarcos.com behind the edge gate (fleet Bearer or Authelia). Built by cloud-u-android ship-cloud-notes.yml (ghcr.io/diegonmarcos/cloud-notes-sync).",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/healthz"
+        ],
+        "type": "no-api"
+      }
+    },
+    "cloud-notes-web": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8097
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/healthz",
+      "domain": "notes.diegonmarcos.com",
+      "description": "Cloud Notes web: the notes app (Miro + Notion + Obsidian) served as static files at notes.diegonmarcos.com behind the edge gate (Authelia 2FA or fleet Bearer). Built by cloud-u-android ship-cloud-notes.yml (ghcr.io/diegonmarcos/cloud-notes-web).",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/healthz"
+        ],
+        "type": "no-api"
+      }
+    },
+    "code-server": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8443
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/",
+      "domain": "ide.diegonmarcos.com",
+      "description": "VS Code IDE (ide.diegonmarcos.com)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/"
+        ]
+      }
+    },
+    "contacts-radicale": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 5233
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/.web/",
+      "domain": "contacts.diegonmarcos.com",
+      "description": "Radicale CardDAV server (contacts / address books) — contacts.diegonmarcos.com",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/.well-known/carddav",
+        "api_url": "https://contacts.diegonmarcos.com/.well-known/carddav",
+        "healthcheck_paths": [
+          "/.web/"
+        ],
+        "type": "custom-protocol",
+        "base_path": "/.well-known/carddav",
+        "display_name": "Radicale CardDAV Server (Contacts)",
+        "description": "WebDAV-based CardDAV server for contact / address-book synchronization.",
+        "auth": "basic"
+      }
+    },
+    "etherpad": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3012,
+        "db": 5436
+      },
+      "vm": "oci-apps",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "require('http').get('http://127.0.0.1:3012/',r=>process.exit(r.statusCode<500?0:1)).on('error',()=>process.exit(1))"
+        ],
+        "interval": "30s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "40s"
+      },
+      "domain": "app.diegonmarcos.com/etherpad",
+      "description": "Etherpad collaborative editor",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/api/1",
+        "api_url": "https://app.diegonmarcos.com/etherpad/api/1",
+        "healthcheck_paths": [],
+        "type": "custom-rest",
+        "base_path": "/api/1",
+        "display_name": "Etherpad",
+        "description": "Collaborative real-time text editor with HTTP API.",
+        "auth": "api-key"
+      }
+    },
+    "filebrowser": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3015
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "domain": "app.diegonmarcos.com/filebrowser",
+      "description": "FileBrowser web file manager (NEW - not deployed yet)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/api",
+        "api_url": "https://app.diegonmarcos.com/filebrowser/api",
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "custom-rest",
+        "base_path": "/api",
+        "display_name": "FileBrowser",
+        "description": "Web-based file manager with REST API.",
+        "auth": "bearer"
+      }
+    },
+    "grist": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3011
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/",
+      "domain": "sheets.diegonmarcos.com",
+      "description": "Grist spreadsheet/database (sheets.diegonmarcos.com)",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/api",
+        "api_url": "https://sheets.diegonmarcos.com/api",
+        "healthcheck_paths": [
+          "/"
+        ],
+        "type": "custom-rest",
+        "base_path": "/api",
+        "display_name": "Grist",
+        "description": "Self-hosted spreadsheet and database with REST API.",
+        "auth": "api-key"
+      }
+    },
+    "hedgedoc": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3018,
+        "db": 5439
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/",
+      "domain": "app.diegonmarcos.com/hedgedoc",
+      "description": "Collaborative markdown editor",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/api/v1",
+        "api_url": "https://app.diegonmarcos.com/hedgedoc/api/v1",
+        "healthcheck_paths": [
+          "/"
+        ],
+        "type": "custom-rest",
+        "base_path": "/api/v1",
+        "display_name": "HedgeDoc",
+        "description": "Collaborative markdown editor with REST API.",
+        "auth": "bearer"
+      }
+    },
+    "revealmd": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3014
+      },
+      "vm": "oci-apps",
+      "description": "Reveal.js markdown presentations (not deployed)",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "send": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 3016
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/__lbheartbeat__",
+      "domain": "send.diegonmarcos.com",
+      "description": "Send — self-hosted end-to-end encrypted ephemeral file sharing (timvisee/send, Firefox Send fork). Files encrypted client-side; server sees only ciphertext. Links self-destruct after configured downloads or time.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": true,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/__lbheartbeat__"
+        ]
+      }
+    },
+    "vaultwarden": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 8880
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/alive",
+      "domain": "vault.diegonmarcos.com",
+      "description": "Bitwarden password manager",
+      "api": {
+        "has_api": true,
+        "has_web_ui": true,
+        "api_path": "/api",
+        "api_url": "https://vault.diegonmarcos.com/api",
+        "healthcheck_paths": [
+          "/alive"
+        ],
+        "type": "custom-rest",
+        "base_path": "/api",
+        "display_name": "Vaultwarden",
+        "description": "Bitwarden-compatible password manager with REST API.",
+        "auth": "bearer"
+      }
+    }
+  },
+  "taxonomy": {
+    "group": "Infra Apps",
+    "category": "Ops-API-MCP"
+  },
+  "db_publish": {
+    "_comment": "Durability: the octocode GraphRAG index (FastEmbed vectors + LLM relationship graph, a multi-hour build) lives only in the octocode_db volume on `host`. ship-kg-db.yml (GHA) snapshots it to image:tag on GHCR so a volume wipe is restorable by pulling the image. GHA (not the local ship) so the package can be flipped PUBLIC. Consumed by 9_others/src/deploy/scripts/cloud-kg-db-snapshot.sh.",
+    "image": "ghcr.io/diegonmarcos/cloud-cgc-pub-mcp-octocode-db",
+    "tag": "latest",
+    "volume": "octocode_db",
+    "host": "oci-apps"
+  },
+  "per_repo_publish": {
+    "_comment": "MATRIX CI packaging target (cgc-db-index.yml matrix jobs; CGC_PACKAGE_MODE=per-repo in cloud-cgc-db-update.sh), replacing db_publish for per-repo checkpoints during the migration. One GHCR image per indexed repo: <image_prefix><local_name>:<tag>, e.g. ghcr.io/diegonmarcos/cgc-db-cloud-data:latest -- built by cloud-cgc-db-package.sh (mode auto-detected from the image name) from that repo's own <project_id>/ dir only. Visibility mirrors the repo's OWN GitHub visibility (gh repo view --json isPrivate on repo_map[local_name]): private repo -> private package, public -> public, force-corrected at publish if drifted. base_image carries the SHARED octocode home root state (config.toml + fastembed/ + sentencetransformer/ model caches) restored before indexing so embedding models stay pinned identical across every per-repo image -- a mismatch silently drop_tables a repo. Read back by cloud-cgc-db-restore-all.sh (consumer side) with the same three keys. db_publish above stays the monolith path until the matrix is proven green; do not delete it.",
+    "image_prefix": "ghcr.io/diegonmarcos/cgc-db-",
+    "base_image": "ghcr.io/diegonmarcos/cgc-db-base:0.22.0",
+    "tag": "latest",
+    "github_release": {
+      "_comment": "Second publication channel of every per-repo index (#1940), next to the GHCR image above (unchanged). After the index steps of a cgc-db-index.yml matrix job, cloud-cgc-db-release.sh (cloud-u-containers_cgc 1_cicd/src/ops) pulls <image_prefix><pkg>:<tag>, packs its /octocode-db (LanceDB: code_blocks, file_metadata, graphrag_nodes, graphrag_relationships) as tar + compression, splits it below GitHub's 2 GiB per-asset cap and uploads it to ONE rolling release per repo, <tag_prefix><pkg>, on the CALLING repository (pub: cloudy-u-containers_cgc, public; pvt: the private orchestrator). Assets: <asset_base>.<NNN> parts, SHA256SUMS, manifest.json (written last; carries the image digest, so an unchanged image is not re-uploaded). A private repo's index is only ever released on a private caller (fail-safe: unknown visibility = private). Restore: cloud-cgc-db-release-restore.sh.",
+      "enabled": true,
+      "surfaces": [
+        "pub",
+        "pvt"
+      ],
+      "tag_prefix": "cgc-db-",
+      "asset_base": "octocode-db.tar",
+      "compression": "zstd",
+      "zstd_level": 3,
+      "part_size_mib": 1900
+    }
+  },
+  "runtime": {
+    "oom_score_adj": -900,
+    "_why_oom_score_adj": "#1659: every MCP server on oci-apps is in the last tier the kernel OOM killer picks (_shared/oom-priority.json, tier mcp). Restart policy is 'no' (owner rule), so a killed MCP stays down and its tools are gone until someone starts it by hand. -900 = the host's connectivity tier; not -1000, which would also exempt it from its own cgroup limit.",
+    "job_oom_score_adj": 300,
+    "_why_job_oom_score_adj": "#1659: the index, reindex and restore containers of this service are batch jobs, not MCP servers: up to 16G each, started on demand, re-runnable. compose.nix gives them this value so runtime.oom_score_adj (-900) reaches only the two MCP servers (cloud-cgc-pub-mcp, cloud-cgc-pvt-mcp). 300 is the figure #1641 suggested for this service.",
+    "git_root": "/repos",
+    "data_path": "/data",
+    "octocode": {
+      "repos_volume": "octocode_repos",
+      "repos_path": "/repos",
+      "noindex_patterns": [
+        "z_archive/",
+        "y_old/",
+        "node_modules/",
+        "dist/",
+        "reports/",
+        "**/tests/",
+        "**/test/",
+        "**/screenshots/",
+        "**/fastlane/",
+        "**/detox/",
+        "*.min.js",
+        "*.min.css",
+        "*.map",
+        "package-lock.json",
+        "pnpm-lock.yaml",
+        "yarn.lock",
+        "*.png",
+        "*.svg",
+        "*.jpg",
+        "*.jpeg",
+        "*.gif",
+        "*.ico",
+        "*.webp",
+        "*.pdf",
+        "*.geojson",
+        "*mapping.txt",
+        "**/generated/",
+        "*.aar",
+        "*.jar",
+        "*.apk",
+        "*.dict",
+        "*.so",
+        "*.keystore",
+        "*.bin",
+        "*.icns",
+        "*.efi",
+        "*.lock",
+        "go.sum",
+        "**/verification-metadata.xml",
+        "gradlew",
+        "gradlew.bat",
+        "*.db",
+        "*.sqlite",
+        "*.sqlite3",
+        "**/src-tauri/gen/",
+        "a_solutions/*/src/build-*.json",
+        "*_private.json",
+        "*_private.yaml",
+        "*_private.yml"
+      ],
+      "_noindex_value_comment": "Lockfiles (*.lock: flake/Cargo/Gemfile/bun/pubspec, go.sum), Gradle dependency verification metadata, the gradlew/gradlew.bat wrapper copied into every app, binary SQLite dumps (*.db: sqldelight/Room schema snapshots) and Tauri-generated platform projects (src-tauri/gen/) carry no search value but cost embedding time on every first pass of a chunked repo (#888, cloud-u-android). Version catalogs, gradle-wrapper.properties, manifests (Cargo.toml, go.mod, package.json) stay. Asserted by cloud-infra 9_others/test/cgc-db-noindex-value.test.sh.",
+      "_noindex_private_comment": "The *_private.* entries above are a NAMING-CONVENTION gate, not a per-file blocklist (ticket #360). A data file whose own name declares it private (aa_cloud-superapp/data/services_private.json — 602 lines enumerating every internal host:port pair and which auth component fronts what) was returned by a plain cgc.octocode.search against the PUBLIC surface. The point of declaring the pattern rather than the path is that the NEXT such file is excluded on the day it is written, with no ticket. Scope was measured before it was chosen: across the indexed repos *_private.json matches that one file and nothing else, while the wider glob *_private.* was REJECTED because it would have swallowed real source (ac_cloud-chat tool_private.ts, convert_private.tsx, public_private.tsx). yaml/yml carry zero matches today and are declared so the convention holds for the fleet's other data format. Applies to BOTH surfaces by construction: there is ONE .runtime.octocode block, one indexer pass and one .noindex per repo, and the pub/pvt split is the VOLUME (private_repos) not the file — so a pvt-only carve-out would need a second full index pass (hours per repo) to spare one 13KB JSON file that is public on github.com anyway. Honored by cloud-cgc-db-update.sh NOINDEX_PATTERNS (gitignore syntax: a slash-free pattern matches the basename at any depth). NOT a substitute for the real fix — cloud-u-android is a PUBLIC repo, so the file is served by github.com with or without this rule. Asserted by cloud-infra 9_others/test/cgc-db-noindex-private.test.sh.",
+      "_noindex_extra_comment": "PER-REPO noindex additions (data-driven, keyed by local repo name) layered ON TOP of noindex_patterns above, for content only ONE repo needs excluded. cloud-me-pvt-my-ai: a_sessions/ holds raw Claude Code session transcripts (giant, opaque tool-result JSON that would abort the index; the text is invisible to embeddings anyway) and a_commits/ holds 18 rewritten-wholesale JSON snapshots up to 7.5MB each (embedding noise + whole-file-JSON abort risk). cloud-u-android (#352/#375): 37k tracked files made every slice time out before publishing; Android resource translations/drawables (res/values-*, res/drawable*, mipmap, raw, font, anim, color), the vendored iOS tree of the chat fork, androidTest, i18n/locales/l10n catalogues, fonts and .patch files are ~5.3k files of near-zero code signal -- excluded here so the semantic slice converges. #888 (2026-10-09, measured on HEAD e72eed8e): test code the base list misses because it lives beside the source instead of under tests/ (*.spec.*, *.test.*, __tests__/, __mocks__/, snapshots, stories, testFixtures/, src/test*/), keyboard layout/locale/emoji data, Room schema dumps, ac_cloud-code drawables/mipmaps and lang catalogues, zips and .gitkeep -- ~1.3k more files with no search value; together with the chunk planner now ranking .noindex above gitignore re-includes (as octocode does), the indexable set drops from 23286 to ~20.8k. Source, build scripts and docs stay. Honored by cloud-cgc-db-update.sh next to NOINDEX_PATTERNS.",
+      "noindex_extra": {
+        "cloud-me-pvt-data": [
+          "secrets/"
+        ],
+        "cloud-me-pvt-my-ai": [
+          "a_sessions/",
+          "a_commits/",
+          "a___SESSIONS___/a_sessions/",
+          "a___SESSIONS___/a_commits/"
+        ],
+        "cloudy-u-android": [
+          "**/res/values-*/",
+          "**/res/drawable*/",
+          "**/res/mipmap*/",
+          "**/res/raw/",
+          "**/res/font/",
+          "**/res/anim*/",
+          "**/res/color*/",
+          "**/ios/",
+          "**/androidTest/",
+          "**/i18n/",
+          "**/locales/",
+          "**/l10n/",
+          "*.ttf",
+          "*.otf",
+          "*.woff",
+          "*.woff2",
+          "*.patch",
+          "*.spec.ts",
+          "*.spec.tsx",
+          "*.spec.js",
+          "*.spec.jsx",
+          "*.test.ts",
+          "*.test.tsx",
+          "*.test.js",
+          "*.test.jsx",
+          "**/__tests__/",
+          "**/__mocks__/",
+          "**/__snapshots__/",
+          "*.snap",
+          "*.stories.ts",
+          "*.stories.tsx",
+          "**/testFixtures/",
+          "**/src/test*/",
+          "*.zip",
+          ".gitkeep",
+          "**/assets/layouts/",
+          "**/assets/locale_key_texts/",
+          "**/assets/emoji/",
+          "**/app/schemas/",
+          "**/res/android/drawable*/",
+          "**/res/android/mipmap*/",
+          "**/src/lang/*.json"
+        ]
+      },
+      "db_volume": "octocode_db",
+      "_pvt_db_volume_comment": "Volume cloud-cgc-pvt-mcp serves. Separate from db_volume ON PURPOSE: the public/private split is the VOLUME, not a tool subset -- octocode can only answer about the LanceDB tree it is pointed at, so a private repo's DB simply is not in db_volume. Populated by the same restore with CGC_INCLUDE_PRIVATE=1.",
+      "pvt_db_volume": "octocode_db_pvt",
+      "db_path": "/home/appuser/.local/share/octocode",
+      "_db_upstream_comment": "GHCR is the SINGLE upstream for both octocode DBs (semantic FastEmbed vectors + GraphRAG graph). The producer (GHA x86, ship-cgc-db.yml) pulls db_publish.image, runs an INCREMENTAL octocode index on top, and pushes it back. oci-apps (arm) + local both CONSUME by pulling the same image — never build. Pinned octocode version keeps the on-disk DB schema compatible across x86/arm/local.",
+      "version": "0.22.0",
+      "_release_comment": "The octocode binary is the UPSTREAM static musl release, fetched by version + sha256 of the .tar.gz (hashed locally 2026-08-25 — upstream's .sha256 assets cover the .mcpb bundles, not the tarballs). Consumed by cloud-cgc-db-update.sh ensure_octocode (producer: x86_64 GHA, aarch64 box) and by docker.native_build.cmd (consumer image) — same version + sha in both, asserted equal by 9_others/test/cgc-db-octocode-pin.test.sh. No custom octocode image any more: the 0.12.2-era octocode-fastembed-*-static / -indexed-arm GHCR images were hand-built once (2026-03-26) with no builder in this repo. Bumping = version + both sha256 here + per_repo_publish.base_image tag + native_build.cmd, then a forced cgc-db run (the DB schema follows the binary) and a consumer ship AFTER restore-all (0.12 cannot read a v2 config, 0.22 cannot read a v1 one).",
+      "release": {
+        "repo": "Muvon/octocode",
+        "asset": "octocode-{version}-{arch}-unknown-linux-musl.tar.gz",
+        "sha256": {
+          "x86_64": "afe65212f513d09dd3489b0a60cae28854527d46ffdd94752ebdd2bbfaf39a6c",
+          "aarch64": "546ec36683406189fed174ee08ffae0b60f0d630c0691599112b01d2817dd6f5"
+        }
+      },
+      "_file_associations_comment": "EXTENSION -> EXISTING octocode grammar. octocode 0.22.0 keeps a file only if detect_language(path).is_some() || is_allowed_text_extension(path) (src/indexer/mod.rs:401/422), and neither detect_language (file_utils.rs:117) nor ALLOWED_TEXT_EXTENSIONS (file_utils.rs:60) lists kt or kts -- so all ~9,900 Kotlin files in cloud-u-android were dropped at the file walk, before chunking and embedding, and the index was blind to the entire repo's primary language. Upstream 0.26.1 still ships no Kotlin grammar, so a version bump is not the fix. [index.file_associations] (src/language.rs:25, config.rs:143/376) is the one declarable lever: it maps an extension onto a grammar that already exists. kt/kts -> java is DEGRADED BUT REAL -- tree-sitter-java error-recovers over Kotlin and still yields method and lambda nodes (~31% of Kotlin lines landed inside extracted regions over a 9-file sample with the pinned aarch64 binary), and the chunks carry real .kt paths. kt = markdown was measured and rejected: zero signatures, and it mislabels the language. Consumed by cloud-cgc-db-update.sh apply_file_associations(), which writes these pairs into config.toml's [index.file_associations] on EVERY run -- not only at bootstrap -- and asserted by 1_cloud-configs/src/derive/derive-code-signatures.test.ts, which counts an association only when that script actually applies it. nix -> bash was MEASURED the same way kt was, against the pinned 0.22.0 aarch64 binary over a 9-file/1482-line sample of b_infra/_shared/**: 'nix' is NOT a grammar octocode has (it answers \"Error: unsupported file association language 'nix'\", as it does for 'c' and 'html'), so 432 .nix files were dropped at the file walk exactly as the Kotlin ones were. Copying kt's java would NOT have worked -- java extracts ZERO signatures from .nix, and so do rust, python, javascript, typescript, go and php. Of the grammars that yield anything (json 1.5%, css 8.8%, cpp 21.9%, ruby 34.1%, bash 58.3%, markdown 77.5% of lines inside an extracted region), bash was chosen on NODE QUALITY and not on the highest number: it preserves whole dotted attribute paths and interpolations, which are the strings anyone actually searches for (consolidated._home_manager.vms.${vmName}, builtins.readFile, protDefaults.${key}), where ruby shreds a.b.c into meaningless single-token call nodes. bash is also structurally honest here -- these are NixOS/home-manager modules that embed real shell program text (watchdog.nix carries its own disk-watchdog.sh), so tree-sitter-bash parses that embedded shell for real. markdown was REJECTED despite the highest coverage for the same reason kt = markdown was: its signatures are the # comment banners parsed as headings, i.e. prose, and it mislabels the language. Adding an extension here needs ONE forced index of the affected repo: octocode's incremental gate (mod.rs:1147-1208) only processes files changed since the last indexed commit, so newly-accepted but unchanged files are never picked up by the scheduled run.",
+      "file_associations": {
+        "kt": "java",
+        "kts": "java",
+        "nix": "bash"
+      },
+      "update": {
+        "mem_max": "16G",
+        "swap_max": "0",
+        "cpu_quota": "300%",
+        "cpu_weight": "100",
+        "io_weight": "10",
+        "_comment": "update = INCREMENTAL (octocode index, git-aware, changed files only) on top of the GHCR DB. NOT a reindex (clear+rebuild). First run with no upstream image bootstraps a full build once to seed GHCR. Structural incremental of changed files is minutes and matches the base.",
+        "_two_phase_comment": "TWO-PHASE ORCHESTRATION (.github/workflows/cgc-db.yml → cgc-db-index.yml). The schedule fires the orchestrator, which chains the reusable index workflow twice: (1) phase=semantic runs octocode index with USE_LLM=false (structural FastEmbed only, minutes), change-gated on .cgc-manifest-semantic.json; then (2) phase=graphrag runs with USE_LLM=true (the LLM relationship pass: one call PER node, hours over the full graph) ONLY after semantic succeeds, change-gated on its OWN .cgc-manifest-graphrag.json so it is NOT skipped just because semantic already advanced HEAD. The PHASE is the source of truth for USE_LLM — the cgc-db-index.yml job exports USE_LLM into the environment, which OVERRIDES the use_llm field below. Both manifests live inside the octocode home so they travel with the GHCR DB snapshot. workflow_dispatch can run a single phase via the `phase` input (both|semantic|graphrag).",
+        "_use_llm_comment": "FALLBACK DEFAULT ONLY — not the authority. cloud-cgc-db-update.sh reads this ONLY when the environment does not set USE_LLM (e.g. a bare local invocation with no phase). In CI the two-phase orchestrator always sets USE_LLM per phase, so this value is not consulted there. Kept false so a phase-less local run stays cheap/structural.",
+        "incremental": true,
+        "use_llm": false,
+        "llm_model": "openrouter:openai/gpt-4o-mini",
+        "_llm_model_doc": "#1817 primary openai/gpt-4o-mini, mistralai/mistral-nemo first fallback. Measured 2026-11-20 on the same repo (cloudy-u-containers): gpt-4o-mini run 44697643678 latency p50 7s / p95 10s, 195 s/file; mistral-nemo run 44715675842 p50 38s / p95 58s, 368 s/file, both with every call ok. Mistral is ~5x slower per call, which stretches the run that holds the fleet deploy lock; its price advantage is cents at this volume, so speed wins. llm_fallback_models are tried in order by cloud-cgc-llm-proxy.py on a 402 (balance spent), 404 (model retired), empty/non-JSON content, 429 or 5xx; a 402/404 model is dropped for the rest of the run. With fallbacks declared the credit preflight warns on 402 instead of failing.",
+        "schedule": "41 3 * * 0",
+        "_budget_comment": "repo_timeout_min is a CEILING, not a reservation (corrected 2026-08-21). The gate clamps each repo's slice to min(ceiling, max_minutes - elapsed), so worst-case wall time is max_minutes ALONE and the invariant is simply max_minutes <= timeout-minutes (330) minus slack for the final propagate. The earlier 'max + repo <= timeout' rule described the pre-reserve gate; kept afterwards it deadlocked admission — a FIXED reserve must be big enough for the slowest repo (cloud-infra-desktop ~200m+ at measured throughput) yet small enough to still admit a repo late in a run, and both cannot hold, so the giants were never admitted at all while the small repos alone consumed ~75m. 2026-09-03: raised 240→300 (= max_minutes). In per-repo matrix mode every repo runs ALONE in its own 330-min job, so a ceiling below the budget only shortens the slice — cloud-u-android needs many slices (measured ~670 files/240m in the semantic phase, 27k files) and each minute cut off the clamp is a minute the ratchet loses. The clamp still bounds monolith mode to max_minutes. Do NOT slice android into sub-repos instead: octocode 0.22 keys a project on sha256(origin URL) even with --no-git, so sparse slices of one origin collapse into one project (see cloud-cgc-db-update.sh ensure_repos).",
+        "max_minutes": 300,
+        "repo_timeout_min": 300,
+        "code_embedding_model": "fastembed:nomic-ai/nomic-embed-text-v1.5",
+        "text_embedding_model": "fastembed:nomic-ai/nomic-embed-text-v1.5",
+        "gpu_embed": {
+          "_comment": "GPU embedding path for the cloud-u-android semantic phase (owner decision 2026-09-03: run on a GPU -- landed on an L4 (g2-standard-4) because the T4 was stocked out in every us-central1 zone that day; see project_cgc-gpu-embed-t4 memory). RUNNER-ONLY -- these values are DEFAULTS for cloud-cgc-db-update.sh's LOCAL_EMBED_API_URL / embeddings_batch_size, consulted only when the caller (cgc-db-index.yml's semantic-phase android job) sets CGC_LOCAL_EMBED_MODEL in the environment. CGC_LOCAL_EMBED_MODEL has NO fallback here on purpose: unlike code_embedding_model/text_embedding_model above (which this block never touches), there is no safe default for an endpoint that is a VM STOPPED unless the caller just started it -- a bare local/dagu run of update.sh stays on fastembed with zero exposure to this block. octocode's local: provider (LOCAL_EMBED_API_URL, OpenAI-shaped POST /v1/embeddings) applies the SAME nomic task prefixes fastembed does, so ollama's nomic-embed-text (= nomic-embed-text-v1.5, 768-d) is vector-compatible with the existing DB -- no reindex of the other 7 repos. code_embedding_model/text_embedding_model above (and therefore cgc-db-base:latest + this box's own cloud-cgc-pub-mcp/cloud-cgc-pvt-mcp query-time config) MUST stay fastembed -- see cloud-cgc-db-update.sh seed_base_if_missing()'s CGC_LOCAL_EMBED_MODEL guard, which refuses to auto-seed the shared base image while this override is active.",
+          "model": "local:nomic-embed-text",
+          "repos": [
+            "cloud-u-android"
+          ],
+          "embed_endpoint": "http://34.66.107.117:443/v1/embeddings",
+          "health_url": "http://34.66.107.117:443/",
+          "embeddings_batch_size": 128,
+          "_endpoint_doc": "embed_endpoint/health_url stay TBD placeholders here deliberately -- cgc-db-index.yml sources the real value from a GH Actions repo VARIABLE (vars.GPU_EMBED_API_URL) rather than depending on a build.json edit reaching this repo promptly after every terraform apply, so a stale value here is documentation lag, not a broken pipeline. Update both once the static IP is known (`gcloud compute addresses describe gcp-gpu-embed-ip --region us-central1`) and keep cloud-infra/config.json's gcp-L4-e_0.ip in sync. LOCAL_EMBED_API_KEY (the Caddy bearer token) is never declared here -- it is a GH secret (GPU_EMBED_BEARER_TOKEN) end to end, never build.json."
+        },
+        "llm_fallback_models": [
+          "openrouter:mistralai/mistral-nemo",
+          "openrouter:google/gemma-4-31b-it:free",
+          "openrouter:google/gemma-4-26b-a4b-it:free",
+          "openrouter:nvidia/nemotron-3.5-super-vl:free"
+        ]
+      },
+      "llm": {
+        "_comment": "octocode GraphRAG LLM -> my-ai-api (OpenRouter-backed, port 3217). The provider prefix on llm_model/models is what octocode resolves its endpoint from, and it reads that provider's OWN env pair: openrouter:* -> OPENROUTER_API_URL + OPENROUTER_API_KEY. Nothing ever exported those, so octocode aimed at the real openrouter.ai with no key and logged 'LLM client not initialized' -- only a Warning, after which it finished with a structural-only graph and exit 0, which reads as success. Switching the prefix to openai:* is NOT the fix: that provider validates against a slug allowlist and rejects 'qwen/qwen3-coder-30b-a3b-instruct' outright ('Provider openai does not support model'). openrouter:* applies no allowlist. openrouter_api_url MUST be the full /v1/chat/completions path -- the bare /v1 base initialises the client and then returns an empty body ('Failed to parse JSON from response'); both forms verified live against my-ai-api with octocode review. All three urls are declared so changing the prefix alone switches faces. api_key is a placeholder: my-ai-api injects its own upstream key (passthrough_auth false), so nothing in this path holds a provider credential. my-ai-api's own default model is deepseek/deepseek-v4-flash-0731 and applies only when a caller sends none.",
+        "openrouter_api_url": "http://10.0.0.6:3217/v1/chat/completions",
+        "openai_api_url": "http://10.0.0.6:3217/v1/chat/completions",
+        "ollama_api_url": "http://10.0.0.6:12436",
+        "api_key": "sk-dummy",
+        "models": "openrouter:openai/gpt-4o-mini",
+        "health_url": "http://10.0.0.6:3217/health"
+      },
+      "index_repos": [
+        "cloudy-t-infra",
+        "cloudy-u-desktop",
+        "cloudy-u-containers",
+        "cloudy-u-android",
+        "cloudy-u-linux",
+        "cloudy-u-containers_cgc",
+        "cloudy-h-webapps-mob",
+        "cloudy-h-webapps-desk",
+        "cloud-me-pub-shared",
+        "cloud-me-pub-profiles-prf-prs",
+        "cloud-me-pub-profiles-_lnktree",
+        "cloud-me-pub-profiles-leaf.y",
+        "cloud-me-pub-profiles-nexus.z",
+        "cloud-me-pub-profiles-stark.x",
+        "_git-repos-master",
+        "Projects-endeavours",
+        "z-archived_Projects-labtools",
+        "CG-circus",
+        "CG-galaxy",
+        "cloud-me-pvt-data",
+        "cloud-me-pvt-my-ai",
+        "cloudy-a-docs"
+      ],
+      "_external_registry_comment": "index_repos entries that are NOT in the cloud registry (I_cloud/repos.json): members of the Projects-___ and CG-___ hubs, plus _git-repos-master. Their hubs' registries are not checked out in cloud-t-infra, so derive-repo-map.ts maps them local==GitHub name and fetch-github-repos.yml keeps them in the inventory. PUBLIC repos only. Selection 2026-10-28 (ls-tree counts): public, non-archived repos with code. Left out: the hub repos (cloud-___, cloud-me-pub-___, cloud-me-pub-profiles-___, Projects-___, CG-___, Fin-CM-___, DeepSc-___, DuckPeng-___: link indexes, 4-7 code files), Fin-CM-Blmbrg/Fin-CM-mqpm/DeepSc-X (11-file skeletons), CG-voxel-rust (2 files), cloud_db_assets-cdn and cloud_db_infra-ops-obsv_configs-sync (data, no code), diegonmarcos.github.io (built site output), diegonmarcos (profile), z-archived_*.",
+      "external_registry": [
+        "_git-repos-master",
+        "Projects-endeavours",
+        "z-archived_Projects-labtools",
+        "CG-circus",
+        "CG-galaxy"
+      ],
+      "_private_repos_comment": "Repos in index_repos whose GitHub source is PRIVATE. Their DBs must never land in the volume the PUBLIC MCP mounts. cloud-cgc-db-restore-all.sh filters these out unless CGC_INCLUDE_PRIVATE=1, which cloud-cgc-pvt-mcp will set together with its own CGC_DB_TARGET_VOLUME. Keep in sync with repo_map: the value is the local_name (the index_repos entry), not the GitHub remote name.",
+      "private_repos": [
+        "cloud-me-pvt-data",
+        "cloud-me-pvt-my-ai",
+        "cloudy-a-docs"
+      ],
+      "_pub_repos_mount_comment": "cloud-cgc-pub-mcp mounts octocode_repos ONLY as one read-only volume.subpath per public repo (index_repos minus private_repos minus sync_exclude) — never the whole volume, which also holds the private checkouts ops_git-sync clones for cloud-cgc-pvt-mcp. compose.nix pubReposMounts; code-level second wall in src/code/surface.ts (CGC_SURFACE, fail-closed to pub). Asserted by .tests.pub-surface-isolation. 2026-10-13.",
+      "_repo_map_comment": "GENERATED by 1_cloud-configs/src/derive/derive-repo-map.ts from cloud/repos.json, scoped to index_repos. DO NOT EDIT — add the repo to the registry and to index_repos instead.",
+      "repo_map": {
+        "cloudy-t-infra": "cloudy-t-infra",
+        "cloudy-u-desktop": "cloudy-u-desktop",
+        "cloudy-u-containers": "cloudy-u-containers",
+        "cloudy-u-android": "cloudy-u-android",
+        "cloudy-u-linux": "cloudy-u-linux",
+        "cloudy-u-containers_cgc": "cloudy-u-containers_cgc",
+        "cloudy-h-webapps-mob": "cloudy-h-webapps-mob",
+        "cloudy-h-webapps-desk": "cloudy-h-webapps-desk",
+        "cloud-me-pub-shared": "cloud-me-pub-shared",
+        "cloud-me-pub-profiles-prf-prs": "cloud-me-pub-profiles-prf-prs",
+        "cloud-me-pub-profiles-_lnktree": "cloud-me-pub-profiles-_lnktree",
+        "cloud-me-pub-profiles-leaf.y": "cloud-me-pub-profiles-leaf.y",
+        "cloud-me-pub-profiles-nexus.z": "cloud-me-pub-profiles-nexus.z",
+        "cloud-me-pub-profiles-stark.x": "cloud-me-pub-profiles-stark.x",
+        "_git-repos-master": "_git-repos-master",
+        "Projects-endeavours": "Projects-endeavours",
+        "z-archived_Projects-labtools": "z-archived_Projects-labtools",
+        "CG-circus": "CG-circus",
+        "CG-galaxy": "CG-galaxy",
+        "cloud-me-pvt-data": "cloud-me-pvt-data",
+        "cloud-me-pvt-my-ai": "cloud-me-pvt-my-ai",
+        "cloudy-a-docs": "cloudy-a-docs"
+      },
+      "_graphrag_skip_comment": "Subset of index_repos (data-driven, no hardcoded names in the script) whose GraphRAG LLM relationship pass is skipped entirely — pure prose/text corpora have no code semantics to relate, so the pass is zero graph nodes for real per-node LLM cost. Structural/FastEmbed indexing (the semantic phase, USE_LLM=false) still runs normally; only the graphrag phase (USE_LLM=true) skips these repos. Honored by cloud-cgc-db-update.sh's per-repo loop.",
+      "graphrag_skip": [],
+      "home": "/home/appuser",
+      "_kg_store_comment": "TWO physically separate SurrealDB instances, one per MCP container — the public MCP must never be able to query private-repo data. kg_store_pub (127.0.0.1:8002, public repos only) feeds cloud-cgc-pub-mcp; kg_store_pvt (127.0.0.1:8001, full store) feeds cloud-cgc-pvt-mcp. reindex.sh ingests the infra graph delta into kg-store (SurrealDB) after building the code graph — unified 'build all graphs' job. Localhost host-network; ns/db/user data-driven; delta from the cgc bundle. KG_STORE_PASS / KG_STORE_PASS_PUB (SurrealDB root, one per instance) are wired as shared secrets; until then the ingest gracefully no-ops.",
+      "kg_store_pvt": {
+        "url": "http://127.0.0.1:8001",
+        "ns": "infra",
+        "db": "production",
+        "user": "root",
+        "delta": "/app/graphs/build-kg-graph_delta.json"
+      },
+      "kg_store_pub": {
+        "url": "http://127.0.0.1:8002",
+        "ns": "infra",
+        "db": "production",
+        "user": "root",
+        "delta": "/app/graphs/build-kg-graph_delta.json"
+      },
+      "smart_noindex": {
+        "_comment": "generic auto-noindex: exclude any dir where >=binary_ratio of its >=min_files tracked files are binary (git numstat). No hardcoded project paths.",
+        "min_files": 12,
+        "binary_ratio": 0.5
+      },
+      "sync_exclude": {
+        "cloud-vault": "credential store — cloud-cgc-pub-mcp indexes the shared volume; secrets would be embedded in the GraphRAG DB",
+        "cloud-me-pvt-vault": "credential store (current name of cloud-vault) — cloud-cgc-pub-mcp indexes the shared volume; secrets would be embedded in the GraphRAG DB"
+      }
+    }
+  },
+  "tests": {
+    "pub-surface-isolation": {
+      "_comment": "Fails when any private repo (runtime.octocode.private_repos + sync_exclude + the surface.ts hard floor) is reachable through cloud-cgc-pub-mcp: evaluates compose.nix (pub mounts only public repos, by subpath), checks surface.ts fail-closed policy, and registers the REAL tool modules against a capturing fake server over a scratch GIT_ROOT that DOES hold private checkouts, asserting enums and handlers refuse every private name. Audit 2026-10-13.",
+      "cmd": "node --experimental-strip-types test-pub-surface-isolation.mjs",
+      "cwd": "src/code"
+    }
+  }
+}

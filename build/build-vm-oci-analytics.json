@@ -1,0 +1,110 @@
+{
+  "_warning": "DO NOT EDIT — AUTO-GENERATED FILE. Source of truth lives in a_solutions/*/build.json + config.json + b_infra/*/build.json. Edits here are overwritten on every `bash 9_others/build.sh all`.",
+  "vm": "oci-analytics",
+  "vm_id": "oci-E2-f_1",
+  "services": [
+    {
+      "name": "alerts-api",
+      "dir": "bc-obs_alerts-api",
+      "compose_path": "/opt/containers/alerts-api",
+      "images": [],
+      "has_docker_build": true
+    },
+    {
+      "name": "cloud-me-api",
+      "dir": "infra-api_cloud-me-api",
+      "compose_path": "/opt/containers/cloud-me-api",
+      "images": [
+        "ghcr.io/diegonmarcos/cloud-me-api:latest"
+      ],
+      "has_docker_build": true
+    },
+    {
+      "name": "cloud-me-go-api",
+      "dir": "infra-api_cloud-me-go-api",
+      "compose_path": "/opt/containers/cloud-me-go-api",
+      "images": [
+        "ghcr.io/diegonmarcos/cloud-me-go-api:latest"
+      ],
+      "has_docker_build": true
+    },
+    {
+      "name": "cloudy-drive-git-proxy-api",
+      "dir": "infra-api_cloudy-drive-git-proxy-api",
+      "compose_path": "/opt/containers/cloudy-drive-git-proxy-api",
+      "images": [
+        "ghcr.io/diegonmarcos/cloudy-drive-git-proxy-api:latest"
+      ],
+      "has_docker_build": true
+    },
+    {
+      "name": "cloudy-drive-git-proxy-go-api",
+      "dir": "infra-api_cloudy-drive-git-proxy-go-api",
+      "compose_path": "/opt/containers/cloudy-drive-git-proxy-go-api",
+      "images": [
+        "ghcr.io/diegonmarcos/cloudy-drive-git-proxy-go-api:latest"
+      ],
+      "has_docker_build": true
+    },
+    {
+      "name": "hickory-dns",
+      "dir": "infra-net_hickory-dns",
+      "compose_path": "/opt/containers/hickory-dns",
+      "images": [
+        "hickorydns/hickory-dns:latest"
+      ],
+      "has_docker_build": true
+    },
+    {
+      "name": "unbound-dns64",
+      "dir": "infra-net_unbound-dns64",
+      "compose_path": "/opt/containers/unbound-dns64",
+      "images": [
+        "ghcr.io/diegonmarcos/unbound-dns64:latest"
+      ],
+      "has_docker_build": true
+    },
+    {
+      "name": "wireguard-mesh-ws-tunnel",
+      "dir": "infra-net_wireguard-mesh-ws-tunnel",
+      "compose_path": "/opt/containers/wireguard-mesh-ws-tunnel",
+      "images": [
+        "ghcr.io/erebe/wstunnel:v11.0.0"
+      ],
+      "has_docker_build": false
+    },
+    {
+      "name": "caddy-public",
+      "dir": "infra-sec_caddy-public",
+      "compose_path": "/opt/containers/caddy-public",
+      "images": [
+        "ghcr.io/diegonmarcos/caddy-public:latest"
+      ],
+      "has_docker_build": true
+    }
+  ],
+  "ssh_containers": [],
+  "_meta": {
+    "generated_at": "",
+    "generated_by": "1_cloud-configs/src/derive/cloud-data-config-derive.ts",
+    "pipeline": {
+      "description": "Two-stage build: consolidator merges all build.json + config.json sources into the master file; derive emits per-container + archived split files from the master.",
+      "source_inputs": [
+        "a_solutions/*/build.json (per-service declarations)",
+        "config.json (global topology + vms + dns + wireguard)",
+        "b_infra/*/build.json (per-VM HM config)",
+        "vault/secrets.yaml (sops-encrypted secrets per service, key names extracted)"
+      ],
+      "engines": {
+        "consolidator": "1_cloud-configs/src/derive/cloud-data-config-consolidated.ts",
+        "derive": "1_cloud-configs/src/derive/cloud-data-config-derive.ts (THIS engine)"
+      },
+      "outputs": {
+        "master": "1_cloud-configs/dist/_cloud-data-consolidated.json (consolidator output)",
+        "per_container": "1_cloud-configs/dist/build-{container_or_service_name}.json (one per container, plus one per container-less service — derive output)",
+        "archived": "1_cloud-configs/dist/z_archive/cloud-data-{slice}.json (deprecated split files — kept for soft-transition fallbacks; consumers should read consolidated instead)"
+      },
+      "rebuild_command": "bash 9_others/build.sh all"
+    }
+  }
+}

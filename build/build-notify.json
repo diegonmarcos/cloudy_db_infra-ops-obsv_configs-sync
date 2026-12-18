@@ -1,0 +1,771 @@
+{
+  "_warning": "DO NOT EDIT — AUTO-GENERATED FILE. Source of truth lives in a_solutions/*/build.json + config.json + b_infra/*/build.json. Edits here are overwritten on every `bash 9_others/build.sh all`.",
+  "_meta": {
+    "description": "Notification broker policy (severity/routing/dedup/flap/escalation/recovery/digest/status). Consumed by infra-obs_ntfy notify-broker.py.",
+    "format_version": 1,
+    "generated_at": "",
+    "generated_by": "1_cloud-configs/src/derive/cloud-data-config-derive.ts",
+    "pipeline": {
+      "description": "Two-stage build: consolidator merges all build.json + config.json sources into the master file; derive emits per-container + archived split files from the master.",
+      "source_inputs": [
+        "a_solutions/*/build.json (per-service declarations)",
+        "config.json (global topology + vms + dns + wireguard)",
+        "b_infra/*/build.json (per-VM HM config)",
+        "vault/secrets.yaml (sops-encrypted secrets per service, key names extracted)"
+      ],
+      "engines": {
+        "consolidator": "1_cloud-configs/src/derive/cloud-data-config-consolidated.ts",
+        "derive": "1_cloud-configs/src/derive/cloud-data-config-derive.ts (THIS engine)"
+      },
+      "outputs": {
+        "master": "1_cloud-configs/dist/_cloud-data-consolidated.json (consolidator output)",
+        "per_container": "1_cloud-configs/dist/build-{container_or_service_name}.json (one per container, plus one per container-less service — derive output)",
+        "archived": "1_cloud-configs/dist/z_archive/cloud-data-{slice}.json (deprecated split files — kept for soft-transition fallbacks; consumers should read consolidated instead)"
+      },
+      "rebuild_command": "bash 9_others/build.sh all"
+    }
+  },
+  "_generated": "",
+  "_source": "1_cloud-configs/src/inputs/notify-policy.json + _cloud-data-consolidated.json#configs.ntfy.topics via cloud-data-config-derive.ts/build-notify",
+  "valid_topics": [
+    "all",
+    "dev_commits",
+    "dev_pull-requests",
+    "dev_releases",
+    "deploy_containers",
+    "deploy_ship",
+    "deploy_dagu",
+    "ci_gha",
+    "ci_dagu",
+    "ci_repos-commits",
+    "health_mesh",
+    "health_endpoints",
+    "health_dns",
+    "health_resources",
+    "health_containers",
+    "health_targets",
+    "logs_journal",
+    "ops_backups",
+    "ops_reports",
+    "sec_audit",
+    "sec_tls",
+    "sec_connections",
+    "sec_yara",
+    "health_report_cloud-health-full-daily",
+    "health_report_cloud-health-full-2",
+    "health_report_cloud-mail-health-full",
+    "health_report_cloud-sec-data-report",
+    "health_report_cloud-sec-network-report",
+    "logs_alerts-api",
+    "logs_am-api",
+    "logs_cloudy-ai-api",
+    "logs_cloudy-ai-embeddings-front",
+    "logs_cloudy-ai-embeddings-api",
+    "logs_jev-sidecar",
+    "logs_jev-sidecar-go",
+    "logs_languagetool",
+    "logs_c3-public-api",
+    "logs_c3-public-go-api",
+    "logs_cloud-drive-mcp",
+    "logs_cloud-infra-mcp",
+    "logs_cloud-mail-mcp",
+    "logs_cloud-mattermost-mcp",
+    "logs_cloud-me-api",
+    "logs_cloud-me-go-api",
+    "logs_cloud-services-mcp",
+    "logs_cloud-superapp-mcp",
+    "logs_cloud-vault-mcp",
+    "logs_cloudy-all-api",
+    "logs_cloudy-all-go-api",
+    "logs_cloudy-all-go-mcp",
+    "logs_cloudy-all-parity-sampler",
+    "logs_cloudy-all-mcp",
+    "logs_cloudy-apps-communication-mcp",
+    "logs_cloudy-apps-drive-mcp",
+    "logs_cloudy-c3-api",
+    "logs_cloudy-drive-git-proxy-api",
+    "logs_cloudy-drive-git-proxy-go-api",
+    "logs_google-personal-mcp",
+    "logs_google-workspace-mcp",
+    "logs_motis-api",
+    "logs_cloud-builder-x",
+    "logs_gha-runner",
+    "logs_oci-apps-arm64-unix",
+    "logs_oci-apps-arm64-data",
+    "logs_oci-apps-arm64-cgc",
+    "logs_oci-apps-ship-infra-1",
+    "logs_oci-apps-ship-infra-2",
+    "logs_oci-apps-ship-infra-3",
+    "logs_oci-apps-ship-vault-1",
+    "logs_oci-apps-ship-data-1",
+    "logs_cloudflare-worker",
+    "logs_gcloud",
+    "logs_google-apps-script-personal",
+    "logs_google-apps-script-workspace",
+    "logs_gitea",
+    "logs_redis",
+    "logs_cloudflared",
+    "logs_hickory-dns",
+    "logs_unbound-dns64",
+    "logs_wireguard-mesh",
+    "logs_wireguard-mesh-ws-tunnel",
+    "logs_cloud-spec",
+    "logs_configs-sync",
+    "logs_dagu",
+    "logs_dbgate",
+    "logs_matomo-hybrid",
+    "logs_ntfy",
+    "logs_syslog-bridge",
+    "logs_capital-stack-news-rss-api",
+    "logs_capital-stack-news-github-rss-api",
+    "logs_ntfy-go-rss-gateway",
+    "logs_ntfy-go-topic-scanner",
+    "logs_ntfy-go-notify-broker",
+    "logs_ntfy-go-github-rss",
+    "logs_ntfy-go-syslog-bridge",
+    "logs_openobserve",
+    "logs_reports",
+    "logs_umami",
+    "logs_umami-db",
+    "logs_umami-setup",
+    "logs_agents-tmp-reaper",
+    "logs_c3-execd",
+    "logs_c3bot-relay",
+    "logs_c3bot-relay-go",
+    "logs_c3bot-relay-parity-sampler",
+    "logs_disk-janitor",
+    "logs_cloudy-auth-google-api",
+    "logs_cloudy-auth-github-api",
+    "logs_cloudy-auth-cloudflare-api",
+    "logs_cloudy-auth-email-api",
+    "logs_cloudy-auth-google-go-api",
+    "logs_cloudy-auth-github-go-api",
+    "logs_cloudy-auth-cloudflare-go-api",
+    "logs_cloudy-auth-email-go-api",
+    "logs_authelia",
+    "logs_authelia-redis",
+    "logs_postlite-authelia",
+    "logs_caddy",
+    "logs_caddy-l4-image",
+    "logs_caddy-public",
+    "logs_cloudy-ai-tokens-api",
+    "logs_cloudy-ai-tokens-go-api",
+    "logs_crowdsec",
+    "logs_introspect-proxy",
+    "logs_introspect-proxy-go",
+    "logs_mcp-oauth",
+    "logs_mcp-oauth-go",
+    "logs_steel-browser",
+    "logs_steel-browser-auth",
+    "logs_zap",
+    "logs_antigravity",
+    "logs_cloud-cgc-pub-mcp",
+    "logs_cloud-cgc-pvt-mcp",
+    "logs_cloud-me-cgc-pvt-graph-api",
+    "logs_cloud-agi-goose",
+    "logs_cloud-agi-claude",
+    "logs_cloudy-ai-memory-api",
+    "logs_cloudy-cgc-pub-graph-api",
+    "logs_db-agent",
+    "logs_cloud-agi-hermes",
+    "logs_cloud-agi-openclaw",
+    "logs_mattermost",
+    "logs_mattermost-postgres",
+    "logs_mattermost-bots",
+    "logs_mattermost-bots-go",
+    "logs_cloud-webmail",
+    "logs_mail-puller",
+    "logs_continuwuity",
+    "logs_matrix-element",
+    "logs_mautrix-whatsapp",
+    "logs_maddy",
+    "logs_stalwart",
+    "logs_stalwart-sorter",
+    "logs_cloudy-browser-headless",
+    "logs_cloudy-browser-scrapper-api",
+    "logs_capital-stack-finterm-api",
+    "logs_capital-stack-finterminal-web",
+    "logs_photoprism_app",
+    "logs_photoprism_mariadb",
+    "logs_photoprism_rclone",
+    "logs_playlist-syncer",
+    "logs_capital-stack-news-gdelt-api",
+    "logs_capital-stack-news-gdelt-go-api",
+    "logs_calendar-radicale",
+    "logs_cloud-notes-sync",
+    "logs_cloud-notes-web",
+    "logs_code-server",
+    "logs_contacts-radicale",
+    "logs_etherpad_app",
+    "logs_etherpad_postgres",
+    "logs_filebrowser_app",
+    "logs_grist_app",
+    "logs_hedgedoc_app",
+    "logs_hedgedoc_postgres",
+    "logs_send_app",
+    "logs_send_redis",
+    "logs_vaultwarden",
+    "logs_front-end",
+    "app_am-api",
+    "app_cloudy-ai-embeddings-api",
+    "app_c3-public-go-api",
+    "app_cloud-drive-mcp",
+    "app_cloud-mail-mcp",
+    "app_cloud-mattermost-mcp",
+    "app_cloud-me-api",
+    "app_cloud-me-go-api",
+    "app_cloud-superapp-mcp",
+    "app_cloudy-apps-communication-mcp",
+    "app_cloudy-apps-drive-mcp",
+    "app_cloudy-drive-git-proxy-api",
+    "app_cloudy-drive-git-proxy-go-api",
+    "app_google-personal-mcp",
+    "app_google-workspace-mcp",
+    "app_google-apps-script-personal",
+    "app_google-apps-script-workspace",
+    "app_antigravity",
+    "app_cloudy-ai-agents-api",
+    "app_cloudy-ai-claude-api",
+    "app_cloudy-ai-memory-api",
+    "app_hermes-agent",
+    "app_openclaw",
+    "app_chat-mattermost",
+    "app_chat-mattermost-go",
+    "app_cloud-webmail",
+    "app_mail-puller",
+    "app_matrix-continuwuity",
+    "app_matrix-element",
+    "app_matrix-mautrix-whatsapp",
+    "app_maddy",
+    "app_stalwart",
+    "app_capital-stack-finterm-api",
+    "app_capital-stack-finterminal-web",
+    "app_photoprism",
+    "app_playlist-syncer",
+    "app_calendar-radicale",
+    "app_cloud-notes-sync",
+    "app_cloud-notes-web",
+    "app_code-server",
+    "app_contacts-radicale",
+    "app_etherpad",
+    "app_filebrowser",
+    "app_grist",
+    "app_hedgedoc",
+    "app_send",
+    "app_vaultwarden",
+    "app_front-end"
+  ],
+  "ntfy": {
+    "_comment": "Broker publishes over WG-direct to the ntfy container on oci-apps (never the public edge — avoids auth + round-trip). Public URL kept for click-actions in notifications.",
+    "wg_base_url": "http://10.0.0.6:8090",
+    "public_base_url": "https://rss.diegonmarcos.com",
+    "timeout_secs": 5,
+    "publish_to_all_topic": true,
+    "all_topic": "all"
+  },
+  "channels": {
+    "_comment": "Transport definitions. Secret material is referenced by secrets.yaml KEY NAME only — never inline. Broker reads the value from its .secrets env at runtime (build.sh secrets → dist/.secrets). matrix/resend keys must be added to infra-obs_ntfy/src/secrets.yaml (sops) before enabling those channels.",
+    "ntfy": {
+      "kind": "ntfy",
+      "enabled": true,
+      "token_env": "NTFY_BROKER_TOKEN"
+    },
+    "matrix": {
+      "kind": "matrix",
+      "enabled": true,
+      "homeserver": "https://matrix.diegonmarcos.com",
+      "room": "!ops-alerts:diegonmarcos.com",
+      "token_env": "MATRIX_BROKER_TOKEN"
+    },
+    "email": {
+      "kind": "email",
+      "enabled": true,
+      "transport": "resend",
+      "from": "alerts@diegonmarcos.com",
+      "to": "me@diegonmarcos.com",
+      "resend_key_env": "RESEND_API_KEY",
+      "smtp_host_env": "MADDY_SMTP_IP",
+      "smtp_port": 465
+    }
+  },
+  "severity_map": {
+    "_comment": "event.source + event class → base severity. Broker looks up event.severity first (explicit wins); if a producer sends only a raw `class`, this maps it. Keys are `<source>.<class>` with `<class>` fallback and a final `default`.",
+    "default": "info",
+    "by_class": {
+      "heartbeat_miss": "page",
+      "mesh_peer_down": "page",
+      "island_down": "page",
+      "load_shed_tier1": "page",
+      "deploy_failed": "page",
+      "fd_exhaustion": "crit",
+      "load_shed": "crit",
+      "container_down": "crit",
+      "endpoint_down": "crit",
+      "cert_expired": "crit",
+      "disk_full": "crit",
+      "oom_kill": "crit",
+      "psi_high": "warn",
+      "disk_warn": "warn",
+      "cert_expiring": "warn",
+      "flapping": "warn",
+      "backup_stale": "warn",
+      "deploy_ok": "info",
+      "recovered": "info",
+      "heartbeat_ok": "info"
+    }
+  },
+  "routing": {
+    "_comment": "(match, severity) → list of channels. `match` is tried most-specific first: `service:<name>`, then `category:<cat>`, then `default`. severity level implies floor: a `page` also gets everything routed for `crit`. Topics reference EXISTING ntfy taxonomy names from build.json#topics; the broker validates them against the live topic list emitted by the engine and fails loud on an unknown topic.",
+    "rules": [
+      {
+        "match": "category:mesh",
+        "channels": {
+          "info": [
+            {
+              "kind": "ntfy",
+              "topic": "health_mesh"
+            }
+          ],
+          "warn": [
+            {
+              "kind": "ntfy",
+              "topic": "health_mesh"
+            }
+          ],
+          "crit": [
+            {
+              "kind": "ntfy",
+              "topic": "health_mesh"
+            },
+            {
+              "kind": "matrix"
+            }
+          ],
+          "page": [
+            {
+              "kind": "ntfy",
+              "topic": "health_mesh"
+            },
+            {
+              "kind": "matrix"
+            },
+            {
+              "kind": "email"
+            }
+          ]
+        }
+      },
+      {
+        "match": "category:containers",
+        "channels": {
+          "info": [
+            {
+              "kind": "ntfy",
+              "topic": "health_containers"
+            }
+          ],
+          "warn": [
+            {
+              "kind": "ntfy",
+              "topic": "health_containers"
+            }
+          ],
+          "crit": [
+            {
+              "kind": "ntfy",
+              "topic": "health_containers"
+            },
+            {
+              "kind": "matrix"
+            }
+          ],
+          "page": [
+            {
+              "kind": "ntfy",
+              "topic": "health_containers"
+            },
+            {
+              "kind": "matrix"
+            },
+            {
+              "kind": "email"
+            }
+          ]
+        }
+      },
+      {
+        "match": "category:endpoints",
+        "channels": {
+          "info": [
+            {
+              "kind": "ntfy",
+              "topic": "health_endpoints"
+            }
+          ],
+          "warn": [
+            {
+              "kind": "ntfy",
+              "topic": "health_endpoints"
+            }
+          ],
+          "crit": [
+            {
+              "kind": "ntfy",
+              "topic": "health_endpoints"
+            },
+            {
+              "kind": "matrix"
+            }
+          ],
+          "page": [
+            {
+              "kind": "ntfy",
+              "topic": "health_endpoints"
+            },
+            {
+              "kind": "matrix"
+            },
+            {
+              "kind": "email"
+            }
+          ]
+        }
+      },
+      {
+        "match": "category:resources",
+        "channels": {
+          "info": [
+            {
+              "kind": "ntfy",
+              "topic": "health_resources"
+            }
+          ],
+          "warn": [
+            {
+              "kind": "ntfy",
+              "topic": "health_resources"
+            }
+          ],
+          "crit": [
+            {
+              "kind": "ntfy",
+              "topic": "health_resources"
+            },
+            {
+              "kind": "matrix"
+            }
+          ],
+          "page": [
+            {
+              "kind": "ntfy",
+              "topic": "health_resources"
+            },
+            {
+              "kind": "matrix"
+            },
+            {
+              "kind": "email"
+            }
+          ]
+        }
+      },
+      {
+        "match": "category:dns",
+        "channels": {
+          "info": [
+            {
+              "kind": "ntfy",
+              "topic": "health_dns"
+            }
+          ],
+          "warn": [
+            {
+              "kind": "ntfy",
+              "topic": "health_dns"
+            }
+          ],
+          "crit": [
+            {
+              "kind": "ntfy",
+              "topic": "health_dns"
+            },
+            {
+              "kind": "matrix"
+            }
+          ],
+          "page": [
+            {
+              "kind": "ntfy",
+              "topic": "health_dns"
+            },
+            {
+              "kind": "matrix"
+            },
+            {
+              "kind": "email"
+            }
+          ]
+        }
+      },
+      {
+        "match": "category:security",
+        "channels": {
+          "info": [
+            {
+              "kind": "ntfy",
+              "topic": "sec_audit"
+            }
+          ],
+          "warn": [
+            {
+              "kind": "ntfy",
+              "topic": "sec_audit"
+            }
+          ],
+          "crit": [
+            {
+              "kind": "ntfy",
+              "topic": "sec_audit"
+            },
+            {
+              "kind": "matrix"
+            }
+          ],
+          "page": [
+            {
+              "kind": "ntfy",
+              "topic": "sec_audit"
+            },
+            {
+              "kind": "matrix"
+            },
+            {
+              "kind": "email"
+            }
+          ]
+        }
+      },
+      {
+        "match": "category:tls",
+        "channels": {
+          "info": [
+            {
+              "kind": "ntfy",
+              "topic": "sec_tls"
+            }
+          ],
+          "warn": [
+            {
+              "kind": "ntfy",
+              "topic": "sec_tls"
+            }
+          ],
+          "crit": [
+            {
+              "kind": "ntfy",
+              "topic": "sec_tls"
+            },
+            {
+              "kind": "matrix"
+            }
+          ],
+          "page": [
+            {
+              "kind": "ntfy",
+              "topic": "sec_tls"
+            },
+            {
+              "kind": "matrix"
+            },
+            {
+              "kind": "email"
+            }
+          ]
+        }
+      },
+      {
+        "match": "category:deploy",
+        "channels": {
+          "info": [
+            {
+              "kind": "ntfy",
+              "topic": "deploy_ship"
+            }
+          ],
+          "warn": [
+            {
+              "kind": "ntfy",
+              "topic": "deploy_ship"
+            }
+          ],
+          "crit": [
+            {
+              "kind": "ntfy",
+              "topic": "deploy_ship"
+            },
+            {
+              "kind": "matrix"
+            }
+          ],
+          "page": [
+            {
+              "kind": "ntfy",
+              "topic": "deploy_ship"
+            },
+            {
+              "kind": "matrix"
+            },
+            {
+              "kind": "email"
+            }
+          ]
+        }
+      },
+      {
+        "match": "category:backups",
+        "channels": {
+          "info": [
+            {
+              "kind": "ntfy",
+              "topic": "ops_backups"
+            }
+          ],
+          "warn": [
+            {
+              "kind": "ntfy",
+              "topic": "ops_backups"
+            }
+          ],
+          "crit": [
+            {
+              "kind": "ntfy",
+              "topic": "ops_backups"
+            },
+            {
+              "kind": "matrix"
+            }
+          ],
+          "page": [
+            {
+              "kind": "ntfy",
+              "topic": "ops_backups"
+            },
+            {
+              "kind": "matrix"
+            },
+            {
+              "kind": "email"
+            }
+          ]
+        }
+      },
+      {
+        "match": "default",
+        "channels": {
+          "info": [
+            {
+              "kind": "ntfy",
+              "topic": "health_resources"
+            }
+          ],
+          "warn": [
+            {
+              "kind": "ntfy",
+              "topic": "health_resources"
+            }
+          ],
+          "crit": [
+            {
+              "kind": "ntfy",
+              "topic": "health_resources"
+            },
+            {
+              "kind": "matrix"
+            }
+          ],
+          "page": [
+            {
+              "kind": "ntfy",
+              "topic": "health_resources"
+            },
+            {
+              "kind": "matrix"
+            },
+            {
+              "kind": "email"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "category_by_unit": {
+    "_comment": "systemd unit name (glob) → event category. Producers that only know a unit name (journal-ntfy) resolve category here. Longest literal prefix wins; `*` is a suffix wildcard.",
+    "load-shedder": "resources",
+    "tier1-watchdog": "resources",
+    "tier1-apps": "resources",
+    "health-agent": "resources",
+    "evidence-collector*": "resources",
+    "fluent-bit": "resources",
+    "log-shipper": "resources",
+    "wg-quick*": "mesh",
+    "wireguard*": "mesh",
+    "sshd": "mesh",
+    "dropbear": "mesh",
+    "docker*": "containers",
+    "containerd*": "containers",
+    "maddy": "endpoints",
+    "stalwart": "endpoints",
+    "mail-puller*": "endpoints",
+    "caddy": "endpoints",
+    "introspect-proxy": "endpoints",
+    "authelia": "endpoints",
+    "crowdsec": "security",
+    "fail2ban": "security",
+    "dagu*": "deploy"
+  },
+  "dedup": {
+    "_comment": "Collapse identical `key` within window_secs. First event fires; repeats within the window are suppressed (counted). Keyed by (key, severity). Per-key override in `by_key`.",
+    "window_secs": 300,
+    "by_key": {}
+  },
+  "flap": {
+    "_comment": "If a key transitions between alerting/recovered N times within window_secs, emit ONE `flapping` warn and mute further transitions until quiet for window_secs.",
+    "enabled": true,
+    "transitions": 4,
+    "window_secs": 900,
+    "mute_after_flap_secs": 1800
+  },
+  "escalation": {
+    "_comment": "Unacked alerts escalate. A `warn` unacked for warn_to_crit_secs becomes `crit`; a `crit` unacked for crit_to_page_secs becomes `page`. Ack (via ntfy action button → broker ack endpoint) or recovery resets the ladder. Escalation is evaluated on each broker tick against persisted state.",
+    "enabled": true,
+    "warn_to_crit_secs": 900,
+    "crit_to_page_secs": 1800
+  },
+  "recovery": {
+    "_comment": "When a `recovered`/`*_ok` event arrives for a key that is currently alerting, emit a paired 'resolved' notice to the same channels the alert used, then clear the key's state. Pairing is by `key`.",
+    "enabled": true,
+    "notice_severity": "info"
+  },
+  "state": {
+    "_comment": "Broker persists dedup/flap/escalation/recovery state to a small local JSON file (append-free, rewritten atomically). sqlite only if query latency ever matters — YAGNI for now.",
+    "path": "/var/cache/ntfy/notify-state.json",
+    "history_jsonl": "/var/cache/ntfy/notify-history.jsonl",
+    "history_max_lines": 5000
+  },
+  "digest": {
+    "_comment": "Daily + weekly rollup posted to ops_reports topic + email. Reads the reports history JSONL written by the tiered reports engine (Phase 1). weekly_day is emitted alongside the daily on that weekday.",
+    "enabled": true,
+    "daily_time": "08:00",
+    "weekly_day": "monday",
+    "topic": "ops_reports",
+    "email": true,
+    "reports_history_jsonl": "/opt/health/history/reports.jsonl"
+  },
+  "status_page": {
+    "_comment": "status.json schema written by the reports engine (Phase 1), consumed by the front status page (PORTAL_DATA). Broker does not write it; the schema lives here as the shared contract. States: green|yellow|red|unknown|stale.",
+    "output_path": "/opt/health/status.json",
+    "public_url": "https://status.diegonmarcos.com",
+    "topic_on_change": "health_endpoints"
+  }
+}

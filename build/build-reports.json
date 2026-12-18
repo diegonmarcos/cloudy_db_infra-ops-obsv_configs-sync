@@ -1,0 +1,5308 @@
+{
+  "_warning": "DO NOT EDIT — AUTO-GENERATED FILE. Source of truth lives in a_solutions/*/build.json + config.json + b_infra/*/build.json. Edits here are overwritten on every `bash 9_others/build.sh all`.",
+  "_generated": "",
+  "_source": "_cloud-data-consolidated.json + 1_cloud-configs/src/inputs/reports-*.json via cloud-data-config-derive.ts/build-reports",
+  "_replaces": [
+    "cloud-data-monitoring-targets.json",
+    "cloud-data-topology.json",
+    "cloud-data-databases.json",
+    "cloud-data-dns-services.json",
+    "cloud-data-url-health.json",
+    "cloud-data-workflows.json",
+    "cloud-data-repo-scan.json",
+    "cloud-data-sec-scan.json"
+  ],
+  "endpoint_checks": [
+    {
+      "service": "c3-public-api",
+      "url": "https://api.diegonmarcos.com/pub/health"
+    },
+    {
+      "service": "cloudy-all-api",
+      "url": "https://api.diegonmarcos.com/c3-services-api/health"
+    },
+    {
+      "service": "cloudy-c3-api",
+      "url": "https://api.diegonmarcos.com/c3-infra-api/health"
+    },
+    {
+      "service": "cloudy-drive-git-proxy-api",
+      "url": "https://api.diegonmarcos.com/git/health"
+    },
+    {
+      "service": "gitea",
+      "url": "https://git.diegonmarcos.com/"
+    },
+    {
+      "service": "wireguard-mesh",
+      "url": "https://mesh.diegonmarcos.com/"
+    },
+    {
+      "service": "dagu",
+      "url": "https://workflows.diegonmarcos.com/"
+    },
+    {
+      "service": "dbgate",
+      "url": "https://db.diegonmarcos.com/"
+    },
+    {
+      "service": "matomo",
+      "url": "https://analytics.diegonmarcos.com/matomo/"
+    },
+    {
+      "service": "ntfy",
+      "url": "https://rss.diegonmarcos.com/"
+    },
+    {
+      "service": "openobserve",
+      "url": "https://analytics.diegonmarcos.com/openobserve/healthz"
+    },
+    {
+      "service": "c3bot-relay",
+      "url": "https://mcp.diegonmarcos.com/health"
+    },
+    {
+      "service": "authelia",
+      "url": "https://auth.diegonmarcos.com/api/health"
+    },
+    {
+      "service": "chat-mattermost",
+      "url": "https://chat.diegonmarcos.com/api/v4/system/ping"
+    },
+    {
+      "service": "matrix-continuwuity",
+      "url": "https://matrix.diegonmarcos.com/_matrix/client/versions"
+    },
+    {
+      "service": "matrix-element",
+      "url": "https://messenger.diegonmarcos.com/"
+    },
+    {
+      "service": "maddy",
+      "url": "https://mail.diegonmarcos.com/"
+    },
+    {
+      "service": "stalwart",
+      "url": "https://jmap.diegonmarcos.com/"
+    },
+    {
+      "service": "cloudy-browser-headless",
+      "url": "https://mcp.diegonmarcos.com/health"
+    },
+    {
+      "service": "cloudy-browser-scrapper-api",
+      "url": "https://api.diegonmarcos.com/health"
+    },
+    {
+      "service": "capital-stack-finterm-api",
+      "url": "https://api.diegonmarcos.com/capital-stack-finterminal-api/health"
+    },
+    {
+      "service": "photoprism",
+      "url": "https://photos.diegonmarcos.com/api/v1/status"
+    },
+    {
+      "service": "playlist-syncer",
+      "url": "https://playlist.diegonmarcos.com/api/health"
+    },
+    {
+      "service": "calendar-radicale",
+      "url": "https://cal.diegonmarcos.com/.web/"
+    },
+    {
+      "service": "cloud-notes-sync",
+      "url": "https://notes-sync.diegonmarcos.com/healthz"
+    },
+    {
+      "service": "cloud-notes-web",
+      "url": "https://notes.diegonmarcos.com/healthz"
+    },
+    {
+      "service": "code-server",
+      "url": "https://ide.diegonmarcos.com/"
+    },
+    {
+      "service": "contacts-radicale",
+      "url": "https://contacts.diegonmarcos.com/.web/"
+    },
+    {
+      "service": "etherpad",
+      "url": "https://app.diegonmarcos.com/etherpad/"
+    },
+    {
+      "service": "filebrowser",
+      "url": "https://app.diegonmarcos.com/filebrowser/"
+    },
+    {
+      "service": "grist",
+      "url": "https://sheets.diegonmarcos.com/"
+    },
+    {
+      "service": "hedgedoc",
+      "url": "https://app.diegonmarcos.com/hedgedoc/"
+    },
+    {
+      "service": "send",
+      "url": "https://send.diegonmarcos.com/__lbheartbeat__"
+    },
+    {
+      "service": "vaultwarden",
+      "url": "https://vault.diegonmarcos.com/alive"
+    }
+  ],
+  "dns_checks": [
+    {
+      "service": "languagetool",
+      "domain": "languagetool.diegonmarcos.com"
+    },
+    {
+      "service": "c3-public-api",
+      "domain": "api.diegonmarcos.com/pub"
+    },
+    {
+      "service": "cloudy-all-api",
+      "domain": "api.diegonmarcos.com/c3-services-api"
+    },
+    {
+      "service": "cloudy-c3-api",
+      "domain": "api.diegonmarcos.com/c3-infra-api"
+    },
+    {
+      "service": "cloudy-drive-git-proxy-api",
+      "domain": "api.diegonmarcos.com/git"
+    },
+    {
+      "service": "gitea",
+      "domain": "git.diegonmarcos.com"
+    },
+    {
+      "service": "wireguard-mesh",
+      "domain": "mesh.diegonmarcos.com"
+    },
+    {
+      "service": "wireguard-mesh-ws-tunnel",
+      "domain": "vpn.diegonmarcos.com"
+    },
+    {
+      "service": "dagu",
+      "domain": "workflows.diegonmarcos.com"
+    },
+    {
+      "service": "dbgate",
+      "domain": "db.diegonmarcos.com"
+    },
+    {
+      "service": "matomo",
+      "domain": "analytics.diegonmarcos.com/matomo"
+    },
+    {
+      "service": "ntfy",
+      "domain": "rss.diegonmarcos.com"
+    },
+    {
+      "service": "openobserve",
+      "domain": "analytics.diegonmarcos.com/openobserve"
+    },
+    {
+      "service": "c3bot-relay",
+      "domain": "mcp.diegonmarcos.com"
+    },
+    {
+      "service": "authelia",
+      "domain": "auth.diegonmarcos.com"
+    },
+    {
+      "service": "crowdsec",
+      "domain": "crowdsec.diegonmarcos.com"
+    },
+    {
+      "service": "chat-mattermost",
+      "domain": "chat.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-continuwuity",
+      "domain": "matrix.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-element",
+      "domain": "messenger.diegonmarcos.com"
+    },
+    {
+      "service": "maddy",
+      "domain": "mail.diegonmarcos.com"
+    },
+    {
+      "service": "stalwart",
+      "domain": "jmap.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-browser-headless",
+      "domain": "mcp.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-browser-scrapper-api",
+      "domain": "api.diegonmarcos.com"
+    },
+    {
+      "service": "capital-stack-finterm-api",
+      "domain": "api.diegonmarcos.com/capital-stack-finterminal-api"
+    },
+    {
+      "service": "photoprism",
+      "domain": "photos.diegonmarcos.com"
+    },
+    {
+      "service": "playlist-syncer",
+      "domain": "playlist.diegonmarcos.com"
+    },
+    {
+      "service": "calendar-radicale",
+      "domain": "cal.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-notes-sync",
+      "domain": "notes-sync.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-notes-web",
+      "domain": "notes.diegonmarcos.com"
+    },
+    {
+      "service": "code-server",
+      "domain": "ide.diegonmarcos.com"
+    },
+    {
+      "service": "contacts-radicale",
+      "domain": "contacts.diegonmarcos.com"
+    },
+    {
+      "service": "etherpad",
+      "domain": "app.diegonmarcos.com/etherpad"
+    },
+    {
+      "service": "filebrowser",
+      "domain": "app.diegonmarcos.com/filebrowser"
+    },
+    {
+      "service": "grist",
+      "domain": "sheets.diegonmarcos.com"
+    },
+    {
+      "service": "hedgedoc",
+      "domain": "app.diegonmarcos.com/hedgedoc"
+    },
+    {
+      "service": "send",
+      "domain": "send.diegonmarcos.com"
+    },
+    {
+      "service": "vaultwarden",
+      "domain": "vault.diegonmarcos.com"
+    }
+  ],
+  "tls_checks": [
+    {
+      "service": "languagetool",
+      "domain": "languagetool.diegonmarcos.com"
+    },
+    {
+      "service": "c3-public-api",
+      "domain": "api.diegonmarcos.com/pub"
+    },
+    {
+      "service": "cloudy-all-api",
+      "domain": "api.diegonmarcos.com/c3-services-api"
+    },
+    {
+      "service": "cloudy-c3-api",
+      "domain": "api.diegonmarcos.com/c3-infra-api"
+    },
+    {
+      "service": "cloudy-drive-git-proxy-api",
+      "domain": "api.diegonmarcos.com/git"
+    },
+    {
+      "service": "gitea",
+      "domain": "git.diegonmarcos.com"
+    },
+    {
+      "service": "wireguard-mesh",
+      "domain": "mesh.diegonmarcos.com"
+    },
+    {
+      "service": "wireguard-mesh-ws-tunnel",
+      "domain": "vpn.diegonmarcos.com"
+    },
+    {
+      "service": "dagu",
+      "domain": "workflows.diegonmarcos.com"
+    },
+    {
+      "service": "dbgate",
+      "domain": "db.diegonmarcos.com"
+    },
+    {
+      "service": "matomo",
+      "domain": "analytics.diegonmarcos.com/matomo"
+    },
+    {
+      "service": "ntfy",
+      "domain": "rss.diegonmarcos.com"
+    },
+    {
+      "service": "openobserve",
+      "domain": "analytics.diegonmarcos.com/openobserve"
+    },
+    {
+      "service": "umami",
+      "domain": "analytics.diegonmarcos.com"
+    },
+    {
+      "service": "c3bot-relay",
+      "domain": "mcp.diegonmarcos.com"
+    },
+    {
+      "service": "authelia",
+      "domain": "auth.diegonmarcos.com"
+    },
+    {
+      "service": "crowdsec",
+      "domain": "crowdsec.diegonmarcos.com"
+    },
+    {
+      "service": "chat-mattermost",
+      "domain": "chat.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-continuwuity",
+      "domain": "matrix.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-element",
+      "domain": "messenger.diegonmarcos.com"
+    },
+    {
+      "service": "maddy",
+      "domain": "mail.diegonmarcos.com"
+    },
+    {
+      "service": "stalwart",
+      "domain": "jmap.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-browser-headless",
+      "domain": "mcp.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-browser-scrapper-api",
+      "domain": "api.diegonmarcos.com"
+    },
+    {
+      "service": "capital-stack-finterm-api",
+      "domain": "api.diegonmarcos.com/capital-stack-finterminal-api"
+    },
+    {
+      "service": "photoprism",
+      "domain": "photos.diegonmarcos.com"
+    },
+    {
+      "service": "playlist-syncer",
+      "domain": "playlist.diegonmarcos.com"
+    },
+    {
+      "service": "calendar-radicale",
+      "domain": "cal.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-notes-sync",
+      "domain": "notes-sync.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-notes-web",
+      "domain": "notes.diegonmarcos.com"
+    },
+    {
+      "service": "code-server",
+      "domain": "ide.diegonmarcos.com"
+    },
+    {
+      "service": "contacts-radicale",
+      "domain": "contacts.diegonmarcos.com"
+    },
+    {
+      "service": "etherpad",
+      "domain": "app.diegonmarcos.com/etherpad"
+    },
+    {
+      "service": "filebrowser",
+      "domain": "app.diegonmarcos.com/filebrowser"
+    },
+    {
+      "service": "grist",
+      "domain": "sheets.diegonmarcos.com"
+    },
+    {
+      "service": "hedgedoc",
+      "domain": "app.diegonmarcos.com/hedgedoc"
+    },
+    {
+      "service": "send",
+      "domain": "send.diegonmarcos.com"
+    },
+    {
+      "service": "vaultwarden",
+      "domain": "vault.diegonmarcos.com"
+    }
+  ],
+  "vms": [
+    {
+      "ip": "10.0.0.3",
+      "name": "oci-mail",
+      "user": "ubuntu"
+    },
+    {
+      "ip": "10.0.0.4",
+      "name": "oci-analytics",
+      "user": "ubuntu"
+    },
+    {
+      "ip": "10.0.0.6",
+      "name": "oci-apps",
+      "user": "ubuntu"
+    }
+  ],
+  "services": {
+    "alerts-api": {
+      "name": "alerts-api",
+      "vm": "oci-E2-f_1",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": null,
+      "health": {
+        "path": "/api/health"
+      }
+    },
+    "am-api": {
+      "name": "am-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "agi",
+      "ports": {
+        "app": 3114
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloudy-ai-api": {
+      "name": "cloudy-ai-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 4185
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloudy-ai-embeddings-api": {
+      "name": "cloudy-ai-embeddings-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "agi",
+      "ports": {
+        "app": 7997
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "jev-sidecar": {
+      "name": "jev-sidecar",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 3110
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "jev-sidecar-go": {
+      "name": "jev-sidecar-go",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 3143
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "languagetool": {
+      "name": "languagetool",
+      "vm": "oci-A1-f_0",
+      "domain": "languagetool.diegonmarcos.com",
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 8010
+      },
+      "health": {
+        "path": "/v2/check"
+      }
+    },
+    "c3-public-api": {
+      "name": "c3-public-api",
+      "vm": "oci-A1-f_0",
+      "domain": "api.diegonmarcos.com/pub",
+      "enabled": true,
+      "category": "obs",
+      "ports": {
+        "app": 8087
+      },
+      "health": {
+        "path": "/pub/health"
+      }
+    },
+    "c3-public-go-api": {
+      "name": "c3-public-go-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8100
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloud-drive-mcp": {
+      "name": "cloud-drive-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": "mcp.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3109
+      },
+      "health": null
+    },
+    "cloud-infra-mcp": {
+      "name": "cloud-infra-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": "mcp.diegonmarcos.com/c3-infra-mcp",
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 3100
+      },
+      "health": {
+        "path": "/mcp"
+      }
+    },
+    "cloud-mail-mcp": {
+      "name": "cloud-mail-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": "mcp.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3103
+      },
+      "health": null
+    },
+    "cloud-mattermost-mcp": {
+      "name": "cloud-mattermost-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3102
+      },
+      "health": null
+    },
+    "cloud-me-api": {
+      "name": "cloud-me-api",
+      "vm": "oci-E2-f_1",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8124
+      },
+      "health": {
+        "path": "/me/health"
+      }
+    },
+    "cloud-me-go-api": {
+      "name": "cloud-me-go-api",
+      "vm": "oci-E2-f_1",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8134
+      },
+      "health": {
+        "path": "/me/health"
+      }
+    },
+    "cloud-services-mcp": {
+      "name": "cloud-services-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "obs",
+      "ports": {
+        "app": 3101
+      },
+      "health": {
+        "path": "/mcp"
+      }
+    },
+    "cloud-superapp-mcp": {
+      "name": "cloud-superapp-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": "mcp.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3113
+      },
+      "health": null
+    },
+    "cloud-vault-mcp": {
+      "name": "cloud-vault-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": "mcp.diegonmarcos.com",
+      "enabled": true,
+      "category": "data",
+      "ports": {
+        "app": 3111
+      },
+      "health": null
+    },
+    "cloudy-all-api": {
+      "name": "cloudy-all-api",
+      "vm": "oci-A1-f_0",
+      "domain": "api.diegonmarcos.com/c3-services-api",
+      "enabled": true,
+      "category": "obs",
+      "ports": {
+        "app": 8082
+      },
+      "health": {
+        "path": "/c3-services-api/health"
+      }
+    },
+    "cloudy-all-go-api": {
+      "name": "cloudy-all-go-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "obs",
+      "ports": {
+        "app": 8096
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloudy-all-go-mcp": {
+      "name": "cloudy-all-go-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "obs",
+      "ports": {
+        "app": 3140,
+        "sampler": 3141
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloudy-all-mcp": {
+      "name": "cloudy-all-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "obs",
+      "ports": {
+        "app": 3112
+      },
+      "health": {
+        "path": "/mcp"
+      }
+    },
+    "cloudy-apps-communication-mcp": {
+      "name": "cloudy-apps-communication-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": "mcp.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3103
+      },
+      "health": null
+    },
+    "cloudy-apps-drive-mcp": {
+      "name": "cloudy-apps-drive-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": "mcp.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3109
+      },
+      "health": null
+    },
+    "cloudy-c3-api": {
+      "name": "cloudy-c3-api",
+      "vm": "oci-A1-f_0",
+      "domain": "api.diegonmarcos.com/c3-infra-api",
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 8081
+      },
+      "health": {
+        "path": "/c3-infra-api/health"
+      }
+    },
+    "cloudy-drive-git-proxy-api": {
+      "name": "cloudy-drive-git-proxy-api",
+      "vm": "oci-E2-f_1",
+      "domain": "api.diegonmarcos.com/git",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8123
+      },
+      "health": {
+        "path": "/git/health"
+      }
+    },
+    "cloudy-drive-git-proxy-go-api": {
+      "name": "cloudy-drive-git-proxy-go-api",
+      "vm": "oci-E2-f_1",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8133
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloudy-mail-http-to-smtp-api": {
+      "name": "cloudy-mail-http-to-smtp-api",
+      "vm": "gcp-E2-f_0",
+      "domain": "api.diegonmarcos.com/http-to-smtp-proxy-api",
+      "enabled": false,
+      "category": "app",
+      "ports": {
+        "app": 8090
+      },
+      "health": null
+    },
+    "google-personal-mcp": {
+      "name": "google-personal-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": "mcp.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3106
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "google-workspace-mcp": {
+      "name": "google-workspace-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": "mcp.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3104
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "motis-api": {
+      "name": "motis-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "data",
+      "ports": {
+        "app": 8093
+      },
+      "health": {
+        "path": "/api/v1/health"
+      }
+    },
+    "cloud-builder-x": {
+      "name": "cloud-builder-x",
+      "vm": "local",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": null,
+      "health": null
+    },
+    "gha-runner": {
+      "name": "gha-runner",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": null,
+      "health": null
+    },
+    "cloudflare-worker": {
+      "name": "cloudflare-worker",
+      "vm": "local",
+      "domain": null,
+      "enabled": true,
+      "category": "cloud",
+      "ports": null,
+      "health": null
+    },
+    "gcloud": {
+      "name": "gcloud",
+      "vm": "local",
+      "domain": null,
+      "enabled": true,
+      "category": "cloud",
+      "ports": null,
+      "health": null
+    },
+    "google-apps-script-personal": {
+      "name": "google-apps-script-personal",
+      "vm": "local",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": null,
+      "health": null
+    },
+    "google-apps-script-workspace": {
+      "name": "google-apps-script-workspace",
+      "vm": "local",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": null,
+      "health": null
+    },
+    "backup-borg": {
+      "name": "backup-borg",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": false,
+      "category": "data",
+      "ports": {
+        "app": 2224
+      },
+      "health": null
+    },
+    "backup-bup": {
+      "name": "backup-bup",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": false,
+      "category": "data",
+      "ports": {
+        "app": 2223
+      },
+      "health": null
+    },
+    "gitea": {
+      "name": "gitea",
+      "vm": "oci-A1-f_0",
+      "domain": "git.diegonmarcos.com",
+      "enabled": true,
+      "category": "data",
+      "ports": {
+        "app": 3002
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "postlite": {
+      "name": "postlite",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": false,
+      "category": "data",
+      "ports": {
+        "npm_rest": 8890,
+        "vaultwarden_rest": 8891,
+        "ntfy_rest": 8892,
+        "authelia_rest": 8893,
+        "npm_pg": 5433,
+        "vaultwarden_pg": 5434,
+        "ntfy_pg": 5435,
+        "authelia_pg": 5437
+      },
+      "health": null
+    },
+    "redis": {
+      "name": "redis",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "data",
+      "ports": {
+        "app": 6379
+      },
+      "health": null
+    },
+    "cloudflared": {
+      "name": "cloudflared",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "infra-net",
+      "ports": null,
+      "health": null
+    },
+    "hickory-dns": {
+      "name": "hickory-dns",
+      "vm": "oci-E2-f_1",
+      "domain": "dns.internal",
+      "enabled": true,
+      "category": "cloud",
+      "ports": {
+        "dns": 53
+      },
+      "health": null
+    },
+    "unbound-dns64": {
+      "name": "unbound-dns64",
+      "vm": "oci-E2-f_1",
+      "domain": "dns64.internal",
+      "enabled": true,
+      "category": "infra-net",
+      "ports": {
+        "dns": 53
+      },
+      "health": null
+    },
+    "wireguard-mesh": {
+      "name": "wireguard-mesh",
+      "vm": "oci-A1-f_0",
+      "domain": "mesh.diegonmarcos.com",
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 8084
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "wireguard-mesh-ws-tunnel": {
+      "name": "wireguard-mesh-ws-tunnel",
+      "vm": "oci-E2-f_1",
+      "domain": "vpn.diegonmarcos.com",
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "ws": 8080
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "wireguard-public": {
+      "name": "wireguard-public",
+      "vm": "local",
+      "domain": null,
+      "enabled": false,
+      "category": "net",
+      "ports": null,
+      "health": null
+    },
+    "cloud-spec": {
+      "name": "cloud-spec",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 3080
+      },
+      "health": null
+    },
+    "configs-sync": {
+      "name": "configs-sync",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "obs",
+      "ports": null,
+      "health": null
+    },
+    "dagu": {
+      "name": "dagu",
+      "vm": "oci-A1-f_0",
+      "domain": "workflows.diegonmarcos.com",
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 8070
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "dbgate": {
+      "name": "dbgate",
+      "vm": "oci-A1-f_0",
+      "domain": "db.diegonmarcos.com",
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 8086
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "matomo": {
+      "name": "matomo",
+      "vm": "oci-A1-f_0",
+      "domain": "analytics.diegonmarcos.com/matomo",
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 8080
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "ntfy": {
+      "name": "ntfy",
+      "vm": "oci-A1-f_0",
+      "domain": "rss.diegonmarcos.com",
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 8090,
+        "rss_gateway": 8091,
+        "rss_gateway_legacy_host": 8092
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "ntfy-go": {
+      "name": "ntfy-go",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "obs",
+      "ports": {
+        "rss_gateway": 8091,
+        "topic_scanner": 8192,
+        "notify_broker": 8193
+      },
+      "health": {
+        "path": "/feed/health"
+      }
+    },
+    "openobserve": {
+      "name": "openobserve",
+      "vm": "oci-A1-f_0",
+      "domain": "analytics.diegonmarcos.com/openobserve",
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 5080
+      },
+      "health": {
+        "path": "/healthz"
+      }
+    },
+    "reports": {
+      "name": "reports",
+      "vm": "local",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": null,
+      "health": null
+    },
+    "umami": {
+      "name": "umami",
+      "vm": "oci-A1-f_0",
+      "domain": "analytics.diegonmarcos.com",
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 3006,
+        "db": 5442
+      },
+      "health": null
+    },
+    "agents-tmp-reaper": {
+      "name": "agents-tmp-reaper",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": null,
+      "health": null
+    },
+    "c3-execd": {
+      "name": "c3-execd",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 4187
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "c3bot-relay": {
+      "name": "c3bot-relay",
+      "vm": "oci-A1-f_0",
+      "domain": "mcp.diegonmarcos.com",
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 3119
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "c3bot-relay-go": {
+      "name": "c3bot-relay-go",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 3129,
+        "sampler": 3149
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "disk-janitor": {
+      "name": "disk-janitor",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": null,
+      "health": null
+    },
+    "auth-broker": {
+      "name": "auth-broker",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "google": 4180,
+        "github": 4181,
+        "cloudflare": 4182,
+        "email": 4183
+      },
+      "health": null
+    },
+    "auth-broker-go": {
+      "name": "auth-broker-go",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "google": 4280,
+        "github": 4281,
+        "cloudflare": 4282,
+        "email": 4283
+      },
+      "health": null
+    },
+    "authelia": {
+      "name": "authelia",
+      "vm": "oci-A1-f_0",
+      "domain": "auth.diegonmarcos.com",
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 9091,
+        "redis": 6380
+      },
+      "health": {
+        "path": "/api/health"
+      }
+    },
+    "caddy": {
+      "name": "caddy",
+      "vm": "oci-A1-f_0",
+      "domain": "proxy.diegonmarcos.com",
+      "enabled": true,
+      "category": "sec",
+      "ports": null,
+      "health": null
+    },
+    "caddy-l4-image": {
+      "name": "caddy-l4-image",
+      "vm": "local",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": null,
+      "health": null
+    },
+    "caddy-public": {
+      "name": "caddy-public",
+      "vm": "oci-E2-f_1",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": null,
+      "health": null
+    },
+    "cloudy-ai-tokens-api": {
+      "name": "cloudy-ai-tokens-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 4184
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloudy-ai-tokens-go-api": {
+      "name": "cloudy-ai-tokens-go-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 4188
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "crowdsec": {
+      "name": "crowdsec",
+      "vm": "oci-A1-f_0",
+      "domain": "crowdsec.diegonmarcos.com",
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "lapi": 8088,
+        "metrics": 6062
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "introspect-proxy": {
+      "name": "introspect-proxy",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 4192
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "introspect-proxy-go": {
+      "name": "introspect-proxy-go",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 4186
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "mcp-oauth": {
+      "name": "mcp-oauth",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 4191
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "mcp-oauth-go": {
+      "name": "mcp-oauth-go",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 4189
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "steel-browser": {
+      "name": "steel-browser",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 3000,
+        "app_host": 3010,
+        "auth_host": 3010
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "zap": {
+      "name": "zap",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "sec",
+      "ports": {
+        "app": 8102
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "antigravity": {
+      "name": "antigravity",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "agi",
+      "ports": {
+        "app": 8450,
+        "ttyd_loopback": 7690
+      },
+      "health": {
+        "path": "/ping"
+      }
+    },
+    "cloud-cgc-pub-mcp": {
+      "name": "cloud-cgc-pub-mcp",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "obs",
+      "ports": {
+        "app": 3105,
+        "pvt": 3107
+      },
+      "health": {
+        "path": "/mcp"
+      }
+    },
+    "cloud-me-cgc-pvt-graph-api": {
+      "name": "cloud-me-cgc-pvt-graph-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "data",
+      "ports": {
+        "app": 8001
+      },
+      "health": null
+    },
+    "cloudy-ai-agents-api": {
+      "name": "cloudy-ai-agents-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "agi",
+      "ports": {
+        "app": 3217,
+        "ollama": 12436,
+        "headroom": 8890,
+        "goosed": 3227,
+        "_goosed_doc": "goosed = goose agent ACP/REST+SSE server (goose serve, X-Secret-Key auth, WireGuard-only)"
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloudy-ai-claude-api": {
+      "name": "cloudy-ai-claude-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "agi",
+      "ports": {
+        "app": 3117,
+        "ollama": 11436,
+        "headroom": 8788,
+        "proxy": 8789
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloudy-ai-memory-api": {
+      "name": "cloudy-ai-memory-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "agi",
+      "ports": {
+        "app": 3108
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloudy-cgc-pub-graph-api": {
+      "name": "cloudy-cgc-pub-graph-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "data",
+      "ports": {
+        "app": 8002
+      },
+      "health": null
+    },
+    "db-agent": {
+      "name": "db-agent",
+      "vm": "all",
+      "domain": null,
+      "enabled": true,
+      "category": "data",
+      "ports": null,
+      "health": null
+    },
+    "hermes-agent": {
+      "name": "hermes-agent",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "agi",
+      "ports": {
+        "api": 8642,
+        "dashboard": 9119
+      },
+      "health": null
+    },
+    "openclaw": {
+      "name": "openclaw",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "agi",
+      "ports": {
+        "app": 18789
+      },
+      "health": null
+    },
+    "chat-mattermost": {
+      "name": "chat-mattermost",
+      "vm": "oci-A1-f_0",
+      "domain": "chat.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8065,
+        "db": 5435
+      },
+      "health": {
+        "path": "/api/v4/system/ping"
+      }
+    },
+    "chat-mattermost-go": {
+      "name": "chat-mattermost-go",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "c3_shadow": 8897
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloud-webmail": {
+      "name": "cloud-webmail",
+      "vm": "oci-A1-f_0",
+      "domain": "webmail.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3000
+      },
+      "health": {
+        "path": "/api/health"
+      }
+    },
+    "mail-puller": {
+      "name": "mail-puller",
+      "vm": "oci-E2-f_0",
+      "domain": "mail-puller.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": null
+      },
+      "health": {
+        "path": null
+      }
+    },
+    "matrix-continuwuity": {
+      "name": "matrix-continuwuity",
+      "vm": "oci-A1-f_0",
+      "domain": "matrix.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8008
+      },
+      "health": {
+        "path": "/_matrix/client/versions"
+      }
+    },
+    "matrix-element": {
+      "name": "matrix-element",
+      "vm": "oci-A1-f_0",
+      "domain": "messenger.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8083
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "matrix-mautrix-whatsapp": {
+      "name": "matrix-mautrix-whatsapp",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 29318
+      },
+      "health": null
+    },
+    "maddy": {
+      "name": "maddy",
+      "vm": "oci-E2-f_0",
+      "domain": "mail.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 993,
+        "smtp": 465,
+        "imap": 993
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "stalwart": {
+      "name": "stalwart",
+      "vm": "oci-A1-f_0",
+      "domain": "jmap.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": null,
+      "health": {
+        "path": "/"
+      }
+    },
+    "cloudy-browser-headless": {
+      "name": "cloudy-browser-headless",
+      "vm": "oci-A1-f_0",
+      "domain": "mcp.diegonmarcos.com",
+      "enabled": true,
+      "category": "data",
+      "ports": {
+        "app": 3118
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "cloudy-browser-scrapper-api": {
+      "name": "cloudy-browser-scrapper-api",
+      "vm": "oci-A1-f_0",
+      "domain": "api.diegonmarcos.com",
+      "enabled": true,
+      "category": "data",
+      "ports": {
+        "app": 3020
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "capital-stack-finterm-api": {
+      "name": "capital-stack-finterm-api",
+      "vm": "oci-A1-f_0",
+      "domain": "api.diegonmarcos.com/capital-stack-finterminal-api",
+      "enabled": true,
+      "category": "fin",
+      "ports": {
+        "app": 8340
+      },
+      "health": {
+        "path": "/capital-stack-finterminal-api/health"
+      }
+    },
+    "capital-stack-finterminal-web": {
+      "name": "capital-stack-finterminal-web",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "fin",
+      "ports": {
+        "app": 8341
+      },
+      "health": {
+        "path": "/healthz"
+      }
+    },
+    "photoprism": {
+      "name": "photoprism",
+      "vm": "oci-A1-f_0",
+      "domain": "photos.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3013
+      },
+      "health": {
+        "path": "/api/v1/status"
+      }
+    },
+    "playlist-syncer": {
+      "name": "playlist-syncer",
+      "vm": "oci-A1-f_0",
+      "domain": "playlist.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8101
+      },
+      "health": {
+        "path": "/api/health"
+      }
+    },
+    "capital-stack-news-gdelt-api": {
+      "name": "capital-stack-news-gdelt-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 3019
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "capital-stack-news-gdelt-go-api": {
+      "name": "capital-stack-news-gdelt-go-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "app": 3142
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
+    "calendar-radicale": {
+      "name": "calendar-radicale",
+      "vm": "oci-A1-f_0",
+      "domain": "cal.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 5232
+      },
+      "health": {
+        "path": "/.web/"
+      }
+    },
+    "cloud-notes-sync": {
+      "name": "cloud-notes-sync",
+      "vm": "oci-A1-f_0",
+      "domain": "notes-sync.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8098
+      },
+      "health": {
+        "path": "/healthz"
+      }
+    },
+    "cloud-notes-web": {
+      "name": "cloud-notes-web",
+      "vm": "oci-A1-f_0",
+      "domain": "notes.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8097
+      },
+      "health": {
+        "path": "/healthz"
+      }
+    },
+    "code-server": {
+      "name": "code-server",
+      "vm": "oci-A1-f_0",
+      "domain": "ide.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 8443
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "contacts-radicale": {
+      "name": "contacts-radicale",
+      "vm": "oci-A1-f_0",
+      "domain": "contacts.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 5233
+      },
+      "health": {
+        "path": "/.web/"
+      }
+    },
+    "etherpad": {
+      "name": "etherpad",
+      "vm": "oci-A1-f_0",
+      "domain": "app.diegonmarcos.com/etherpad",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3012,
+        "db": 5436
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "filebrowser": {
+      "name": "filebrowser",
+      "vm": "oci-A1-f_0",
+      "domain": "app.diegonmarcos.com/filebrowser",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3015
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "grist": {
+      "name": "grist",
+      "vm": "oci-A1-f_0",
+      "domain": "sheets.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3011
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "hedgedoc": {
+      "name": "hedgedoc",
+      "vm": "oci-A1-f_0",
+      "domain": "app.diegonmarcos.com/hedgedoc",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3018,
+        "db": 5439
+      },
+      "health": {
+        "path": "/"
+      }
+    },
+    "revealmd": {
+      "name": "revealmd",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": false,
+      "category": "app",
+      "ports": {
+        "app": 3014
+      },
+      "health": null
+    },
+    "send": {
+      "name": "send",
+      "vm": "oci-A1-f_0",
+      "domain": "send.diegonmarcos.com",
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 3016
+      },
+      "health": {
+        "path": "/__lbheartbeat__"
+      }
+    },
+    "vaultwarden": {
+      "name": "vaultwarden",
+      "vm": "oci-A1-f_0",
+      "domain": "vault.diegonmarcos.com",
+      "enabled": true,
+      "category": "mic",
+      "ports": {
+        "app": 8880
+      },
+      "health": {
+        "path": "/alive"
+      }
+    },
+    "front-end": {
+      "name": "front-end",
+      "vm": "local",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": null,
+      "health": null
+    }
+  },
+  "dns_services": [
+    {
+      "service": "alerts-api",
+      "dns": "alerts-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "alerts-api",
+      "container": "app",
+      "dns": "alerts-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "am-api",
+      "dns": "am-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "am-api",
+      "container": "app",
+      "dns": "am-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-api",
+      "dns": "cloudy-ai-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-api",
+      "container": "app",
+      "dns": "cloudy-ai-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-embeddings-api",
+      "dns": "cloudy-ai-embeddings-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-embeddings-api",
+      "container": "front",
+      "dns": "cloudy-ai-embeddings-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "jev-sidecar",
+      "dns": "jev-sidecar.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "jev-sidecar",
+      "container": "app",
+      "dns": "jev-sidecar.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "jev-sidecar-go",
+      "dns": "jev-sidecar-go.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "languagetool",
+      "dns": "languagetool.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "languagetool",
+      "container": "app",
+      "dns": "languagetool.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "c3-public-api",
+      "dns": "c3-public-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "c3-public-api",
+      "container": "app",
+      "dns": "c3-public-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "c3-public-go-api",
+      "dns": "c3-public-go-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-drive-mcp",
+      "dns": "drive-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-drive-mcp",
+      "container": "app",
+      "dns": "drive-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-infra-mcp",
+      "dns": "c3-infra-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-infra-mcp",
+      "container": "app",
+      "dns": "c3-infra-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-mail-mcp",
+      "dns": "mail-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-mail-mcp",
+      "container": "app",
+      "dns": "mail-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-mattermost-mcp",
+      "dns": "mattermost-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-mattermost-mcp",
+      "container": "app",
+      "dns": "mattermost-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-me-api",
+      "dns": "cloud-me-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-me-api",
+      "container": "app",
+      "dns": "cloud-me-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-me-go-api",
+      "dns": "cloud-me-go-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-services-mcp",
+      "dns": "c3-services-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-services-mcp",
+      "container": "app",
+      "dns": "c3-services-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-superapp-mcp",
+      "dns": "superapp-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-superapp-mcp",
+      "container": "app",
+      "dns": "superapp-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-vault-mcp",
+      "dns": "vault-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-vault-mcp",
+      "container": "app",
+      "dns": "vault-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-all-api",
+      "dns": "cloudy-all-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-all-api",
+      "container": "app",
+      "dns": "cloudy-all-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-all-go-api",
+      "dns": "cloudy-all-go-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-all-go-mcp",
+      "dns": "cloudy-all-go-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-all-mcp",
+      "dns": "cloudy-all-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-all-mcp",
+      "container": "app",
+      "dns": "cloudy-all-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-apps-communication-mcp",
+      "dns": "cloudy-apps-communication-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-apps-communication-mcp",
+      "container": "app",
+      "dns": "cloudy-apps-communication-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-apps-drive-mcp",
+      "dns": "cloudy-apps-drive-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-apps-drive-mcp",
+      "container": "app",
+      "dns": "cloudy-apps-drive-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-c3-api",
+      "dns": "cloudy-c3-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-c3-api",
+      "container": "app",
+      "dns": "cloudy-c3-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-drive-git-proxy-api",
+      "dns": "cloudy-drive-git-proxy-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-drive-git-proxy-api",
+      "container": "app",
+      "dns": "cloudy-drive-git-proxy-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-drive-git-proxy-go-api",
+      "dns": "cloudy-drive-git-proxy-go-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-mail-http-to-smtp-api",
+      "dns": "cloudy-mail-http-to-smtp-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-mail-http-to-smtp-api",
+      "container": "app",
+      "dns": "cloudy-mail-http-to-smtp-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "google-personal-mcp",
+      "dns": "g-personal-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "google-personal-mcp",
+      "container": "app",
+      "dns": "g-personal-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "google-workspace-mcp",
+      "dns": "g-workspace-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "google-workspace-mcp",
+      "container": "app",
+      "dns": "g-workspace-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "motis-api",
+      "dns": "motis-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "motis-api",
+      "container": "app",
+      "dns": "motis-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "backup-borg",
+      "dns": "backup-borg.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "backup-bup",
+      "dns": "backup-bup.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "gitea",
+      "dns": "gitea.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "gitea",
+      "container": "app",
+      "dns": "gitea.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "redis",
+      "dns": "redis.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "redis",
+      "container": "app",
+      "dns": "redis.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "hickory-dns",
+      "dns": "hickory-dns.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "hickory-dns",
+      "container": "app",
+      "dns": "hickory-dns.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "unbound-dns64",
+      "dns": "unbound-dns64.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "unbound-dns64",
+      "container": "app",
+      "dns": "unbound-dns64.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "wireguard-mesh",
+      "dns": "wireguard-mesh.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "wireguard-mesh-ws-tunnel",
+      "dns": "wireguard-mesh-ws-tunnel.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-spec",
+      "dns": "c3-spec.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-spec",
+      "container": "app",
+      "dns": "c3-spec.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "dagu",
+      "dns": "dagu.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "dagu",
+      "container": "app",
+      "dns": "dagu.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "dbgate",
+      "dns": "dbgate.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "dbgate",
+      "container": "app",
+      "dns": "dbgate.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matomo",
+      "dns": "matomo.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matomo",
+      "container": "app",
+      "dns": "matomo.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "ntfy",
+      "dns": "ntfy.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "ntfy",
+      "container": "app",
+      "dns": "ntfy.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "ntfy-go",
+      "dns": "ntfy-go.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "openobserve",
+      "dns": "openobserve.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "openobserve",
+      "container": "app",
+      "dns": "openobserve.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "umami",
+      "dns": "umami.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "umami",
+      "container": "app",
+      "dns": "umami.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "umami",
+      "container": "db",
+      "dns": "umami-db.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "umami",
+      "container": "setup",
+      "dns": "umami-setup.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "c3-execd",
+      "dns": "c3-execd.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "c3bot-relay",
+      "dns": "c3bot-relay.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "c3bot-relay",
+      "container": "app",
+      "dns": "c3bot-relay.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "c3bot-relay-go",
+      "dns": "c3bot-relay-go.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "auth-broker",
+      "dns": "auth-broker.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "authelia",
+      "dns": "authelia.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "authelia",
+      "container": "app",
+      "dns": "authelia.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "authelia",
+      "container": "redis",
+      "dns": "authelia-redis.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "caddy",
+      "dns": "caddy.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "caddy",
+      "container": "app",
+      "dns": "caddy.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "caddy-public",
+      "dns": "caddy-public.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "caddy-public",
+      "container": "app",
+      "dns": "caddy-public.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-tokens-api",
+      "dns": "cloudy-ai-tokens-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-tokens-api",
+      "container": "app",
+      "dns": "cloudy-ai-tokens-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-tokens-go-api",
+      "dns": "cloudy-ai-tokens-go-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "crowdsec",
+      "dns": "crowdsec.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "crowdsec",
+      "container": "app",
+      "dns": "crowdsec.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "introspect-proxy",
+      "dns": "introspect-proxy.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "introspect-proxy",
+      "container": "app",
+      "dns": "introspect-proxy.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "introspect-proxy-go",
+      "dns": "introspect-proxy-go.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "mcp-oauth",
+      "dns": "mcp-oauth.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "mcp-oauth",
+      "container": "app",
+      "dns": "mcp-oauth.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "mcp-oauth-go",
+      "dns": "mcp-oauth-go.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "steel-browser",
+      "dns": "steel-browser.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "steel-browser",
+      "container": "app",
+      "dns": "steel-browser.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "zap",
+      "dns": "zap.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "zap",
+      "container": "app",
+      "dns": "zap.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "antigravity",
+      "dns": "antigravity.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "antigravity",
+      "container": "app",
+      "dns": "antigravity.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-cgc-pub-mcp",
+      "dns": "cloud-cgc-pub-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-cgc-pub-mcp",
+      "container": "app",
+      "dns": "cloud-cgc-pub-mcp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-me-cgc-pvt-graph-api",
+      "dns": "cloud-me-cgc-pvt-graph-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-agents-api",
+      "dns": "cloudy-ai-agents-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-agents-api",
+      "container": "app",
+      "dns": "cloudy-ai-agents-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-claude-api",
+      "dns": "my-ai-claude-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-claude-api",
+      "container": "app",
+      "dns": "my-ai-claude-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-memory-api",
+      "dns": "cloudy-ai-memory-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-ai-memory-api",
+      "container": "app",
+      "dns": "cloudy-ai-memory-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-cgc-pub-graph-api",
+      "dns": "cloudy-cgc-pub-graph-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "hermes-agent",
+      "dns": "hermes-agent.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "hermes-agent",
+      "container": "app",
+      "dns": "hermes-agent.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "openclaw",
+      "dns": "openclaw.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "openclaw",
+      "container": "app",
+      "dns": "openclaw.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "chat-mattermost",
+      "dns": "mattermost.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "chat-mattermost",
+      "container": "app",
+      "dns": "mattermost.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "chat-mattermost",
+      "container": "db",
+      "dns": "mattermost-postgres.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "chat-mattermost",
+      "container": "bots",
+      "dns": "mattermost-bots.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "chat-mattermost-go",
+      "dns": "chat-mattermost-go.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-webmail",
+      "dns": "webmail.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-webmail",
+      "container": "app",
+      "dns": "webmail.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "mail-puller",
+      "dns": "mail-puller.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-continuwuity",
+      "dns": "matrix-continuwuity.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-continuwuity",
+      "container": "app",
+      "dns": "matrix-continuwuity.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-element",
+      "dns": "matrix-element.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-element",
+      "container": "app",
+      "dns": "matrix-element.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-mautrix-whatsapp",
+      "dns": "matrix-mautrix-whatsapp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-mautrix-whatsapp",
+      "container": "app",
+      "dns": "matrix-mautrix-whatsapp.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "maddy",
+      "dns": "maddy.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "maddy",
+      "container": "app",
+      "dns": "maddy.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "stalwart",
+      "dns": "stalwart.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "stalwart",
+      "container": "app",
+      "dns": "stalwart.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-browser-headless",
+      "dns": "cloudy-browser-headless.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-browser-headless",
+      "container": "app",
+      "dns": "cloudy-browser-headless.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-browser-scrapper-api",
+      "dns": "cloudy-browser-scrapper-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloudy-browser-scrapper-api",
+      "container": "app",
+      "dns": "cloudy-browser-scrapper-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "capital-stack-finterm-api",
+      "dns": "capital-stack-finterm-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "capital-stack-finterm-api",
+      "container": "app",
+      "dns": "capital-stack-finterm-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "capital-stack-finterminal-web",
+      "dns": "capital-stack-finterminal-web.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "capital-stack-finterminal-web",
+      "container": "app",
+      "dns": "capital-stack-finterminal-web.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "photoprism",
+      "dns": "photoprism.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "photoprism",
+      "container": "app",
+      "dns": "photoprism.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "playlist-syncer",
+      "dns": "playlist-syncer.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "playlist-syncer",
+      "container": "app",
+      "dns": "playlist-syncer.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "capital-stack-news-gdelt-api",
+      "dns": "capital-stack-news-gdelt-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "capital-stack-news-gdelt-go-api",
+      "dns": "capital-stack-news-gdelt-go-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "calendar-radicale",
+      "dns": "calendar.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "calendar-radicale",
+      "container": "app",
+      "dns": "calendar.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-notes-sync",
+      "dns": "cloud-notes-sync.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-notes-sync",
+      "container": "app",
+      "dns": "cloud-notes-sync.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-notes-web",
+      "dns": "cloud-notes-web.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-notes-web",
+      "container": "app",
+      "dns": "cloud-notes-web.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "code-server",
+      "dns": "code-server.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "code-server",
+      "container": "app",
+      "dns": "code-server.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "contacts-radicale",
+      "dns": "contacts.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "contacts-radicale",
+      "container": "app",
+      "dns": "contacts.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "etherpad",
+      "dns": "etherpad.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "etherpad",
+      "container": "app",
+      "dns": "etherpad.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "etherpad",
+      "container": "db",
+      "dns": "etherpad-db.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "filebrowser",
+      "dns": "filebrowser.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "filebrowser",
+      "container": "app",
+      "dns": "filebrowser.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "grist",
+      "dns": "grist.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "grist",
+      "container": "app",
+      "dns": "grist.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "hedgedoc",
+      "dns": "hedgedoc.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "hedgedoc",
+      "container": "app",
+      "dns": "hedgedoc.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "hedgedoc",
+      "container": "db",
+      "dns": "hedgedoc-db.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "revealmd",
+      "dns": "revealmd.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "revealmd",
+      "container": "app",
+      "dns": "revealmd.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "send",
+      "dns": "send.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "send",
+      "container": "app",
+      "dns": "send.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "vaultwarden",
+      "dns": "vaultwarden.mesh.diegonmarcos.com"
+    }
+  ],
+  "databases": [
+    {
+      "service": "redis",
+      "container": "app",
+      "engine": "redis",
+      "port": 6379,
+      "db_name": null,
+      "db_user": null
+    },
+    {
+      "service": "umami",
+      "container": "db",
+      "engine": "postgres",
+      "port": 5442,
+      "db_name": "umami",
+      "db_user": "umami"
+    },
+    {
+      "service": "authelia",
+      "container": "redis",
+      "engine": "redis",
+      "port": 6380,
+      "db_name": null,
+      "db_user": null
+    },
+    {
+      "service": "cloud-me-cgc-pvt-graph-api",
+      "container": "app",
+      "engine": "surrealdb",
+      "port": 8001,
+      "db_name": null,
+      "db_user": null
+    },
+    {
+      "service": "cloudy-cgc-pub-graph-api",
+      "container": "app",
+      "engine": "surrealdb",
+      "port": 8002,
+      "db_name": null,
+      "db_user": null
+    },
+    {
+      "service": "chat-mattermost",
+      "container": "db",
+      "engine": "postgres",
+      "port": 5435,
+      "db_name": "mattermost",
+      "db_user": "mattermost"
+    },
+    {
+      "service": "photoprism",
+      "container": "db",
+      "engine": "mariadb",
+      "port": null,
+      "db_name": "photoprism",
+      "db_user": "root"
+    },
+    {
+      "service": "etherpad",
+      "container": "db",
+      "engine": "postgres",
+      "port": 5436,
+      "db_name": "etherpad",
+      "db_user": "etherpad"
+    },
+    {
+      "service": "hedgedoc",
+      "container": "db",
+      "engine": "postgres",
+      "port": 5439,
+      "db_name": "hedgedoc",
+      "db_user": "hedgedoc"
+    }
+  ],
+  "topology": {
+    "vms": {
+      "oci-E2-f_0": {
+        "alias": "oci-mail",
+        "wg_ip": "10.0.0.3",
+        "public_ip": null,
+        "user": "ubuntu",
+        "provider": null,
+        "services": [
+          "mail-puller",
+          "maddy"
+        ]
+      },
+      "oci-E2-f_1": {
+        "alias": "oci-analytics",
+        "wg_ip": "10.0.0.4",
+        "public_ip": null,
+        "user": "ubuntu",
+        "provider": null,
+        "services": [
+          "alerts-api",
+          "cloud-me-api",
+          "cloud-me-go-api",
+          "cloudy-drive-git-proxy-api",
+          "cloudy-drive-git-proxy-go-api",
+          "hickory-dns",
+          "unbound-dns64",
+          "wireguard-mesh-ws-tunnel",
+          "caddy-public"
+        ]
+      },
+      "oci-A1-f_0": {
+        "alias": "oci-apps",
+        "wg_ip": "10.0.0.6",
+        "public_ip": null,
+        "user": "ubuntu",
+        "provider": null,
+        "services": [
+          "am-api",
+          "cloudy-ai-api",
+          "cloudy-ai-embeddings-api",
+          "jev-sidecar",
+          "jev-sidecar-go",
+          "languagetool",
+          "c3-public-api",
+          "c3-public-go-api",
+          "cloud-drive-mcp",
+          "cloud-infra-mcp",
+          "cloud-mail-mcp",
+          "cloud-mattermost-mcp",
+          "cloud-services-mcp",
+          "cloud-superapp-mcp",
+          "cloud-vault-mcp",
+          "cloudy-all-api",
+          "cloudy-all-go-api",
+          "cloudy-all-go-mcp",
+          "cloudy-all-mcp",
+          "cloudy-apps-communication-mcp",
+          "cloudy-apps-drive-mcp",
+          "cloudy-c3-api",
+          "google-personal-mcp",
+          "google-workspace-mcp",
+          "motis-api",
+          "gha-runner",
+          "backup-borg",
+          "backup-bup",
+          "gitea",
+          "postlite",
+          "redis",
+          "cloudflared",
+          "wireguard-mesh",
+          "cloud-spec",
+          "configs-sync",
+          "dagu",
+          "dbgate",
+          "matomo",
+          "ntfy",
+          "ntfy-go",
+          "openobserve",
+          "umami",
+          "agents-tmp-reaper",
+          "c3-execd",
+          "c3bot-relay",
+          "c3bot-relay-go",
+          "disk-janitor",
+          "auth-broker",
+          "auth-broker-go",
+          "authelia",
+          "caddy",
+          "cloudy-ai-tokens-api",
+          "cloudy-ai-tokens-go-api",
+          "crowdsec",
+          "introspect-proxy",
+          "introspect-proxy-go",
+          "mcp-oauth",
+          "mcp-oauth-go",
+          "steel-browser",
+          "zap",
+          "antigravity",
+          "cloud-cgc-pub-mcp",
+          "cloud-me-cgc-pvt-graph-api",
+          "cloudy-ai-agents-api",
+          "cloudy-ai-claude-api",
+          "cloudy-ai-memory-api",
+          "cloudy-cgc-pub-graph-api",
+          "hermes-agent",
+          "openclaw",
+          "chat-mattermost",
+          "chat-mattermost-go",
+          "cloud-webmail",
+          "matrix-continuwuity",
+          "matrix-element",
+          "matrix-mautrix-whatsapp",
+          "stalwart",
+          "cloudy-browser-headless",
+          "cloudy-browser-scrapper-api",
+          "capital-stack-finterm-api",
+          "capital-stack-finterminal-web",
+          "photoprism",
+          "playlist-syncer",
+          "capital-stack-news-gdelt-api",
+          "capital-stack-news-gdelt-go-api",
+          "calendar-radicale",
+          "cloud-notes-sync",
+          "cloud-notes-web",
+          "code-server",
+          "contacts-radicale",
+          "etherpad",
+          "filebrowser",
+          "grist",
+          "hedgedoc",
+          "revealmd",
+          "send",
+          "vaultwarden"
+        ]
+      },
+      "gcp-E2-f_0": {
+        "alias": "gcp-proxy",
+        "wg_ip": null,
+        "public_ip": null,
+        "user": "diego",
+        "provider": null,
+        "services": [
+          "cloudy-mail-http-to-smtp-api"
+        ]
+      },
+      "gcp-L4-e_0": {
+        "alias": "gcp-gpu-embed",
+        "wg_ip": null,
+        "public_ip": null,
+        "user": "diego",
+        "provider": "gcp",
+        "services": []
+      },
+      "vast-RTX-p_0": {
+        "alias": "vast-ollama",
+        "wg_ip": null,
+        "public_ip": null,
+        "user": "root",
+        "provider": "vast.ai",
+        "services": []
+      }
+    },
+    "services": {
+      "alerts-api": {
+        "name": "alerts-api",
+        "vm": "oci-E2-f_1",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": null,
+        "health": {
+          "path": "/api/health"
+        }
+      },
+      "am-api": {
+        "name": "am-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "agi",
+        "ports": {
+          "app": 3114
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloudy-ai-api": {
+        "name": "cloudy-ai-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 4185
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloudy-ai-embeddings-api": {
+        "name": "cloudy-ai-embeddings-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "agi",
+        "ports": {
+          "app": 7997
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "jev-sidecar": {
+        "name": "jev-sidecar",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 3110
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "jev-sidecar-go": {
+        "name": "jev-sidecar-go",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 3143
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "languagetool": {
+        "name": "languagetool",
+        "vm": "oci-A1-f_0",
+        "domain": "languagetool.diegonmarcos.com",
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 8010
+        },
+        "health": {
+          "path": "/v2/check"
+        }
+      },
+      "c3-public-api": {
+        "name": "c3-public-api",
+        "vm": "oci-A1-f_0",
+        "domain": "api.diegonmarcos.com/pub",
+        "enabled": true,
+        "category": "obs",
+        "ports": {
+          "app": 8087
+        },
+        "health": {
+          "path": "/pub/health"
+        }
+      },
+      "c3-public-go-api": {
+        "name": "c3-public-go-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8100
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloud-drive-mcp": {
+        "name": "cloud-drive-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": "mcp.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3109
+        },
+        "health": null
+      },
+      "cloud-infra-mcp": {
+        "name": "cloud-infra-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": "mcp.diegonmarcos.com/c3-infra-mcp",
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 3100
+        },
+        "health": {
+          "path": "/mcp"
+        }
+      },
+      "cloud-mail-mcp": {
+        "name": "cloud-mail-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": "mcp.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3103
+        },
+        "health": null
+      },
+      "cloud-mattermost-mcp": {
+        "name": "cloud-mattermost-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3102
+        },
+        "health": null
+      },
+      "cloud-me-api": {
+        "name": "cloud-me-api",
+        "vm": "oci-E2-f_1",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8124
+        },
+        "health": {
+          "path": "/me/health"
+        }
+      },
+      "cloud-me-go-api": {
+        "name": "cloud-me-go-api",
+        "vm": "oci-E2-f_1",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8134
+        },
+        "health": {
+          "path": "/me/health"
+        }
+      },
+      "cloud-services-mcp": {
+        "name": "cloud-services-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "obs",
+        "ports": {
+          "app": 3101
+        },
+        "health": {
+          "path": "/mcp"
+        }
+      },
+      "cloud-superapp-mcp": {
+        "name": "cloud-superapp-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": "mcp.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3113
+        },
+        "health": null
+      },
+      "cloud-vault-mcp": {
+        "name": "cloud-vault-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": "mcp.diegonmarcos.com",
+        "enabled": true,
+        "category": "data",
+        "ports": {
+          "app": 3111
+        },
+        "health": null
+      },
+      "cloudy-all-api": {
+        "name": "cloudy-all-api",
+        "vm": "oci-A1-f_0",
+        "domain": "api.diegonmarcos.com/c3-services-api",
+        "enabled": true,
+        "category": "obs",
+        "ports": {
+          "app": 8082
+        },
+        "health": {
+          "path": "/c3-services-api/health"
+        }
+      },
+      "cloudy-all-go-api": {
+        "name": "cloudy-all-go-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "obs",
+        "ports": {
+          "app": 8096
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloudy-all-go-mcp": {
+        "name": "cloudy-all-go-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "obs",
+        "ports": {
+          "app": 3140,
+          "sampler": 3141
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloudy-all-mcp": {
+        "name": "cloudy-all-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "obs",
+        "ports": {
+          "app": 3112
+        },
+        "health": {
+          "path": "/mcp"
+        }
+      },
+      "cloudy-apps-communication-mcp": {
+        "name": "cloudy-apps-communication-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": "mcp.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3103
+        },
+        "health": null
+      },
+      "cloudy-apps-drive-mcp": {
+        "name": "cloudy-apps-drive-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": "mcp.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3109
+        },
+        "health": null
+      },
+      "cloudy-c3-api": {
+        "name": "cloudy-c3-api",
+        "vm": "oci-A1-f_0",
+        "domain": "api.diegonmarcos.com/c3-infra-api",
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 8081
+        },
+        "health": {
+          "path": "/c3-infra-api/health"
+        }
+      },
+      "cloudy-drive-git-proxy-api": {
+        "name": "cloudy-drive-git-proxy-api",
+        "vm": "oci-E2-f_1",
+        "domain": "api.diegonmarcos.com/git",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8123
+        },
+        "health": {
+          "path": "/git/health"
+        }
+      },
+      "cloudy-drive-git-proxy-go-api": {
+        "name": "cloudy-drive-git-proxy-go-api",
+        "vm": "oci-E2-f_1",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8133
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloudy-mail-http-to-smtp-api": {
+        "name": "cloudy-mail-http-to-smtp-api",
+        "vm": "gcp-E2-f_0",
+        "domain": "api.diegonmarcos.com/http-to-smtp-proxy-api",
+        "enabled": false,
+        "category": "app",
+        "ports": {
+          "app": 8090
+        },
+        "health": null
+      },
+      "google-personal-mcp": {
+        "name": "google-personal-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": "mcp.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3106
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "google-workspace-mcp": {
+        "name": "google-workspace-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": "mcp.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3104
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "motis-api": {
+        "name": "motis-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "data",
+        "ports": {
+          "app": 8093
+        },
+        "health": {
+          "path": "/api/v1/health"
+        }
+      },
+      "cloud-builder-x": {
+        "name": "cloud-builder-x",
+        "vm": "local",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": null,
+        "health": null
+      },
+      "gha-runner": {
+        "name": "gha-runner",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": null,
+        "health": null
+      },
+      "cloudflare-worker": {
+        "name": "cloudflare-worker",
+        "vm": "local",
+        "domain": null,
+        "enabled": true,
+        "category": "cloud",
+        "ports": null,
+        "health": null
+      },
+      "gcloud": {
+        "name": "gcloud",
+        "vm": "local",
+        "domain": null,
+        "enabled": true,
+        "category": "cloud",
+        "ports": null,
+        "health": null
+      },
+      "google-apps-script-personal": {
+        "name": "google-apps-script-personal",
+        "vm": "local",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": null,
+        "health": null
+      },
+      "google-apps-script-workspace": {
+        "name": "google-apps-script-workspace",
+        "vm": "local",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": null,
+        "health": null
+      },
+      "backup-borg": {
+        "name": "backup-borg",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": false,
+        "category": "data",
+        "ports": {
+          "app": 2224
+        },
+        "health": null
+      },
+      "backup-bup": {
+        "name": "backup-bup",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": false,
+        "category": "data",
+        "ports": {
+          "app": 2223
+        },
+        "health": null
+      },
+      "gitea": {
+        "name": "gitea",
+        "vm": "oci-A1-f_0",
+        "domain": "git.diegonmarcos.com",
+        "enabled": true,
+        "category": "data",
+        "ports": {
+          "app": 3002
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "postlite": {
+        "name": "postlite",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": false,
+        "category": "data",
+        "ports": {
+          "npm_rest": 8890,
+          "vaultwarden_rest": 8891,
+          "ntfy_rest": 8892,
+          "authelia_rest": 8893,
+          "npm_pg": 5433,
+          "vaultwarden_pg": 5434,
+          "ntfy_pg": 5435,
+          "authelia_pg": 5437
+        },
+        "health": null
+      },
+      "redis": {
+        "name": "redis",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "data",
+        "ports": {
+          "app": 6379
+        },
+        "health": null
+      },
+      "cloudflared": {
+        "name": "cloudflared",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "infra-net",
+        "ports": null,
+        "health": null
+      },
+      "hickory-dns": {
+        "name": "hickory-dns",
+        "vm": "oci-E2-f_1",
+        "domain": "dns.internal",
+        "enabled": true,
+        "category": "cloud",
+        "ports": {
+          "dns": 53
+        },
+        "health": null
+      },
+      "unbound-dns64": {
+        "name": "unbound-dns64",
+        "vm": "oci-E2-f_1",
+        "domain": "dns64.internal",
+        "enabled": true,
+        "category": "infra-net",
+        "ports": {
+          "dns": 53
+        },
+        "health": null
+      },
+      "wireguard-mesh": {
+        "name": "wireguard-mesh",
+        "vm": "oci-A1-f_0",
+        "domain": "mesh.diegonmarcos.com",
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 8084
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "wireguard-mesh-ws-tunnel": {
+        "name": "wireguard-mesh-ws-tunnel",
+        "vm": "oci-E2-f_1",
+        "domain": "vpn.diegonmarcos.com",
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "ws": 8080
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "wireguard-public": {
+        "name": "wireguard-public",
+        "vm": "local",
+        "domain": null,
+        "enabled": false,
+        "category": "net",
+        "ports": null,
+        "health": null
+      },
+      "cloud-spec": {
+        "name": "cloud-spec",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 3080
+        },
+        "health": null
+      },
+      "configs-sync": {
+        "name": "configs-sync",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "obs",
+        "ports": null,
+        "health": null
+      },
+      "dagu": {
+        "name": "dagu",
+        "vm": "oci-A1-f_0",
+        "domain": "workflows.diegonmarcos.com",
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 8070
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "dbgate": {
+        "name": "dbgate",
+        "vm": "oci-A1-f_0",
+        "domain": "db.diegonmarcos.com",
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 8086
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "matomo": {
+        "name": "matomo",
+        "vm": "oci-A1-f_0",
+        "domain": "analytics.diegonmarcos.com/matomo",
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 8080
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "ntfy": {
+        "name": "ntfy",
+        "vm": "oci-A1-f_0",
+        "domain": "rss.diegonmarcos.com",
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 8090,
+          "rss_gateway": 8091,
+          "rss_gateway_legacy_host": 8092
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "ntfy-go": {
+        "name": "ntfy-go",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "obs",
+        "ports": {
+          "rss_gateway": 8091,
+          "topic_scanner": 8192,
+          "notify_broker": 8193
+        },
+        "health": {
+          "path": "/feed/health"
+        }
+      },
+      "openobserve": {
+        "name": "openobserve",
+        "vm": "oci-A1-f_0",
+        "domain": "analytics.diegonmarcos.com/openobserve",
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 5080
+        },
+        "health": {
+          "path": "/healthz"
+        }
+      },
+      "reports": {
+        "name": "reports",
+        "vm": "local",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": null,
+        "health": null
+      },
+      "umami": {
+        "name": "umami",
+        "vm": "oci-A1-f_0",
+        "domain": "analytics.diegonmarcos.com",
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 3006,
+          "db": 5442
+        },
+        "health": null
+      },
+      "agents-tmp-reaper": {
+        "name": "agents-tmp-reaper",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": null,
+        "health": null
+      },
+      "c3-execd": {
+        "name": "c3-execd",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 4187
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "c3bot-relay": {
+        "name": "c3bot-relay",
+        "vm": "oci-A1-f_0",
+        "domain": "mcp.diegonmarcos.com",
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 3119
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "c3bot-relay-go": {
+        "name": "c3bot-relay-go",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 3129,
+          "sampler": 3149
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "disk-janitor": {
+        "name": "disk-janitor",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": null,
+        "health": null
+      },
+      "auth-broker": {
+        "name": "auth-broker",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "google": 4180,
+          "github": 4181,
+          "cloudflare": 4182,
+          "email": 4183
+        },
+        "health": null
+      },
+      "auth-broker-go": {
+        "name": "auth-broker-go",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "google": 4280,
+          "github": 4281,
+          "cloudflare": 4282,
+          "email": 4283
+        },
+        "health": null
+      },
+      "authelia": {
+        "name": "authelia",
+        "vm": "oci-A1-f_0",
+        "domain": "auth.diegonmarcos.com",
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 9091,
+          "redis": 6380
+        },
+        "health": {
+          "path": "/api/health"
+        }
+      },
+      "caddy": {
+        "name": "caddy",
+        "vm": "oci-A1-f_0",
+        "domain": "proxy.diegonmarcos.com",
+        "enabled": true,
+        "category": "sec",
+        "ports": null,
+        "health": null
+      },
+      "caddy-l4-image": {
+        "name": "caddy-l4-image",
+        "vm": "local",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": null,
+        "health": null
+      },
+      "caddy-public": {
+        "name": "caddy-public",
+        "vm": "oci-E2-f_1",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": null,
+        "health": null
+      },
+      "cloudy-ai-tokens-api": {
+        "name": "cloudy-ai-tokens-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 4184
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloudy-ai-tokens-go-api": {
+        "name": "cloudy-ai-tokens-go-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 4188
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "crowdsec": {
+        "name": "crowdsec",
+        "vm": "oci-A1-f_0",
+        "domain": "crowdsec.diegonmarcos.com",
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "lapi": 8088,
+          "metrics": 6062
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "introspect-proxy": {
+        "name": "introspect-proxy",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 4192
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "introspect-proxy-go": {
+        "name": "introspect-proxy-go",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 4186
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "mcp-oauth": {
+        "name": "mcp-oauth",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 4191
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "mcp-oauth-go": {
+        "name": "mcp-oauth-go",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 4189
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "steel-browser": {
+        "name": "steel-browser",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 3000,
+          "app_host": 3010,
+          "auth_host": 3010
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "zap": {
+        "name": "zap",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "sec",
+        "ports": {
+          "app": 8102
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "antigravity": {
+        "name": "antigravity",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "agi",
+        "ports": {
+          "app": 8450,
+          "ttyd_loopback": 7690
+        },
+        "health": {
+          "path": "/ping"
+        }
+      },
+      "cloud-cgc-pub-mcp": {
+        "name": "cloud-cgc-pub-mcp",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "obs",
+        "ports": {
+          "app": 3105,
+          "pvt": 3107
+        },
+        "health": {
+          "path": "/mcp"
+        }
+      },
+      "cloud-me-cgc-pvt-graph-api": {
+        "name": "cloud-me-cgc-pvt-graph-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "data",
+        "ports": {
+          "app": 8001
+        },
+        "health": null
+      },
+      "cloudy-ai-agents-api": {
+        "name": "cloudy-ai-agents-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "agi",
+        "ports": {
+          "app": 3217,
+          "ollama": 12436,
+          "headroom": 8890,
+          "goosed": 3227,
+          "_goosed_doc": "goosed = goose agent ACP/REST+SSE server (goose serve, X-Secret-Key auth, WireGuard-only)"
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloudy-ai-claude-api": {
+        "name": "cloudy-ai-claude-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "agi",
+        "ports": {
+          "app": 3117,
+          "ollama": 11436,
+          "headroom": 8788,
+          "proxy": 8789
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloudy-ai-memory-api": {
+        "name": "cloudy-ai-memory-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "agi",
+        "ports": {
+          "app": 3108
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloudy-cgc-pub-graph-api": {
+        "name": "cloudy-cgc-pub-graph-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "data",
+        "ports": {
+          "app": 8002
+        },
+        "health": null
+      },
+      "db-agent": {
+        "name": "db-agent",
+        "vm": "all",
+        "domain": null,
+        "enabled": true,
+        "category": "data",
+        "ports": null,
+        "health": null
+      },
+      "hermes-agent": {
+        "name": "hermes-agent",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "agi",
+        "ports": {
+          "api": 8642,
+          "dashboard": 9119
+        },
+        "health": null
+      },
+      "openclaw": {
+        "name": "openclaw",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "agi",
+        "ports": {
+          "app": 18789
+        },
+        "health": null
+      },
+      "chat-mattermost": {
+        "name": "chat-mattermost",
+        "vm": "oci-A1-f_0",
+        "domain": "chat.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8065,
+          "db": 5435
+        },
+        "health": {
+          "path": "/api/v4/system/ping"
+        }
+      },
+      "chat-mattermost-go": {
+        "name": "chat-mattermost-go",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "c3_shadow": 8897
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloud-webmail": {
+        "name": "cloud-webmail",
+        "vm": "oci-A1-f_0",
+        "domain": "webmail.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3000
+        },
+        "health": {
+          "path": "/api/health"
+        }
+      },
+      "mail-puller": {
+        "name": "mail-puller",
+        "vm": "oci-E2-f_0",
+        "domain": "mail-puller.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": null
+        },
+        "health": {
+          "path": null
+        }
+      },
+      "matrix-continuwuity": {
+        "name": "matrix-continuwuity",
+        "vm": "oci-A1-f_0",
+        "domain": "matrix.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8008
+        },
+        "health": {
+          "path": "/_matrix/client/versions"
+        }
+      },
+      "matrix-element": {
+        "name": "matrix-element",
+        "vm": "oci-A1-f_0",
+        "domain": "messenger.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8083
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "matrix-mautrix-whatsapp": {
+        "name": "matrix-mautrix-whatsapp",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 29318
+        },
+        "health": null
+      },
+      "maddy": {
+        "name": "maddy",
+        "vm": "oci-E2-f_0",
+        "domain": "mail.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 993,
+          "smtp": 465,
+          "imap": 993
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "stalwart": {
+        "name": "stalwart",
+        "vm": "oci-A1-f_0",
+        "domain": "jmap.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": null,
+        "health": {
+          "path": "/"
+        }
+      },
+      "cloudy-browser-headless": {
+        "name": "cloudy-browser-headless",
+        "vm": "oci-A1-f_0",
+        "domain": "mcp.diegonmarcos.com",
+        "enabled": true,
+        "category": "data",
+        "ports": {
+          "app": 3118
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloudy-browser-scrapper-api": {
+        "name": "cloudy-browser-scrapper-api",
+        "vm": "oci-A1-f_0",
+        "domain": "api.diegonmarcos.com",
+        "enabled": true,
+        "category": "data",
+        "ports": {
+          "app": 3020
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "capital-stack-finterm-api": {
+        "name": "capital-stack-finterm-api",
+        "vm": "oci-A1-f_0",
+        "domain": "api.diegonmarcos.com/capital-stack-finterminal-api",
+        "enabled": true,
+        "category": "fin",
+        "ports": {
+          "app": 8340
+        },
+        "health": {
+          "path": "/capital-stack-finterminal-api/health"
+        }
+      },
+      "capital-stack-finterminal-web": {
+        "name": "capital-stack-finterminal-web",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "fin",
+        "ports": {
+          "app": 8341
+        },
+        "health": {
+          "path": "/healthz"
+        }
+      },
+      "photoprism": {
+        "name": "photoprism",
+        "vm": "oci-A1-f_0",
+        "domain": "photos.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3013
+        },
+        "health": {
+          "path": "/api/v1/status"
+        }
+      },
+      "playlist-syncer": {
+        "name": "playlist-syncer",
+        "vm": "oci-A1-f_0",
+        "domain": "playlist.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8101
+        },
+        "health": {
+          "path": "/api/health"
+        }
+      },
+      "capital-stack-news-gdelt-api": {
+        "name": "capital-stack-news-gdelt-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 3019
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "capital-stack-news-gdelt-go-api": {
+        "name": "capital-stack-news-gdelt-go-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "app": 3142
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "calendar-radicale": {
+        "name": "calendar-radicale",
+        "vm": "oci-A1-f_0",
+        "domain": "cal.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 5232
+        },
+        "health": {
+          "path": "/.web/"
+        }
+      },
+      "cloud-notes-sync": {
+        "name": "cloud-notes-sync",
+        "vm": "oci-A1-f_0",
+        "domain": "notes-sync.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8098
+        },
+        "health": {
+          "path": "/healthz"
+        }
+      },
+      "cloud-notes-web": {
+        "name": "cloud-notes-web",
+        "vm": "oci-A1-f_0",
+        "domain": "notes.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8097
+        },
+        "health": {
+          "path": "/healthz"
+        }
+      },
+      "code-server": {
+        "name": "code-server",
+        "vm": "oci-A1-f_0",
+        "domain": "ide.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 8443
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "contacts-radicale": {
+        "name": "contacts-radicale",
+        "vm": "oci-A1-f_0",
+        "domain": "contacts.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 5233
+        },
+        "health": {
+          "path": "/.web/"
+        }
+      },
+      "etherpad": {
+        "name": "etherpad",
+        "vm": "oci-A1-f_0",
+        "domain": "app.diegonmarcos.com/etherpad",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3012,
+          "db": 5436
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "filebrowser": {
+        "name": "filebrowser",
+        "vm": "oci-A1-f_0",
+        "domain": "app.diegonmarcos.com/filebrowser",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3015
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "grist": {
+        "name": "grist",
+        "vm": "oci-A1-f_0",
+        "domain": "sheets.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3011
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "hedgedoc": {
+        "name": "hedgedoc",
+        "vm": "oci-A1-f_0",
+        "domain": "app.diegonmarcos.com/hedgedoc",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3018,
+          "db": 5439
+        },
+        "health": {
+          "path": "/"
+        }
+      },
+      "revealmd": {
+        "name": "revealmd",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": false,
+        "category": "app",
+        "ports": {
+          "app": 3014
+        },
+        "health": null
+      },
+      "send": {
+        "name": "send",
+        "vm": "oci-A1-f_0",
+        "domain": "send.diegonmarcos.com",
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 3016
+        },
+        "health": {
+          "path": "/__lbheartbeat__"
+        }
+      },
+      "vaultwarden": {
+        "name": "vaultwarden",
+        "vm": "oci-A1-f_0",
+        "domain": "vault.diegonmarcos.com",
+        "enabled": true,
+        "category": "mic",
+        "ports": {
+          "app": 8880
+        },
+        "health": {
+          "path": "/alive"
+        }
+      },
+      "front-end": {
+        "name": "front-end",
+        "vm": "local",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": null,
+        "health": null
+      }
+    }
+  },
+  "url_health": {
+    "_comment": "cloud-url-health-report runtime config. Passwords NEVER live here — NOREPLY_PASSWORD + ME_PASSWORD come from env (sops-decrypted upstream).",
+    "concurrency": {
+      "_comment": "Private concurrency intentionally low: 16 simultaneous WG probes saturate idle handshakes and cause cascading timeouts on the spokes. 4 is high-enough for the 86 private targets to finish in <30s while staying under the WG renegotiation pressure point.",
+      "public": 16,
+      "private": 4
+    },
+    "timeouts": {
+      "_comment": "Bumped 2026-05-07: WG re-handshake on idle peers can take ~3-5s before first packet, so a 3s TCP / 5s HTTP-total budget produced false negatives across the 10.0.0.6 spoke (oci-apps) when probing from desktop. New budget allows one full handshake + actual request.",
+      "http_connect_secs": 10,
+      "http_total_secs": 15,
+      "tcp_secs": 10
+    },
+    "targets": {
+      "_comment": "Ports that are not HTTP servers — probe via TcpStream::connect only, skip HTTP GET.",
+      "tcp_only_ports": [
+        25,
+        53,
+        143,
+        443,
+        465,
+        587,
+        993,
+        4190,
+        2222,
+        2223,
+        2224,
+        2443,
+        3306,
+        5432,
+        5433,
+        5434,
+        5435,
+        5436,
+        5437,
+        5438,
+        5439,
+        5440,
+        5441,
+        5442,
+        5443,
+        6379,
+        6380,
+        6381,
+        8001,
+        11434
+      ]
+    },
+    "email": {
+      "smtp": {
+        "host": "10.0.0.3",
+        "port": 2465,
+        "username": "no-reply@diegonmarcos.com"
+      },
+      "imap": {
+        "host": "10.0.0.3",
+        "port": 2993,
+        "username": "me@diegonmarcos.com"
+      },
+      "timeout_secs": 180,
+      "poll_interval_ms": 2000,
+      "subject_prefix": "[url-health-e2e]",
+      "jmap": {
+        "_comment": "WG-direct to Stalwart on oci-mail (10.0.0.3:2443) — same transport as the IMAP leg. The public jmap.diegonmarcos.com edge is unreachable/slow from the CI runner.",
+        "host": "10.0.0.3",
+        "port": 2443,
+        "username": "me@diegonmarcos.com"
+      },
+      "api_health_url": "https://api.diegonmarcos.com/http-to-smtp-proxy-api/",
+      "mcp_health_url": "https://mcp.diegonmarcos.com/mail-mcp/"
+    }
+  },
+  "workflows": {
+    "_comment": "Declarative config for the workflow-status audit in reports. Fire rule 3: no hardcoded repo/host names in engine code. Consumed by cloud-health-full-daily (GHA + Dagu fetchers). Evidence goes to reports-logs/dist/workflows/.",
+    "enabled": true,
+    "window_hours": 24,
+    "github": {
+      "enabled": true,
+      "repos": [
+        "diegonmarcos/cloudy-t-infra",
+        "diegonmarcos/cloud-data",
+        "diegonmarcos/cloud-infra-desktop",
+        "diegonmarcos/cloudy-u-linux",
+        "diegonmarcos/front",
+        "diegonmarcos/cloud-mykonsole-dtk"
+      ],
+      "max_runs_per_repo": 50,
+      "token_sources": [
+        "env:GITHUB_TOKEN",
+        "vault:~/.config/gh/hosts.yml"
+      ],
+      "fail_threshold_per_workflow": 1,
+      "emit_severity": {
+        "failure": "critical",
+        "cancelled": "warning",
+        "timed_out": "warning",
+        "action_required": "warning",
+        "startup_failure": "critical"
+      }
+    },
+    "dagu": {
+      "enabled": true,
+      "api_base": "https://api.diegonmarcos.com/dagu",
+      "auth_header_source": "vault:bearer_jwt",
+      "max_runs_per_dag": 20,
+      "fail_threshold_per_dag": 1,
+      "emit_severity": {
+        "failed": "critical",
+        "cancelled": "warning",
+        "timeout": "warning"
+      }
+    },
+    "summary": {
+      "group_by": [
+        "source",
+        "repo_or_host",
+        "workflow",
+        "conclusion"
+      ],
+      "include_urls": true,
+      "max_rows_per_group": 10
+    },
+    "testers": {
+      "checks": [
+        {
+          "id": "workflows_window_respected",
+          "description": "Only failures within `window_hours` appear in report",
+          "command": "jq '.workflow_failures | map(select(.age_hours <= 24)) | length' dist/cloud_health_daily.json",
+          "expect_nonzero_ok": true
+        },
+        {
+          "id": "github_repos_from_json",
+          "description": "Code does not hardcode any of the repos from this JSON",
+          "command": "grep -RE 'diegonmarcos/(cloud|unix|front|tools|cloud-data)' reports/src/cloud-health-full-daily/src/ | grep -v 'cloud-data-workflows'",
+          "expect_empty": true
+        },
+        {
+          "id": "dagu_endpoint_reachable",
+          "description": "Dagu API responds 200 on /health",
+          "command": "curl -sS -o /dev/null -w '%{http_code}' $DAGU_BASE/health",
+          "expect": "200"
+        }
+      ]
+    }
+  },
+  "repo_scan": {
+    "_comment": "cloud-sec-data-report::repo_scan config. Zero VM CPU — laptop-local. `~/git/cloud-vault/` NEVER scanned: intentional secrets store.",
+    "enabled": true,
+    "repos": [
+      {
+        "path": "~/git/cloud-data",
+        "visibility": "public",
+        "scan_history": true,
+        "scan_tree": true
+      },
+      {
+        "path": "~/git/cloud-t-infra",
+        "visibility": "public",
+        "scan_history": true,
+        "scan_tree": true
+      },
+      {
+        "path": "~/git/cloud-mykonsole-dtk",
+        "visibility": "public",
+        "scan_history": true,
+        "scan_tree": true
+      },
+      {
+        "path": "~/git/cloud-infra-desktop",
+        "visibility": "public",
+        "scan_history": true,
+        "scan_tree": true
+      },
+      {
+        "path": "~/git/cloud-u-linux",
+        "visibility": "public",
+        "scan_history": true,
+        "scan_tree": true
+      },
+      {
+        "path": "~/git/cloud-u-containers",
+        "visibility": "public",
+        "scan_history": true,
+        "scan_tree": true
+      },
+      {
+        "path": "~/git/front-diegonmarcos",
+        "visibility": "public",
+        "scan_history": true,
+        "scan_tree": true
+      }
+    ],
+    "history_max_commits": 5000,
+    "history_secs_budget": 60,
+    "skip_paths_re": [
+      "(^|/)vault/",
+      "(^|/)I_cloud-data/",
+      "(^|/)II_tools/",
+      "(^|/)II_Unix/",
+      "(^|/)dist/\\.secrets(\\.d)?(/|$)",
+      "(^|/)\\.gitmodules$",
+      "(^|/)target/",
+      "(^|/)node_modules/",
+      "(^|/)\\.git/",
+      "(^|/)z_archive/",
+      "(^|/)yara-rules/",
+      "\\.yar$",
+      "(^|/)raw_logs/",
+      "\\.jsonl$",
+      "(^|/)cloud-data-repo-scan\\.json$"
+    ],
+    "_activation_script_patterns_re_comment": "Filename patterns identifying ACTIVATION / PROVISIONING scripts. Any content-pattern match inside these files is auto-elevated to CRITICAL — fire rule 3: scripts MUST be data-driven. Anything with a hardcoded password/token/key is P0.",
+    "activation_script_patterns_re": [
+      "(^|/)build\\.sh$",
+      "(^|/)_engine\\.sh$",
+      "(^|/)entrypoint\\.sh$",
+      "(^|/)init\\.sh$",
+      "(^|/)activate$",
+      "(^|/)activate\\.sh$",
+      "(^|/)activation-script$",
+      "(^|/)(home-manager-activate|system-activate|hm-activate)(\\.sh)?$",
+      "(^|/)install-[^/]+\\.sh$",
+      "(^|/)setup-[^/]+\\.sh$",
+      "(^|/)deploy[^/]*\\.sh$",
+      "(^|/)bootstrap[^/]*\\.sh$",
+      "(^|/)post-install\\.sh$",
+      "(^|/)provision[^/]*\\.sh$",
+      "(^|/)first-boot\\.sh$",
+      "(^|/)[^/]+-setup\\.sh$",
+      "(^|/)[^/]+-install\\.sh$",
+      "\\.activation\\.sh$",
+      "(^|/)cloud-init\\.(sh|yaml|yml)$",
+      "(^|/)user-data$",
+      "(^|/)pre-commit\\.sh$",
+      "(^|/)post-commit\\.sh$"
+    ],
+    "expected_encrypted_files_re": [
+      "(^|/)[^/]*secrets[^/]*\\.ya?ml(\\.(new|bak|old|tmp|orig|swp))?$",
+      "(^|/)[^/]*secrets[^/]*\\.json(\\.(new|bak|old|tmp|orig|swp))?$",
+      "\\.secrets\\.ya?ml$",
+      "\\.secrets\\.sops\\.ya?ml$"
+    ],
+    "filename_allowlist_re": [
+      "\\.pub$",
+      "\\.pub\\.pem$",
+      "\\.(cert|crt|ca)$",
+      "(^|/)\\.env\\.(example|sample|template|dist)$",
+      "(^|/)[^/]*secrets[^/]*\\.(example|sample|template|dist)\\.ya?ml$",
+      "(^|/)[^/]*secrets[^/]*\\.ya?ml\\.(example|sample|template|dist)$",
+      "(^|/)authorized_keys$",
+      "(^|/)known_hosts$",
+      "(^|/)public_[^/]*$",
+      "(^|/)cloud-data-secrets-env-var-names\\.json$",
+      "(^|/)secrets-template\\.ya?ml$",
+      "(^|/)[^/]*secrets[^/]*-template\\.ya?ml$",
+      "(^|/)sync_secrets\\.ya?ml$",
+      "(^|/)\\.github/workflows/[^/]*secrets[^/]*\\.ya?ml$",
+      "(^|/)2_secrets/dist/",
+      "(^|/)secrets-schema\\.md$",
+      "(^|/)test_precommit_blocks_plaintext_secret\\.sh$",
+      "(^|/)_shared/secrets-[a-z]+\\.(md|ya?ml)$"
+    ],
+    "filename_patterns": [
+      {
+        "id": "pem_file",
+        "severity": "critical",
+        "regex": "\\.pem$"
+      },
+      {
+        "id": "key_file",
+        "severity": "critical",
+        "regex": "\\.key$"
+      },
+      {
+        "id": "keystore",
+        "severity": "critical",
+        "regex": "\\.(p12|pfx|jks|bks|keystore|truststore)$"
+      },
+      {
+        "id": "ppk_file",
+        "severity": "critical",
+        "regex": "\\.ppk$"
+      },
+      {
+        "id": "pgp_ascii_armor",
+        "severity": "warning",
+        "regex": "\\.asc$"
+      },
+      {
+        "id": "gpg_keyfile",
+        "severity": "critical",
+        "regex": "\\.gpg$"
+      },
+      {
+        "id": "age_keyfile",
+        "severity": "critical",
+        "regex": "\\.age$"
+      },
+      {
+        "id": "age_keys_txt",
+        "severity": "critical",
+        "regex": "(^|/)age[-_]?keys?\\.txt$"
+      },
+      {
+        "id": "keepass_db",
+        "severity": "critical",
+        "regex": "\\.kdbx$"
+      },
+      {
+        "id": "password_safe",
+        "severity": "critical",
+        "regex": "\\.psafe3$"
+      },
+      {
+        "id": "ssh_private_named",
+        "severity": "critical",
+        "regex": "(^|/)(id_(rsa|dsa|ed25519|ecdsa))$"
+      },
+      {
+        "id": "ssh_private_suffix",
+        "severity": "critical",
+        "regex": "_rsa$|_dsa$|_ed25519$|_ecdsa$"
+      },
+      {
+        "id": "env_file",
+        "severity": "warning",
+        "regex": "(^|/)\\.env(\\.[^.]+)?$"
+      },
+      {
+        "id": "credentials_file",
+        "severity": "critical",
+        "regex": "(^|/)credentials(\\.json)?$"
+      },
+      {
+        "id": "gcp_sa_json",
+        "severity": "critical",
+        "regex": "service_account[^/]*\\.json$"
+      },
+      {
+        "id": "aws_credentials",
+        "severity": "critical",
+        "regex": "(^|/)\\.aws/credentials$"
+      },
+      {
+        "id": "docker_config",
+        "severity": "warning",
+        "regex": "(^|/)\\.docker/config\\.json$"
+      },
+      {
+        "id": "netrc",
+        "severity": "warning",
+        "regex": "(^|/)\\.netrc$"
+      },
+      {
+        "id": "kubeconfig",
+        "severity": "warning",
+        "regex": "(^|/)(kube\\.config|kubeconfig)$"
+      },
+      {
+        "id": "htpasswd",
+        "severity": "warning",
+        "regex": "(^|/)\\.?htpasswd$"
+      },
+      {
+        "id": "wireguard_private",
+        "severity": "critical",
+        "regex": "(^|/)(wg[^/]*-private|wg-private[^/]*|privatekey)\\.conf$"
+      },
+      {
+        "id": "mobileprovision",
+        "severity": "warning",
+        "regex": "\\.mobileprovision$"
+      },
+      {
+        "id": "backup_suffix",
+        "severity": "warning",
+        "regex": "\\.(bak|old|orig|tmp|swp)$"
+      }
+    ],
+    "ignore_line_markers": [
+      "ENC[AES256_GCM",
+      "sops_version",
+      "\"sops\":",
+      "lastmodified:",
+      "mac:",
+      "pgp:"
+    ],
+    "content_patterns": [
+      {
+        "id": "pem_private_key",
+        "severity": "critical",
+        "regex": "-----BEGIN (RSA |DSA |EC |OPENSSH |ENCRYPTED |PGP )?PRIVATE KEY( BLOCK)?-----"
+      },
+      {
+        "id": "putty_private_key",
+        "severity": "critical",
+        "regex": "PuTTY-User-Key-File-[23]:"
+      },
+      {
+        "id": "age_private_key",
+        "severity": "critical",
+        "regex": "AGE-SECRET-KEY-1[0-9A-Z]{58}"
+      },
+      {
+        "id": "aws_access_key",
+        "severity": "critical",
+        "regex": "AKIA[0-9A-Z]{16}"
+      },
+      {
+        "id": "aws_secret_key_named",
+        "severity": "critical",
+        "regex": "(?i)aws(.{0,20})?(secret|access)(.{0,20})?(key|id)[\"'\\s]*[:=][\"'\\s]*[A-Za-z0-9+/=]{40}"
+      },
+      {
+        "id": "gcp_api_key",
+        "severity": "critical",
+        "regex": "AIza[0-9A-Za-z_-]{35}"
+      },
+      {
+        "id": "gcp_service_account",
+        "severity": "critical",
+        "regex": "\"type\"\\s*:\\s*\"service_account\""
+      },
+      {
+        "id": "gcp_oauth_refresh",
+        "severity": "critical",
+        "regex": "1//0[A-Za-z0-9_-]{50,}"
+      },
+      {
+        "id": "azure_storage_key",
+        "severity": "critical",
+        "regex": "DefaultEndpointsProtocol=https;AccountKey=[A-Za-z0-9+/=]{88}"
+      },
+      {
+        "id": "cloudflare_api_token",
+        "severity": "critical",
+        "regex": "(?i)(cf|cloudflare)[-_]?(api[-_]?)?token[\"'\\s]*[:=][\"'\\s]*[A-Za-z0-9_-]{40}"
+      },
+      {
+        "id": "hetzner_api_token",
+        "severity": "critical",
+        "regex": "(?i)hetzner[-_]?(api[-_]?)?token[\"'\\s]*[:=][\"'\\s]*[A-Za-z0-9]{64}"
+      },
+      {
+        "id": "digitalocean_token",
+        "severity": "critical",
+        "regex": "dop_v1_[a-f0-9]{64}"
+      },
+      {
+        "id": "oci_api_key",
+        "severity": "critical",
+        "regex": "(?i)oci[-_]?(api[-_]?)?key[\"'\\s]*[:=][\"'\\s]*ocid1\\.[a-z]+\\.[a-z0-9.-]+"
+      },
+      {
+        "id": "github_pat_classic",
+        "severity": "critical",
+        "regex": "ghp_[A-Za-z0-9]{36}"
+      },
+      {
+        "id": "github_pat_fine",
+        "severity": "critical",
+        "regex": "github_pat_[A-Za-z0-9_]{82}"
+      },
+      {
+        "id": "github_app_install",
+        "severity": "critical",
+        "regex": "gh[oprsu]_[A-Za-z0-9]{36}"
+      },
+      {
+        "id": "gitlab_pat",
+        "severity": "critical",
+        "regex": "glpat-[A-Za-z0-9_-]{20}"
+      },
+      {
+        "id": "bitbucket_app_pw",
+        "severity": "critical",
+        "regex": "ATBB[A-Za-z0-9]{32}[A-Za-z0-9]"
+      },
+      {
+        "id": "npm_token",
+        "severity": "critical",
+        "regex": "npm_[A-Za-z0-9]{36}"
+      },
+      {
+        "id": "pypi_token",
+        "severity": "critical",
+        "regex": "pypi-AgE[A-Za-z0-9_-]{50,}"
+      },
+      {
+        "id": "docker_hub_token",
+        "severity": "critical",
+        "regex": "dckr_pat_[A-Za-z0-9_-]{27,}"
+      },
+      {
+        "id": "vault_token",
+        "severity": "critical",
+        "regex": "hv[sb]\\.[A-Za-z0-9_-]{24,}"
+      },
+      {
+        "id": "terraform_cloud",
+        "severity": "critical",
+        "regex": "[A-Za-z0-9]{14}\\.atlasv1\\.[A-Za-z0-9_-]{60,}"
+      },
+      {
+        "id": "openai_api_key",
+        "severity": "critical",
+        "regex": "sk-(proj-|svcacct-)?[A-Za-z0-9_-]{40,}"
+      },
+      {
+        "id": "anthropic_api_key",
+        "severity": "critical",
+        "regex": "sk-ant-(api03|admin01)-[A-Za-z0-9_-]{90,}"
+      },
+      {
+        "id": "groq_api_key",
+        "severity": "critical",
+        "regex": "gsk_[A-Za-z0-9]{52}"
+      },
+      {
+        "id": "cohere_api_key",
+        "severity": "warning",
+        "regex": "(?i)cohere[-_]?(api[-_]?)?key[\"'\\s]*[:=][\"'\\s]*[A-Za-z0-9]{40}"
+      },
+      {
+        "id": "hugging_face_token",
+        "severity": "critical",
+        "regex": "hf_[A-Za-z0-9]{34}"
+      },
+      {
+        "id": "replicate_api_token",
+        "severity": "critical",
+        "regex": "r8_[A-Za-z0-9]{37}"
+      },
+      {
+        "id": "slack_token",
+        "severity": "critical",
+        "regex": "xox[abprsu]-[0-9A-Za-z-]{10,}"
+      },
+      {
+        "id": "slack_webhook",
+        "severity": "warning",
+        "regex": "https://hooks\\.slack\\.com/services/T[A-Z0-9]+/B[A-Z0-9]+/[A-Za-z0-9]+"
+      },
+      {
+        "id": "discord_webhook",
+        "severity": "warning",
+        "regex": "https://discord(app)?\\.com/api/webhooks/\\d+/[A-Za-z0-9_-]+"
+      },
+      {
+        "id": "discord_bot_token",
+        "severity": "critical",
+        "regex": "[MN][A-Za-z\\d]{23}\\.[\\w-]{6}\\.[\\w-]{27}"
+      },
+      {
+        "id": "telegram_bot_token",
+        "severity": "critical",
+        "regex": "[0-9]{9,10}:AA[A-Za-z0-9_-]{33}"
+      },
+      {
+        "id": "stripe_live",
+        "severity": "critical",
+        "regex": "(sk|rk)_live_[A-Za-z0-9]{24,}"
+      },
+      {
+        "id": "stripe_restricted",
+        "severity": "critical",
+        "regex": "rk_(live|test)_[A-Za-z0-9]{24,}"
+      },
+      {
+        "id": "sendgrid",
+        "severity": "critical",
+        "regex": "SG\\.[A-Za-z0-9_-]{22}\\.[A-Za-z0-9_-]{43}"
+      },
+      {
+        "id": "mailgun_api_key",
+        "severity": "critical",
+        "regex": "key-[a-f0-9]{32}"
+      },
+      {
+        "id": "mailchimp_api",
+        "severity": "critical",
+        "regex": "[a-f0-9]{32}-us[0-9]{1,2}"
+      },
+      {
+        "id": "twilio_sid_ac",
+        "severity": "warning",
+        "regex": "AC[a-f0-9]{32}"
+      },
+      {
+        "id": "twilio_key_sk",
+        "severity": "warning",
+        "regex": "(?:^|[^A-Za-z0-9])SK[a-f0-9]{32}"
+      },
+      {
+        "id": "shopify_token",
+        "severity": "critical",
+        "regex": "shp(at|ca|ss|pa)_[a-fA-F0-9]{32}"
+      },
+      {
+        "id": "notion_token",
+        "severity": "critical",
+        "regex": "(^|[^A-Za-z0-9])secret_[A-Za-z0-9]{43}"
+      },
+      {
+        "id": "linear_api_key",
+        "severity": "critical",
+        "regex": "lin_api_[A-Za-z0-9]{40}"
+      },
+      {
+        "id": "sentry_auth_token",
+        "severity": "critical",
+        "regex": "sntr(ys|yu)_[A-Za-z0-9+/=_-]{40,}"
+      },
+      {
+        "id": "datadog_api_key",
+        "severity": "warning",
+        "regex": "(?i)dd[-_]?api[-_]?key[\"'\\s]*[:=][\"'\\s]*[a-f0-9]{32}"
+      },
+      {
+        "id": "newrelic_license",
+        "severity": "warning",
+        "regex": "(?i)new[-_]?relic[-_]?(license|api)[-_]?key[\"'\\s]*[:=][\"'\\s]*[A-Za-z0-9]{40}"
+      },
+      {
+        "id": "pagerduty_token",
+        "severity": "critical",
+        "regex": "(?i)pagerduty[-_]?(api[-_]?)?(key|token)[\"'\\s]*[:=][\"'\\s]*[A-Za-z0-9+\\-_]{20}"
+      },
+      {
+        "id": "algolia_admin_key",
+        "severity": "critical",
+        "regex": "(?i)algolia[-_]?(admin[-_]?)?api[-_]?key[\"'\\s]*[:=][\"'\\s]*[a-f0-9]{32}"
+      },
+      {
+        "id": "resend_api_key",
+        "severity": "critical",
+        "regex": "re_[A-Za-z0-9]{8}_[A-Za-z0-9]{24,}"
+      },
+      {
+        "id": "pgp_private_key",
+        "severity": "critical",
+        "regex": "-----BEGIN PGP PRIVATE KEY BLOCK-----"
+      },
+      {
+        "id": "ssh_private_block",
+        "severity": "critical",
+        "regex": "-----BEGIN OPENSSH PRIVATE KEY-----"
+      },
+      {
+        "id": "jwt_token",
+        "severity": "warning",
+        "regex": "eyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}"
+      },
+      {
+        "id": "pbkdf2_hash",
+        "severity": "warning",
+        "regex": "\\$pbkdf2-sha(256|512)\\$"
+      },
+      {
+        "id": "argon2_hash",
+        "severity": "warning",
+        "regex": "\\$argon2i?d?\\$"
+      },
+      {
+        "id": "bcrypt_hash",
+        "severity": "warning",
+        "regex": "\\$2[aby]?\\$\\d{2}\\$"
+      },
+      {
+        "id": "url_embedded_creds",
+        "severity": "warning",
+        "regex": "(postgres(ql)?|mysql|mongodb|redis|amqp|ftp|https?)://[A-Za-z0-9._%+-]+:[A-Za-z0-9._%+=!*-]+@[^\\s]+"
+      },
+      {
+        "id": "generic_high_entropy",
+        "severity": "warning",
+        "regex": "(?i)(api[_-]?key|api[_-]?secret|access[_-]?token|auth[_-]?token|secret[_-]?key|bearer[_-]?token|client[_-]?secret)[\"'\\s]*[:=][\"'\\s]*[A-Za-z0-9+/=_-]{24,}"
+      },
+      {
+        "id": "ntfy_access_token",
+        "severity": "critical",
+        "regex": "\\btk_[A-Za-z0-9]{20,}\\b"
+      },
+      {
+        "id": "bare_token_json",
+        "severity": "critical",
+        "regex": "(?i)\"(token|access_token)\"\\s*:\\s*\"[A-Za-z0-9_-]{16,}\""
+      },
+      {
+        "id": "db_password_env",
+        "severity": "critical",
+        "regex": "(?i)(mysql|postgres(ql)?|mariadb|mongo(db)?|redis|db|database|matomo|admin|root|user|app)_?(root_?)?password[\"'\\s]*[:=][\"'\\s]*[^'\"\\s${}]{6,}"
+      },
+      {
+        "id": "generic_password_env",
+        "severity": "warning",
+        "regex": "(?i)\\b(password|passwd|passphrase|secret)[\"'\\s]*[:=][\"'\\s]*[^'\"\\s${}]{8,}"
+      },
+      {
+        "id": "basic_auth_header",
+        "severity": "critical",
+        "regex": "(?i)authorization\\s*:\\s*basic\\s+[A-Za-z0-9+/=]{16,}"
+      },
+      {
+        "id": "bearer_auth_header",
+        "severity": "critical",
+        "regex": "(?i)authorization\\s*:\\s*bearer\\s+[A-Za-z0-9._~+/-]{20,}"
+      }
+    ]
+  },
+  "sec_scan": {
+    "_comment": "cloud-sec-data-report runtime config. docker_cp_fallback OFF — never load CPU on slow VMs.",
+    "phases": {
+      "yara_enabled": false,
+      "export_enabled": true,
+      "docker_cp_fallback_enabled": false,
+      "siem_enabled": true,
+      "threat_intel_enabled": true,
+      "journal_enabled": true,
+      "runtime_enabled": true,
+      "diff_enabled": true
+    },
+    "concurrency": {
+      "vm_parallel": 8,
+      "container_parallel": 8
+    },
+    "limits": {
+      "max_bytes_per_dir": 52428800,
+      "ssh_timeout_secs": 30
+    },
+    "targets": {
+      "scan_dirs": [
+        "etc",
+        "opt",
+        "app",
+        "usr/local/bin",
+        "usr/local/sbin"
+      ],
+      "skip_db_patterns": [
+        "db",
+        "redis",
+        "postgres",
+        "mysql",
+        "mariadb",
+        "mongo"
+      ]
+    },
+    "evidence_files": [
+      "manifest.json",
+      "diff.json",
+      "journal-24h.json.gz",
+      "docker-inspect.json",
+      "processes.txt",
+      "connections.txt"
+    ]
+  },
+  "runtime_allowlist": {
+    "_comment": "Data-driven allowlist for sec-data's runtime container-capability checks (runtime.rs). Every entry is a narrowly-scoped exception -- (vm, container, category) -- for a capability that is genuinely required and already minimized (e.g. cap_add:[SYS_ADMIN] instead of privileged:true). Anything NOT listed here still reports at its normal severity. Downgrades to Info, never silently dropped, so a future accidental widening (e.g. someone adding privileged:true) is still caught.",
+    "entries": [
+      {
+        "vm": "oci-apps",
+        "container": "photoprism_rclone",
+        "category": "cap_sys_admin",
+        "reason": "rclone mount --allow-other needs cap_add:SYS_ADMIN for the FUSE mount() syscall (fusermount3 is a setuid-root helper); privileged:true was removed 2026-07-03 in favor of this narrower grant -- see a_solutions/user-media_photoprism/src/compose.nix."
+      }
+    ]
+  },
+  "resolvers": {
+    "_comment": "R2: DNS resolvers used by the reports engine, data-driven so they are never hardcoded in checks.rs. `hickory` is the WireGuard-internal DNS hub (gcp-proxy). `public`/`google` are internet anycast constants used to cross-check public resolution — kept here so an operator can repoint them (e.g. to Quad9) without a Rust rebuild. Ports default to 53. reports-common/checks.rs reads this via build-reports.json:.resolvers.",
+    "hickory": {
+      "_comment": "Internal WG DNS (Hickory) hub. `vm` names the consolidated VM whose wg_ip is the resolver address — resolved at runtime so an IP change in topology propagates automatically. `ip` is a static fallback used only if the consolidated lookup fails.",
+      "vm": "gcp-E2-f_0",
+      "ip": "10.0.0.1",
+      "port": 53
+    },
+    "public": {
+      "_comment": "Cloudflare public anycast — internet constant, repointable here.",
+      "ip": "1.1.1.1",
+      "port": 53
+    },
+    "google": {
+      "_comment": "Google public anycast — internet constant, repointable here.",
+      "ip": "8.8.8.8",
+      "port": 53
+    }
+  },
+  "tiers": {
+    "_comment": "Phase 1: tiered scan cadence + check-list, data-driven. reports-common Tier enum + --tier CLI flag read this via build-reports.json:.tiers. `interval_secs` is the target cadence; `max_age_secs` is the staleness budget the renderer uses to mark a report STALE (R1) — usually a small multiple of the interval to tolerate one missed run. `checks[]` names the check groups a tier runs; the crate maps names to collectors. Cheaper tiers run more often; deeper tiers run rarely and only off the 1GB VMs.",
+    "t0": {
+      "_comment": "Heartbeat — island liveness only. Cheapest: 1 TCP + 1 UDP per host. On-VM (health-agent), pushed to health_mesh.",
+      "interval_secs": 30,
+      "max_age_secs": 120,
+      "checks": [
+        "mesh",
+        "dropbear",
+        "ssh"
+      ]
+    },
+    "t1": {
+      "_comment": "Probe — public surface. No SSH. Runs on edge / GHA.",
+      "interval_secs": 120,
+      "max_age_secs": 600,
+      "checks": [
+        "urls",
+        "ports",
+        "tls",
+        "dns"
+      ]
+    },
+    "t2": {
+      "_comment": "Deep — SSH into VMs for host/container metrics. GHA over WG.",
+      "interval_secs": 900,
+      "max_age_secs": 2700,
+      "checks": [
+        "ssh",
+        "containers",
+        "psi",
+        "disk",
+        "fd",
+        "cert_san"
+      ]
+    },
+    "t3": {
+      "_comment": "Forensic — heavy log-mining + audits + scanners. Daily. GHA / oci-apps builder only, NEVER on 1GB VMs.",
+      "interval_secs": 86400,
+      "max_age_secs": 172800,
+      "checks": [
+        "logmine",
+        "caddy_audit",
+        "mesh_audit",
+        "cve",
+        "yara",
+        "secrets",
+        "backup_age"
+      ]
+    }
+  },
+  "_meta": {
+    "generated_at": "",
+    "generated_by": "1_cloud-configs/src/derive/cloud-data-config-derive.ts",
+    "pipeline": {
+      "description": "Two-stage build: consolidator merges all build.json + config.json sources into the master file; derive emits per-container + archived split files from the master.",
+      "source_inputs": [
+        "a_solutions/*/build.json (per-service declarations)",
+        "config.json (global topology + vms + dns + wireguard)",
+        "b_infra/*/build.json (per-VM HM config)",
+        "vault/secrets.yaml (sops-encrypted secrets per service, key names extracted)"
+      ],
+      "engines": {
+        "consolidator": "1_cloud-configs/src/derive/cloud-data-config-consolidated.ts",
+        "derive": "1_cloud-configs/src/derive/cloud-data-config-derive.ts (THIS engine)"
+      },
+      "outputs": {
+        "master": "1_cloud-configs/dist/_cloud-data-consolidated.json (consolidator output)",
+        "per_container": "1_cloud-configs/dist/build-{container_or_service_name}.json (one per container, plus one per container-less service — derive output)",
+        "archived": "1_cloud-configs/dist/z_archive/cloud-data-{slice}.json (deprecated split files — kept for soft-transition fallbacks; consumers should read consolidated instead)"
+      },
+      "rebuild_command": "bash 9_others/build.sh all"
+    }
+  }
+}

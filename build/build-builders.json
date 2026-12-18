@@ -1,0 +1,605 @@
+{
+  "_warning": "DO NOT EDIT — AUTO-GENERATED FILE. Source of truth lives in a_solutions/*/build.json + config.json + b_infra/*/build.json. Edits here are overwritten on every `bash 9_others/build.sh all`.",
+  "_meta": {
+    "description": "builders external consumer build (Container-builder images (~/git/cloud-infra-desktop/cb_containers-builders). Builds the cloud-builder-x docker image used by GHA + local ship runs.)",
+    "format_version": 1,
+    "consumer_path": "~/git/cloud-infra-desktop/cb_containers-builders",
+    "replaces": [
+      "cloud-data-gha-config.json (vm wg_ip/host/user lookup + service matrix for ship-services.sh)"
+    ],
+    "generated_at": "",
+    "generated_by": "1_cloud-configs/src/derive/cloud-data-config-derive.ts",
+    "pipeline": {
+      "description": "Two-stage build: consolidator merges all build.json + config.json sources into the master file; derive emits per-container + archived split files from the master.",
+      "source_inputs": [
+        "a_solutions/*/build.json (per-service declarations)",
+        "config.json (global topology + vms + dns + wireguard)",
+        "b_infra/*/build.json (per-VM HM config)",
+        "vault/secrets.yaml (sops-encrypted secrets per service, key names extracted)"
+      ],
+      "engines": {
+        "consolidator": "1_cloud-configs/src/derive/cloud-data-config-consolidated.ts",
+        "derive": "1_cloud-configs/src/derive/cloud-data-config-derive.ts (THIS engine)"
+      },
+      "outputs": {
+        "master": "1_cloud-configs/dist/_cloud-data-consolidated.json (consolidator output)",
+        "per_container": "1_cloud-configs/dist/build-{container_or_service_name}.json (one per container, plus one per container-less service — derive output)",
+        "archived": "1_cloud-configs/dist/z_archive/cloud-data-{slice}.json (deprecated split files — kept for soft-transition fallbacks; consumers should read consolidated instead)"
+      },
+      "rebuild_command": "bash 9_others/build.sh all"
+    }
+  },
+  "_generated": "",
+  "_source": "_cloud-data-consolidated.json + 1_cloud-configs/src/inputs/external-consumers.json via cloud-data-config-derive.ts/external-consumers",
+  "consumer": "builders",
+  "gha": {
+    "vms": {
+      "oci-mail": {
+        "ssh_secret": "OCI_SSH_KEY",
+        "user": "ubuntu",
+        "host": "130.110.251.193",
+        "runner_label": "oci-apps-ship"
+      },
+      "oci-analytics": {
+        "ssh_secret": "OCI_SSH_KEY",
+        "user": "ubuntu",
+        "host": "129.151.228.66",
+        "runner_label": "oci-apps-ship"
+      },
+      "oci-apps": {
+        "ssh_secret": "OCI_SSH_KEY",
+        "user": "ubuntu",
+        "host": "82.70.229.129",
+        "min_free_gb": 12
+      },
+      "gcp-proxy": {
+        "ssh_secret": "GCP_PROXY_SSH_KEY",
+        "user": "diego",
+        "host_secret": "GCP_PROXY_HOST",
+        "user_secret": "GCP_PROXY_USER"
+      }
+    },
+    "services": {
+      "alerts-api": {
+        "dir": "bc-obs_alerts-api",
+        "vm": "oci-analytics",
+        "has_docker": true
+      },
+      "am-api": {
+        "dir": "infra-ai_am-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-ai-api": {
+        "dir": "infra-ai_cloudy-ai-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-ai-embeddings-api": {
+        "dir": "infra-ai_cloudy-ai-embeddings-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "jev-sidecar": {
+        "dir": "infra-ai_jev-sidecar",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "jev-sidecar-go": {
+        "dir": "infra-ai_jev-sidecar-go",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "languagetool": {
+        "dir": "infra-ai_languagetool",
+        "vm": "oci-apps",
+        "has_docker": false
+      },
+      "c3-public-api": {
+        "dir": "infra-api_c3-public-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "c3-public-go-api": {
+        "dir": "infra-api_c3-public-go-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-drive-mcp": {
+        "dir": "infra-api_cloud-drive-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-infra-mcp": {
+        "dir": "infra-api_cloud-infra-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-mail-mcp": {
+        "dir": "infra-api_cloud-mail-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-mattermost-mcp": {
+        "dir": "infra-api_cloud-mattermost-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-me-api": {
+        "dir": "infra-api_cloud-me-api",
+        "vm": "oci-analytics",
+        "has_docker": true
+      },
+      "cloud-me-go-api": {
+        "dir": "infra-api_cloud-me-go-api",
+        "vm": "oci-analytics",
+        "has_docker": true
+      },
+      "cloud-services-mcp": {
+        "dir": "infra-api_cloud-services-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-superapp-mcp": {
+        "dir": "infra-api_cloud-superapp-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-vault-mcp": {
+        "dir": "infra-api_cloud-vault-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-all-api": {
+        "dir": "infra-api_cloudy-all-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-all-go-api": {
+        "dir": "infra-api_cloudy-all-go-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-all-go-mcp": {
+        "dir": "infra-api_cloudy-all-go-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-all-mcp": {
+        "dir": "infra-api_cloudy-all-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-apps-communication-mcp": {
+        "dir": "infra-api_cloudy-apps-communication-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-apps-drive-mcp": {
+        "dir": "infra-api_cloudy-apps-drive-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-c3-api": {
+        "dir": "infra-api_cloudy-c3-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-drive-git-proxy-api": {
+        "dir": "infra-api_cloudy-drive-git-proxy-api",
+        "vm": "oci-analytics",
+        "has_docker": true
+      },
+      "cloudy-drive-git-proxy-go-api": {
+        "dir": "infra-api_cloudy-drive-git-proxy-go-api",
+        "vm": "oci-analytics",
+        "has_docker": true
+      },
+      "cloudy-mail-http-to-smtp-api": {
+        "dir": "infra-api_cloudy-mail-http-to-smtp-api",
+        "vm": "gcp-proxy",
+        "has_docker": true
+      },
+      "google-personal-mcp": {
+        "dir": "infra-api_google-personal-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "google-workspace-mcp": {
+        "dir": "infra-api_google-workspace-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "motis-api": {
+        "dir": "infra-api_motis-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "gha-runner": {
+        "dir": "infra-bld_gha-runner",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "backup-borg": {
+        "dir": "infra-dat_backup-borg",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "backup-bup": {
+        "dir": "infra-dat_backup-bup",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "gitea": {
+        "dir": "infra-dat_gitea",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "postlite": {
+        "dir": "infra-db_postlite",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "redis": {
+        "dir": "infra-db_redis",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudflared": {
+        "dir": "infra-net_cloudflared",
+        "vm": "oci-apps",
+        "has_docker": false
+      },
+      "hickory-dns": {
+        "dir": "infra-net_hickory-dns",
+        "vm": "oci-analytics",
+        "has_docker": true
+      },
+      "unbound-dns64": {
+        "dir": "infra-net_unbound-dns64",
+        "vm": "oci-analytics",
+        "has_docker": true
+      },
+      "wireguard-mesh": {
+        "dir": "infra-net_wireguard-mesh",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "wireguard-mesh-ws-tunnel": {
+        "dir": "infra-net_wireguard-mesh-ws-tunnel",
+        "vm": "oci-analytics",
+        "has_docker": false
+      },
+      "cloud-spec": {
+        "dir": "infra-obs_cloud-spec",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "configs-sync": {
+        "dir": "infra-obs_configs-sync",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "dagu": {
+        "dir": "infra-obs_dagu",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "dbgate": {
+        "dir": "infra-obs_dbgate",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "matomo": {
+        "dir": "infra-obs_matomo",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "ntfy": {
+        "dir": "infra-obs_ntfy",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "ntfy-go": {
+        "dir": "infra-obs_ntfy-go",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "openobserve": {
+        "dir": "infra-obs_openobserve",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "umami": {
+        "dir": "infra-obs_umami",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "agents-tmp-reaper": {
+        "dir": "infra-ops_agents-tmp-reaper",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "c3-execd": {
+        "dir": "infra-ops_c3-execd",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "c3bot-relay": {
+        "dir": "infra-ops_c3bot-relay",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "c3bot-relay-go": {
+        "dir": "infra-ops_c3bot-relay-go",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "disk-janitor": {
+        "dir": "infra-ops_disk-janitor",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "auth-broker": {
+        "dir": "infra-sec_auth-broker",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "auth-broker-go": {
+        "dir": "infra-sec_auth-broker-go",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "authelia": {
+        "dir": "infra-sec_authelia",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "caddy": {
+        "dir": "infra-sec_caddy",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "caddy-public": {
+        "dir": "infra-sec_caddy-public",
+        "vm": "oci-analytics",
+        "has_docker": true
+      },
+      "cloudy-ai-tokens-api": {
+        "dir": "infra-sec_cloudy-ai-tokens-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-ai-tokens-go-api": {
+        "dir": "infra-sec_cloudy-ai-tokens-go-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "crowdsec": {
+        "dir": "infra-sec_crowdsec",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "introspect-proxy": {
+        "dir": "infra-sec_introspect-proxy",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "introspect-proxy-go": {
+        "dir": "infra-sec_introspect-proxy-go",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "mcp-oauth": {
+        "dir": "infra-sec_mcp-oauth",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "mcp-oauth-go": {
+        "dir": "infra-sec_mcp-oauth-go",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "steel-browser": {
+        "dir": "infra-sec_steel-browser",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "zap": {
+        "dir": "infra-sec_zap",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "antigravity": {
+        "dir": "user-ai_antigravity",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-cgc-pub-mcp": {
+        "dir": "user-ai_cloud-cgc-pub-mcp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-me-cgc-pvt-graph-api": {
+        "dir": "user-ai_cloud-me-cgc-pvt-graph-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-ai-agents-api": {
+        "dir": "user-ai_cloudy-ai-agents-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-ai-claude-api": {
+        "dir": "user-ai_cloudy-ai-claude-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-ai-memory-api": {
+        "dir": "user-ai_cloudy-ai-memory-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-cgc-pub-graph-api": {
+        "dir": "user-ai_cloudy-cgc-pub-graph-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "hermes-agent": {
+        "dir": "user-ai_hermes-agent",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "openclaw": {
+        "dir": "user-ai_openclaw",
+        "vm": "oci-apps",
+        "has_docker": false
+      },
+      "chat-mattermost": {
+        "dir": "user-comm_chat-mattermost",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "chat-mattermost-go": {
+        "dir": "user-comm_chat-mattermost-go",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-webmail": {
+        "dir": "user-comm_cloud-webmail",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "mail-puller": {
+        "dir": "user-comm_mail-puller",
+        "vm": "oci-mail",
+        "has_docker": true
+      },
+      "matrix-continuwuity": {
+        "dir": "user-comm_matrix-continuwuity",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "matrix-element": {
+        "dir": "user-comm_matrix-element",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "matrix-mautrix-whatsapp": {
+        "dir": "user-comm_matrix-mautrix-whatsapp",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "maddy": {
+        "dir": "user-comm_tools-maddy",
+        "vm": "oci-mail",
+        "has_docker": true
+      },
+      "stalwart": {
+        "dir": "user-comm_tools-stalwart",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-browser-headless": {
+        "dir": "user-data_cloudy-browser-headless",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloudy-browser-scrapper-api": {
+        "dir": "user-data_cloudy-browser-scrapper-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "capital-stack-finterm-api": {
+        "dir": "user-fin_capital-stack-finterm-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "capital-stack-finterminal-web": {
+        "dir": "user-fin_capital-stack-finterminal-web",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "photoprism": {
+        "dir": "user-media_photoprism",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "playlist-syncer": {
+        "dir": "user-media_playlist-syncer",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "capital-stack-news-gdelt-api": {
+        "dir": "user-news_capital-stack-news-gdelt-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "capital-stack-news-gdelt-go-api": {
+        "dir": "user-news_capital-stack-news-gdelt-go-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "calendar-radicale": {
+        "dir": "user-prod_calendar-radicale",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-notes-sync": {
+        "dir": "user-prod_cloud-notes-sync",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-notes-web": {
+        "dir": "user-prod_cloud-notes-web",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "code-server": {
+        "dir": "user-prod_code-server",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "contacts-radicale": {
+        "dir": "user-prod_contacts-radicale",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "etherpad": {
+        "dir": "user-prod_etherpad",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "filebrowser": {
+        "dir": "user-prod_filebrowser",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "grist": {
+        "dir": "user-prod_grist",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "hedgedoc": {
+        "dir": "user-prod_hedgedoc",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "revealmd": {
+        "dir": "user-prod_revealmd",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "send": {
+        "dir": "user-prod_send",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "vaultwarden": {
+        "dir": "user-vault_vaultwarden",
+        "vm": "oci-apps",
+        "has_docker": true
+      }
+    }
+  }
+}
