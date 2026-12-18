@@ -255,6 +255,21 @@
         "vm": "oci-analytics",
         "has_docker": true
       },
+      "mesh-v6-shim": {
+        "dir": "infra-net_mesh-v6-shim",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "mesh-v6-shim-analytics": {
+        "dir": "infra-net_mesh-v6-shim-analytics",
+        "vm": "oci-analytics",
+        "has_docker": true
+      },
+      "mesh-v6-shim-mail": {
+        "dir": "infra-net_mesh-v6-shim-mail",
+        "vm": "oci-mail",
+        "has_docker": true
+      },
       "unbound-dns64": {
         "dir": "infra-net_unbound-dns64",
         "vm": "oci-analytics",

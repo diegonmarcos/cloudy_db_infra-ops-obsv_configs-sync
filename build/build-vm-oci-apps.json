@@ -10,7 +10,8 @@
       "images": [
         "ghcr.io/diegonmarcos/am-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-ai-api",
@@ -19,7 +20,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-ai-api-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-ai-embeddings-api",
@@ -29,7 +31,8 @@
         "ghcr.io/diegonmarcos/cloudy-ai-embeddings-api-binaries:latest",
         "ghcr.io/diegonmarcos/embeddings-api-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": true
     },
     {
       "name": "jev-sidecar",
@@ -38,7 +41,8 @@
       "images": [
         "ghcr.io/diegonmarcos/jev-sidecar:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "jev-sidecar-go",
@@ -47,7 +51,8 @@
       "images": [
         "ghcr.io/diegonmarcos/jev-sidecar-go:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "languagetool",
@@ -56,7 +61,8 @@
       "images": [
         "erikvl87/languagetool:latest"
       ],
-      "has_docker_build": false
+      "has_docker_build": false,
+      "on_demand": false
     },
     {
       "name": "c3-public-api",
@@ -65,7 +71,8 @@
       "images": [
         "ghcr.io/diegonmarcos/c3-public-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "c3-public-go-api",
@@ -74,7 +81,8 @@
       "images": [
         "ghcr.io/diegonmarcos/c3-public-go-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-drive-mcp",
@@ -83,7 +91,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-drive-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-infra-mcp",
@@ -92,7 +101,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-infra-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-mail-mcp",
@@ -101,7 +111,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-mail-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-mattermost-mcp",
@@ -110,7 +121,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-mattermost-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-services-mcp",
@@ -119,7 +131,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-services-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-superapp-mcp",
@@ -128,7 +141,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-superapp-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-vault-mcp",
@@ -137,7 +151,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-vault-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-all-api",
@@ -146,7 +161,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-all-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-all-go-api",
@@ -155,7 +171,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-all-go-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-all-go-mcp",
@@ -165,7 +182,8 @@
         "ghcr.io/diegonmarcos/cloudy-all-go-mcp:latest",
         "ghcr.io/diegonmarcos/cloudy-all-go-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-all-mcp",
@@ -174,7 +192,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-all-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-apps-communication-mcp",
@@ -183,7 +202,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-apps-communication-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-apps-drive-mcp",
@@ -192,7 +212,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-apps-drive-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-c3-api",
@@ -201,7 +222,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-c3-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "google-personal-mcp",
@@ -210,7 +232,8 @@
       "images": [
         "ghcr.io/diegonmarcos/google-personal-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "google-workspace-mcp",
@@ -219,7 +242,8 @@
       "images": [
         "ghcr.io/diegonmarcos/google-workspace-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "motis-api",
@@ -228,7 +252,8 @@
       "images": [
         "ghcr.io/motis-project/motis:2.11.4@sha256:594eff881d4319549387563a28dffb2ac48650df5422325a44a6c2f69f79e9b9"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "gha-runner",
@@ -245,21 +270,24 @@
         "ghcr.io/diegonmarcos/gha-runner-ship:latest",
         "ghcr.io/diegonmarcos/gha-runner-ship:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "backup-borg",
       "dir": "infra-dat_backup-borg",
       "compose_path": "/opt/containers/backup-borg",
       "images": [],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "backup-bup",
       "dir": "infra-dat_backup-bup",
       "compose_path": "/opt/containers/backup-bup",
       "images": [],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "gitea",
@@ -268,14 +296,16 @@
       "images": [
         "gitea/gitea:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "postlite",
       "dir": "infra-db_postlite",
       "compose_path": "/opt/containers/postlite",
       "images": [],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "redis",
@@ -284,7 +314,8 @@
       "images": [
         "redis:8.10.2-alpine@sha256:3811787313eba226a2ef38658c6ccb91cd5e110edc89c37767de373120a0e5a0"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudflared",
@@ -293,14 +324,24 @@
       "images": [
         "cloudflare/cloudflared:2026.9.3"
       ],
-      "has_docker_build": false
+      "has_docker_build": false,
+      "on_demand": false
+    },
+    {
+      "name": "mesh-v6-shim",
+      "dir": "infra-net_mesh-v6-shim",
+      "compose_path": "/opt/containers/mesh-v6-shim",
+      "images": [],
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "wireguard-mesh",
       "dir": "infra-net_wireguard-mesh",
       "compose_path": "/opt/containers/wireguard-mesh",
       "images": [],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-spec",
@@ -309,14 +350,16 @@
       "images": [
         "busybox:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "configs-sync",
       "dir": "infra-obs_configs-sync",
       "compose_path": "/opt/containers/configs-sync",
       "images": [],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": true
     },
     {
       "name": "dagu",
@@ -325,7 +368,8 @@
       "images": [
         "ghcr.io/diegonmarcos/dagu-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "dbgate",
@@ -334,14 +378,16 @@
       "images": [
         "dbgate/dbgate:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "matomo",
       "dir": "infra-obs_matomo",
       "compose_path": "/opt/containers/matomo",
       "images": [],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "ntfy",
@@ -353,7 +399,8 @@
         "python:3.11-slim",
         "python:3.11-slim"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "ntfy-go",
@@ -366,7 +413,8 @@
         "ghcr.io/diegonmarcos/ntfy-go:latest",
         "ghcr.io/diegonmarcos/ntfy-go:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "openobserve",
@@ -375,7 +423,8 @@
       "images": [
         "public.ecr.aws/zinclabs/openobserve:v0.14.7"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "umami",
@@ -386,14 +435,16 @@
         "postgres:16-alpine",
         "curlimages/curl:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "agents-tmp-reaper",
       "dir": "infra-ops_agents-tmp-reaper",
       "compose_path": "/opt/containers/agents-tmp-reaper",
       "images": [],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "c3-execd",
@@ -402,7 +453,8 @@
       "images": [
         "ghcr.io/diegonmarcos/c3-execd:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "c3bot-relay",
@@ -411,7 +463,8 @@
       "images": [
         "ghcr.io/diegonmarcos/c3bot-relay:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "c3bot-relay-go",
@@ -421,14 +474,16 @@
         "ghcr.io/diegonmarcos/c3bot-relay-go:latest",
         "ghcr.io/diegonmarcos/c3bot-relay-go:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "disk-janitor",
       "dir": "infra-ops_disk-janitor",
       "compose_path": "/opt/containers/disk-janitor",
       "images": [],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "auth-broker",
@@ -440,7 +495,8 @@
         "ghcr.io/diegonmarcos/auth-broker-binaries:latest",
         "ghcr.io/diegonmarcos/auth-broker-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "auth-broker-go",
@@ -452,7 +508,8 @@
         "ghcr.io/diegonmarcos/auth-broker-go:latest",
         "ghcr.io/diegonmarcos/auth-broker-go:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "authelia",
@@ -463,7 +520,8 @@
         "redis:7-bookworm",
         "ghcr.io/diegonmarcos/postlite:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "caddy",
@@ -472,7 +530,8 @@
       "images": [
         "ghcr.io/diegonmarcos/caddy-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-ai-tokens-api",
@@ -481,7 +540,8 @@
       "images": [
         "ghcr.io/diegonmarcos/tokens-api-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-ai-tokens-go-api",
@@ -490,7 +550,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-ai-tokens-go-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "crowdsec",
@@ -499,7 +560,8 @@
       "images": [
         "crowdsecurity/crowdsec:v1.7.8"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "introspect-proxy",
@@ -508,7 +570,8 @@
       "images": [
         "ghcr.io/diegonmarcos/introspect-proxy:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "introspect-proxy-go",
@@ -517,7 +580,8 @@
       "images": [
         "ghcr.io/diegonmarcos/introspect-proxy-go:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "mcp-oauth",
@@ -526,7 +590,8 @@
       "images": [
         "ghcr.io/diegonmarcos/mcp-oauth:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "mcp-oauth-go",
@@ -535,7 +600,8 @@
       "images": [
         "ghcr.io/diegonmarcos/mcp-oauth-go:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "steel-browser",
@@ -545,7 +611,8 @@
         "ghcr.io/steel-dev/steel-browser@sha256:c94f9ef7f18cf0a2c3c44e5b754119099488f62b4dea411e37459d6281c19799",
         "caddy:2.11.2-alpine@sha256:834468128c7696cec0ceea6172f7d692daf645ae51983ca76e39da54a97c570d"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "zap",
@@ -554,7 +621,8 @@
       "images": [
         "ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "antigravity",
@@ -563,7 +631,8 @@
       "images": [
         "ghcr.io/diegonmarcos/antigravity-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-cgc-pub-mcp",
@@ -573,7 +642,8 @@
         "ghcr.io/diegonmarcos/cloud-cgc-pub-mcp:latest",
         "ghcr.io/diegonmarcos/cloud-cgc-pub-mcp:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-me-cgc-pvt-graph-api",
@@ -582,7 +652,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-me-cgc-pvt-graph-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-ai-agents-api",
@@ -591,7 +662,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-ai-agents-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-ai-claude-api",
@@ -600,7 +672,8 @@
       "images": [
         "ghcr.io/diegonmarcos/claude-superset-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-ai-memory-api",
@@ -609,7 +682,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-ai-memory-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-cgc-pub-graph-api",
@@ -618,7 +692,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-cgc-pub-graph-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "hermes-agent",
@@ -627,7 +702,8 @@
       "images": [
         "ghcr.io/diegonmarcos/hermes-agent:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "openclaw",
@@ -636,7 +712,8 @@
       "images": [
         "ghcr.io/openclaw/openclaw:2026.9.9"
       ],
-      "has_docker_build": false
+      "has_docker_build": false,
+      "on_demand": false
     },
     {
       "name": "chat-mattermost",
@@ -647,7 +724,8 @@
         "postgres:16-alpine",
         "python:3.12-slim"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "chat-mattermost-go",
@@ -656,7 +734,8 @@
       "images": [
         "ghcr.io/diegonmarcos/chat-mattermost-go:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-webmail",
@@ -665,7 +744,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-webmail-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "matrix-continuwuity",
@@ -674,7 +754,8 @@
       "images": [
         "ghcr.io/diegonmarcos/matrix-continuwuity-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "matrix-element",
@@ -683,7 +764,8 @@
       "images": [
         "ghcr.io/diegonmarcos/matrix-element-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "matrix-mautrix-whatsapp",
@@ -692,7 +774,8 @@
       "images": [
         "ghcr.io/diegonmarcos/matrix-mautrix-whatsapp-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "stalwart",
@@ -702,7 +785,8 @@
         "stalwartlabs/stalwart:v0.16.5",
         "ghcr.io/diegonmarcos/stalwart-sorter-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-browser-headless",
@@ -711,7 +795,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-browser-headless:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-browser-scrapper-api",
@@ -720,7 +805,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-browser-scrapper-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "capital-stack-finterm-api",
@@ -729,7 +815,8 @@
       "images": [
         "ghcr.io/diegonmarcos/capital-stack-finterm-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "capital-stack-finterminal-web",
@@ -738,7 +825,8 @@
       "images": [
         "ghcr.io/diegonmarcos/capital-stack-finterminal-web-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "photoprism",
@@ -749,7 +837,8 @@
         "mariadb:11",
         "rclone/rclone:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "playlist-syncer",
@@ -758,7 +847,8 @@
       "images": [
         "ghcr.io/diegonmarcos/playlist-syncer-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "capital-stack-news-gdelt-api",
@@ -767,7 +857,8 @@
       "images": [
         "ghcr.io/diegonmarcos/capital-stack-news-gdelt-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "capital-stack-news-gdelt-go-api",
@@ -776,7 +867,8 @@
       "images": [
         "ghcr.io/diegonmarcos/capital-stack-news-gdelt-go-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "calendar-radicale",
@@ -785,7 +877,8 @@
       "images": [
         "tomsquest/docker-radicale:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-notes-sync",
@@ -794,7 +887,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-notes-sync-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-notes-web",
@@ -803,7 +897,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-notes-web-binaries:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "code-server",
@@ -812,7 +907,8 @@
       "images": [
         "linuxserver/code-server:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "contacts-radicale",
@@ -821,7 +917,8 @@
       "images": [
         "tomsquest/docker-radicale:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "etherpad",
@@ -831,7 +928,8 @@
         "etherpad/etherpad:latest",
         "postgres:16-alpine"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "filebrowser",
@@ -840,7 +938,8 @@
       "images": [
         "filebrowser/filebrowser:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "grist",
@@ -849,7 +948,8 @@
       "images": [
         "gristlabs/grist:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "hedgedoc",
@@ -859,7 +959,8 @@
         "quay.io/hedgedoc/hedgedoc:latest",
         "postgres:16-alpine"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "revealmd",
@@ -868,7 +969,8 @@
       "images": [
         "webpronl/reveal-md:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "send",
@@ -878,7 +980,8 @@
         "registry.gitlab.com/timvisee/send:latest",
         "redis:7-alpine"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "vaultwarden",
@@ -887,7 +990,8 @@
       "images": [
         "vaultwarden/server:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     }
   ],
   "ssh_containers": [
@@ -1072,6 +1176,14 @@
       "extra_hosts": []
     }
   ],
+  "image_gc": {
+    "job_images": [
+      "ghcr.io/diegonmarcos/cloud-data-reports:latest",
+      "alpine/git:latest",
+      "ghcr.io/diegonmarcos/cloud-builder-x-deb-nixhm:latest",
+      "ghcr.io/diegonmarcos/cloud-builder-x-deb-apt:latest"
+    ]
+  },
   "_meta": {
     "generated_at": "",
     "generated_by": "1_cloud-configs/src/derive/cloud-data-config-derive.ts",

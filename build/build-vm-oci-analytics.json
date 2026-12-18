@@ -8,7 +8,8 @@
       "dir": "bc-obs_alerts-api",
       "compose_path": "/opt/containers/alerts-api",
       "images": [],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-me-api",
@@ -17,7 +18,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-me-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloud-me-go-api",
@@ -26,7 +28,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloud-me-go-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-drive-git-proxy-api",
@@ -35,7 +38,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-drive-git-proxy-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "cloudy-drive-git-proxy-go-api",
@@ -44,7 +48,8 @@
       "images": [
         "ghcr.io/diegonmarcos/cloudy-drive-git-proxy-go-api:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "hickory-dns",
@@ -53,7 +58,16 @@
       "images": [
         "hickorydns/hickory-dns:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
+    },
+    {
+      "name": "mesh-v6-shim-analytics",
+      "dir": "infra-net_mesh-v6-shim-analytics",
+      "compose_path": "/opt/containers/mesh-v6-shim-analytics",
+      "images": [],
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "unbound-dns64",
@@ -62,7 +76,8 @@
       "images": [
         "ghcr.io/diegonmarcos/unbound-dns64:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     },
     {
       "name": "wireguard-mesh-ws-tunnel",
@@ -71,7 +86,8 @@
       "images": [
         "ghcr.io/erebe/wstunnel:v11.0.0"
       ],
-      "has_docker_build": false
+      "has_docker_build": false,
+      "on_demand": false
     },
     {
       "name": "caddy-public",
@@ -80,10 +96,14 @@
       "images": [
         "ghcr.io/diegonmarcos/caddy-public:latest"
       ],
-      "has_docker_build": true
+      "has_docker_build": true,
+      "on_demand": false
     }
   ],
   "ssh_containers": [],
+  "image_gc": {
+    "job_images": []
+  },
   "_meta": {
     "generated_at": "",
     "generated_by": "1_cloud-configs/src/derive/cloud-data-config-derive.ts",

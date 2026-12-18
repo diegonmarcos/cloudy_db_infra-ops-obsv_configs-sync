@@ -996,6 +996,33 @@
       },
       "health": null
     },
+    "mesh-v6-shim": {
+      "name": "mesh-v6-shim",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": null,
+      "health": null
+    },
+    "mesh-v6-shim-analytics": {
+      "name": "mesh-v6-shim-analytics",
+      "vm": "oci-E2-f_1",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": null,
+      "health": null
+    },
+    "mesh-v6-shim-mail": {
+      "name": "mesh-v6-shim-mail",
+      "vm": "oci-E2-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": null,
+      "health": null
+    },
     "unbound-dns64": {
       "name": "unbound-dns64",
       "vm": "oci-E2-f_1",
@@ -2835,6 +2862,7 @@
         "user": "ubuntu",
         "provider": null,
         "services": [
+          "mesh-v6-shim-mail",
           "mail-puller",
           "maddy"
         ]
@@ -2852,6 +2880,7 @@
           "cloudy-drive-git-proxy-api",
           "cloudy-drive-git-proxy-go-api",
           "hickory-dns",
+          "mesh-v6-shim-analytics",
           "unbound-dns64",
           "wireguard-mesh-ws-tunnel",
           "caddy-public"
@@ -2896,6 +2925,7 @@
           "postlite",
           "redis",
           "cloudflared",
+          "mesh-v6-shim",
           "wireguard-mesh",
           "cloud-spec",
           "configs-sync",
@@ -3512,6 +3542,33 @@
         "ports": {
           "dns": 53
         },
+        "health": null
+      },
+      "mesh-v6-shim": {
+        "name": "mesh-v6-shim",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": null,
+        "health": null
+      },
+      "mesh-v6-shim-analytics": {
+        "name": "mesh-v6-shim-analytics",
+        "vm": "oci-E2-f_1",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": null,
+        "health": null
+      },
+      "mesh-v6-shim-mail": {
+        "name": "mesh-v6-shim-mail",
+        "vm": "oci-E2-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": null,
         "health": null
       },
       "unbound-dns64": {

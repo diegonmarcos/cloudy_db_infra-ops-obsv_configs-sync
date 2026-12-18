@@ -106,6 +106,9 @@
     "logs_redis",
     "logs_cloudflared",
     "logs_hickory-dns",
+    "logs_mesh-v6-shim",
+    "logs_mesh-v6-shim-analytics",
+    "logs_mesh-v6-shim-mail",
     "logs_unbound-dns64",
     "logs_wireguard-mesh",
     "logs_wireguard-mesh-ws-tunnel",
@@ -767,5 +770,814 @@
     "output_path": "/opt/health/status.json",
     "public_url": "https://status.diegonmarcos.com",
     "topic_on_change": "health_endpoints"
+  },
+  "alert_layout": {
+    "_comment": "#2184 ONE declarative alert layout: event type -> owning channel, page flag, dedup key, grace. Category 'Alerts' in Mattermost. Change-only plus the 08:00 digest; Telegram gets only the alerts-page stream. Merge, never delete: every legacy channel keeps its history and maps to exactly one new channel (legacy_topics). Anything not mapped goes to unrouted_channel tagged 'unrouted'. Tests: 9_others/test/test_alert_layout.py (parity: every event type seen in the 2026-12-18 P1 inventory has a channel; per-rule: a real error pages, a noise case does not).",
+    "unrouted_channel": "alerts-jobs",
+    "unrouted_tag": "unrouted",
+    "telegram_channels": [
+      "alerts-page"
+    ],
+    "digest": {
+      "time_local": "08:00",
+      "channel": "alerts-digest",
+      "also_posts_to": [
+        "health-probes"
+      ]
+    },
+    "deploy_grace": {
+      "secs": 600,
+      "marker": "/run/tier1-watchdog.hold",
+      "written_by": "1_cicd/src/scripts/cloud-ship-container-step-deploy-compose.sh",
+      "circuit_open_needs_failed_restarts": 3,
+      "checks_before_first_attempt": 4
+    },
+    "retired": [
+      {
+        "id": "gcp-t4",
+        "address": "10.0.0.8",
+        "since": "2026-12-18",
+        "final_post": "retired",
+        "suppress": [
+          "probes",
+          "mesh"
+        ],
+        "_why": "health_mesh posted 'gcp-t4 port 22 UNREACHABLE' every 5 min for 10+ hours (#2184). gcp-proxy was also named retired by the design; it is NOT declared here because the daily ops summary still shows it up with 7 containers (pending owner confirmation)."
+      }
+    ],
+    "channels": {
+      "alerts-page": {
+        "category": "Alerts",
+        "description": "The only paging stream (ntfy + Telegram)",
+        "page": "yes",
+        "dedup": "one per incident, re-page every 6 h while open, one resolved",
+        "legacy_topics": [],
+        "events": [
+          "tier1.circuit_open",
+          "tier1.resolved",
+          "probe.public_or_tier1_down_2x",
+          "mesh.majority_down",
+          "mail.stalwart_down",
+          "mail.maddy_down",
+          "mail.reconcile_unreadable_over_2_runs",
+          "backup.vault_failed_twice"
+        ]
+      },
+      "health-probes": {
+        "category": "Alerts",
+        "description": "Merges health_targets, health_endpoints and health_dns",
+        "page": "only when a public website or a tier-1 service is down 2 consecutive probes",
+        "dedup": "post on down-set change only; 08:00 digest with full list and slowest",
+        "legacy_topics": [
+          "health_targets",
+          "health_endpoints",
+          "health_dns"
+        ],
+        "events": [
+          "probe.report",
+          "probe.report_digest",
+          "endpoint.down",
+          "dns.resolution_failed"
+        ]
+      },
+      "health-hosts": {
+        "category": "Alerts",
+        "description": "Was health_resources; also takes logs_journal and health_containers",
+        "page": "no, except disk over 90 percent pages; CIRCUIT OPEN escalates to alerts-page",
+        "dedup": "one thread per host+service per incident; identical journal errors max 1 per hour with a count",
+        "legacy_topics": [
+          "health_resources",
+          "logs_journal",
+          "health_containers"
+        ],
+        "events": [
+          "tier1.restart_attempt",
+          "tier1.config_absent",
+          "host.disk_over_90",
+          "host.memory_pressure",
+          "journal.unit_failed",
+          "journal.unit_resolved",
+          "journal.kernel_warning",
+          "journal.systemd_warning",
+          "disk_watchdog.failed"
+        ]
+      },
+      "health-mesh": {
+        "category": "Alerts",
+        "description": "Mesh peers and mesh DNS",
+        "page": "only when more than half the peers are down",
+        "dedup": "state change only; retired peers suppressed",
+        "legacy_topics": [
+          "health_mesh"
+        ],
+        "events": [
+          "mesh.peer_unreachable",
+          "mesh.peer_retired"
+        ]
+      },
+      "alerts-mail": {
+        "category": "Alerts",
+        "description": "Mail reconcile, sorter down, maddy queue",
+        "page": "via alerts-page escalation only",
+        "dedup": "change + digest",
+        "legacy_topics": [
+          "infra_mail-health"
+        ],
+        "events": [
+          "mail.sorter_down",
+          "mail.reconcile_unreadable",
+          "mail.autorepair_failed",
+          "mail.autorepair_ok",
+          "mail.health_ok",
+          "mail.maddy_queue"
+        ]
+      },
+      "alerts-backup": {
+        "category": "Alerts",
+        "description": "Vault, borg and database backups",
+        "page": "2nd consecutive failure pages",
+        "dedup": "failures plus the first success after a failure",
+        "legacy_topics": [
+          "ops_backups"
+        ],
+        "events": [
+          "backup.vault_failed",
+          "backup.daily_ok",
+          "backup.first_success_after_failure",
+          "backup.freshness_stale"
+        ]
+      },
+      "alerts-jobs": {
+        "category": "Alerts",
+        "description": "Dagu failures; also the unrouted sink",
+        "page": "no",
+        "dedup": "one per DAG per streak with a count, plus recovered",
+        "legacy_topics": [],
+        "events": [
+          "dagu.failed",
+          "dagu.recovered",
+          "unrouted"
+        ]
+      },
+      "alerts-ci": {
+        "category": "Alerts",
+        "description": "ghcr and CI workflow status",
+        "page": "no",
+        "dedup": "one per workflow per streak",
+        "legacy_topics": [
+          "ci_gha",
+          "ci_dagu",
+          "ci_repos-commits"
+        ],
+        "events": [
+          "ci.workflow_failed",
+          "ci.workflow_recovered",
+          "ci.gha_status"
+        ]
+      },
+      "alerts-digest": {
+        "category": "Alerts",
+        "description": "Merges the five health_report_* channels, ops_reports",
+        "page": "no",
+        "dedup": "one per day",
+        "legacy_topics": [
+          "health_report_cloud-health-full-2",
+          "health_report_cloud-health-full-daily",
+          "health_report_cloud-mail-health-full",
+          "health_report_cloud-sec-data-report",
+          "health_report_cloud-sec-network-report",
+          "ops_reports"
+        ],
+        "events": [
+          "report.daily_ops_summary",
+          "report.weekly_capacity",
+          "report.health_full",
+          "report.sec_report"
+        ]
+      },
+      "sec": {
+        "category": "Alerts",
+        "description": "Security channels kept as they are (not duplicated): sec_audit sec_connections sec_tls sec_yara",
+        "page": "no",
+        "dedup": "unchanged",
+        "legacy_topics": [
+          "sec_audit",
+          "sec_connections",
+          "sec_tls",
+          "sec_yara"
+        ],
+        "events": [
+          "sec.yara_scanner_down",
+          "sec.auth_log_analysis",
+          "sec.connection_report",
+          "sec.evidence_vault",
+          "sec.tls_expiry"
+        ],
+        "kept": true
+      },
+      "deploy": {
+        "category": "deploy",
+        "description": "Deploy channels kept: deploy_containers deploy_dagu deploy_ship",
+        "page": "no",
+        "dedup": "unchanged",
+        "legacy_topics": [
+          "deploy_containers",
+          "deploy_dagu",
+          "deploy_ship"
+        ],
+        "events": [
+          "deploy.ship",
+          "deploy.container",
+          "deploy.dagu"
+        ],
+        "kept": true
+      },
+      "dev": {
+        "category": "dev",
+        "description": "dev_commits dev_pull-requests dev_releases kept",
+        "page": "no",
+        "dedup": "unchanged",
+        "legacy_topics": [
+          "dev_commits",
+          "dev_pull-requests",
+          "dev_releases"
+        ],
+        "events": [
+          "dev.commit",
+          "dev.pull_request",
+          "dev.release"
+        ],
+        "kept": true
+      },
+      "fleet": {
+        "category": "fleet",
+        "description": "fleet_advisory kept",
+        "page": "no",
+        "dedup": "unchanged",
+        "legacy_topics": [
+          "fleet_advisory"
+        ],
+        "events": [
+          "fleet.advisory"
+        ],
+        "kept": true
+      },
+      "all": {
+        "category": "all",
+        "description": "Aggregate firehose topic: every ntfy publish also lands here (ntfy.publish_to_all_topic). Kept as is.",
+        "page": "no",
+        "dedup": "unchanged",
+        "legacy_topics": [
+          "all"
+        ],
+        "events": [],
+        "kept": true
+      }
+    },
+    "event_types": {
+      "tier1.circuit_open": {
+        "channel": "alerts-page",
+        "page": true,
+        "dedup_key": "{host}:{service}",
+        "repage_secs": 21600,
+        "resolved_event": "tier1.resolved",
+        "grace": "deploy_grace",
+        "needs": "3 failed restarts outside grace"
+      },
+      "tier1.resolved": {
+        "channel": "alerts-page",
+        "page": false,
+        "dedup_key": "{host}:{service}"
+      },
+      "tier1.restart_attempt": {
+        "channel": "health-hosts",
+        "page": false,
+        "dedup_key": "{host}:{service}",
+        "grace": "deploy_grace",
+        "_note": "logged only; the watchdog posts none (#2184)"
+      },
+      "tier1.config_absent": {
+        "channel": "health-hosts",
+        "page": false,
+        "dedup_key": "{host}:{service}",
+        "repeat_secs": 86400
+      },
+      "host.disk_over_90": {
+        "channel": "health-hosts",
+        "page": true,
+        "dedup_key": "{host}:disk",
+        "repage_secs": 21600
+      },
+      "host.memory_pressure": {
+        "channel": "health-hosts",
+        "page": false,
+        "dedup_key": "{host}:mem",
+        "repeat_secs": 3600
+      },
+      "journal.unit_failed": {
+        "channel": "health-hosts",
+        "page": false,
+        "dedup_key": "{host}:{unit}",
+        "repeat_secs": 3600,
+        "count": true
+      },
+      "journal.unit_resolved": {
+        "channel": "health-hosts",
+        "page": false,
+        "dedup_key": "{host}:{unit}"
+      },
+      "journal.kernel_warning": {
+        "channel": "health-hosts",
+        "page": false,
+        "dedup_key": "{host}:{message_hash}",
+        "repeat_secs": 3600,
+        "count": true
+      },
+      "journal.systemd_warning": {
+        "channel": "health-hosts",
+        "page": false,
+        "dedup_key": "{host}:{message_hash}",
+        "repeat_secs": 3600,
+        "count": true
+      },
+      "disk_watchdog.failed": {
+        "channel": "health-hosts",
+        "page": false,
+        "dedup_key": "{host}:disk-watchdog",
+        "repeat_secs": 3600,
+        "count": true
+      },
+      "probe.report": {
+        "channel": "health-probes",
+        "page": false,
+        "dedup_key": "down-set",
+        "on_change_only": true
+      },
+      "probe.report_digest": {
+        "channel": "health-probes",
+        "page": false,
+        "dedup_key": "digest",
+        "schedule": "digest"
+      },
+      "probe.public_or_tier1_down_2x": {
+        "channel": "alerts-page",
+        "page": true,
+        "dedup_key": "{target}",
+        "repage_secs": 21600,
+        "needs": "2 consecutive probes"
+      },
+      "endpoint.down": {
+        "channel": "health-probes",
+        "page": false,
+        "dedup_key": "down-set",
+        "on_change_only": true
+      },
+      "dns.resolution_failed": {
+        "channel": "health-probes",
+        "page": false,
+        "dedup_key": "{name}",
+        "on_change_only": true
+      },
+      "mesh.peer_unreachable": {
+        "channel": "health-mesh",
+        "page": false,
+        "dedup_key": "{peer}",
+        "on_change_only": true,
+        "retired_suppressed": true
+      },
+      "mesh.majority_down": {
+        "channel": "alerts-page",
+        "page": true,
+        "dedup_key": "mesh",
+        "repage_secs": 21600,
+        "needs": "more than half the peers down"
+      },
+      "mesh.peer_retired": {
+        "channel": "health-mesh",
+        "page": false,
+        "dedup_key": "{peer}",
+        "once": true
+      },
+      "mail.stalwart_down": {
+        "channel": "alerts-page",
+        "page": true,
+        "dedup_key": "stalwart",
+        "repage_secs": 21600
+      },
+      "mail.maddy_down": {
+        "channel": "alerts-page",
+        "page": true,
+        "dedup_key": "maddy",
+        "repage_secs": 21600
+      },
+      "mail.sorter_down": {
+        "channel": "alerts-mail",
+        "page": false,
+        "dedup_key": "sorter",
+        "on_change_only": true,
+        "_note": "stalwart-sorter is not tier-1: non-fatal, no restart paging"
+      },
+      "mail.reconcile_unreadable": {
+        "channel": "alerts-mail",
+        "page": false,
+        "dedup_key": "reconcile",
+        "on_change_only": true,
+        "escalate_after_runs": 2,
+        "escalates_to": "mail.reconcile_unreadable_over_2_runs"
+      },
+      "mail.reconcile_unreadable_over_2_runs": {
+        "channel": "alerts-page",
+        "page": true,
+        "dedup_key": "reconcile",
+        "repage_secs": 21600
+      },
+      "mail.autorepair_failed": {
+        "channel": "alerts-mail",
+        "page": false,
+        "dedup_key": "autorepair",
+        "on_change_only": true
+      },
+      "mail.autorepair_ok": {
+        "channel": "alerts-mail",
+        "page": false,
+        "dedup_key": "autorepair",
+        "on_change_only": true
+      },
+      "mail.health_ok": {
+        "channel": "alerts-mail",
+        "page": false,
+        "dedup_key": "health",
+        "schedule": "digest"
+      },
+      "mail.maddy_queue": {
+        "channel": "alerts-mail",
+        "page": false,
+        "dedup_key": "queue",
+        "on_change_only": true
+      },
+      "backup.vault_failed": {
+        "channel": "alerts-backup",
+        "page": false,
+        "dedup_key": "vault",
+        "escalate_after_runs": 1,
+        "escalates_to": "backup.vault_failed_twice"
+      },
+      "backup.vault_failed_twice": {
+        "channel": "alerts-page",
+        "page": true,
+        "dedup_key": "vault",
+        "repage_secs": 21600
+      },
+      "backup.daily_ok": {
+        "channel": "alerts-backup",
+        "page": false,
+        "dedup_key": "daily",
+        "schedule": "digest"
+      },
+      "backup.first_success_after_failure": {
+        "channel": "alerts-backup",
+        "page": false,
+        "dedup_key": "{job}"
+      },
+      "backup.freshness_stale": {
+        "channel": "alerts-backup",
+        "page": false,
+        "dedup_key": "{host}",
+        "on_change_only": true
+      },
+      "dagu.failed": {
+        "channel": "alerts-jobs",
+        "page": false,
+        "dedup_key": "{dag}",
+        "one_per_streak": true,
+        "count": true
+      },
+      "dagu.recovered": {
+        "channel": "alerts-jobs",
+        "page": false,
+        "dedup_key": "{dag}"
+      },
+      "ci.workflow_failed": {
+        "channel": "alerts-ci",
+        "page": false,
+        "dedup_key": "{workflow}",
+        "one_per_streak": true
+      },
+      "ci.workflow_recovered": {
+        "channel": "alerts-ci",
+        "page": false,
+        "dedup_key": "{workflow}"
+      },
+      "ci.gha_status": {
+        "channel": "alerts-ci",
+        "page": false,
+        "dedup_key": "{repo}:{workflow}",
+        "one_per_streak": true
+      },
+      "report.daily_ops_summary": {
+        "channel": "alerts-digest",
+        "page": false,
+        "dedup_key": "day"
+      },
+      "report.weekly_capacity": {
+        "channel": "alerts-digest",
+        "page": false,
+        "dedup_key": "week"
+      },
+      "report.health_full": {
+        "channel": "alerts-digest",
+        "page": false,
+        "dedup_key": "day"
+      },
+      "report.sec_report": {
+        "channel": "alerts-digest",
+        "page": false,
+        "dedup_key": "day"
+      },
+      "sec.yara_scanner_down": {
+        "channel": "sec",
+        "legacy_channel": "sec_yara",
+        "page": false,
+        "dedup_key": "{host}",
+        "on_change_only": true
+      },
+      "sec.auth_log_analysis": {
+        "channel": "sec",
+        "legacy_channel": "sec_audit",
+        "page": false,
+        "dedup_key": "day"
+      },
+      "sec.connection_report": {
+        "channel": "sec",
+        "legacy_channel": "sec_connections",
+        "page": false,
+        "dedup_key": "day"
+      },
+      "sec.evidence_vault": {
+        "channel": "sec",
+        "legacy_channel": "sec_audit",
+        "page": false,
+        "dedup_key": "day"
+      },
+      "sec.tls_expiry": {
+        "channel": "sec",
+        "legacy_channel": "sec_tls",
+        "page": false,
+        "dedup_key": "{domain}",
+        "on_change_only": true
+      },
+      "deploy.ship": {
+        "channel": "deploy",
+        "legacy_channel": "deploy_ship",
+        "page": false,
+        "dedup_key": "{run}"
+      },
+      "deploy.container": {
+        "channel": "deploy",
+        "legacy_channel": "deploy_containers",
+        "page": false,
+        "dedup_key": "{run}"
+      },
+      "deploy.dagu": {
+        "channel": "deploy",
+        "legacy_channel": "deploy_dagu",
+        "page": false,
+        "dedup_key": "{run}"
+      },
+      "dev.commit": {
+        "channel": "dev",
+        "legacy_channel": "dev_commits",
+        "page": false,
+        "dedup_key": "{sha}"
+      },
+      "dev.pull_request": {
+        "channel": "dev",
+        "legacy_channel": "dev_pull-requests",
+        "page": false,
+        "dedup_key": "{pr}"
+      },
+      "dev.release": {
+        "channel": "dev",
+        "legacy_channel": "dev_releases",
+        "page": false,
+        "dedup_key": "{tag}"
+      },
+      "fleet.advisory": {
+        "channel": "fleet",
+        "legacy_channel": "fleet_advisory",
+        "page": false,
+        "dedup_key": "{id}"
+      },
+      "unrouted": {
+        "channel": "alerts-jobs",
+        "page": false,
+        "dedup_key": "{source}:{class}",
+        "tag": "unrouted"
+      },
+      "app.crash": {
+        "channel": "app-<name>",
+        "page": false,
+        "dedup_key": "{app}",
+        "on_change_only": true,
+        "_note": "crash_rate counts the worst single build by the crash's own time (test-crash-rate.ts)"
+      },
+      "app.release_stale": {
+        "channel": "app-<name>",
+        "page": false,
+        "dedup_key": "{app}",
+        "on_change_only": true
+      },
+      "app.http_down": {
+        "channel": "app-<name>",
+        "page": false,
+        "dedup_key": "{app}",
+        "on_change_only": true
+      },
+      "site.http_down": {
+        "channel": "app-<name>",
+        "page": false,
+        "dedup_key": "{site}",
+        "on_change_only": true
+      },
+      "site.tls_expiring": {
+        "channel": "app-<name>",
+        "page": false,
+        "dedup_key": "{site}",
+        "on_change_only": true
+      }
+    },
+    "per_app_channels": {
+      "_comment": "app-<name> channels are moved out of General into their own category, unchanged otherwise (#2163 owns the Cloud Chat grouping).",
+      "prefix": "app-",
+      "category": "Apps",
+      "source": "1_cloud-configs derive computeRssChannels + infra-api_cloudy-c3-api api/alert-channels.json (one ntfy+RSS channel per app, website and web service, #2119)",
+      "event_types": [
+        "app.crash",
+        "app.release_stale",
+        "app.http_down",
+        "site.http_down",
+        "site.tls_expiring"
+      ],
+      "channel": "app-<name>"
+    },
+    "classifiers": {
+      "_comment": "First match on 'title + body' wins; no match = unrouted. Order matters (resolved before failed).",
+      "rules": [
+        {
+          "match": "Tier-1 CIRCUIT OPEN",
+          "event": "tier1.circuit_open"
+        },
+        {
+          "match": "Tier-1 resolved",
+          "event": "tier1.resolved"
+        },
+        {
+          "match": "Tier-1 restart",
+          "event": "tier1.restart_attempt"
+        },
+        {
+          "match": "Tier-1 config",
+          "event": "tier1.config_absent"
+        },
+        {
+          "match": "disk-watchdog \\(err\\)|disk-watchdog\\.service: Failed",
+          "event": "disk_watchdog.failed"
+        },
+        {
+          "match": "(?i)^\\[[^\\]]+\\] [\\w.@-]+ resolved|\\bresolved\\b.*failure first seen",
+          "event": "journal.unit_resolved"
+        },
+        {
+          "match": "kernel: (nf_conntrack|net_ratelimit)",
+          "event": "journal.kernel_warning"
+        },
+        {
+          "match": "\\(err\\)|\\(warning\\)|Failed with result|Ignoring unknown escape",
+          "event": "journal.unit_failed"
+        },
+        {
+          "match": "Memory pressure",
+          "event": "host.memory_pressure"
+        },
+        {
+          "match": "Disk .*(9\\d|100)%|disk_full",
+          "event": "host.disk_over_90"
+        },
+        {
+          "match": "Health: \\d+ down",
+          "event": "probe.report"
+        },
+        {
+          "match": "Service Endpoint DOWN",
+          "event": "endpoint.down"
+        },
+        {
+          "match": "Mesh Health FAILED",
+          "event": "mesh.peer_unreachable"
+        },
+        {
+          "match": "Mail reconciliation could not read Stalwart",
+          "event": "mail.reconcile_unreadable"
+        },
+        {
+          "match": "Mail auto-repair FAILED",
+          "event": "mail.autorepair_failed"
+        },
+        {
+          "match": "Mail auto-repaired",
+          "event": "mail.autorepair_ok"
+        },
+        {
+          "match": "Mail Health OK",
+          "event": "mail.health_ok"
+        },
+        {
+          "match": "Vault DB backup FAILED",
+          "event": "backup.vault_failed"
+        },
+        {
+          "match": "Daily DB Backup OK",
+          "event": "backup.daily_ok"
+        },
+        {
+          "match": "Backup freshness",
+          "event": "backup.freshness_stale"
+        },
+        {
+          "match": "Daily Ops Summary",
+          "event": "report.daily_ops_summary"
+        },
+        {
+          "match": "Weekly Capacity Review",
+          "event": "report.weekly_capacity"
+        },
+        {
+          "match": "Sauron Scanner",
+          "event": "sec.yara_scanner_down"
+        },
+        {
+          "match": "Auth log analysis",
+          "event": "sec.auth_log_analysis"
+        },
+        {
+          "match": "Daily Connection Report",
+          "event": "sec.connection_report"
+        },
+        {
+          "match": "Evidence Vault",
+          "event": "sec.evidence_vault"
+        },
+        {
+          "match": "\\[Dagu FAIL\\]",
+          "event": "dagu.failed"
+        }
+      ]
+    },
+    "producers": {
+      "_comment": "Which poster writes to which topics today (read from the declarations); the layout maps every topic they write to a channel.",
+      "github-rss-to-ntfy": [
+        "dev_commits",
+        "dev_pull-requests",
+        "dev_releases",
+        "ci_gha",
+        "ci_repos-commits"
+      ],
+      "rss-gateway": [
+        "alerts feeds /alerts/channels (per-app and per-site channels)"
+      ],
+      "syslog-to-ntfy (syslog-bridge)": [
+        "logs_journal"
+      ],
+      "journal-ntfy (vm-pilot)": [
+        "health_resources",
+        "logs_journal"
+      ],
+      "tier1-watchdog (vm-pilot)": [
+        "health_resources"
+      ],
+      "topic-scanner": [
+        "health_*",
+        "ops_*",
+        "sec_*"
+      ],
+      "notify-broker": [
+        "all categories per routing.rules, plus all"
+      ],
+      "dagu DAGs": [
+        "health_mesh",
+        "health_endpoints",
+        "health_dns",
+        "health_targets",
+        "infra_mail-health",
+        "ops_backups",
+        "ops_reports",
+        "sec_*",
+        "ci_gha",
+        "deploy_dagu"
+      ],
+      "telegram c3-bot": [
+        "alerts-page stream only (tier1-watchdog crit/page via /etc/c3/owner-alert.env)"
+      ]
+    }
   }
 }

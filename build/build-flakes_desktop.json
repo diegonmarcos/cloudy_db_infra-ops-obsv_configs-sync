@@ -235,14 +235,16 @@
       "termux": {
         "wg_ip": "10.0.0.9",
         "wg_ipv6": "fd0c:1d00::9",
-        "role": "client",
+        "role": "standby",
+        "_standby_doc": "#2166 (2026-12-18): this phone reaches the wg0 range through its wg-public hub peer (extra_allowed_ips on its wg_public row carries 10.0.0.9/32 and its v6), so the hub keeps NO wg0 peer for it: a second hub peer with the same AllowedIPs never handshook and split the identity's 10.0.0.x routes. role standby = the hub skips it (wireguard.nix) and the declared list drops it; the wg0 address stays declared for DNS and probes.",
         "name": "termux-galaxy",
         "wg_public_key": "Ke/zvGRI4Y5qUwnIyEfzog/UAw1olBUHRtvXZztztVA="
       },
       "samsung-a37": {
         "wg_ip": "10.0.0.10",
         "wg_ipv6": "fd0c:1d00::10",
-        "role": "client",
+        "role": "standby",
+        "_standby_doc": "#2166 (2026-12-18): this phone reaches the wg0 range through its wg-public hub peer (extra_allowed_ips on its wg_public row carries 10.0.0.10/32 and its v6), so the hub keeps NO wg0 peer for it: a second hub peer with the same AllowedIPs never handshook and split the identity's 10.0.0.x routes. role standby = the hub skips it (wireguard.nix) and the declared list drops it; the wg0 address stays declared for DNS and probes.",
         "name": "samsung-a37",
         "_doc": "#573 Diego's second phone (Samsung Galaxy A37), declared exactly like termux (the S21+): its own X25519 identity, keypair in cloud-vault A0_keys/providers/wireguard/samsung-a37/ (mirrored to samsung-a37-public/ for the wg-public mesh, same key). The public key is carried here as well because CI has no vault checkout when it derives, and a client whose key the consolidator cannot see is emitted with wg_public_key null and rejected by vm-pilot's wireguard.nix (see vault-backup).",
         "wg_public_key": "QGsfrpC4acH0YRSyO5y1SiU+Du26glI9B3V8KwkTuz8="
@@ -380,10 +382,11 @@
       "runner_label": "oci-apps-ship",
       "instance_id": "ocid1.instance.oc1.eu-marseille-1.anwxeljruadvczacbwylmkqr253ay7binepapgsyopllfayovkzaky6oigbq",
       "services": [
+        "mesh-v6-shim-mail",
         "mail-puller",
         "maddy"
       ],
-      "container_count": 2
+      "container_count": 3
     },
     "oci-E2-f_1": {
       "ip": "129.151.228.66",
@@ -439,11 +442,12 @@
         "cloudy-drive-git-proxy-api",
         "cloudy-drive-git-proxy-go-api",
         "hickory-dns",
+        "mesh-v6-shim-analytics",
         "unbound-dns64",
         "wireguard-mesh-ws-tunnel",
         "caddy-public"
       ],
-      "container_count": 9
+      "container_count": 10
     },
     "oci-A1-f_0": {
       "ip": "82.70.229.129",
@@ -474,6 +478,15 @@
         "ssh_secret": "OCI_SSH_KEY",
         "host_literal": true,
         "min_free_gb": 12
+      },
+      "image_gc": {
+        "_doc": "#2166 owner directive 2026-12-18: docker keeps no image history; image-gc.sh removes every image no running container uses. Kept besides running containers and on_demand services (derived): the job images a declared scheduled job pulls by tag.",
+        "job_images": [
+          "ghcr.io/diegonmarcos/cloud-data-reports:latest",
+          "alpine/git:latest",
+          "ghcr.io/diegonmarcos/cloud-builder-x-deb-nixhm:latest",
+          "ghcr.io/diegonmarcos/cloud-builder-x-deb-apt:latest"
+        ]
       },
       "instance_id": "ocid1.instance.oc1.eu-marseille-1.anwxeljruadvczacj7dfxl7uifar574je7fzlvtdjp4ghljdwuwdemsdbiva",
       "services": [
@@ -509,6 +522,7 @@
         "postlite",
         "redis",
         "cloudflared",
+        "mesh-v6-shim",
         "wireguard-mesh",
         "cloud-spec",
         "configs-sync",
@@ -574,7 +588,7 @@
         "send",
         "vaultwarden"
       ],
-      "container_count": 130
+      "container_count": 131
     },
     "gcp-E2-f_0": {
       "ip": "35.226.147.64",
@@ -4679,6 +4693,11 @@
           "cwd": "src",
           "_doc": "#2119 alert channel catalogue (generator drift + the guard: every declared app, Pages site, website and web service has a channel), unguessable topics, probe state machine (posts only on a change of state), redaction, de-dup/rate gate, consolidated report, wiring; 20 planted mutants must all be caught."
         },
+        "crash-rate": {
+          "cmd": "node test-crash-rate.ts",
+          "cwd": "src",
+          "_doc": "#2184 crash_rate probe: counts the crash's own time and the worst single build, so a backlog flush of old-build crashes does not page while 5 fresh crashes of the current build still do."
+        },
         "probes": {
           "cmd": "node test-probes.ts",
           "cwd": "src",
@@ -4837,20 +4856,20 @@
           {
             "method": "GET",
             "path": "/git/endpoints",
-            "auth": "authelia",
-            "description": "This contract, verbatim from build.json runtime. Machine-readable so a client can assert its own call list against ours."
+            "auth": "mesh",
+            "description": "This contract, verbatim from build.json runtime. Machine-readable so a client can assert its own call list against ours. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
           },
           {
             "method": "GET",
             "path": "/git/repos",
-            "auth": "authelia",
-            "description": "The repos the server-side GitHub credential can see. Returns {repos:[{full_name,owner,name,private,default_branch,updated_at,size_kb}]} — a projection, never the upstream body, so no upstream field can carry a credential through."
+            "auth": "mesh",
+            "description": "The repos the server-side GitHub credential can see. Returns {repos:[{full_name,owner,name,private,default_branch,updated_at,size_kb}]} — a projection, never the upstream body, so no upstream field can carry a credential through. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
           },
           {
             "method": "GET",
             "path": "/git/repos/:owner/:repo/tarball",
-            "auth": "authelia",
-            "description": "Streamed gzip tarball of :ref (query `ref`, default the repo's default branch). Proxied straight from GitHub's codeload redirect to the caller — nothing is written to disk, which is deliberate: oci disks have sat at 87-97% and an unscoped prune has destroyed services twice (#353/#393)."
+            "auth": "mesh",
+            "description": "Streamed gzip tarball of :ref (query `ref`, default the repo's default branch). Proxied straight from GitHub's codeload redirect to the caller — nothing is written to disk, which is deliberate: oci disks have sat at 87-97% and an unscoped prune has destroyed services twice (#353/#393). #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
           },
           {
             "method": "GET",
@@ -4867,14 +4886,38 @@
           {
             "method": "GET",
             "path": "/git/repos/:owner/:repo/commits",
-            "auth": "authelia",
-            "description": "Recent commits of a repo in runtime.feeds.repos (query `per_page`, 1..feeds.max_per_page, default 5). Returns {repo,commits:[{sha,message,author,date,html_url}],cached_at} — a projection, not the upstream body. Undeclared repo -> 403 repo_not_declared; nothing is dialled for it. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error."
+            "auth": "mesh",
+            "description": "Recent commits of a repo in runtime.feeds.repos (query `per_page`, 1..feeds.max_per_page, default 5). Returns {repo,commits:[{sha,message,author,date,html_url}],cached_at} — a projection, not the upstream body. Undeclared repo -> 403 repo_not_declared; nothing is dialled for it. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
           },
           {
             "method": "GET",
             "path": "/git/repos/:owner/:repo/runs",
-            "auth": "authelia",
-            "description": "Recent GitHub Actions workflow runs of a repo in runtime.feeds.repos (query `per_page`, same bounds). Returns {repo,runs:[{name,display_title,status,conclusion,created_at,html_url,path}],cached_at}. Read-only; there is no re-run or dispatch route. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error."
+            "auth": "mesh",
+            "description": "Recent GitHub Actions workflow runs of a repo in runtime.feeds.repos (query `per_page`, same bounds). Returns {repo,runs:[{name,display_title,status,conclusion,created_at,html_url,path,id,run_number,run_attempt,workflow_id,head_sha,head_branch,event,started_at,updated_at,completed_at}],cached_at}; started_at is GitHub's run_started_at and completed_at is updated_at once status is completed. FILTERS (P6, #2140), all optional: `workflow` (a workflow file name such as ship.yml, or its numeric id), `branch` (a git ref), `status` (a GitHub run status or conclusion word: completed, success, failure, cancelled, in_progress, queued, ...), `page` (1..1000, with per_page as the page size). With no filter and page 1 the answer is the shared max_per_page cache entry sliced to per_page; a filtered answer is cached per (repo, filter, per_page) for feeds.cache_ttl_s. Bad filter -> 400 bad_workflow/bad_branch/bad_status/bad_page, before anything is dialled. Read-only; there is no re-run or dispatch route. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+          },
+          {
+            "method": "GET",
+            "path": "/git/repos/:owner/:repo/runs/:run_id/jobs",
+            "auth": "mesh",
+            "description": "Jobs of one workflow run of a repo in runtime.feeds.repos. Returns {repo,run_id,total_count,jobs:[{id,run_id,run_attempt,name,status,conclusion,created_at,started_at,completed_at,html_url,head_sha,runner_name,steps:[{name,status,conclusion,number,started_at,completed_at}]}],cached_at} (first 100 jobs). run_id must be numeric, else 400 bad_run. Cached feeds.cache_ttl_s per (repo, run). Undeclared repo -> 403 repo_not_declared; 404 not_found; 502 upstream_error. Read-only. ADOPTION RULE: like commits/runs, a quota optimisation for data the client can also read from api.github.com, never a dependency: any failure here (unreachable, 5xx, 504) is a cue to fall back to the direct call, and the fallback's own error is what the client shows. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+          },
+          {
+            "method": "GET",
+            "path": "/git/repos/:owner/:repo/jobs/:job_id/logs",
+            "auth": "mesh",
+            "description": "The log of one Actions job of a repo in runtime.feeds.repos, as text/plain. The LAST feeds.max_log_bytes bytes are returned (a cut never starts inside a UTF-8 sequence) with header X-Log-Truncated: 1 when the log was longer; every configured secret is scrubbed from the bytes. Never cached and never staged on disk: the bytes stream through memory bounded at twice max_log_bytes. job_id must be numeric, else 400 bad_job. 404 not_found also covers expired logs (GitHub 410); 502 upstream_error; 504 upstream_timeout. Read-only. ADOPTION RULE: like commits/runs, a quota optimisation for data the client can also read from api.github.com, never a dependency: any failure here (unreachable, 5xx, 504) is a cue to fall back to the direct call, and the fallback's own error is what the client shows. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+          },
+          {
+            "method": "GET",
+            "path": "/git/repos/:owner/:repo/tree",
+            "auth": "mesh",
+            "description": "The git tree of a repo in runtime.feeds.repos (query `ref`, a branch, tag or sha, default HEAD; `recursive`=1 or true for the whole tree). Returns {repo,ref,sha,truncated,tree:[{path,type,mode,sha,size}],cached_at}; truncated is GitHub's own flag for a tree over its size limit. Cached feeds.cache_ttl_s per (repo, ref, recursive); an answer over 1 MiB is served but not kept. 400 bad_ref; 403 repo_not_declared; 404 not_found; 502 upstream_error. Read-only. ADOPTION RULE: like commits/runs, a quota optimisation for data the client can also read from api.github.com, never a dependency: any failure here (unreachable, 5xx, 504) is a cue to fall back to the direct call, and the fallback's own error is what the client shows. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+          },
+          {
+            "method": "GET",
+            "path": "/git/repos/:owner/:repo/contents",
+            "auth": "mesh",
+            "description": "A file or directory of a repo in runtime.feeds.repos (query `path`, default the root, no traversal or empty segment, else 400 bad_path; `ref`, default the repo's default branch, else 400 bad_ref). A directory returns {repo,ref,path,type:\"dir\",entries:[{type,name,path,sha,size,html_url}],cached_at}; a file returns {repo,ref,path,type,name,sha,size,html_url,encoding,content,target,submodule_git_url,cached_at} with GitHub's base64 content (files over GitHub's 1 MB contents limit are refused upstream). download_url is never passed on: for a private repo it carries a token. Cached feeds.cache_ttl_s per (repo, ref, path); an answer over 1 MiB is served but not kept. 403 repo_not_declared; 404 not_found; 502 upstream_error. Read-only. ADOPTION RULE: like commits/runs, a quota optimisation for data the client can also read from api.github.com, never a dependency: any failure here (unreachable, 5xx, 504) is a cue to fall back to the direct call, and the fallback's own error is what the client shows. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
           },
           {
             "method": "GET",
@@ -4896,7 +4939,9 @@
             "diegonmarcos/diegonmarcos.github.io",
             "diegonmarcos/front-assets-cdn",
             "diegonmarcos/front-data"
-          ]
+          ],
+          "max_log_bytes": 2097152,
+          "_doc_p6": "P6 (#2140): the same allow-list and TTL also gate runs filters, jobs, job logs, tree and contents. max_log_bytes bounds what GET .../jobs/:job_id/logs returns (the tail) and, at twice that, the memory it holds while reading. Generic cache bounds live in code (upstream.mjs JSON_CACHE_MAX 64 entries, JSON_CACHE_ENTRY_MAX 1 MiB) and are mirrored in the Go port."
         },
         "upstream": {
           "api_base": "https://api.github.com",
@@ -4925,7 +4970,9 @@
           "_doc": "#837 source ranges that count as a direct mesh dial for auth `mesh` routes. Mirrors infra-sec_caddy build.json wg_cidrs (config.json wireguard.subnet + subnet_v6); keep both families or IPv6-preferring peers miss the gate. The service binds only to oci-analytics' wg0 address (compose.nix BIND_HOST), so nothing off-mesh can open a socket here in the first place.",
           "cidrs": [
             "10.0.0.0/24",
-            "fd0c:1d00::/64"
+            "10.1.0.0/24",
+            "fd0c:1d00::/64",
+            "fd0c:1d01::/64"
           ]
         }
       },
@@ -4958,9 +5005,9 @@
         ],
         "type": "custom-rest",
         "base_path": "/git",
-        "endpoint_count": 9,
+        "endpoint_count": 13,
         "display_name": "Git Proxy API",
-        "description": "Authelia-fronted read path to GitHub: list repos, stream a tarball, clone/fetch over smart HTTP, and read recent commits / workflow runs of declared repos (cached, to keep the Store's feeds off the anonymous quota). The GitHub credential stays server-side; the caller presents an Authelia bearer or an Authelia session cookie. Fleet APK release assets (Range-capable, sha256/source sidecars) are also mirrored for direct mesh callers without a credential (#837).",
+        "description": "Authelia-fronted read path to GitHub: list repos, stream a tarball, clone/fetch over smart HTTP, and read recent commits / workflow runs (with run id, sha, times and filters), jobs, job logs, the git tree and file contents of declared repos (cached, to keep the Store's feeds off the anonymous quota). The GitHub credential stays server-side; the caller presents an Authelia bearer or an Authelia session cookie. Fleet APK release assets (Range-capable, sha256/source sidecars) are also mirrored for direct mesh callers without a credential (#837).",
         "auth": "mixed"
       }
     },
@@ -5035,20 +5082,20 @@
           {
             "method": "GET",
             "path": "/git/endpoints",
-            "auth": "authelia",
-            "description": "This contract, verbatim from build.json runtime. Machine-readable so a client can assert its own call list against ours."
+            "auth": "mesh",
+            "description": "This contract, verbatim from build.json runtime. Machine-readable so a client can assert its own call list against ours. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
           },
           {
             "method": "GET",
             "path": "/git/repos",
-            "auth": "authelia",
-            "description": "The repos the server-side GitHub credential can see. Returns {repos:[{full_name,owner,name,private,default_branch,updated_at,size_kb}]} — a projection, never the upstream body, so no upstream field can carry a credential through."
+            "auth": "mesh",
+            "description": "The repos the server-side GitHub credential can see. Returns {repos:[{full_name,owner,name,private,default_branch,updated_at,size_kb}]} — a projection, never the upstream body, so no upstream field can carry a credential through. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
           },
           {
             "method": "GET",
             "path": "/git/repos/:owner/:repo/tarball",
-            "auth": "authelia",
-            "description": "Streamed gzip tarball of :ref (query `ref`, default the repo's default branch). Proxied straight from GitHub's codeload redirect to the caller — nothing is written to disk, which is deliberate: oci disks have sat at 87-97% and an unscoped prune has destroyed services twice (#353/#393)."
+            "auth": "mesh",
+            "description": "Streamed gzip tarball of :ref (query `ref`, default the repo's default branch). Proxied straight from GitHub's codeload redirect to the caller — nothing is written to disk, which is deliberate: oci disks have sat at 87-97% and an unscoped prune has destroyed services twice (#353/#393). #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
           },
           {
             "method": "GET",
@@ -5065,14 +5112,38 @@
           {
             "method": "GET",
             "path": "/git/repos/:owner/:repo/commits",
-            "auth": "authelia",
-            "description": "Recent commits of a repo in runtime.feeds.repos (query `per_page`, 1..feeds.max_per_page, default 5). Returns {repo,commits:[{sha,message,author,date,html_url}],cached_at} — a projection, not the upstream body. Undeclared repo -> 403 repo_not_declared; nothing is dialled for it. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error."
+            "auth": "mesh",
+            "description": "Recent commits of a repo in runtime.feeds.repos (query `per_page`, 1..feeds.max_per_page, default 5). Returns {repo,commits:[{sha,message,author,date,html_url}],cached_at} — a projection, not the upstream body. Undeclared repo -> 403 repo_not_declared; nothing is dialled for it. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
           },
           {
             "method": "GET",
             "path": "/git/repos/:owner/:repo/runs",
-            "auth": "authelia",
-            "description": "Recent GitHub Actions workflow runs of a repo in runtime.feeds.repos (query `per_page`, same bounds). Returns {repo,runs:[{name,display_title,status,conclusion,created_at,html_url,path}],cached_at}. Read-only; there is no re-run or dispatch route. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error."
+            "auth": "mesh",
+            "description": "Recent GitHub Actions workflow runs of a repo in runtime.feeds.repos (query `per_page`, same bounds). Returns {repo,runs:[{name,display_title,status,conclusion,created_at,html_url,path,id,run_number,run_attempt,workflow_id,head_sha,head_branch,event,started_at,updated_at,completed_at}],cached_at}; started_at is GitHub's run_started_at and completed_at is updated_at once status is completed. FILTERS (P6, #2140), all optional: `workflow` (a workflow file name such as ship.yml, or its numeric id), `branch` (a git ref), `status` (a GitHub run status or conclusion word: completed, success, failure, cancelled, in_progress, queued, ...), `page` (1..1000, with per_page as the page size). With no filter and page 1 the answer is the shared max_per_page cache entry sliced to per_page; a filtered answer is cached per (repo, filter, per_page) for feeds.cache_ttl_s. Bad filter -> 400 bad_workflow/bad_branch/bad_status/bad_page, before anything is dialled. Read-only; there is no re-run or dispatch route. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+          },
+          {
+            "method": "GET",
+            "path": "/git/repos/:owner/:repo/runs/:run_id/jobs",
+            "auth": "mesh",
+            "description": "Jobs of one workflow run of a repo in runtime.feeds.repos. Returns {repo,run_id,total_count,jobs:[{id,run_id,run_attempt,name,status,conclusion,created_at,started_at,completed_at,html_url,head_sha,runner_name,steps:[{name,status,conclusion,number,started_at,completed_at}]}],cached_at} (first 100 jobs). run_id must be numeric, else 400 bad_run. Cached feeds.cache_ttl_s per (repo, run). Undeclared repo -> 403 repo_not_declared; 404 not_found; 502 upstream_error. Read-only. ADOPTION RULE: like commits/runs, a quota optimisation for data the client can also read from api.github.com, never a dependency: any failure here (unreachable, 5xx, 504) is a cue to fall back to the direct call, and the fallback's own error is what the client shows. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+          },
+          {
+            "method": "GET",
+            "path": "/git/repos/:owner/:repo/jobs/:job_id/logs",
+            "auth": "mesh",
+            "description": "The log of one Actions job of a repo in runtime.feeds.repos, as text/plain. The LAST feeds.max_log_bytes bytes are returned (a cut never starts inside a UTF-8 sequence) with header X-Log-Truncated: 1 when the log was longer; every configured secret is scrubbed from the bytes. Never cached and never staged on disk: the bytes stream through memory bounded at twice max_log_bytes. job_id must be numeric, else 400 bad_job. 404 not_found also covers expired logs (GitHub 410); 502 upstream_error; 504 upstream_timeout. Read-only. ADOPTION RULE: like commits/runs, a quota optimisation for data the client can also read from api.github.com, never a dependency: any failure here (unreachable, 5xx, 504) is a cue to fall back to the direct call, and the fallback's own error is what the client shows. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+          },
+          {
+            "method": "GET",
+            "path": "/git/repos/:owner/:repo/tree",
+            "auth": "mesh",
+            "description": "The git tree of a repo in runtime.feeds.repos (query `ref`, a branch, tag or sha, default HEAD; `recursive`=1 or true for the whole tree). Returns {repo,ref,sha,truncated,tree:[{path,type,mode,sha,size}],cached_at}; truncated is GitHub's own flag for a tree over its size limit. Cached feeds.cache_ttl_s per (repo, ref, recursive); an answer over 1 MiB is served but not kept. 400 bad_ref; 403 repo_not_declared; 404 not_found; 502 upstream_error. Read-only. ADOPTION RULE: like commits/runs, a quota optimisation for data the client can also read from api.github.com, never a dependency: any failure here (unreachable, 5xx, 504) is a cue to fall back to the direct call, and the fallback's own error is what the client shows. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+          },
+          {
+            "method": "GET",
+            "path": "/git/repos/:owner/:repo/contents",
+            "auth": "mesh",
+            "description": "A file or directory of a repo in runtime.feeds.repos (query `path`, default the root, no traversal or empty segment, else 400 bad_path; `ref`, default the repo's default branch, else 400 bad_ref). A directory returns {repo,ref,path,type:\"dir\",entries:[{type,name,path,sha,size,html_url}],cached_at}; a file returns {repo,ref,path,type,name,sha,size,html_url,encoding,content,target,submodule_git_url,cached_at} with GitHub's base64 content (files over GitHub's 1 MB contents limit are refused upstream). download_url is never passed on: for a private repo it carries a token. Cached feeds.cache_ttl_s per (repo, ref, path); an answer over 1 MiB is served but not kept. 403 repo_not_declared; 404 not_found; 502 upstream_error. Read-only. ADOPTION RULE: like commits/runs, a quota optimisation for data the client can also read from api.github.com, never a dependency: any failure here (unreachable, 5xx, 504) is a cue to fall back to the direct call, and the fallback's own error is what the client shows. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
           },
           {
             "method": "GET",
@@ -5094,7 +5165,9 @@
             "diegonmarcos/diegonmarcos.github.io",
             "diegonmarcos/front-assets-cdn",
             "diegonmarcos/front-data"
-          ]
+          ],
+          "max_log_bytes": 2097152,
+          "_doc_p6": "P6 (#2140): the same allow-list and TTL also gate runs filters, jobs, job logs, tree and contents. max_log_bytes bounds what GET .../jobs/:job_id/logs returns (the tail) and, at twice that, the memory it holds while reading. Generic cache bounds live in code (upstream.mjs JSON_CACHE_MAX 64 entries, JSON_CACHE_ENTRY_MAX 1 MiB) and are mirrored in the Go port."
         },
         "upstream": {
           "api_base": "https://api.github.com",
@@ -5123,7 +5196,9 @@
           "_doc": "#837 source ranges that count as a direct mesh dial for auth `mesh` routes. Mirrors infra-sec_caddy build.json wg_cidrs (config.json wireguard.subnet + subnet_v6); keep both families or IPv6-preferring peers miss the gate. The service binds only to oci-analytics' wg0 address (compose.nix BIND_HOST), so nothing off-mesh can open a socket here in the first place.",
           "cidrs": [
             "10.0.0.0/24",
-            "fd0c:1d00::/64"
+            "10.1.0.0/24",
+            "fd0c:1d00::/64",
+            "fd0c:1d01::/64"
           ]
         }
       },
@@ -5164,7 +5239,7 @@
         ],
         "type": "custom-rest",
         "base_path": "/git",
-        "endpoint_count": 9,
+        "endpoint_count": 13,
         "display_name": "Git Proxy API (Go, shadow)",
         "description": "Same contract as cloudy-drive-git-proxy-api (runtime block pinned by test).",
         "auth": "mixed"
@@ -6702,6 +6777,144 @@
         "healthcheck_paths": []
       }
     },
+    "mesh-v6-shim": {
+      "category": "tools",
+      "vm": "oci-A1-f_0",
+      "folder": "infra-net_mesh-v6-shim",
+      "description": "Mesh IPv6 shim (#2178): every mesh name has an AAAA record (the VM's own mesh IPv6 address, generated by the mesh DNS for each owned A row), but most services bind only the VM's mesh IPv4 address, so an IPv6-first client was refused. This host-network container on oci-apps reconciles every 30 s: for each TCP port a process listens on at the VM's mesh IPv4 address while nothing answers on its mesh IPv6 address, it runs a socat that accepts on the IPv6 address and relays to the IPv4 one. A service that binds both (or all addresses) is left alone; a stopped service's relay is closed. No per-service declaration: the AAAA rule (a name with AAAA must answer on IPv6) holds for every present and future mesh service. The addresses live in the runtime block.",
+      "enabled": true,
+      "flake": "infra-net_mesh-v6-shim",
+      "containers": {
+        "app": {
+          "container_name": "mesh-v6-shim",
+          "public": false,
+          "env_file": false,
+          "read_only": false,
+          "protocol": "none"
+        }
+      },
+      "container_names": [
+        "mesh-v6-shim"
+      ],
+      "all_ports": [],
+      "all_dns": [],
+      "compose": {
+        "containers": [],
+        "ports": [],
+        "networks": []
+      },
+      "taxonomy": {
+        "group": "Infra Apps",
+        "category": "Net-Mesh"
+      },
+      "timezone": "Europe/Berlin",
+      "resources": {
+        "mem_reservation": "32m"
+      },
+      "runtime": {
+        "mesh_v4": "10.0.0.6",
+        "mesh_v6": "fd0c:1d00::6"
+      },
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "mesh-v6-shim-analytics": {
+      "category": "tools",
+      "vm": "oci-E2-f_1",
+      "folder": "infra-net_mesh-v6-shim-analytics",
+      "description": "Mesh IPv6 shim for oci-analytics (#2178), the same reconciler as infra-net_mesh-v6-shim (its code is linked from there): relays the ports this VM serves only on its mesh IPv4 to its wg0 ULA.",
+      "enabled": true,
+      "flake": "infra-net_mesh-v6-shim-analytics",
+      "containers": {
+        "app": {
+          "container_name": "mesh-v6-shim-analytics",
+          "public": false,
+          "env_file": false,
+          "read_only": false,
+          "protocol": "none"
+        }
+      },
+      "container_names": [
+        "mesh-v6-shim-analytics"
+      ],
+      "all_ports": [],
+      "all_dns": [],
+      "compose": {
+        "containers": [],
+        "ports": [],
+        "networks": []
+      },
+      "taxonomy": {
+        "group": "Infra Apps",
+        "category": "Net-Mesh"
+      },
+      "timezone": "Europe/Berlin",
+      "resources": {
+        "mem_reservation": "32m"
+      },
+      "runtime": {
+        "mesh_v4": "10.0.0.4",
+        "mesh_v6": "fd0c:1d00::4"
+      },
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
+    "mesh-v6-shim-mail": {
+      "category": "tools",
+      "vm": "oci-E2-f_0",
+      "folder": "infra-net_mesh-v6-shim-mail",
+      "description": "Mesh IPv6 shim for oci-mail (#2178), the same reconciler as infra-net_mesh-v6-shim (its code is linked from there): relays the ports this VM serves only on its mesh IPv4 to its wg0 ULA.",
+      "enabled": true,
+      "flake": "infra-net_mesh-v6-shim-mail",
+      "containers": {
+        "app": {
+          "container_name": "mesh-v6-shim-mail",
+          "public": false,
+          "env_file": false,
+          "read_only": false,
+          "protocol": "none"
+        }
+      },
+      "container_names": [
+        "mesh-v6-shim-mail"
+      ],
+      "all_ports": [],
+      "all_dns": [],
+      "compose": {
+        "containers": [],
+        "ports": [],
+        "networks": []
+      },
+      "taxonomy": {
+        "group": "Infra Apps",
+        "category": "Net-Mesh"
+      },
+      "timezone": "Europe/Berlin",
+      "resources": {
+        "mem_reservation": "32m"
+      },
+      "runtime": {
+        "mesh_v4": "10.0.0.3",
+        "mesh_v6": "fd0c:1d00::3"
+      },
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
     "unbound-dns64": {
       "category": "infra-net",
       "vm": "oci-E2-f_1",
@@ -7294,6 +7507,14 @@
         },
         "alert-channels-routing": {
           "cmd": "python3 src/dags/test_alert-channels-routing.py"
+        },
+        "mesh-change-only": {
+          "cmd": "python3 src/dags/test_mesh_change_only.py",
+          "_doc": "#2184 mesh DAG posts only when the unreachable set changes, posts one recovered, and skips retired VMs."
+        },
+        "gha-status-repos": {
+          "cmd": "python3 src/dags/test_gha_status_repos.py",
+          "_doc": "#2199 dev_gha-status polls current repo names only and fails loudly on a repo that returns no run."
         }
       },
       "api": {
@@ -14549,6 +14770,10 @@
       "_doc_tracers": "#2027 (2026-12-16, owner-approved): the declared SECOND Stdout tracer (debug, include imap.connection-start, smtp.connection-start, auth.failed) is REMOVED because it is inert. Reproduced on a throwaway Stalwart v0.16.5 in CI (stalwart-tracer-repro): the event level threshold follows the FIRST tracer, so a second debug tracer next to the info one never sees debug events; with the debug tracer first the info tracer prints every debug event; a Log file tracer produced no file. The real client address is proven from the info-level security.scan-ban / security.ip-blocked lines of a control ban instead, and activate Step H2 destroys any leftover include-policy tracer when tracers.session is not declared. History of the original design: At the info tracer neither IMAP sessions nor failed logins are logged. At the info tracer neither IMAP sessions nor failed logins are logged (measured 2026-12-14: two failed IMAP logins through the public edge wrote no line), so a real client address (PROXY protocol, proxy_listeners) and a scan-ban could not be attributed. activate.sh Step H2 reconciles ONE extra Stdout x:Tracer (eventsPolicy include) next to the untouched info tracer through configs/apply-tracers.py, then one container restart on change. Event keys were validated against the live v0.16.5 registry (network.connection-start is not a valid key). Gate: src/test-apply-tracers.py.",
       "tracers": {},
       "_doc_security": "2026-12-16 UPDATE (owner-approved): scanBanRate is declared again as {count 30, period 1 day} (the value before 2026-12-02), now that both ways in (the hub layer4 routes and the public edge) carry the real client address by PROXY protocol, with the 1 h ban periods below; a control ban from a known owned source proves the logged address and is lifted afterwards (ticket #2027). The text below describes the 2026-12-02..12-16 state (scanBanRate null). #2027. Declared x:Security registry singleton fields (stalwart v0.16.5 crates/registry/src/schema/structs.rs Security), applied by activate.sh Step F2 through configs/apply-security.py; only the keys listed here are compared and written. scanBanRate null turns the port-scan auto-ban off: every connection through a docker published port (public edge reverse proxy, the hub's layer4 SNI routes for imap./smtps., maddy relay, the admin API) arrives from the stalwart_default bridge gateway 172.16.100.1, and AllowedIp 172.16.100.0/24 (allowed_ips above) does not exempt that ban class in v0.16.5. On 2026-12-02 10:07-10:38 UTC nine invalid IMAP connections banned the gateway forever (ban period null) and took web mail, SMTP and IMAP down; scanBanRate null was set at runtime that day and verified (40 TLS connections sending HTTP to :2993, no BlockedIp). The previous value, for a deliberate rollback: {\"count\": 30, \"period\": 86400000}. The auth, abuse and loiter bans stay at their defaults. proxyTrustedNetworks is deliberately not declared: it makes Stalwart expect a PROXY header from those sources, and nothing in front of the published ports sends one yet. Gate: src/test-apply-security.py. Ban periods (#2027, 2026-12-09): every ban class declares a 1 h period (3600000 ms, the same Duration unit as Rate.period) instead of the default null (permanent). Every client Stalwart sees is the bridge gateway or a mesh address, so a ban that still lands on a shared address now lifts itself within an hour instead of keeping mail down until someone deletes the BlockedIp; the auth, abuse and loiter rates stay at their defaults. The allowed list (allowed_ips) exempts every ban class once loaded; Step F issues ReloadSettings after creating an AllowedIp, because the allowed list only takes effect after that action or a restart (Stalwart docs, Auto-ban). Verified 2026-12-09 on oci-apps: three scanBanPaths requests (/wp-login.php, /cgi-bin/test.cgi, /xmlrpc.php) from 172.16.100.4 on stalwart_default answered 404 and left BlockedIp empty.",
+      "_doc_email": "#2180 x:Email singleton (stalwart docs: object Email, capability urn:stalwart:jmap): maxMailboxes is the server-wide per-account mailbox limit, default 250. The sorter files one mailbox per sender under a___ SENDER (about 200 tags plus the ~60 declared folders) and Stalwart answered overQuota past 250, so it is declared as 1000 (owner decision). Applied by activate.sh Step F2b via configs/apply-email.py; gate: src/test-apply-email.py.",
+      "email": {
+        "maxMailboxes": 1000
+      },
       "security": {
         "scanBanRate": {
           "count": 30,
@@ -14609,6 +14834,10 @@
         },
         "security": {
           "cmd": "python3 test-apply-security.py",
+          "cwd": "src"
+        },
+        "email-limit": {
+          "cmd": "python3 test-apply-email.py",
           "cwd": "src"
         },
         "proxy-listeners": {
