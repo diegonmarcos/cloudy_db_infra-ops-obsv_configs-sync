@@ -802,7 +802,7 @@
           "probes",
           "mesh"
         ],
-        "_why": "health_mesh posted 'gcp-t4 port 22 UNREACHABLE' every 5 min for 10+ hours (#2184). gcp-proxy was also named retired by the design; it is NOT declared here because the daily ops summary still shows it up with 7 containers (pending owner confirmation)."
+        "_why": "health_mesh posted 'gcp-t4 port 22 UNREACHABLE' every 5 min for 10+ hours (#2184). gcp-proxy is HELD (see held), not retired."
       }
     ],
     "channels": {
@@ -1578,6 +1578,24 @@
       "telegram c3-bot": [
         "alerts-page stream only (tier1-watchdog crit/page via /etc/c3/owner-alert.env)"
       ]
-    }
+    },
+    "held": [
+      {
+        "id": "gcp-proxy",
+        "address": "10.0.0.1",
+        "state": "stopped on purpose",
+        "since": "2026-12-18",
+        "_why": "TERMINATED (stopped, not deleted) in us-central1-a; the GCP project was reinstated 2026-12-18 and the owner may bring it back. HELD, not retired: probes report it unknown (never down), nothing pages, the mesh and disk-guard DAGs skip it (HELD_VMS) with one 'held' post. Reversible by removing this entry and emptying HELD_VMS in the DAGs.",
+        "probe_state": "unknown",
+        "page": false,
+        "final_post": "held",
+        "reversible": true,
+        "suppress": [
+          "probes",
+          "mesh",
+          "disk_guard"
+        ]
+      }
+    ]
   }
 }

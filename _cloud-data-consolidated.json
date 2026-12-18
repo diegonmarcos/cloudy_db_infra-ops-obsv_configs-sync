@@ -8367,6 +8367,14 @@
           "cmd": "python3 src/dags/test_mesh_change_only.py",
           "_doc": "#2184 mesh DAG posts only when the unreachable set changes, posts one recovered, and skips retired VMs."
         },
+        "sync-secrets": {
+          "cmd": "python3 src/dags/test_sync_secrets.py",
+          "_doc": "#2202 the encrypted secrets mirror into cloud-me-pvt-vault: clear engine-path error, commit only on change, verification, never shrink, nothing printed, DAG wiring; each rule proven red by a planted mutant."
+        },
+        "held-vms": {
+          "cmd": "python3 src/dags/test_held_vms.py",
+          "_doc": "#2184 a VM stopped on purpose (gcp-proxy) is HELD: skipped by the mesh and disk-guard DAGs, one held post, reversible."
+        },
         "gha-status-repos": {
           "cmd": "python3 src/dags/test_gha_status_repos.py",
           "_doc": "#2199 dev_gha-status polls current repo names only and fails loudly on a repo that returns no run."
