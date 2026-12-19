@@ -8667,6 +8667,10 @@
           "cmd": "bash test-fleet-reach-mirror.sh",
           "cwd": "src"
         },
+        "stalwart-endpoint": {
+          "cmd": "bash test-stalwart-endpoint.sh",
+          "cwd": "src"
+        },
         "xray-entrypoint": {
           "cmd": "bash test-xray-entrypoint.sh",
           "cwd": "src"
