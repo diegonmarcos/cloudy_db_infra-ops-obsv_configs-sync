@@ -7581,6 +7581,9 @@
         "health_mail-ingest": {
           "cmd": "python3 src/dags/test_health_mail-ingest.py"
         },
+        "dag-secret-text": {
+          "cmd": "python3 src/dags/test_dag-secret-text.py"
+        },
         "dag-keys": {
           "cmd": "python3 src/dags/test_dag-keys.py"
         },
@@ -13573,6 +13576,12 @@
       "_alert_routing_doc": "#2184 #2201 (owner 2026-12-19) ONE declared routing for the alert channels, read by mm-provision.py and ntfy-bridge.py (MM_ALERT_ROUTING). hosts: one c3_infra_<peer> channel per DECLARED mesh peer (compose.nix reads container.mesh_peers, derived from mesh.json by cloudy-t-infra; VMs, phones, desktops, gadgets; retired peers excluded) in the C3 Infra category; messages of the split topics go to the channel of the peer they are about (title [host], tags, '- peer (ip)' lines; aliases map OS hostnames: web-server = oci-mail, services-server = oci-analytics, arm-server-1 = oci-apps, checked against c_vps terraform.json by cloudy-t-infra 9_others/test/test_host_aliases.sh). errors_only: a channel gets a post ONLY for an error; all-good posts and informational reports with nothing open are dropped; a recovery never makes a new post, it resolves the original error post in place (thread reply + [RESOLVED] prefix). topic_channels + moves + extra_channels: the notify-policy.json#alert_layout merges (the Alerts category: health-hosts, health-probes, health-mesh, alerts-mail, alerts-backup, alerts-ci, alerts-digest, alerts-page): a legacy channel is renamed into its target or, when the target exists, archived with a header that points to it (history kept, nothing deleted). Every legacy topic maps to exactly one channel (parity: test-alert-routing.py). 2026-12-19 owner naming: channels follow the Cloud C3 page hierarchy: C3 Infra (c3_infra_<peer>, c3_infra_backups), C3 Network (c3_network_mesh/dns/edge/vpn), C3 Stores (c3_stores_gha/ghcr/dagu/commits/pull-requests/releases/ship/deploy-*), C3 Obsv (c3_obsv_health = the consolidated report posted only when something is down and the paging stream, c3_obsv_sec_*, c3_obsv_engines_*). app-<name> / web-<name> (site-/svc-/pages-) / all unchanged; cloud-sa-notifications joins app-cloud-superapp.",
       "alert_routing": {
         "apply_layout": true,
+        "name_family": {
+          "site": "web",
+          "svc": "web",
+          "pages": "web"
+        },
+        "_name_family_doc": "#2201 the owner's channel families are app-<name>, web-<name> and c3_*: a website (site:), a web service (svc:) and a Pages site (pages:) are all web-<name>; the catalogue ids (and so the unguessable ntfy topics) are unchanged, only the channel name. mm-provision renames an existing site-/svc-/pages- channel in place (history kept).",
         "layout_category": "C3 Obsv",
         "hosts": {
           "prefix": "c3_infra_",

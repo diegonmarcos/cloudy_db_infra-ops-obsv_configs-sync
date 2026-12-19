@@ -2838,6 +2838,12 @@
   },
   "alert_routing": {
     "apply_layout": true,
+    "name_family": {
+      "site": "web",
+      "svc": "web",
+      "pages": "web"
+    },
+    "_name_family_doc": "#2201 the owner's channel families are app-<name>, web-<name> and c3_*: a website (site:), a web service (svc:) and a Pages site (pages:) are all web-<name>; the catalogue ids (and so the unguessable ntfy topics) are unchanged, only the channel name. mm-provision renames an existing site-/svc-/pages- channel in place (history kept).",
     "layout_category": "C3 Obsv",
     "hosts": {
       "prefix": "c3_infra_",

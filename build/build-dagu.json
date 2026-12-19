@@ -2747,6 +2747,9 @@
     "health_mail-ingest": {
       "cmd": "python3 src/dags/test_health_mail-ingest.py"
     },
+    "dag-secret-text": {
+      "cmd": "python3 src/dags/test_dag-secret-text.py"
+    },
     "dag-keys": {
       "cmd": "python3 src/dags/test_dag-keys.py"
     },
