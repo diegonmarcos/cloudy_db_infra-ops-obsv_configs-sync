@@ -772,18 +772,17 @@
     "topic_on_change": "health_endpoints"
   },
   "alert_layout": {
-    "_comment": "#2184 ONE declarative alert layout: event type -> owning channel, page flag, dedup key, grace. Category 'Alerts' in Mattermost. Change-only plus the 08:00 digest; Telegram gets only the alerts-page stream. Merge, never delete: every legacy channel keeps its history and maps to exactly one new channel (legacy_topics). Anything not mapped goes to unrouted_channel tagged 'unrouted'. Tests: 9_others/test/test_alert_layout.py (parity: every event type seen in the 2026-12-18 P1 inventory has a channel; per-rule: a real error pages, a noise case does not).",
-    "unrouted_channel": "alerts-jobs",
+    "_comment": "#2184 ONE declarative alert layout: event type -> owning channel, page flag, dedup key, grace. Category 'Alerts' in Mattermost. Change-only plus the 08:00 digest; Telegram gets only the alerts-page stream. Merge, never delete: every legacy channel keeps its history and maps to exactly one new channel (legacy_topics). Anything not mapped goes to unrouted_channel tagged 'unrouted'. Tests: 9_others/test/test_alert_layout.py (parity: every event type seen in the 2026-12-18 P1 inventory has a channel; per-rule: a real error pages, a noise case does not). 2026-12-19 owner naming: the channels follow the Cloud C3 page hierarchy (C3 Infra, C3 Network, C3 Stores, C3 Obsv), see channels; c3_obsv_health is the consolidated health report AND the paging stream.",
+    "unrouted_channel": "c3_stores_dagu",
     "unrouted_tag": "unrouted",
     "telegram_channels": [
-      "alerts-page"
+      "c3_obsv_health"
     ],
     "digest": {
       "time_local": "08:00",
-      "channel": "alerts-digest",
-      "also_posts_to": [
-        "health-probes"
-      ]
+      "channel": "c3_obsv_engines_digest",
+      "only_when_open": true,
+      "_note": "Errors only: the digest posts only when something is open and is skipped when everything is green."
     },
     "deploy_grace": {
       "secs": 600,
@@ -806,225 +805,375 @@
       }
     ],
     "channels": {
-      "alerts-page": {
-        "category": "Alerts",
-        "description": "The only paging stream (ntfy + Telegram)",
-        "page": "yes",
-        "dedup": "one per incident, re-page every 6 h while open, one resolved",
+      "app-<name>": {
+        "category": "Apps / Websites",
+        "description": "Per-app channels (unchanged); cloud-sa-notifications joins app-cloud-superapp.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "cloud-sa-notifications"
+        ],
+        "events": [
+          "app.crash",
+          "app.http_down",
+          "app.release_stale",
+          "sa.notification"
+        ]
+      },
+      "c3_infra_<peer>": {
+        "category": "C3 Infra",
+        "description": "One channel per declared mesh peer: resources, journal, containers, tier1, disk, peer up/down. Errors only.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [],
         "events": [
-          "tier1.circuit_open",
-          "tier1.resolved",
-          "probe.public_or_tier1_down_2x",
-          "mesh.majority_down",
-          "mail.stalwart_down",
-          "mail.maddy_down",
-          "mail.reconcile_unreadable_over_2_runs",
-          "backup.vault_failed_twice"
-        ]
-      },
-      "health-probes": {
-        "category": "Alerts",
-        "description": "Merges health_targets, health_endpoints and health_dns",
-        "page": "only when a public website or a tier-1 service is down 2 consecutive probes",
-        "dedup": "post on down-set change only; 08:00 digest with full list and slowest",
-        "legacy_topics": [
-          "health_targets",
-          "health_endpoints",
-          "health_dns"
-        ],
-        "events": [
-          "probe.report",
-          "probe.report_digest",
-          "endpoint.down",
-          "dns.resolution_failed"
-        ]
-      },
-      "health-hosts": {
-        "category": "Alerts",
-        "description": "Was health_resources; also takes logs_journal and health_containers",
-        "page": "no, except disk over 90 percent pages; CIRCUIT OPEN escalates to alerts-page",
-        "dedup": "one thread per host+service per incident; identical journal errors max 1 per hour with a count",
-        "legacy_topics": [
-          "health_resources",
-          "logs_journal",
-          "health_containers"
-        ],
-        "events": [
-          "tier1.restart_attempt",
-          "tier1.config_absent",
+          "disk_watchdog.failed",
           "host.disk_over_90",
           "host.memory_pressure",
-          "journal.unit_failed",
-          "journal.unit_resolved",
           "journal.kernel_warning",
           "journal.systemd_warning",
-          "disk_watchdog.failed"
+          "journal.unit_failed",
+          "journal.unit_resolved",
+          "tier1.config_absent",
+          "tier1.restart_attempt"
         ]
       },
-      "health-mesh": {
-        "category": "Alerts",
-        "description": "Mesh peers and mesh DNS",
-        "page": "only when more than half the peers are down",
-        "dedup": "state change only; retired peers suppressed",
-        "legacy_topics": [
-          "health_mesh"
-        ],
-        "events": [
-          "mesh.peer_unreachable",
-          "mesh.peer_retired"
-        ]
-      },
-      "alerts-mail": {
-        "category": "Alerts",
-        "description": "Mail reconcile, sorter down, maddy queue",
-        "page": "via alerts-page escalation only",
-        "dedup": "change + digest",
-        "legacy_topics": [
-          "infra_mail-health"
-        ],
-        "events": [
-          "mail.sorter_down",
-          "mail.reconcile_unreadable",
-          "mail.autorepair_failed",
-          "mail.autorepair_ok",
-          "mail.health_ok",
-          "mail.maddy_queue"
-        ]
-      },
-      "alerts-backup": {
-        "category": "Alerts",
-        "description": "Vault, borg and database backups",
-        "page": "2nd consecutive failure pages",
-        "dedup": "failures plus the first success after a failure",
+      "c3_infra_backups": {
+        "category": "C3 Infra",
+        "description": "Backups (vault borg, database dumps). Errors only.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
           "ops_backups"
         ],
         "events": [
-          "backup.vault_failed",
           "backup.daily_ok",
           "backup.first_success_after_failure",
-          "backup.freshness_stale"
+          "backup.freshness_stale",
+          "backup.vault_failed"
         ]
       },
-      "alerts-jobs": {
-        "category": "Alerts",
-        "description": "Dagu failures; also the unrouted sink",
+      "c3_network_dns": {
+        "category": "C3 Network",
+        "description": "DNS resolution.",
         "page": "no",
-        "dedup": "one per DAG per streak with a count, plus recovered",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "health_dns"
+        ],
+        "events": [
+          "dns.resolution_failed"
+        ]
+      },
+      "c3_network_edge": {
+        "category": "C3 Network",
+        "description": "Caddy edge: endpoints, routes.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "health_endpoints"
+        ],
+        "events": [
+          "endpoint.down"
+        ]
+      },
+      "c3_network_mesh": {
+        "category": "C3 Network",
+        "description": "Mesh peers and mesh DNS.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "health_mesh"
+        ],
+        "events": [
+          "mesh.peer_retired",
+          "mesh.peer_unreachable"
+        ]
+      },
+      "c3_network_vpn": {
+        "category": "C3 Network",
+        "description": "WireGuard VPN.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [],
+        "events": [
+          "vpn.peer_error"
+        ]
+      },
+      "c3_obsv_engines_digest": {
+        "category": "C3 Obsv",
+        "description": "The digest: only when something is open.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [
+          "digest.open_items"
+        ]
+      },
+      "c3_obsv_engines_health-full": {
+        "category": "C3 Obsv",
+        "description": "c3_obsv_engines_health-full",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "health_report_cloud-health-full-2"
+        ],
+        "events": [
+          "report.health_full"
+        ]
+      },
+      "c3_obsv_engines_mail-reconcile": {
+        "category": "C3 Obsv",
+        "description": "c3_obsv_engines_mail-reconcile",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "infra_mail-health"
+        ],
+        "events": [
+          "mail.autorepair_failed",
+          "mail.autorepair_ok",
+          "mail.health_ok",
+          "mail.maddy_queue",
+          "mail.reconcile_unreadable",
+          "mail.sorter_down"
+        ]
+      },
+      "c3_obsv_engines_ops-reports": {
+        "category": "C3 Obsv",
+        "description": "c3_obsv_engines_ops-reports",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "ops_reports"
+        ],
+        "events": [
+          "report.daily_ops_summary",
+          "report.weekly_capacity"
+        ]
+      },
+      "c3_obsv_engines_sec-data": {
+        "category": "C3 Obsv",
+        "description": "c3_obsv_engines_sec-data",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "health_report_cloud-sec-data-report"
+        ],
+        "events": [
+          "report.sec_report"
+        ]
+      },
+      "c3_obsv_health": {
+        "category": "C3 Obsv",
+        "description": "The consolidated Containers / Infra / Web health report, posted ONLY when something is down; also the paging stream.",
+        "page": "only c3_obsv_health (the paging stream; Telegram only for page-flagged events)",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "health_containers",
+          "health_resources",
+          "health_targets",
+          "logs_journal"
+        ],
+        "events": [
+          "backup.vault_failed_twice",
+          "mail.maddy_down",
+          "mail.reconcile_unreadable_over_2_runs",
+          "mail.stalwart_down",
+          "mesh.majority_down",
+          "probe.public_or_tier1_down_2x",
+          "probe.report",
+          "probe.report_digest",
+          "tier1.circuit_open",
+          "tier1.resolved"
+        ]
+      },
+      "c3_obsv_sec_advisory": {
+        "category": "C3 Obsv",
+        "description": "c3_obsv_sec_advisory",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "fleet_advisory"
+        ],
+        "events": [
+          "fleet.advisory"
+        ]
+      },
+      "c3_obsv_sec_audit": {
+        "category": "C3 Obsv",
+        "description": "c3_obsv_sec_audit",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "sec_audit"
+        ],
+        "events": [
+          "sec.auth_log_analysis",
+          "sec.evidence_vault"
+        ]
+      },
+      "c3_obsv_sec_connections": {
+        "category": "C3 Obsv",
+        "description": "c3_obsv_sec_connections",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "sec_connections"
+        ],
+        "events": [
+          "sec.connection_report"
+        ]
+      },
+      "c3_obsv_sec_tls": {
+        "category": "C3 Obsv",
+        "description": "c3_obsv_sec_tls",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "sec_tls"
+        ],
+        "events": [
+          "sec.tls_expiry"
+        ]
+      },
+      "c3_obsv_sec_yara": {
+        "category": "C3 Obsv",
+        "description": "c3_obsv_sec_yara",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "sec_yara"
+        ],
+        "events": [
+          "sec.yara_scanner_down"
+        ]
+      },
+      "c3_stores_commits": {
+        "category": "C3 Stores",
+        "description": "Commits (ci_repos-commits + dev_commits).",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "ci_repos-commits",
+          "dev_commits"
+        ],
+        "events": [
+          "dev.commit"
+        ]
+      },
+      "c3_stores_dagu": {
+        "category": "C3 Stores",
+        "description": "Dagu job failures (also the unrouted sink, tagged unrouted).",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "ci_dagu"
+        ],
         "events": [
           "dagu.failed",
           "dagu.recovered",
           "unrouted"
         ]
       },
-      "alerts-ci": {
-        "category": "Alerts",
-        "description": "ghcr and CI workflow status",
+      "c3_stores_deploy-containers": {
+        "category": "C3 Stores",
+        "description": "Container deploys that failed.",
         "page": "no",
-        "dedup": "one per workflow per streak",
-        "legacy_topics": [
-          "ci_gha",
-          "ci_dagu",
-          "ci_repos-commits"
-        ],
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
         "events": [
-          "ci.workflow_failed",
-          "ci.workflow_recovered",
-          "ci.gha_status"
+          "deploy.container_failed"
         ]
       },
-      "alerts-digest": {
-        "category": "Alerts",
-        "description": "Merges the five health_report_* channels, ops_reports",
+      "c3_stores_deploy-dagu": {
+        "category": "C3 Stores",
+        "description": "Dagu deploys.",
         "page": "no",
-        "dedup": "one per day",
+        "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
-          "health_report_cloud-health-full-2",
-          "health_report_cloud-health-full-daily",
-          "health_report_cloud-mail-health-full",
-          "health_report_cloud-sec-data-report",
-          "health_report_cloud-sec-network-report",
-          "ops_reports"
+          "deploy_dagu"
         ],
         "events": [
-          "report.daily_ops_summary",
-          "report.weekly_capacity",
-          "report.health_full",
-          "report.sec_report"
-        ]
-      },
-      "sec": {
-        "category": "Alerts",
-        "description": "Security channels kept as they are (not duplicated): sec_audit sec_connections sec_tls sec_yara",
-        "page": "no",
-        "dedup": "unchanged",
-        "legacy_topics": [
-          "sec_audit",
-          "sec_connections",
-          "sec_tls",
-          "sec_yara"
-        ],
-        "events": [
-          "sec.yara_scanner_down",
-          "sec.auth_log_analysis",
-          "sec.connection_report",
-          "sec.evidence_vault",
-          "sec.tls_expiry"
-        ],
-        "kept": true
-      },
-      "deploy": {
-        "category": "deploy",
-        "description": "Deploy channels kept: deploy_containers deploy_dagu deploy_ship",
-        "page": "no",
-        "dedup": "unchanged",
-        "legacy_topics": [
-          "deploy_containers",
-          "deploy_dagu",
-          "deploy_ship"
-        ],
-        "events": [
-          "deploy.ship",
-          "deploy.container",
           "deploy.dagu"
-        ],
-        "kept": true
+        ]
       },
-      "dev": {
-        "category": "dev",
-        "description": "dev_commits dev_pull-requests dev_releases kept",
+      "c3_stores_gha": {
+        "category": "C3 Stores",
+        "description": "GitHub Actions workflow failures.",
         "page": "no",
-        "dedup": "unchanged",
+        "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
-          "dev_commits",
-          "dev_pull-requests",
+          "ci_gha"
+        ],
+        "events": [
+          "ci.gha_status",
+          "ci.workflow_failed",
+          "ci.workflow_recovered"
+        ]
+      },
+      "c3_stores_ghcr": {
+        "category": "C3 Stores",
+        "description": "GHCR images.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "deploy_containers"
+        ],
+        "events": [
+          "deploy.container"
+        ]
+      },
+      "c3_stores_pull-requests": {
+        "category": "C3 Stores",
+        "description": "Pull requests.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
+          "dev_pull-requests"
+        ],
+        "events": [
+          "dev.pull_request"
+        ]
+      },
+      "c3_stores_releases": {
+        "category": "C3 Stores",
+        "description": "Releases and tags.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [
           "dev_releases"
         ],
         "events": [
-          "dev.commit",
-          "dev.pull_request",
           "dev.release"
-        ],
-        "kept": true
+        ]
       },
-      "fleet": {
-        "category": "fleet",
-        "description": "fleet_advisory kept",
+      "c3_stores_ship": {
+        "category": "C3 Stores",
+        "description": "Ship runs.",
         "page": "no",
-        "dedup": "unchanged",
+        "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
-          "fleet_advisory"
+          "deploy_ship"
         ],
         "events": [
-          "fleet.advisory"
-        ],
-        "kept": true
+          "deploy.ship"
+        ]
+      },
+      "web-<name>": {
+        "category": "Apps / Websites",
+        "description": "Per-website channels (unchanged: site-/svc-/pages-).",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [
+          "site.http_down",
+          "site.tls_expiring"
+        ]
       },
       "all": {
         "category": "all",
-        "description": "Aggregate firehose topic: every ntfy publish also lands here (ntfy.publish_to_all_topic). Kept as is.",
+        "description": "Aggregate firehose topic, kept.",
         "page": "no",
         "dedup": "unchanged",
         "legacy_topics": [
@@ -1032,11 +1181,41 @@
         ],
         "events": [],
         "kept": true
+      },
+      "c3_obsv_engines_health-full-daily": {
+        "category": "C3 Obsv",
+        "description": "Engine report channel. Errors only (a clean report is never posted).",
+        "page": "no",
+        "dedup": "change-only",
+        "legacy_topics": [
+          "health_report_cloud-health-full-daily"
+        ],
+        "events": []
+      },
+      "c3_obsv_engines_mail-health-full": {
+        "category": "C3 Obsv",
+        "description": "Engine report channel. Errors only (a clean report is never posted).",
+        "page": "no",
+        "dedup": "change-only",
+        "legacy_topics": [
+          "health_report_cloud-mail-health-full"
+        ],
+        "events": []
+      },
+      "c3_obsv_engines_sec-network": {
+        "category": "C3 Obsv",
+        "description": "Engine report channel. Errors only (a clean report is never posted).",
+        "page": "no",
+        "dedup": "change-only",
+        "legacy_topics": [
+          "health_report_cloud-sec-network-report"
+        ],
+        "events": []
       }
     },
     "event_types": {
       "tier1.circuit_open": {
-        "channel": "alerts-page",
+        "channel": "c3_obsv_health",
         "page": true,
         "dedup_key": "{host}:{service}",
         "repage_secs": 21600,
@@ -1045,140 +1224,140 @@
         "needs": "3 failed restarts outside grace"
       },
       "tier1.resolved": {
-        "channel": "alerts-page",
+        "channel": "c3_obsv_health",
         "page": false,
         "dedup_key": "{host}:{service}"
       },
       "tier1.restart_attempt": {
-        "channel": "health-hosts",
+        "channel": "c3_infra_<peer>",
         "page": false,
         "dedup_key": "{host}:{service}",
         "grace": "deploy_grace",
         "_note": "logged only; the watchdog posts none (#2184)"
       },
       "tier1.config_absent": {
-        "channel": "health-hosts",
+        "channel": "c3_infra_<peer>",
         "page": false,
         "dedup_key": "{host}:{service}",
         "repeat_secs": 86400
       },
       "host.disk_over_90": {
-        "channel": "health-hosts",
+        "channel": "c3_infra_<peer>",
         "page": true,
         "dedup_key": "{host}:disk",
         "repage_secs": 21600
       },
       "host.memory_pressure": {
-        "channel": "health-hosts",
+        "channel": "c3_infra_<peer>",
         "page": false,
         "dedup_key": "{host}:mem",
         "repeat_secs": 3600
       },
       "journal.unit_failed": {
-        "channel": "health-hosts",
+        "channel": "c3_infra_<peer>",
         "page": false,
         "dedup_key": "{host}:{unit}",
         "repeat_secs": 3600,
         "count": true
       },
       "journal.unit_resolved": {
-        "channel": "health-hosts",
+        "channel": "c3_infra_<peer>",
         "page": false,
         "dedup_key": "{host}:{unit}"
       },
       "journal.kernel_warning": {
-        "channel": "health-hosts",
+        "channel": "c3_infra_<peer>",
         "page": false,
         "dedup_key": "{host}:{message_hash}",
         "repeat_secs": 3600,
         "count": true
       },
       "journal.systemd_warning": {
-        "channel": "health-hosts",
+        "channel": "c3_infra_<peer>",
         "page": false,
         "dedup_key": "{host}:{message_hash}",
         "repeat_secs": 3600,
         "count": true
       },
       "disk_watchdog.failed": {
-        "channel": "health-hosts",
+        "channel": "c3_infra_<peer>",
         "page": false,
         "dedup_key": "{host}:disk-watchdog",
         "repeat_secs": 3600,
         "count": true
       },
       "probe.report": {
-        "channel": "health-probes",
+        "channel": "c3_obsv_health",
         "page": false,
         "dedup_key": "down-set",
         "on_change_only": true
       },
       "probe.report_digest": {
-        "channel": "health-probes",
+        "channel": "c3_obsv_health",
         "page": false,
         "dedup_key": "digest",
         "schedule": "digest"
       },
       "probe.public_or_tier1_down_2x": {
-        "channel": "alerts-page",
+        "channel": "c3_obsv_health",
         "page": true,
         "dedup_key": "{target}",
         "repage_secs": 21600,
         "needs": "2 consecutive probes"
       },
       "endpoint.down": {
-        "channel": "health-probes",
+        "channel": "c3_network_edge",
         "page": false,
         "dedup_key": "down-set",
         "on_change_only": true
       },
       "dns.resolution_failed": {
-        "channel": "health-probes",
+        "channel": "c3_network_dns",
         "page": false,
         "dedup_key": "{name}",
         "on_change_only": true
       },
       "mesh.peer_unreachable": {
-        "channel": "health-mesh",
+        "channel": "c3_network_mesh",
         "page": false,
         "dedup_key": "{peer}",
         "on_change_only": true,
         "retired_suppressed": true
       },
       "mesh.majority_down": {
-        "channel": "alerts-page",
+        "channel": "c3_obsv_health",
         "page": true,
         "dedup_key": "mesh",
         "repage_secs": 21600,
         "needs": "more than half the peers down"
       },
       "mesh.peer_retired": {
-        "channel": "health-mesh",
+        "channel": "c3_network_mesh",
         "page": false,
         "dedup_key": "{peer}",
         "once": true
       },
       "mail.stalwart_down": {
-        "channel": "alerts-page",
+        "channel": "c3_obsv_health",
         "page": true,
         "dedup_key": "stalwart",
         "repage_secs": 21600
       },
       "mail.maddy_down": {
-        "channel": "alerts-page",
+        "channel": "c3_obsv_health",
         "page": true,
         "dedup_key": "maddy",
         "repage_secs": 21600
       },
       "mail.sorter_down": {
-        "channel": "alerts-mail",
+        "channel": "c3_obsv_engines_mail-reconcile",
         "page": false,
         "dedup_key": "sorter",
         "on_change_only": true,
         "_note": "stalwart-sorter is not tier-1: non-fatal, no restart paging"
       },
       "mail.reconcile_unreadable": {
-        "channel": "alerts-mail",
+        "channel": "c3_obsv_engines_mail-reconcile",
         "page": false,
         "dedup_key": "reconcile",
         "on_change_only": true,
@@ -1186,190 +1365,178 @@
         "escalates_to": "mail.reconcile_unreadable_over_2_runs"
       },
       "mail.reconcile_unreadable_over_2_runs": {
-        "channel": "alerts-page",
+        "channel": "c3_obsv_health",
         "page": true,
         "dedup_key": "reconcile",
         "repage_secs": 21600
       },
       "mail.autorepair_failed": {
-        "channel": "alerts-mail",
+        "channel": "c3_obsv_engines_mail-reconcile",
         "page": false,
         "dedup_key": "autorepair",
         "on_change_only": true
       },
       "mail.autorepair_ok": {
-        "channel": "alerts-mail",
+        "channel": "c3_obsv_engines_mail-reconcile",
         "page": false,
         "dedup_key": "autorepair",
         "on_change_only": true
       },
       "mail.health_ok": {
-        "channel": "alerts-mail",
+        "channel": "c3_obsv_engines_mail-reconcile",
         "page": false,
         "dedup_key": "health",
         "schedule": "digest"
       },
       "mail.maddy_queue": {
-        "channel": "alerts-mail",
+        "channel": "c3_obsv_engines_mail-reconcile",
         "page": false,
         "dedup_key": "queue",
         "on_change_only": true
       },
       "backup.vault_failed": {
-        "channel": "alerts-backup",
+        "channel": "c3_infra_backups",
         "page": false,
         "dedup_key": "vault",
         "escalate_after_runs": 1,
         "escalates_to": "backup.vault_failed_twice"
       },
       "backup.vault_failed_twice": {
-        "channel": "alerts-page",
+        "channel": "c3_obsv_health",
         "page": true,
         "dedup_key": "vault",
         "repage_secs": 21600
       },
       "backup.daily_ok": {
-        "channel": "alerts-backup",
+        "channel": "c3_infra_backups",
         "page": false,
         "dedup_key": "daily",
         "schedule": "digest"
       },
       "backup.first_success_after_failure": {
-        "channel": "alerts-backup",
+        "channel": "c3_infra_backups",
         "page": false,
         "dedup_key": "{job}"
       },
       "backup.freshness_stale": {
-        "channel": "alerts-backup",
+        "channel": "c3_infra_backups",
         "page": false,
         "dedup_key": "{host}",
         "on_change_only": true
       },
       "dagu.failed": {
-        "channel": "alerts-jobs",
+        "channel": "c3_stores_dagu",
         "page": false,
         "dedup_key": "{dag}",
         "one_per_streak": true,
         "count": true
       },
       "dagu.recovered": {
-        "channel": "alerts-jobs",
+        "channel": "c3_stores_dagu",
         "page": false,
         "dedup_key": "{dag}"
       },
       "ci.workflow_failed": {
-        "channel": "alerts-ci",
+        "channel": "c3_stores_gha",
         "page": false,
         "dedup_key": "{workflow}",
         "one_per_streak": true
       },
       "ci.workflow_recovered": {
-        "channel": "alerts-ci",
+        "channel": "c3_stores_gha",
         "page": false,
         "dedup_key": "{workflow}"
       },
       "ci.gha_status": {
-        "channel": "alerts-ci",
+        "channel": "c3_stores_gha",
         "page": false,
         "dedup_key": "{repo}:{workflow}",
         "one_per_streak": true
       },
       "report.daily_ops_summary": {
-        "channel": "alerts-digest",
+        "channel": "c3_obsv_engines_ops-reports",
         "page": false,
         "dedup_key": "day"
       },
       "report.weekly_capacity": {
-        "channel": "alerts-digest",
+        "channel": "c3_obsv_engines_ops-reports",
         "page": false,
         "dedup_key": "week"
       },
       "report.health_full": {
-        "channel": "alerts-digest",
+        "channel": "c3_obsv_engines_health-full",
         "page": false,
         "dedup_key": "day"
       },
       "report.sec_report": {
-        "channel": "alerts-digest",
+        "channel": "c3_obsv_engines_sec-data",
         "page": false,
         "dedup_key": "day"
       },
       "sec.yara_scanner_down": {
-        "channel": "sec",
-        "legacy_channel": "sec_yara",
+        "channel": "c3_obsv_sec_yara",
         "page": false,
         "dedup_key": "{host}",
         "on_change_only": true
       },
       "sec.auth_log_analysis": {
-        "channel": "sec",
-        "legacy_channel": "sec_audit",
+        "channel": "c3_obsv_sec_audit",
         "page": false,
         "dedup_key": "day"
       },
       "sec.connection_report": {
-        "channel": "sec",
-        "legacy_channel": "sec_connections",
+        "channel": "c3_obsv_sec_connections",
         "page": false,
         "dedup_key": "day"
       },
       "sec.evidence_vault": {
-        "channel": "sec",
-        "legacy_channel": "sec_audit",
+        "channel": "c3_obsv_sec_audit",
         "page": false,
         "dedup_key": "day"
       },
       "sec.tls_expiry": {
-        "channel": "sec",
-        "legacy_channel": "sec_tls",
+        "channel": "c3_obsv_sec_tls",
         "page": false,
         "dedup_key": "{domain}",
         "on_change_only": true
       },
       "deploy.ship": {
-        "channel": "deploy",
-        "legacy_channel": "deploy_ship",
+        "channel": "c3_stores_ship",
         "page": false,
         "dedup_key": "{run}"
       },
       "deploy.container": {
-        "channel": "deploy",
-        "legacy_channel": "deploy_containers",
+        "channel": "c3_stores_ghcr",
         "page": false,
         "dedup_key": "{run}"
       },
       "deploy.dagu": {
-        "channel": "deploy",
-        "legacy_channel": "deploy_dagu",
+        "channel": "c3_stores_deploy-dagu",
         "page": false,
         "dedup_key": "{run}"
       },
       "dev.commit": {
-        "channel": "dev",
-        "legacy_channel": "dev_commits",
+        "channel": "c3_stores_commits",
         "page": false,
         "dedup_key": "{sha}"
       },
       "dev.pull_request": {
-        "channel": "dev",
-        "legacy_channel": "dev_pull-requests",
+        "channel": "c3_stores_pull-requests",
         "page": false,
         "dedup_key": "{pr}"
       },
       "dev.release": {
-        "channel": "dev",
-        "legacy_channel": "dev_releases",
+        "channel": "c3_stores_releases",
         "page": false,
         "dedup_key": "{tag}"
       },
       "fleet.advisory": {
-        "channel": "fleet",
-        "legacy_channel": "fleet_advisory",
+        "channel": "c3_obsv_sec_advisory",
         "page": false,
         "dedup_key": "{id}"
       },
       "unrouted": {
-        "channel": "alerts-jobs",
+        "channel": "c3_stores_dagu",
         "page": false,
         "dedup_key": "{source}:{class}",
         "tag": "unrouted"
@@ -1394,16 +1561,40 @@
         "on_change_only": true
       },
       "site.http_down": {
-        "channel": "app-<name>",
+        "channel": "web-<name>",
         "page": false,
         "dedup_key": "{site}",
         "on_change_only": true
       },
       "site.tls_expiring": {
-        "channel": "app-<name>",
+        "channel": "web-<name>",
         "page": false,
         "dedup_key": "{site}",
         "on_change_only": true
+      },
+      "sa.notification": {
+        "channel": "app-<name>",
+        "page": false,
+        "dedup_key": "{id}"
+      },
+      "vpn.peer_error": {
+        "channel": "c3_network_vpn",
+        "page": false,
+        "dedup_key": "{id}",
+        "on_change_only": true
+      },
+      "deploy.container_failed": {
+        "channel": "c3_stores_deploy-containers",
+        "page": false,
+        "dedup_key": "{id}",
+        "on_change_only": true
+      },
+      "digest.open_items": {
+        "channel": "c3_obsv_engines_digest",
+        "page": false,
+        "dedup_key": "{id}",
+        "schedule": "digest",
+        "only_when_open": true
       }
     },
     "per_app_channels": {
@@ -1596,6 +1787,62 @@
           "disk_guard"
         ]
       }
-    ]
+    ],
+    "errors_only": {
+      "_comment": "2026-12-19 owner: channels get a post ONLY for an error. drop_when_clean = an all-good or informational message is never posted unless something it reports is open; resolve_in_place = a recovery never makes a new post, it threads under and marks the original error post [RESOLVED]. Applied by user-comm_chat-mattermost build.json#alert_routing (mm-provision.py / ntfy-bridge.py).",
+      "applies_to": "every channel",
+      "resolve_in_place": [
+        "tier1.resolved",
+        "journal.unit_resolved",
+        "dagu.recovered",
+        "ci.workflow_recovered",
+        "backup.first_success_after_failure",
+        "mail.autorepair_ok",
+        "mesh.peer_retired"
+      ],
+      "drop_when_clean": [
+        "probe.report_digest",
+        "mail.health_ok",
+        "backup.daily_ok",
+        "report.daily_ops_summary",
+        "report.weekly_capacity",
+        "report.health_full",
+        "report.sec_report",
+        "sec.auth_log_analysis",
+        "sec.connection_report",
+        "sec.evidence_vault"
+      ]
+    },
+    "hosts": {
+      "_comment": "2026-12-19 owner: one channel c3_infra_<peer> per DECLARED mesh peer (every non-retired entry of mesh.json: VMs, the hub, phones, desktops, gadgets), category C3 Infra, same pattern as app-<name> and web-<name>. Host-level events (resources, journal, tier1 restarts, disk, peer up/down) go to the host's channel; health_resources, logs_journal, health_mesh and health_containers are split per host. Never a hand list: the peers come from native.mesh_peers.peers (derived into build-mattermost.json#mesh_peers).",
+      "channel": "c3_infra_<peer>",
+      "category": "C3 Infra",
+      "source": "mesh.json#entries (status != retired) -> consolidated native.mesh_peers.peers -> build-mattermost.json mesh_peers",
+      "split_topics": [
+        "health_resources",
+        "logs_journal",
+        "health_mesh",
+        "health_containers"
+      ],
+      "event_types": [
+        "tier1.restart_attempt",
+        "tier1.config_absent",
+        "host.disk_over_90",
+        "host.memory_pressure",
+        "journal.unit_failed",
+        "journal.unit_resolved",
+        "journal.kernel_warning",
+        "journal.systemd_warning",
+        "disk_watchdog.failed",
+        "mesh.peer_unreachable"
+      ],
+      "applied_by": "user-comm_chat-mattermost build.json alert_routing (hosts)",
+      "legacy_prefixes": [
+        "host-"
+      ],
+      "also_base_topics": [
+        "health_mesh"
+      ]
+    }
   }
 }

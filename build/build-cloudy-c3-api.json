@@ -749,9 +749,9 @@
         ],
         "type": "custom-rest",
         "base_path": "/git",
-        "endpoint_count": 13,
+        "endpoint_count": 15,
         "display_name": "Git Proxy API",
-        "description": "Authelia-fronted read path to GitHub: list repos, stream a tarball, clone/fetch over smart HTTP, and read recent commits / workflow runs (with run id, sha, times and filters), jobs, job logs, the git tree and file contents of declared repos (cached, to keep the Store's feeds off the anonymous quota). The GitHub credential stays server-side; the caller presents an Authelia bearer or an Authelia session cookie. Fleet APK release assets (Range-capable, sha256/source sidecars) are also mirrored for direct mesh callers without a credential (#837).",
+        "description": "Authelia-fronted read path to GitHub: list repos, stream a tarball, clone/fetch over smart HTTP, and read recent commits / workflow runs (with run id, sha, times and filters), jobs, job logs, the git tree and file contents of declared repos (cached, to keep the Store's feeds off the anonymous quota). The GitHub credential stays server-side; the caller presents an Authelia bearer or an Authelia session cookie. Fleet APK release assets (Range-capable, sha256/source sidecars) are also mirrored for direct mesh callers without a credential (#837). Cloud C3 Stores (#2201) also reads, through the mesh, the commits to a declared depth, every release with every asset, and the CI queues (GitHub runs, self-hosted runners, Dagu).",
         "auth": "mixed"
       }
     },
@@ -773,7 +773,7 @@
         ],
         "type": "custom-rest",
         "base_path": "/git",
-        "endpoint_count": 13,
+        "endpoint_count": 15,
         "display_name": "Git Proxy API (Go, shadow)",
         "description": "Same contract as cloudy-drive-git-proxy-api (runtime block pinned by test).",
         "auth": "mixed"
@@ -2844,6 +2844,16 @@
       "cmd": "node test-alert-channels.ts",
       "cwd": "src",
       "_doc": "#2119 alert channel catalogue (generator drift + the guard: every declared app, Pages site, website and web service has a channel), unguessable topics, probe state machine (posts only on a change of state), redaction, de-dup/rate gate, consolidated report, wiring; 20 planted mutants must all be caught."
+    },
+    "alert-open": {
+      "cmd": "node test-alert-open.ts",
+      "cwd": "src",
+      "_doc": "#2201 GET /alerts/open contract: the errors-only rule constants equal the Cloud Chat router's declaration, an error opens an item (since/last_event/severity), a recovery closes it, all-good opens nothing, host routing (title, alias, host field, body), unreadable ntfy is unread not clean, route wiring."
+    },
+    "ship-ingest": {
+      "cmd": "node test-ship-ingest.ts",
+      "cwd": "src",
+      "_doc": "#2208 the deploy history source: recordDeploy had no caller since the fleet ships through GitHub Actions, so /db/deploy/history was empty; the finished Ship runs (git-proxy-api over the mesh) are now ingested: deploy jobs, per-service results of the job log, one marker row per run, written once; the route, the poller hook and the no-credential reader are pinned."
     },
     "crash-rate": {
       "cmd": "node test-crash-rate.ts",

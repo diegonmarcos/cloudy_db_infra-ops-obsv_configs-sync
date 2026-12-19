@@ -5548,6 +5548,16 @@
           "cwd": "src",
           "_doc": "#2119 alert channel catalogue (generator drift + the guard: every declared app, Pages site, website and web service has a channel), unguessable topics, probe state machine (posts only on a change of state), redaction, de-dup/rate gate, consolidated report, wiring; 20 planted mutants must all be caught."
         },
+        "alert-open": {
+          "cmd": "node test-alert-open.ts",
+          "cwd": "src",
+          "_doc": "#2201 GET /alerts/open contract: the errors-only rule constants equal the Cloud Chat router's declaration, an error opens an item (since/last_event/severity), a recovery closes it, all-good opens nothing, host routing (title, alias, host field, body), unreadable ntfy is unread not clean, route wiring."
+        },
+        "ship-ingest": {
+          "cmd": "node test-ship-ingest.ts",
+          "cwd": "src",
+          "_doc": "#2208 the deploy history source: recordDeploy had no caller since the fleet ships through GitHub Actions, so /db/deploy/history was empty; the finished Ship runs (git-proxy-api over the mesh) are now ingested: deploy jobs, per-service results of the job log, one marker row per run, written once; the route, the poller hook and the no-credential reader are pinned."
+        },
         "crash-rate": {
           "cmd": "node test-crash-rate.ts",
           "cwd": "src",
@@ -5742,13 +5752,19 @@
             "method": "GET",
             "path": "/git/repos/:owner/:repo/commits",
             "auth": "mesh",
-            "description": "Recent commits of a repo in runtime.feeds.repos (query `per_page`, 1..feeds.max_per_page, default 5). Returns {repo,commits:[{sha,message,author,date,html_url}],cached_at} — a projection, not the upstream body. Undeclared repo -> 403 repo_not_declared; nothing is dialled for it. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+            "description": "Recent commits of a repo in runtime.feeds.repos (query `per_page`, 1..feeds.max_per_page, default 5). Returns {repo,commits:[{sha,message,author,date,html_url}],cached_at} — a projection, not the upstream body. Undeclared repo -> 403 repo_not_declared; nothing is dialled for it. #2201 DEPTH: `depth` (1..feeds.commit_depth_max) pages the commits 100 per upstream call and returns {repo,commits,depth,count,truncated,cached_at}; truncated=true means GitHub has more than depth. Bad depth -> 400 bad_depth. ADOPTION RULE: Cloud C3 Stores reads GitHub only through this service (#2201). #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session)."
           },
           {
             "method": "GET",
             "path": "/git/repos/:owner/:repo/runs",
             "auth": "mesh",
             "description": "Recent GitHub Actions workflow runs of a repo in runtime.feeds.repos (query `per_page`, same bounds). Returns {repo,runs:[{name,display_title,status,conclusion,created_at,html_url,path,id,run_number,run_attempt,workflow_id,head_sha,head_branch,event,started_at,updated_at,completed_at}],cached_at}; started_at is GitHub's run_started_at and completed_at is updated_at once status is completed. FILTERS (P6, #2140), all optional: `workflow` (a workflow file name such as ship.yml, or its numeric id), `branch` (a git ref), `status` (a GitHub run status or conclusion word: completed, success, failure, cancelled, in_progress, queued, ...), `page` (1..1000, with per_page as the page size). With no filter and page 1 the answer is the shared max_per_page cache entry sliced to per_page; a filtered answer is cached per (repo, filter, per_page) for feeds.cache_ttl_s. Bad filter -> 400 bad_workflow/bad_branch/bad_status/bad_page, before anything is dialled. Read-only; there is no re-run or dispatch route. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+          },
+          {
+            "method": "GET",
+            "path": "/git/repos/:owner/:repo/releases",
+            "auth": "mesh",
+            "description": "Every release of a repo in runtime.feeds.repos with EVERY asset, fully paged (feeds.release_pages_max x 100 releases; an asset list that fills its embedded page is paged through the assets endpoint). Returns {repo,releases:[{id,tag_name,name,draft,prerelease,target_commitish,created_at,published_at,html_url,assets:[{id,name,size,content_type,state,download_count,created_at,updated_at,browser_download_url}]}],count,assets_count,truncated,cached_at}; truncated=true means more release pages exist than release_pages_max. Cached feeds.cache_ttl_s. Undeclared repo -> 403 repo_not_declared; nothing is dialled. Read-only. ADOPTION RULE: Cloud C3 Stores reads GitHub only through this service (#2201). #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session)."
           },
           {
             "method": "GET",
@@ -5779,6 +5795,12 @@
             "path": "/git/releases/:owner/:repo/:tag/assets/:name",
             "auth": "mesh",
             "description": "#837 mesh mirror leg for fleet APKs. Streams the named asset of release :tag of a repo in runtime.feeds.repos (same allow-list as commits/runs; undeclared -> 403 repo_not_declared, nothing dialled) from GitHub with the server-side credential. Range: a single `bytes=a-b` request header is forwarded and answered 206 with Content-Range (416 when unsatisfiable); Content-Length/Accept-Ranges/ETag pass through; bytes are streamed, never staged. The ship engine's sidecars are ordinary assets and pass through by name (<asset>.sha256, <asset>.source). Errors {error,code}: 400 bad_repo/bad_tag/bad_asset/bad_range, 403 repo_not_declared, 404 not_found (no such release or asset), 502 upstream_error, 504 upstream_timeout. AUTH `mesh`: a DIRECT wg0 dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) needs no credential, because the Store's downloader has none and the bytes are the fleet's own release assets; a request relayed by the public edge is judged exactly like an `authelia` route, so off-mesh access is unchanged (edge forward_auth + in-service check). Client: cloud-u-android MeshMirrorSource, third ApkSource after release and ghcr, dialling http://git-proxy-api.mesh.diegonmarcos.com:8123/releases/..."
+          },
+          {
+            "method": "GET",
+            "path": "/git/ci/queues",
+            "auth": "mesh",
+            "description": "The CI queues, one answer for the whole fleet (cached runtime.ci_queues.cache_ttl_s). Times are unix seconds. Returns {generated_at,read_error,queues:[{id,kind:\"github\"|\"self-hosted\"|\"dagu\",label,repo,runner:{name,status:\"online\"|\"offline\",busy,labels[]}|null,running,queued,oldest_wait_s,lanes:[{group,running,queued}],runs:[{id,number,name,title,status:\"queued\"|\"in_progress\",created_at,started_at,wait_s,lane,labels[],jobs:[{name,status,runner_name,labels[]}],url}]}]}. github: one queue per declared repo (queued + in_progress runs, every page, jobs per run, lane = the workflow's concurrency group); self-hosted: one queue per runner GitHub lists for a declared repo (actions/runners, server-side credential) with the runs whose jobs ran or wait on it; dagu: the running and queued DAG runs read over the mesh. A partial read is reported in read_error, never as an empty queue. ADOPTION RULE: Cloud C3 Stores reads GitHub only through this service (#2201). #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session)."
           }
         ],
         "feeds": {
@@ -5793,10 +5815,16 @@
             "diegonmarcos/cloudy-u-linux",
             "diegonmarcos/diegonmarcos.github.io",
             "diegonmarcos/front-assets-cdn",
-            "diegonmarcos/front-data"
+            "diegonmarcos/front-data",
+            "diegonmarcos/cloudy-u-desktop",
+            "diegonmarcos/cloudy-h-webapps-mob",
+            "diegonmarcos/cloudy-a-docs"
           ],
           "max_log_bytes": 2097152,
-          "_doc_p6": "P6 (#2140): the same allow-list and TTL also gate runs filters, jobs, job logs, tree and contents. max_log_bytes bounds what GET .../jobs/:job_id/logs returns (the tail) and, at twice that, the memory it holds while reading. Generic cache bounds live in code (upstream.mjs JSON_CACHE_MAX 64 entries, JSON_CACHE_ENTRY_MAX 1 MiB) and are mirrored in the Go port."
+          "_doc_p6": "P6 (#2140): the same allow-list and TTL also gate runs filters, jobs, job logs, tree and contents. max_log_bytes bounds what GET .../jobs/:job_id/logs returns (the tail) and, at twice that, the memory it holds while reading. Generic cache bounds live in code (upstream.mjs JSON_CACHE_MAX 64 entries, JSON_CACHE_ENTRY_MAX 1 MiB) and are mirrored in the Go port.",
+          "commit_depth_max": 1000,
+          "release_pages_max": 10,
+          "_doc_2201": "#2201 Cloud C3 Stores reads GitHub only through here. commit_depth_max bounds the commits route's `depth` (paged 100 per upstream call); release_pages_max x 100 bounds the releases route (an asset list that fills its embedded page of 100 is paged through the assets endpoint)."
         },
         "upstream": {
           "api_base": "https://api.github.com",
@@ -5829,12 +5857,29 @@
             "fd0c:1d00::/64",
             "fd0c:1d01::/64"
           ]
+        },
+        "ci_queues": {
+          "_doc": "#2201 GET /git/ci/queues: the queued and in_progress GitHub runs of every feeds.repos repo (every page up to runs_pages_max, jobs of at most max_runs_with_jobs runs per repo, lane = the workflow file's concurrency group), the self-hosted runners GitHub lists per repo with the runs on them, and the Dagu running/queued DAG runs read over the mesh (dagu.base + api_path/dag-runs?status=1|5, no credential: the mesh is the gate). One answer is cached cache_ttl_s (30..60) for the whole fleet to protect the GitHub rate limit.",
+          "cache_ttl_s": 45,
+          "runs_pages_max": 5,
+          "max_runs_with_jobs": 40,
+          "dagu": {
+            "base": "http://dagu.mesh.diegonmarcos.com:8070",
+            "api_path": "/api/v1",
+            "public_url": "https://workflows.diegonmarcos.com",
+            "timeout_ms": 5000
+          }
         }
       },
       "tests": {
         "contract-and-authz": {
           "cmd": "node test-contract-and-authz.mjs",
           "cwd": "src"
+        },
+        "ci-queues": {
+          "cmd": "node test-ci-queues.mjs",
+          "cwd": "src",
+          "_doc": "#2201 the Cloud C3 Stores read routes: commits depth paging, releases with every asset, GET /git/ci/queues (shape, lanes, runner attribution, dagu, partial failure, cache, mesh gate, no credential in any answer)."
         }
       },
       "legacy_aliases": {
@@ -5860,9 +5905,9 @@
         ],
         "type": "custom-rest",
         "base_path": "/git",
-        "endpoint_count": 13,
+        "endpoint_count": 15,
         "display_name": "Git Proxy API",
-        "description": "Authelia-fronted read path to GitHub: list repos, stream a tarball, clone/fetch over smart HTTP, and read recent commits / workflow runs (with run id, sha, times and filters), jobs, job logs, the git tree and file contents of declared repos (cached, to keep the Store's feeds off the anonymous quota). The GitHub credential stays server-side; the caller presents an Authelia bearer or an Authelia session cookie. Fleet APK release assets (Range-capable, sha256/source sidecars) are also mirrored for direct mesh callers without a credential (#837).",
+        "description": "Authelia-fronted read path to GitHub: list repos, stream a tarball, clone/fetch over smart HTTP, and read recent commits / workflow runs (with run id, sha, times and filters), jobs, job logs, the git tree and file contents of declared repos (cached, to keep the Store's feeds off the anonymous quota). The GitHub credential stays server-side; the caller presents an Authelia bearer or an Authelia session cookie. Fleet APK release assets (Range-capable, sha256/source sidecars) are also mirrored for direct mesh callers without a credential (#837). Cloud C3 Stores (#2201) also reads, through the mesh, the commits to a declared depth, every release with every asset, and the CI queues (GitHub runs, self-hosted runners, Dagu).",
         "auth": "mixed"
       }
     },
@@ -5968,13 +6013,19 @@
             "method": "GET",
             "path": "/git/repos/:owner/:repo/commits",
             "auth": "mesh",
-            "description": "Recent commits of a repo in runtime.feeds.repos (query `per_page`, 1..feeds.max_per_page, default 5). Returns {repo,commits:[{sha,message,author,date,html_url}],cached_at} — a projection, not the upstream body. Undeclared repo -> 403 repo_not_declared; nothing is dialled for it. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+            "description": "Recent commits of a repo in runtime.feeds.repos (query `per_page`, 1..feeds.max_per_page, default 5). Returns {repo,commits:[{sha,message,author,date,html_url}],cached_at} — a projection, not the upstream body. Undeclared repo -> 403 repo_not_declared; nothing is dialled for it. #2201 DEPTH: `depth` (1..feeds.commit_depth_max) pages the commits 100 per upstream call and returns {repo,commits,depth,count,truncated,cached_at}; truncated=true means GitHub has more than depth. Bad depth -> 400 bad_depth. ADOPTION RULE: Cloud C3 Stores reads GitHub only through this service (#2201). #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session)."
           },
           {
             "method": "GET",
             "path": "/git/repos/:owner/:repo/runs",
             "auth": "mesh",
             "description": "Recent GitHub Actions workflow runs of a repo in runtime.feeds.repos (query `per_page`, same bounds). Returns {repo,runs:[{name,display_title,status,conclusion,created_at,html_url,path,id,run_number,run_attempt,workflow_id,head_sha,head_branch,event,started_at,updated_at,completed_at}],cached_at}; started_at is GitHub's run_started_at and completed_at is updated_at once status is completed. FILTERS (P6, #2140), all optional: `workflow` (a workflow file name such as ship.yml, or its numeric id), `branch` (a git ref), `status` (a GitHub run status or conclusion word: completed, success, failure, cancelled, in_progress, queued, ...), `page` (1..1000, with per_page as the page size). With no filter and page 1 the answer is the shared max_per_page cache entry sliced to per_page; a filtered answer is cached per (repo, filter, per_page) for feeds.cache_ttl_s. Bad filter -> 400 bad_workflow/bad_branch/bad_status/bad_page, before anything is dialled. Read-only; there is no re-run or dispatch route. ADOPTION RULE: this route is a quota optimisation for PUBLIC data, never a dependency. The service is sheddable and the phone cannot assume it is up, so a client must treat any failure here (unreachable, 5xx, 504) as a cue to fall back to the direct public api.github.com call, and must surface that fallback's own error if it also fails — never render an empty list in place of an error. #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session) exactly as before."
+          },
+          {
+            "method": "GET",
+            "path": "/git/repos/:owner/:repo/releases",
+            "auth": "mesh",
+            "description": "Every release of a repo in runtime.feeds.repos with EVERY asset, fully paged (feeds.release_pages_max x 100 releases; an asset list that fills its embedded page is paged through the assets endpoint). Returns {repo,releases:[{id,tag_name,name,draft,prerelease,target_commitish,created_at,published_at,html_url,assets:[{id,name,size,content_type,state,download_count,created_at,updated_at,browser_download_url}]}],count,assets_count,truncated,cached_at}; truncated=true means more release pages exist than release_pages_max. Cached feeds.cache_ttl_s. Undeclared repo -> 403 repo_not_declared; nothing is dialled. Read-only. ADOPTION RULE: Cloud C3 Stores reads GitHub only through this service (#2201). #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session)."
           },
           {
             "method": "GET",
@@ -6005,6 +6056,12 @@
             "path": "/git/releases/:owner/:repo/:tag/assets/:name",
             "auth": "mesh",
             "description": "#837 mesh mirror leg for fleet APKs. Streams the named asset of release :tag of a repo in runtime.feeds.repos (same allow-list as commits/runs; undeclared -> 403 repo_not_declared, nothing dialled) from GitHub with the server-side credential. Range: a single `bytes=a-b` request header is forwarded and answered 206 with Content-Range (416 when unsatisfiable); Content-Length/Accept-Ranges/ETag pass through; bytes are streamed, never staged. The ship engine's sidecars are ordinary assets and pass through by name (<asset>.sha256, <asset>.source). Errors {error,code}: 400 bad_repo/bad_tag/bad_asset/bad_range, 403 repo_not_declared, 404 not_found (no such release or asset), 502 upstream_error, 504 upstream_timeout. AUTH `mesh`: a DIRECT wg0 dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) needs no credential, because the Store's downloader has none and the bytes are the fleet's own release assets; a request relayed by the public edge is judged exactly like an `authelia` route, so off-mesh access is unchanged (edge forward_auth + in-service check). Client: cloud-u-android MeshMirrorSource, third ApkSource after release and ghcr, dialling http://git-proxy-api.mesh.diegonmarcos.com:8123/releases/..."
+          },
+          {
+            "method": "GET",
+            "path": "/git/ci/queues",
+            "auth": "mesh",
+            "description": "The CI queues, one answer for the whole fleet (cached runtime.ci_queues.cache_ttl_s). Times are unix seconds. Returns {generated_at,read_error,queues:[{id,kind:\"github\"|\"self-hosted\"|\"dagu\",label,repo,runner:{name,status:\"online\"|\"offline\",busy,labels[]}|null,running,queued,oldest_wait_s,lanes:[{group,running,queued}],runs:[{id,number,name,title,status:\"queued\"|\"in_progress\",created_at,started_at,wait_s,lane,labels[],jobs:[{name,status,runner_name,labels[]}],url}]}]}. github: one queue per declared repo (queued + in_progress runs, every page, jobs per run, lane = the workflow's concurrency group); self-hosted: one queue per runner GitHub lists for a declared repo (actions/runners, server-side credential) with the runs whose jobs ran or wait on it; dagu: the running and queued DAG runs read over the mesh. A partial read is reported in read_error, never as an empty queue. ADOPTION RULE: Cloud C3 Stores reads GitHub only through this service (#2201). #2140 AUTH `mesh` (read-only): a DIRECT mesh dial (source in runtime.mesh.cidrs, no X-Forwarded-*/Forwarded/Via header) is served with the server-side GitHub credential and needs no caller token; a request relayed by the public edge is judged as an `authelia` route (bearer or session)."
           }
         ],
         "feeds": {
@@ -6019,10 +6076,16 @@
             "diegonmarcos/cloudy-u-linux",
             "diegonmarcos/diegonmarcos.github.io",
             "diegonmarcos/front-assets-cdn",
-            "diegonmarcos/front-data"
+            "diegonmarcos/front-data",
+            "diegonmarcos/cloudy-u-desktop",
+            "diegonmarcos/cloudy-h-webapps-mob",
+            "diegonmarcos/cloudy-a-docs"
           ],
           "max_log_bytes": 2097152,
-          "_doc_p6": "P6 (#2140): the same allow-list and TTL also gate runs filters, jobs, job logs, tree and contents. max_log_bytes bounds what GET .../jobs/:job_id/logs returns (the tail) and, at twice that, the memory it holds while reading. Generic cache bounds live in code (upstream.mjs JSON_CACHE_MAX 64 entries, JSON_CACHE_ENTRY_MAX 1 MiB) and are mirrored in the Go port."
+          "_doc_p6": "P6 (#2140): the same allow-list and TTL also gate runs filters, jobs, job logs, tree and contents. max_log_bytes bounds what GET .../jobs/:job_id/logs returns (the tail) and, at twice that, the memory it holds while reading. Generic cache bounds live in code (upstream.mjs JSON_CACHE_MAX 64 entries, JSON_CACHE_ENTRY_MAX 1 MiB) and are mirrored in the Go port.",
+          "commit_depth_max": 1000,
+          "release_pages_max": 10,
+          "_doc_2201": "#2201 Cloud C3 Stores reads GitHub only through here. commit_depth_max bounds the commits route's `depth` (paged 100 per upstream call); release_pages_max x 100 bounds the releases route (an asset list that fills its embedded page of 100 is paged through the assets endpoint)."
         },
         "upstream": {
           "api_base": "https://api.github.com",
@@ -6055,6 +6118,18 @@
             "fd0c:1d00::/64",
             "fd0c:1d01::/64"
           ]
+        },
+        "ci_queues": {
+          "_doc": "#2201 GET /git/ci/queues: the queued and in_progress GitHub runs of every feeds.repos repo (every page up to runs_pages_max, jobs of at most max_runs_with_jobs runs per repo, lane = the workflow file's concurrency group), the self-hosted runners GitHub lists per repo with the runs on them, and the Dagu running/queued DAG runs read over the mesh (dagu.base + api_path/dag-runs?status=1|5, no credential: the mesh is the gate). One answer is cached cache_ttl_s (30..60) for the whole fleet to protect the GitHub rate limit.",
+          "cache_ttl_s": 45,
+          "runs_pages_max": 5,
+          "max_runs_with_jobs": 40,
+          "dagu": {
+            "base": "http://dagu.mesh.diegonmarcos.com:8070",
+            "api_path": "/api/v1",
+            "public_url": "https://workflows.diegonmarcos.com",
+            "timeout_ms": 5000
+          }
         }
       },
       "tests": {
@@ -6094,7 +6169,7 @@
         ],
         "type": "custom-rest",
         "base_path": "/git",
-        "endpoint_count": 13,
+        "endpoint_count": 15,
         "display_name": "Git Proxy API (Go, shadow)",
         "description": "Same contract as cloudy-drive-git-proxy-api (runtime block pinned by test).",
         "auth": "mixed"
@@ -14306,16 +14381,354 @@
         "sections": {
           "infra": "Infra",
           "websites": "Websites",
-          "apps": "Apps"
+          "apps": "Apps",
+          "hosts": "C3 Infra"
         },
         "order": [
           "infra",
           "websites",
-          "apps"
+          "apps",
+          "hosts"
+        ],
+        "declared_sections": [
+          "hosts"
+        ],
+        "catalogue_only_sections": [
+          "c3"
         ],
         "legacy_categories": [
-          "NTFY"
+          "NTFY",
+          "Hosts",
+          "Alerts",
+          "Infra"
         ]
+      },
+      "_alert_routing_doc": "#2184 #2201 (owner 2026-12-19) ONE declared routing for the alert channels, read by mm-provision.py and ntfy-bridge.py (MM_ALERT_ROUTING). hosts: one c3_infra_<peer> channel per DECLARED mesh peer (compose.nix reads container.mesh_peers, derived from mesh.json by cloudy-t-infra; VMs, phones, desktops, gadgets; retired peers excluded) in the C3 Infra category; messages of the split topics go to the channel of the peer they are about (title [host], tags, '- peer (ip)' lines; aliases map OS hostnames: web-server = oci-mail, services-server = oci-analytics, arm-server-1 = oci-apps, checked against c_vps terraform.json by cloudy-t-infra 9_others/test/test_host_aliases.sh). errors_only: a channel gets a post ONLY for an error; all-good posts and informational reports with nothing open are dropped; a recovery never makes a new post, it resolves the original error post in place (thread reply + [RESOLVED] prefix). topic_channels + moves + extra_channels: the notify-policy.json#alert_layout merges (the Alerts category: health-hosts, health-probes, health-mesh, alerts-mail, alerts-backup, alerts-ci, alerts-digest, alerts-page): a legacy channel is renamed into its target or, when the target exists, archived with a header that points to it (history kept, nothing deleted). Every legacy topic maps to exactly one channel (parity: test-alert-routing.py). 2026-12-19 owner naming: channels follow the Cloud C3 page hierarchy: C3 Infra (c3_infra_<peer>, c3_infra_backups), C3 Network (c3_network_mesh/dns/edge/vpn), C3 Stores (c3_stores_gha/ghcr/dagu/commits/pull-requests/releases/ship/deploy-*), C3 Obsv (c3_obsv_health = the consolidated report posted only when something is down and the paging stream, c3_obsv_sec_*, c3_obsv_engines_*). app-<name> / web-<name> (site-/svc-/pages-) / all unchanged; cloud-sa-notifications joins app-cloud-superapp.",
+      "alert_routing": {
+        "apply_layout": true,
+        "layout_category": "C3 Obsv",
+        "hosts": {
+          "prefix": "c3_infra_",
+          "legacy_prefixes": [
+            "host-"
+          ],
+          "split_topics": [
+            "health_resources",
+            "logs_journal",
+            "health_mesh",
+            "health_containers"
+          ],
+          "also_base_topics": [
+            "health_mesh"
+          ],
+          "aliases": {
+            "web-server": "oci-mail",
+            "services-server": "oci-analytics",
+            "arm-server-1": "oci-apps"
+          },
+          "display": "C3 Infra: {peer}",
+          "host_level": {
+            "always_topics": [
+              "logs_journal",
+              "health_mesh"
+            ],
+            "match": [
+              "(?i)tier-?1",
+              "(?i)home-?manager|nix(os)?[- ]?(switch|rebuild)|nixos-rebuild|hm[- ]switch|activation (script|failed)",
+              "(?i)deploy(ment)?\\b.*\\b(fail|error|refus|timed? ?out)|\\b(fail|error)\\w*\\b.*\\bdeploy|ship\\b.*\\b(fail|error)|compose (up|down|pull)\\b.*\\b(fail|error)|provenance|cutover",
+              "(?i)drift|outdated (container|image)|stale image|missing container|declared.*not (present|running|deployed)|not deployed here",
+              "(?i)\\bdisk\\b|inode|\\bmemory\\b|\\bswap\\b|\\boom\\b|kernel|systemd|\\.service\\b|\\.timer\\b|journal|fsck|reboot|load average|filesystem|read-only file"
+            ]
+          }
+        },
+        "page_channel": "c3_obsv_health",
+        "page_title": [
+          "CIRCUIT OPEN"
+        ],
+        "errors_only": {
+          "drop_priority_max": 2,
+          "resolve_title": [
+            "(?i)\\bresolved\\b",
+            "(?i)\\brecovered\\b",
+            "(?i)\\bis running again\\b",
+            "(?i)reachable again",
+            "(?i)auto-repaired"
+          ],
+          "ok_tags": [
+            "white_check_mark",
+            "heavy_check_mark"
+          ],
+          "informational_title": [
+            "(?i)daily ops summary",
+            "(?i)weekly capacity",
+            "(?i)daily connection report",
+            "(?i)auth log analysis",
+            "(?i)evidence vault",
+            "(?i)health: 0 down",
+            "(?i)\\bOK\\b"
+          ],
+          "open_body": [
+            "(?i)\\b(FAILED|UNREACHABLE|DOWN)\\b",
+            "CRIT=[1-9]",
+            "Disk: (9\\d|100)%"
+          ],
+          "subject_strip": [
+            "(?i)\\b(resolved|recovered|is running again|reachable again|ok|auto-repaired)\\b",
+            "\\([^)]*\\)",
+            "[:.,]"
+          ]
+        },
+        "topic_channels": {
+          "health_resources": "c3_obsv_health",
+          "logs_journal": "c3_obsv_health",
+          "health_containers": "c3_obsv_health",
+          "health_targets": "c3_obsv_health",
+          "health_mesh": "c3_network_mesh",
+          "health_dns": "c3_network_dns",
+          "health_endpoints": "c3_network_edge",
+          "ops_backups": "c3_infra_backups",
+          "ci_gha": "c3_stores_gha",
+          "ci_dagu": "c3_stores_dagu",
+          "ci_repos-commits": "c3_stores_commits",
+          "dev_commits": "c3_stores_commits",
+          "dev_pull-requests": "c3_stores_pull-requests",
+          "dev_releases": "c3_stores_releases",
+          "deploy_containers": "c3_stores_ghcr",
+          "deploy_ship": "c3_stores_ship",
+          "deploy_dagu": "c3_stores_deploy-dagu",
+          "sec_audit": "c3_obsv_sec_audit",
+          "sec_connections": "c3_obsv_sec_connections",
+          "sec_tls": "c3_obsv_sec_tls",
+          "sec_yara": "c3_obsv_sec_yara",
+          "fleet_advisory": "c3_obsv_sec_advisory",
+          "health_report_cloud-health-full-2": "c3_obsv_engines_health-full",
+          "health_report_cloud-health-full-daily": "c3_obsv_engines_health-full-daily",
+          "health_report_cloud-mail-health-full": "c3_obsv_engines_mail-health-full",
+          "infra_mail-health": "c3_obsv_engines_mail-reconcile",
+          "health_report_cloud-sec-data-report": "c3_obsv_engines_sec-data",
+          "health_report_cloud-sec-network-report": "c3_obsv_engines_sec-network",
+          "ops_reports": "c3_obsv_engines_ops-reports",
+          "cloud-sa-notifications": "app-cloud-superapp"
+        },
+        "extra_channels": [
+          {
+            "name": "c3_network_vpn",
+            "display": "C3 Network: vpn",
+            "purpose": "WireGuard (mesh VPN) health errors. Errors only."
+          },
+          {
+            "name": "c3_stores_deploy-containers",
+            "display": "C3 Stores: deploy containers",
+            "purpose": "Container deploys (Ship) that failed. Errors only."
+          },
+          {
+            "name": "c3_obsv_engines_digest",
+            "display": "C3 Obsv: engines digest",
+            "purpose": "The digest: posted only when something is open, skipped when everything is green."
+          }
+        ],
+        "moves": [
+          {
+            "to": "c3_obsv_health",
+            "display": "C3 Obsv: health (only when something is down)",
+            "from": [
+              "health-probes",
+              "health_targets",
+              "alerts-page",
+              "health-hosts",
+              "health_resources",
+              "logs_journal",
+              "health_containers"
+            ]
+          },
+          {
+            "to": "c3_network_mesh",
+            "display": "C3 Network: mesh",
+            "from": [
+              "health-mesh",
+              "health_mesh"
+            ]
+          },
+          {
+            "to": "c3_network_dns",
+            "display": "C3 Network: dns",
+            "from": [
+              "health_dns"
+            ]
+          },
+          {
+            "to": "c3_network_edge",
+            "display": "C3 Network: edge",
+            "from": [
+              "health_endpoints"
+            ]
+          },
+          {
+            "to": "c3_infra_backups",
+            "display": "C3 Infra: backups",
+            "from": [
+              "alerts-backup",
+              "ops_backups"
+            ]
+          },
+          {
+            "to": "c3_stores_gha",
+            "display": "C3 Stores: gha",
+            "from": [
+              "alerts-ci",
+              "ci_gha"
+            ]
+          },
+          {
+            "to": "c3_stores_dagu",
+            "display": "C3 Stores: dagu",
+            "from": [
+              "ci_dagu"
+            ]
+          },
+          {
+            "to": "c3_stores_commits",
+            "display": "C3 Stores: commits",
+            "from": [
+              "ci_repos-commits",
+              "dev_commits"
+            ]
+          },
+          {
+            "to": "c3_stores_pull-requests",
+            "display": "C3 Stores: pull requests",
+            "from": [
+              "dev_pull-requests"
+            ]
+          },
+          {
+            "to": "c3_stores_releases",
+            "display": "C3 Stores: releases",
+            "from": [
+              "dev_releases"
+            ]
+          },
+          {
+            "to": "c3_stores_ghcr",
+            "display": "C3 Stores: ghcr",
+            "from": [
+              "deploy_containers"
+            ]
+          },
+          {
+            "to": "c3_stores_ship",
+            "display": "C3 Stores: ship",
+            "from": [
+              "deploy_ship"
+            ]
+          },
+          {
+            "to": "c3_stores_deploy-dagu",
+            "display": "C3 Stores: deploy dagu",
+            "from": [
+              "deploy_dagu"
+            ]
+          },
+          {
+            "to": "c3_obsv_sec_audit",
+            "display": "C3 Obsv: sec audit",
+            "from": [
+              "sec_audit"
+            ]
+          },
+          {
+            "to": "c3_obsv_sec_connections",
+            "display": "C3 Obsv: sec connections",
+            "from": [
+              "sec_connections"
+            ]
+          },
+          {
+            "to": "c3_obsv_sec_tls",
+            "display": "C3 Obsv: sec tls",
+            "from": [
+              "sec_tls"
+            ]
+          },
+          {
+            "to": "c3_obsv_sec_yara",
+            "display": "C3 Obsv: sec yara",
+            "from": [
+              "sec_yara"
+            ]
+          },
+          {
+            "to": "c3_obsv_sec_advisory",
+            "display": "C3 Obsv: sec advisory",
+            "from": [
+              "fleet_advisory"
+            ]
+          },
+          {
+            "to": "c3_obsv_engines_mail-reconcile",
+            "display": "C3 Obsv: engines mail-reconcile",
+            "from": [
+              "alerts-mail",
+              "infra_mail-health"
+            ]
+          },
+          {
+            "to": "c3_obsv_engines_ops-reports",
+            "display": "C3 Obsv: engines ops-reports (only when something is open)",
+            "from": [
+              "alerts-digest",
+              "ops_reports"
+            ]
+          },
+          {
+            "to": "c3_obsv_engines_health-full",
+            "display": "C3 Obsv: engines health-full",
+            "from": [
+              "health_report_cloud-health-full-2"
+            ]
+          },
+          {
+            "to": "c3_obsv_engines_health-full-daily",
+            "display": "C3 Obsv: engines health-full-daily",
+            "from": [
+              "health_report_cloud-health-full-daily"
+            ]
+          },
+          {
+            "to": "c3_obsv_engines_mail-health-full",
+            "display": "C3 Obsv: engines mail-health-full",
+            "from": [
+              "health_report_cloud-mail-health-full"
+            ]
+          },
+          {
+            "to": "c3_obsv_engines_sec-data",
+            "display": "C3 Obsv: engines sec-data",
+            "from": [
+              "health_report_cloud-sec-data-report"
+            ]
+          },
+          {
+            "to": "c3_obsv_engines_sec-network",
+            "display": "C3 Obsv: engines sec-network",
+            "from": [
+              "health_report_cloud-sec-network-report"
+            ]
+          },
+          {
+            "to": "app-cloud-superapp",
+            "display": "cloud-superapp",
+            "from": [
+              "cloud-sa-notifications"
+            ]
+          }
+        ],
+        "category_by_prefix": {
+          "c3_infra_": "C3 Infra",
+          "c3_network_": "C3 Network",
+          "c3_stores_": "C3 Stores",
+          "c3_obsv_": "C3 Obsv"
+        }
       },
       "_sidebar_reset_doc": "#2163 the sidebar rule of mm-provision.py: it files a declared channel only when it is unfiled (default Channels or Direct Messages) or when it still sits where it last put it and its catalogue section changed (state: /state/sidebar.json on the provisioner volume ./data/provision); custom categories, Favorites, order, collapse, mute and channels the owner moved are never touched. sidebar_reset is the explicit full reset to the declared layout, set only by the chat-sidebar-reset workflow_dispatch: mode preview logs the moves (container log, /state/sidebar.json#preview) and writes nothing; mode apply applies them, but only after the same id was previewed, and once per id. off/empty = normal operation.",
       "sidebar_reset": {
@@ -14463,6 +14876,10 @@
         },
         "alert-groups-parity": {
           "cmd": "python3 -I test-alert-groups.py",
+          "cwd": "src/code"
+        },
+        "alert-routing": {
+          "cmd": "python3 -I test-alert-routing.py",
           "cwd": "src/code"
         },
         "provision": {
