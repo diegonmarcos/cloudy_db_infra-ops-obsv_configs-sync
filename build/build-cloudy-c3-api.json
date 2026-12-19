@@ -2850,6 +2850,21 @@
       "cwd": "src",
       "_doc": "#2201 GET /alerts/open contract: the errors-only rule constants equal the Cloud Chat router's declaration, an error opens an item (since/last_event/severity), a recovery closes it, all-good opens nothing, host routing (title, alias, host field, body), unreadable ntfy is unread not clean, route wiring."
     },
+    "db-persistence": {
+      "cmd": "node --no-warnings test-db-persistence.ts",
+      "cwd": "src",
+      "_doc": "#2201 c3.db (deploy history) lives on the declared named volume c3_data at /app/data: compose wiring, rows and ids survive a close and reopen (a restart), the ingest never writes a marked run twice."
+    },
+    "deploy-history-remote": {
+      "cmd": "node test-deploy-history-remote.ts",
+      "cwd": "src",
+      "_doc": "#2201 obs.debug.db_deploy (cloud-infra-mcp, observability-read.ts and meta.ts) returns the live rows of GET /db/deploy/history instead of its own empty sqlite; an unreachable API throws, never []."
+    },
+    "declared-containers": {
+      "cmd": "node test-declared-containers.ts",
+      "cwd": "src",
+      "_doc": "#2201 GET /alerts/declared-containers: containers per declared host (deploy.host), 'all' everywhere, route wiring, stalwart declared on oci-apps and not on oci-mail."
+    },
     "ship-ingest": {
       "cmd": "node test-ship-ingest.ts",
       "cwd": "src",

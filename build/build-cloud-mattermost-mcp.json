@@ -2723,5 +2723,12 @@
   "runtime": {
     "oom_score_adj": -900,
     "_why_oom_score_adj": "#1659: every MCP server on oci-apps is in the last tier the kernel OOM killer picks (_shared/oom-priority.json, tier mcp). Restart policy is 'no' (owner rule), so a killed MCP stays down and its tools are gone until someone starts it by hand. -900 = the host's connectivity tier; not -1000, which would also exempt it from its own cgroup limit."
+  },
+  "tests": {
+    "pick-user": {
+      "cmd": "node --experimental-strip-types test-pick-user.mts",
+      "cwd": "src/code",
+      "_doc": "#2201 a user search term names the exact username/email/id before a substring hit (mm_categories listed claude-haiku-ai's sidebar for 'diego'); both packages use users.ts."
+    }
   }
 }

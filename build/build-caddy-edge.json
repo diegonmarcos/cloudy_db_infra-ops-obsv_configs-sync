@@ -504,10 +504,13 @@
     },
     {
       "domain": "cloud-c3.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/c_configs/cloud-c3/",
       "apk": "cloud-c3",
       "web": {
+        "kind": "none",
+        "reason": "#2203: the SvelteKit mimic in cloudy-h-webapps-mob serves /cloud-webapps/cloud-c3/ until the wasm renders the real screens from the ui module; flipped to wasm in that commit",
+        "_doc_retired": "#1320 retired: the web edition of this app is now the SvelteKit mimic in diegonmarcos/cloudy-h-webapps-mob (https://diegonmarcos.github.io/cloud-webapps/cloud-c3/), so ship-cloud-c3-wasm.yml is no longer rendered (the workflow engine renders kind wasm only). The last Kotlin/Wasm zip stays on the rolling release until the /cloud-web/ cut-over.",
         "_doc": "#876 Cloud C3 as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-c3-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-c3-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
         "dir": "web",
         "host": "ubuntu-latest",
@@ -516,11 +519,9 @@
         "portal_slug": "cloud-c3",
         "entry": "index.html",
         "tester": "test-c3-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-c3/"
+        "size_budget_mb": 20
       },
-      "comment": "APK cloud-c3: web target wasm bundle cloud-c3 (Authelia-gated)"
+      "comment": "APK cloud-c3: no web target, landing redirect"
     },
     {
       "domain": "cloud-c3-morpheus.diegonmarcos.com",
@@ -545,10 +546,13 @@
     },
     {
       "domain": "cloud-calc.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-calc",
       "web": {
+        "kind": "none",
+        "reason": "#1320: the SvelteKit mimic in cloudy-h-webapps-mob serves Cloud Calc; pending shared-UI rollout (#2203)",
+        "_doc_retired": "#1320 retired: the web edition of this app is now the SvelteKit mimic in diegonmarcos/cloudy-h-webapps-mob (https://diegonmarcos.github.io/cloud-webapps/cloud-calc/), so ship-cloud-calc-wasm.yml is no longer rendered (the workflow engine renders kind wasm only). The last Kotlin/Wasm zip stays on the rolling release until the /cloud-web/ cut-over.",
         "_doc": "#876 the calculator as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-calc-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-calc-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`, then diegonmarcos.github.io is told (repository_dispatch cloud-web-refresh). The page is a mocked shell: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, Calculator > Calc is a working keypad, every other page says it lives in the Android app (no libqalculate engine on the web). The APK's own ship ignores this directory.",
         "dir": "web",
         "host": "ubuntu-latest",
@@ -557,11 +561,9 @@
         "portal_slug": "cloud-calc",
         "entry": "index.html",
         "tester": "test-calc-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-calc/"
+        "size_budget_mb": 20
       },
-      "comment": "APK cloud-calc: web target wasm bundle cloud-calc (Authelia-gated)"
+      "comment": "APK cloud-calc: no web target, landing redirect"
     },
     {
       "domain": "cloud-camera.diegonmarcos.com",
@@ -582,6 +584,13 @@
         "serve_path": "/cloud-web/apps/cloud-camera/"
       },
       "comment": "APK cloud-camera: web target wasm bundle cloud-camera (Authelia-gated)"
+    },
+    {
+      "domain": "cloud-canvas.diegonmarcos.com",
+      "landing_only": true,
+      "landing": "https://diegonmarcos.github.io/c__Cloud/",
+      "apk": "cloud-canvas",
+      "comment": "APK cloud-canvas: no web target, landing redirect"
     },
     {
       "domain": "cloud-chat.diegonmarcos.com",
@@ -660,6 +669,7 @@
         "entry": "index.html",
         "tester": "test-drive-web.sh",
         "size_budget_mb": 20,
+        "gradle_extra": " --refresh-dependencies",
         "kind": "wasm",
         "serve_path": "/cloud-web/apps/cloud-drive/"
       },
@@ -682,6 +692,13 @@
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-keyboard",
       "comment": "APK cloud-keyboard: no web target, landing redirect"
+    },
+    {
+      "domain": "cloud-kg-store.diegonmarcos.com",
+      "landing_only": true,
+      "landing": "https://diegonmarcos.github.io/c__Cloud/",
+      "apk": "cloud-kg-store",
+      "comment": "APK cloud-kg-store: no web target, landing redirect"
     },
     {
       "domain": "cloud-mail.diegonmarcos.com",
@@ -719,6 +736,10 @@
         "portal_slug": "cloud-me",
         "entry": "index.html",
         "tester": "test-me-web.sh",
+        "_doc_inputs": "#1367 files of this app the page bakes in: the nav is build.json::ui (me-nav.json), so the wasm ship watches and hashes build.json and a nav edit regenerates the web mirror.",
+        "inputs": [
+          "build.json"
+        ],
         "size_budget_mb": 20,
         "kind": "wasm",
         "serve_path": "/cloud-web/apps/cloud-me/"
@@ -838,7 +859,7 @@
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-search",
       "web": {
-        "_doc": "#876 Cloud Search as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-search-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-search-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
+        "_doc": "#876 Cloud Search as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-search-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-search-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows sample data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
         "dir": "web",
         "host": "ubuntu-latest",
         "artifact": "Cloud-Search.wasm.zip",
@@ -851,6 +872,13 @@
         "serve_path": "/cloud-web/apps/cloud-search/"
       },
       "comment": "APK cloud-search: web target wasm bundle cloud-search (Authelia-gated)"
+    },
+    {
+      "domain": "cloud-shopping.diegonmarcos.com",
+      "landing_only": true,
+      "landing": "https://diegonmarcos.github.io/c__Cloud/",
+      "apk": "cloud-shopping",
+      "comment": "APK cloud-shopping: no web target, landing redirect"
     },
     {
       "domain": "cloud-store.diegonmarcos.com",
@@ -874,10 +902,30 @@
     },
     {
       "domain": "cloud-superapp.diegonmarcos.com",
-      "landing_only": true,
+      "upstream": "https://diegonmarcos.github.io",
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-superapp",
-      "comment": "APK cloud-superapp: no web target, landing redirect"
+      "web": {
+        "_doc": "#876 Cloud SuperApp as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-superapp-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-superapp-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
+        "dir": "web",
+        "host": "ubuntu-latest",
+        "artifact": "Cloud-SuperApp.wasm.zip",
+        "gh_asset": "Cloud-SuperApp.wasm.zip",
+        "portal_slug": "cloud-superapp",
+        "entry": "index.html",
+        "tester": "test-superapp-web.sh",
+        "size_budget_mb": 20,
+        "kind": "wasm",
+        "serve_path": "/cloud-web/apps/cloud-superapp/"
+      },
+      "comment": "APK cloud-superapp: web target wasm bundle cloud-superapp (Authelia-gated)"
+    },
+    {
+      "domain": "cloud-superintel.diegonmarcos.com",
+      "landing_only": true,
+      "landing": "https://diegonmarcos.github.io/c__Cloud/",
+      "apk": "cloud-superintel",
+      "comment": "APK cloud-superintel: no web target, landing redirect"
     },
     {
       "domain": "cloud-tasks.diegonmarcos.com",
@@ -963,6 +1011,13 @@
         "serve_path": "/cloud-web/apps/cloud-wallet/"
       },
       "comment": "APK cloud-wallet: web target wasm bundle cloud-wallet (Authelia-gated)"
+    },
+    {
+      "domain": "cloud-wiki.diegonmarcos.com",
+      "landing_only": true,
+      "landing": "https://diegonmarcos.github.io/c__Cloud/",
+      "apk": "cloud-wiki",
+      "comment": "APK cloud-wiki: no web target, landing redirect"
     }
   ],
   "public_path_routes": [

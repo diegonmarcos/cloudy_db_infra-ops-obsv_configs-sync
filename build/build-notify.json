@@ -780,7 +780,7 @@
     ],
     "digest": {
       "time_local": "08:00",
-      "channel": "c3_obsv_engines_digest",
+      "channel": "c3_obsv_engines_ops-reports",
       "only_when_open": true,
       "_note": "Errors only: the digest posts only when something is open and is skipped when everything is green."
     },
@@ -822,14 +822,17 @@
       },
       "c3_infra_<peer>": {
         "category": "C3 Infra",
-        "description": "One channel per declared mesh peer: resources, journal, containers, tier1, disk, peer up/down. Errors only.",
+        "description": "One channel per declared mesh peer, display 'C3 Infra: <peer>': host-level issues only (OS: systemd, journal, disk, memory, kernel; home-manager / nix switch; container deployment errors; outdated or missing container drift; tier1; peer reachability). Service errors go to their web-/app-/c3_obsv channel. Errors only.",
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [],
         "events": [
           "disk_watchdog.failed",
+          "host.container_drift",
+          "host.deploy_failed",
           "host.disk_over_90",
           "host.memory_pressure",
+          "host.nix_switch_failed",
           "journal.kernel_warning",
           "journal.systemd_warning",
           "journal.unit_failed",
@@ -900,16 +903,6 @@
           "vpn.peer_error"
         ]
       },
-      "c3_obsv_engines_digest": {
-        "category": "C3 Obsv",
-        "description": "The digest: only when something is open.",
-        "page": "no",
-        "dedup": "change-only; recoveries resolve the original post in place",
-        "legacy_topics": [],
-        "events": [
-          "digest.open_items"
-        ]
-      },
       "c3_obsv_engines_health-full": {
         "category": "C3 Obsv",
         "description": "c3_obsv_engines_health-full",
@@ -941,7 +934,7 @@
       },
       "c3_obsv_engines_ops-reports": {
         "category": "C3 Obsv",
-        "description": "c3_obsv_engines_ops-reports",
+        "description": "The ops reports and the digest: posted only when something is open, skipped when everything is green.",
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
@@ -949,7 +942,8 @@
         ],
         "events": [
           "report.daily_ops_summary",
-          "report.weekly_capacity"
+          "report.weekly_capacity",
+          "digest.open_items"
         ]
       },
       "c3_obsv_engines_sec-data": {
@@ -1076,16 +1070,6 @@
           "unrouted"
         ]
       },
-      "c3_stores_deploy-containers": {
-        "category": "C3 Stores",
-        "description": "Container deploys that failed.",
-        "page": "no",
-        "dedup": "change-only; recoveries resolve the original post in place",
-        "legacy_topics": [],
-        "events": [
-          "deploy.container_failed"
-        ]
-      },
       "c3_stores_deploy-dagu": {
         "category": "C3 Stores",
         "description": "Dagu deploys.",
@@ -1150,14 +1134,15 @@
       },
       "c3_stores_ship": {
         "category": "C3 Stores",
-        "description": "Ship runs.",
+        "description": "Ship runs and container deploys that failed. Errors only.",
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
           "deploy_ship"
         ],
         "events": [
-          "deploy.ship"
+          "deploy.ship",
+          "deploy.container_failed"
         ]
       },
       "web-<name>": {
@@ -1584,17 +1569,38 @@
         "on_change_only": true
       },
       "deploy.container_failed": {
-        "channel": "c3_stores_deploy-containers",
+        "channel": "c3_stores_ship",
         "page": false,
         "dedup_key": "{id}",
         "on_change_only": true
       },
       "digest.open_items": {
-        "channel": "c3_obsv_engines_digest",
+        "channel": "c3_obsv_engines_ops-reports",
         "page": false,
         "dedup_key": "{id}",
         "schedule": "digest",
         "only_when_open": true
+      },
+      "host.nix_switch_failed": {
+        "channel": "c3_infra_<peer>",
+        "page": false,
+        "dedup_key": "{host}:nix",
+        "repeat_secs": 3600,
+        "count": true
+      },
+      "host.deploy_failed": {
+        "channel": "c3_infra_<peer>",
+        "page": false,
+        "dedup_key": "{host}:deploy",
+        "repeat_secs": 3600,
+        "count": true
+      },
+      "host.container_drift": {
+        "channel": "c3_infra_<peer>",
+        "page": false,
+        "dedup_key": "{host}:drift",
+        "repeat_secs": 3600,
+        "count": true
       }
     },
     "per_app_channels": {
@@ -1629,6 +1635,18 @@
         {
           "match": "Tier-1 config",
           "event": "tier1.config_absent"
+        },
+        {
+          "match": "(?i)home-?manager|nix(os)?[- ]?(switch|rebuild)|nixos-rebuild|hm[- ]switch.*(fail|error)",
+          "event": "host.nix_switch_failed"
+        },
+        {
+          "match": "(?i)\\b(outdated|stale)\\b.*\\bcontainers?\\b|container drift|\\bdrift\\b.*\\b(container|image)|missing container",
+          "event": "host.container_drift"
+        },
+        {
+          "match": "(?i)deploy(ment)? (FAILED|error)|ship .*(FAILED|error)|provenance:.*NOT built",
+          "event": "host.deploy_failed"
         },
         {
           "match": "disk-watchdog \\(err\\)|disk-watchdog\\.service: Failed",
@@ -1834,7 +1852,10 @@
         "journal.kernel_warning",
         "journal.systemd_warning",
         "disk_watchdog.failed",
-        "mesh.peer_unreachable"
+        "mesh.peer_unreachable",
+        "host.nix_switch_failed",
+        "host.deploy_failed",
+        "host.container_drift"
       ],
       "applied_by": "user-comm_chat-mattermost build.json alert_routing (hosts)",
       "legacy_prefixes": [
@@ -1842,7 +1863,23 @@
       ],
       "also_base_topics": [
         "health_mesh"
-      ]
+      ],
+      "display": "C3 Infra: {peer}",
+      "host_level": {
+        "_comment": "2026-12-19 owner (#2211 P4b): a c3_infra_<peer> channel carries ONLY host-level issues of that peer: the OS (systemd units, journal, disk, memory, kernel), home-manager / nix switch failures, container DEPLOYMENT errors on the host, outdated or missing container drift on the host, the tier1 watchdog and peer reachability. A SERVICE or APPLICATION error (a container unhealthy, an endpoint down, an app crash) is not host-level: it goes to its web-/app- channel and the consolidated c3_obsv_health stream, never to the host. always_topics are host-level by nature; on the other split topics a message is host-level when its title or body matches one of `match` (case-insensitive when prefixed (?i)).",
+        "always_topics": [
+          "logs_journal",
+          "health_mesh"
+        ],
+        "match": [
+          "(?i)tier-?1",
+          "(?i)home-?manager|nix(os)?[- ]?(switch|rebuild)|nixos-rebuild|hm[- ]switch|activation (script|failed)",
+          "(?i)deploy(ment)?\\b.*\\b(fail|error|refus|timed? ?out)|\\b(fail|error)\\w*\\b.*\\bdeploy|ship\\b.*\\b(fail|error)|compose (up|down|pull)\\b.*\\b(fail|error)|provenance|cutover",
+          "(?i)drift|outdated (container|image)|stale image|missing container|declared.*not (present|running|deployed)|not deployed here",
+          "(?i)\\bdisk\\b|inode|\\bmemory\\b|\\bswap\\b|\\boom\\b|kernel|systemd|\\.service\\b|\\.timer\\b|journal|fsck|reboot|load average|filesystem|read-only file"
+        ],
+        "service_errors_route_to": "c3_obsv_health"
+      }
     }
   }
 }

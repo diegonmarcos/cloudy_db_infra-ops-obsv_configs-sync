@@ -2640,6 +2640,13 @@
         "oom_score_adj": -900,
         "_why_oom_score_adj": "#1659: every MCP server on oci-apps is in the last tier the kernel OOM killer picks (_shared/oom-priority.json, tier mcp). Restart policy is 'no' (owner rule), so a killed MCP stays down and its tools are gone until someone starts it by hand. -900 = the host's connectivity tier; not -1000, which would also exempt it from its own cgroup limit."
       },
+      "tests": {
+        "pick-user": {
+          "cmd": "node --experimental-strip-types test-pick-user.mts",
+          "cwd": "src/code",
+          "_doc": "#2201 a user search term names the exact username/email/id before a substring hit (mm_categories listed claude-haiku-ai's sidebar for 'diego'); both packages use users.ts."
+        }
+      },
       "api": {
         "has_api": false,
         "has_web_ui": false,
@@ -4691,6 +4698,21 @@
           "cmd": "node test-alert-open.ts",
           "cwd": "src",
           "_doc": "#2201 GET /alerts/open contract: the errors-only rule constants equal the Cloud Chat router's declaration, an error opens an item (since/last_event/severity), a recovery closes it, all-good opens nothing, host routing (title, alias, host field, body), unreadable ntfy is unread not clean, route wiring."
+        },
+        "db-persistence": {
+          "cmd": "node --no-warnings test-db-persistence.ts",
+          "cwd": "src",
+          "_doc": "#2201 c3.db (deploy history) lives on the declared named volume c3_data at /app/data: compose wiring, rows and ids survive a close and reopen (a restart), the ingest never writes a marked run twice."
+        },
+        "deploy-history-remote": {
+          "cmd": "node test-deploy-history-remote.ts",
+          "cwd": "src",
+          "_doc": "#2201 obs.debug.db_deploy (cloud-infra-mcp, observability-read.ts and meta.ts) returns the live rows of GET /db/deploy/history instead of its own empty sqlite; an unreachable API throws, never []."
+        },
+        "declared-containers": {
+          "cmd": "node test-declared-containers.ts",
+          "cwd": "src",
+          "_doc": "#2201 GET /alerts/declared-containers: containers per declared host (deploy.host), 'all' everywhere, route wiring, stalwart declared on oci-apps and not on oci-mail."
         },
         "ship-ingest": {
           "cmd": "node test-ship-ingest.ts",
@@ -13580,11 +13602,28 @@
             ]
           }
         },
+        "tier1_declared": {
+          "_doc": "#2201 a tier1 event (title 'Tier-1 <word>: <service> / <service>') for a service that is not a container declared on its host (deploy.host in the container's build.json, GET declared_containers_url; host aliases web-server = oci-mail through hosts.aliases) becomes ONE config warning in that host's channel and never pages; a declared container still pages. Unreadable declarations: fail open (page as before).",
+          "title": "(?i)tier-?1\\s+(?!config)[a-z ]+:\\s*(.+)$"
+        },
         "page_channel": "c3_obsv_health",
         "page_title": [
           "CIRCUIT OPEN"
         ],
         "errors_only": {
+          "_doc_audit": "#2201 live audit of the 24 h before 2026-12-19 14:30Z: info_topics are activity feeds (push, PR, release: the Cloud C3 Stores pages read them from the git proxy), dropped below priority 4; noise_body drops journal lines that are only connection noise (sshd resets from scanners); a tier-1 restart ATTEMPT is dropped (the CIRCUIT OPEN after the third failed attempt is the error); dedup_s: the same error title still open in a channel is not posted again within 6 h.",
+          "info_topics": [
+            "dev_commits",
+            "ci_repos-commits",
+            "dev_pull-requests",
+            "dev_releases"
+          ],
+          "info_topics_page_priority": 4,
+          "noise_body": [
+            "sshd\\[\\d+\\]: error: (send_error|kex_exchange_identification|Connection reset|maximum authentication)",
+            "sshd\\[\\d+\\]: (Connection closed by|Timeout before authentication)"
+          ],
+          "dedup_s": 21600,
           "drop_priority_max": 2,
           "resolve_title": [
             "(?i)\\bresolved\\b",
@@ -13598,6 +13637,7 @@
             "heavy_check_mark"
           ],
           "informational_title": [
+            "(?i)tier-?1 restart:",
             "(?i)daily ops summary",
             "(?i)weekly capacity",
             "(?i)daily connection report",
@@ -13652,24 +13692,15 @@
         "extra_channels": [
           {
             "name": "c3_network_vpn",
-            "display": "C3 Network: vpn",
+            "display": "C3 Network: VPN",
             "purpose": "WireGuard (mesh VPN) health errors. Errors only."
-          },
-          {
-            "name": "c3_stores_deploy-containers",
-            "display": "C3 Stores: deploy containers",
-            "purpose": "Container deploys (Ship) that failed. Errors only."
-          },
-          {
-            "name": "c3_obsv_engines_digest",
-            "display": "C3 Obsv: engines digest",
-            "purpose": "The digest: posted only when something is open, skipped when everything is green."
           }
         ],
         "moves": [
           {
             "to": "c3_obsv_health",
-            "display": "C3 Obsv: health (only when something is down)",
+            "display": "C3 Obsv: Health",
+            "purpose": "Posted only when something is down: the consolidated health report and the paging stream (circuit open). Errors only.",
             "from": [
               "health-probes",
               "health_targets",
@@ -13682,7 +13713,7 @@
           },
           {
             "to": "c3_network_mesh",
-            "display": "C3 Network: mesh",
+            "display": "C3 Network: Mesh",
             "from": [
               "health-mesh",
               "health_mesh"
@@ -13690,21 +13721,21 @@
           },
           {
             "to": "c3_network_dns",
-            "display": "C3 Network: dns",
+            "display": "C3 Network: DNS",
             "from": [
               "health_dns"
             ]
           },
           {
             "to": "c3_network_edge",
-            "display": "C3 Network: edge",
+            "display": "C3 Network: Edge",
             "from": [
               "health_endpoints"
             ]
           },
           {
             "to": "c3_infra_backups",
-            "display": "C3 Infra: backups",
+            "display": "C3 Infra: Backups",
             "from": [
               "alerts-backup",
               "ops_backups"
@@ -13712,7 +13743,7 @@
           },
           {
             "to": "c3_stores_gha",
-            "display": "C3 Stores: gha",
+            "display": "C3 Stores: GHA",
             "from": [
               "alerts-ci",
               "ci_gha"
@@ -13720,14 +13751,14 @@
           },
           {
             "to": "c3_stores_dagu",
-            "display": "C3 Stores: dagu",
+            "display": "C3 Stores: Dagu",
             "from": [
               "ci_dagu"
             ]
           },
           {
             "to": "c3_stores_commits",
-            "display": "C3 Stores: commits",
+            "display": "C3 Stores: Commits",
             "from": [
               "ci_repos-commits",
               "dev_commits"
@@ -13735,77 +13766,78 @@
           },
           {
             "to": "c3_stores_pull-requests",
-            "display": "C3 Stores: pull requests",
+            "display": "C3 Stores: Pull requests",
             "from": [
               "dev_pull-requests"
             ]
           },
           {
             "to": "c3_stores_releases",
-            "display": "C3 Stores: releases",
+            "display": "C3 Stores: Releases",
             "from": [
               "dev_releases"
             ]
           },
           {
             "to": "c3_stores_ghcr",
-            "display": "C3 Stores: ghcr",
+            "display": "C3 Stores: GHCR",
             "from": [
               "deploy_containers"
             ]
           },
           {
             "to": "c3_stores_ship",
-            "display": "C3 Stores: ship",
+            "display": "C3 Stores: Ship",
             "from": [
-              "deploy_ship"
+              "deploy_ship",
+              "c3_stores_deploy-containers"
             ]
           },
           {
             "to": "c3_stores_deploy-dagu",
-            "display": "C3 Stores: deploy dagu",
+            "display": "C3 Stores: Deploy dagu",
             "from": [
               "deploy_dagu"
             ]
           },
           {
             "to": "c3_obsv_sec_audit",
-            "display": "C3 Obsv: sec audit",
+            "display": "C3 Obsv: Sec audit",
             "from": [
               "sec_audit"
             ]
           },
           {
             "to": "c3_obsv_sec_connections",
-            "display": "C3 Obsv: sec connections",
+            "display": "C3 Obsv: Sec connections",
             "from": [
               "sec_connections"
             ]
           },
           {
             "to": "c3_obsv_sec_tls",
-            "display": "C3 Obsv: sec tls",
+            "display": "C3 Obsv: Sec TLS",
             "from": [
               "sec_tls"
             ]
           },
           {
             "to": "c3_obsv_sec_yara",
-            "display": "C3 Obsv: sec yara",
+            "display": "C3 Obsv: Sec yara",
             "from": [
               "sec_yara"
             ]
           },
           {
             "to": "c3_obsv_sec_advisory",
-            "display": "C3 Obsv: sec advisory",
+            "display": "C3 Obsv: Sec advisory",
             "from": [
               "fleet_advisory"
             ]
           },
           {
             "to": "c3_obsv_engines_mail-reconcile",
-            "display": "C3 Obsv: engines mail-reconcile",
+            "display": "C3 Obsv: Engines mail-reconcile",
             "from": [
               "alerts-mail",
               "infra_mail-health"
@@ -13813,43 +13845,45 @@
           },
           {
             "to": "c3_obsv_engines_ops-reports",
-            "display": "C3 Obsv: engines ops-reports (only when something is open)",
+            "display": "C3 Obsv: Engines ops-reports",
+            "purpose": "The ops reports: posted only when something is open, skipped when everything is green. Errors only.",
             "from": [
               "alerts-digest",
-              "ops_reports"
+              "ops_reports",
+              "c3_obsv_engines_digest"
             ]
           },
           {
             "to": "c3_obsv_engines_health-full",
-            "display": "C3 Obsv: engines health-full",
+            "display": "C3 Obsv: Engines health-full",
             "from": [
               "health_report_cloud-health-full-2"
             ]
           },
           {
             "to": "c3_obsv_engines_health-full-daily",
-            "display": "C3 Obsv: engines health-full-daily",
+            "display": "C3 Obsv: Engines health-full-daily",
             "from": [
               "health_report_cloud-health-full-daily"
             ]
           },
           {
             "to": "c3_obsv_engines_mail-health-full",
-            "display": "C3 Obsv: engines mail-health-full",
+            "display": "C3 Obsv: Engines mail-health-full",
             "from": [
               "health_report_cloud-mail-health-full"
             ]
           },
           {
             "to": "c3_obsv_engines_sec-data",
-            "display": "C3 Obsv: engines sec-data",
+            "display": "C3 Obsv: Engines sec-data",
             "from": [
               "health_report_cloud-sec-data-report"
             ]
           },
           {
             "to": "c3_obsv_engines_sec-network",
-            "display": "C3 Obsv: engines sec-network",
+            "display": "C3 Obsv: Engines sec-network",
             "from": [
               "health_report_cloud-sec-network-report"
             ]
@@ -13875,6 +13909,7 @@
         "id": "2026-12-18a"
       },
       "alert_channels_url": "http://c3-infra-api.mesh.diegonmarcos.com:8081/alerts/channels?posts=0",
+      "declared_containers_url": "http://c3-infra-api.mesh.diegonmarcos.com:8081/alerts/declared-containers",
       "_hidden_channels_doc": "#2163 the General group (Town Square, Off-Topic) is gone from Cloud Chat: it left chat_groups. Mattermost cannot archive town-square, so how=hide writes the purpose marker cloud-chat-hidden:1 that the Cloud Chat app drops from the sidebar (the channel, its members and history stay); how=archive archives the channel (history kept, restorable). mm-provision.py applies this and strips the stale catch-all General marker.",
       "hidden_channels": [
         {
