@@ -2757,52 +2757,78 @@
       "_doc": "Gitea honours its reverse-proxy user header from ANY peer: REVERSE_PROXY_TRUSTED_PROXIES only feeds the X-Forwarded-For rewrite (gitea v28.0.0 routers/common/middleware.go:33); services/auth/reverseproxy.go never checks the source. With 0.0.0.0:3002 reachable from every wg0/wg-public peer and ~40 host-network containers on oci-apps, enabling reverse-proxy auth on that listener would let any of them become `diego` with one header. So gitea listens only on a unix socket in a tmpfs volume that no other container mounts, and this caddy owns :3002: it forwards `identity.header` (and X-Real-IP) only when the peer is in trusted_proxies AND the Host is this service's domain — the .app catalog routes the hub also serves from 10.0.0.1 carry Host gitea.mesh.diegonmarcos.com, so they cannot mint an identity either. Everything else reaches gitea exactly as before, anonymous."
     },
     "mirrors": {
+      "cloud-me-pvt-data": {
+        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-data.git",
+        "private": true
+      },
       "cloudy-u-containers": {
         "upstream": "https://github.com/diegonmarcos/cloudy-u-containers.git"
       },
       "cloudy-u-android": {
         "upstream": "https://github.com/diegonmarcos/cloudy-u-android.git"
       },
-      "cloud-me-pvt-data": {
-        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-data.git",
-        "private": true
-      },
       "_git-repos-master": {
         "upstream": "https://github.com/diegonmarcos/_git-repos-master.git"
       },
-      "cloudy-h-webapps-mob": {
-        "upstream": "https://github.com/diegonmarcos/cloudy-h-webapps-mob.git"
-      },
-      "cloudy-t-infra": {
-        "upstream": "https://github.com/diegonmarcos/cloudy-t-infra.git"
+      "cloudy_db_infra-ops-obsv_configs-sync": {
+        "upstream": "https://github.com/diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync.git"
       },
       "cloud-me-pvt-tasks": {
         "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-tasks.git",
         "private": true
       },
-      "Projects-endeavours": {
-        "upstream": "https://github.com/diegonmarcos/Projects-endeavours.git"
+      "cloudy-t-infra": {
+        "upstream": "https://github.com/diegonmarcos/cloudy-t-infra.git"
       },
-      "CG-circus": {
-        "upstream": "https://github.com/diegonmarcos/CG-circus.git"
+      "cloudy-h-webapps-mob": {
+        "upstream": "https://github.com/diegonmarcos/cloudy-h-webapps-mob.git"
       },
-      "CG-galaxy": {
-        "upstream": "https://github.com/diegonmarcos/CG-galaxy.git"
+      "cloudy-u-desktop": {
+        "upstream": "https://github.com/diegonmarcos/cloudy-u-desktop.git"
       },
-      "cloud-me-pvt-notes": {
-        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-notes.git",
-        "private": true
+      "cloud-me-pub-profiles-_lnktree": {
+        "upstream": "https://github.com/diegonmarcos/cloud-me-pub-profiles-_lnktree.git"
       },
       "cloud-me-pvt-configs": {
         "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-configs.git",
         "private": true
       },
-      "cloud-me-pvt-cgc": {
-        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-cgc.git",
+      "cloudy-u-linux": {
+        "upstream": "https://github.com/diegonmarcos/cloudy-u-linux.git"
+      },
+      "cloudy-u-containers_cgc": {
+        "upstream": "https://github.com/diegonmarcos/cloudy-u-containers_cgc.git"
+      },
+      "cloudy_db_assets-cdn": {
+        "upstream": "https://github.com/diegonmarcos/cloudy_db_assets-cdn.git"
+      },
+      "cloud-me-pub-profiles-prf-prs": {
+        "upstream": "https://github.com/diegonmarcos/cloud-me-pub-profiles-prf-prs.git"
+      },
+      "cloudy-h-webapps-desk": {
+        "upstream": "https://github.com/diegonmarcos/cloudy-h-webapps-desk.git"
+      },
+      "cloudy_db_LFS": {
+        "upstream": "https://github.com/diegonmarcos/cloudy_db_LFS.git",
+        "private": true
+      },
+      "cloudy-a-docs": {
+        "upstream": "https://github.com/diegonmarcos/cloudy-a-docs.git",
+        "private": true
+      },
+      "cloudy-___": {
+        "upstream": "https://github.com/diegonmarcos/cloudy-___.git"
+      },
+      "cloud-me-pvt-notes": {
+        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-notes.git",
         "private": true
       },
       "cloud-me-pvt-my-ai": {
         "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-my-ai.git",
+        "private": true
+      },
+      "cloud-me-pvt-cgc": {
+        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-cgc.git",
         "private": true
       },
       "cloud-me-pvt-___": {
@@ -2814,17 +2840,11 @@
       "cloud-me-pub-profiles-stark.x": {
         "upstream": "https://github.com/diegonmarcos/cloud-me-pub-profiles-stark.x.git"
       },
-      "cloud-me-pub-profiles-prf-prs": {
-        "upstream": "https://github.com/diegonmarcos/cloud-me-pub-profiles-prf-prs.git"
-      },
       "cloud-me-pub-profiles-nexus.z": {
         "upstream": "https://github.com/diegonmarcos/cloud-me-pub-profiles-nexus.z.git"
       },
       "cloud-me-pub-profiles-leaf.y": {
         "upstream": "https://github.com/diegonmarcos/cloud-me-pub-profiles-leaf.y.git"
-      },
-      "cloud-me-pub-profiles-_lnktree": {
-        "upstream": "https://github.com/diegonmarcos/cloud-me-pub-profiles-_lnktree.git"
       },
       "cloud-me-pub-profiles-___": {
         "upstream": "https://github.com/diegonmarcos/cloud-me-pub-profiles-___.git"
@@ -2835,34 +2855,14 @@
       "cloud-me-___": {
         "upstream": "https://github.com/diegonmarcos/cloud-me-___.git"
       },
-      "cloudy-h-webapps-desk": {
-        "upstream": "https://github.com/diegonmarcos/cloudy-h-webapps-desk.git"
+      "Projects-endeavours": {
+        "upstream": "https://github.com/diegonmarcos/Projects-endeavours.git"
       },
-      "cloudy-u-linux": {
-        "upstream": "https://github.com/diegonmarcos/cloudy-u-linux.git"
+      "CG-galaxy": {
+        "upstream": "https://github.com/diegonmarcos/CG-galaxy.git"
       },
-      "cloudy-u-desktop": {
-        "upstream": "https://github.com/diegonmarcos/cloudy-u-desktop.git"
-      },
-      "cloudy-u-containers_cgc": {
-        "upstream": "https://github.com/diegonmarcos/cloudy-u-containers_cgc.git"
-      },
-      "cloudy-a-docs": {
-        "upstream": "https://github.com/diegonmarcos/cloudy-a-docs.git",
-        "private": true
-      },
-      "cloudy_db_LFS": {
-        "upstream": "https://github.com/diegonmarcos/cloudy_db_LFS.git",
-        "private": true
-      },
-      "cloudy_db_infra-ops-obsv_configs-sync": {
-        "upstream": "https://github.com/diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync.git"
-      },
-      "cloudy_db_assets-cdn": {
-        "upstream": "https://github.com/diegonmarcos/cloudy_db_assets-cdn.git"
-      },
-      "cloudy-___": {
-        "upstream": "https://github.com/diegonmarcos/cloudy-___.git"
+      "CG-circus": {
+        "upstream": "https://github.com/diegonmarcos/CG-circus.git"
       },
       "z-archived_cloud-me-pub-data": {
         "upstream": "https://github.com/diegonmarcos/z-archived_cloud-me-pub-data.git"
