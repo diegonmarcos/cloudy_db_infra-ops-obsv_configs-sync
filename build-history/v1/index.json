@@ -3,18 +3,18 @@
   "aa_cloud-superapp": {
    "counts": {
     "cancelled": 23,
-    "failure": 56,
+    "failure": 57,
     "success": 25,
-    "total": 104
+    "total": 105
    },
    "latest": {
-    "completed_at": "2026-12-21T08:52:08Z",
+    "completed_at": "2026-12-21T19:50:10Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50763913359",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884576767",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50763913359,
-    "run_number": 18,
+    "run_id": 50884576767,
+    "run_number": 19,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-superapp-wasm.yml"
@@ -25,19 +25,19 @@
   },
   "browser": {
    "counts": {
-    "cancelled": 151,
-    "failure": 198,
-    "success": 652,
-    "total": 1001
+    "cancelled": 154,
+    "failure": 212,
+    "success": 735,
+    "total": 1101
    },
    "latest": {
-    "completed_at": "2026-12-21T08:49:19Z",
+    "completed_at": "2026-12-21T19:48:27Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50763420142",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884281441",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50763420142,
-    "run_number": 71,
+    "run_id": 50884281441,
+    "run_number": 72,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-browser-wasm.yml"
@@ -48,10 +48,10 @@
   },
   "c3": {
    "counts": {
-    "cancelled": 144,
-    "failure": 296,
-    "success": 485,
-    "total": 925
+    "cancelled": 155,
+    "failure": 306,
+    "success": 531,
+    "total": 992
    },
    "latest": {
     "completed_at": "2026-12-19T19:58:02Z",
@@ -94,10 +94,10 @@
   },
   "calc": {
    "counts": {
-    "cancelled": 136,
-    "failure": 114,
-    "success": 187,
-    "total": 437
+    "cancelled": 196,
+    "failure": 132,
+    "success": 212,
+    "total": 540
    },
    "latest": {
     "completed_at": "2026-12-19T20:06:54Z",
@@ -117,19 +117,19 @@
   },
   "camera": {
    "counts": {
-    "cancelled": 12,
-    "failure": 35,
-    "success": 147,
-    "total": 194
+    "cancelled": 21,
+    "failure": 38,
+    "success": 199,
+    "total": 258
    },
    "latest": {
-    "completed_at": "2026-12-21T15:30:52Z",
+    "completed_at": "2026-12-21T23:04:08Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50834525858",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50920859214",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50834525858,
-    "run_number": 70,
+    "run_id": 50920859214,
+    "run_number": 71,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-camera-wasm.yml"
@@ -141,18 +141,18 @@
   "canvas": {
    "counts": {
     "cancelled": 1,
-    "failure": 12,
+    "failure": 13,
     "success": 24,
-    "total": 37
+    "total": 38
    },
    "latest": {
-    "completed_at": "2026-12-21T15:40:06Z",
+    "completed_at": "2026-12-21T23:05:48Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50836370756",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50921121432",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50836370756,
-    "run_number": 12,
+    "run_id": 50921121432,
+    "run_number": 13,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-canvas-wasm.yml"
@@ -187,18 +187,18 @@
   "cg-omniverse": {
    "counts": {
     "cancelled": 51,
-    "failure": 43,
+    "failure": 44,
     "success": 306,
-    "total": 400
+    "total": 401
    },
    "latest": {
-    "completed_at": "2026-12-21T08:48:44Z",
+    "completed_at": "2026-12-21T19:48:45Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50763413108",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884281676",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50763413108,
-    "run_number": 10,
+    "run_id": 50884281676,
+    "run_number": 11,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cg-omniverse-wasm.yml"
@@ -256,18 +256,18 @@
   "code": {
    "counts": {
     "cancelled": 3,
-    "failure": 20,
+    "failure": 21,
     "success": 22,
-    "total": 45
+    "total": 46
    },
    "latest": {
-    "completed_at": "2026-12-21T08:51:21Z",
+    "completed_at": "2026-12-21T19:49:15Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50763805596",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884394825",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50763805596,
-    "run_number": 70,
+    "run_id": 50884394825,
+    "run_number": 71,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-code-wasm.yml"
@@ -302,18 +302,18 @@
   "dialer": {
    "counts": {
     "cancelled": 3,
-    "failure": 13,
+    "failure": 14,
     "success": 24,
-    "total": 40
+    "total": 41
    },
    "latest": {
-    "completed_at": "2026-12-21T08:49:12Z",
+    "completed_at": "2026-12-21T19:48:37Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50763451821",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884281774",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50763451821,
-    "run_number": 71,
+    "run_id": 50884281774,
+    "run_number": 72,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-dialer-wasm.yml"
@@ -325,18 +325,18 @@
   "drive": {
    "counts": {
     "cancelled": 5,
-    "failure": 17,
+    "failure": 18,
     "success": 24,
-    "total": 46
+    "total": 47
    },
    "latest": {
-    "completed_at": "2026-12-21T15:30:29Z",
+    "completed_at": "2026-12-21T23:04:10Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50834416365",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50920848087",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50834416365,
-    "run_number": 71,
+    "run_id": 50920848087,
+    "run_number": 72,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-drive-wasm.yml"
@@ -413,18 +413,18 @@
   "hardtech-biomed": {
    "counts": {
     "cancelled": 1,
-    "failure": 13,
+    "failure": 14,
     "success": 19,
-    "total": 33
+    "total": 34
    },
    "latest": {
-    "completed_at": "2026-12-21T15:34:32Z",
+    "completed_at": "2026-12-21T23:04:28Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50835247241",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50920915802",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50835247241,
-    "run_number": 9,
+    "run_id": 50920915802,
+    "run_number": 10,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-hardtech-biomed-wasm.yml"
@@ -436,18 +436,18 @@
   "hardtech-cad": {
    "counts": {
     "cancelled": 3,
-    "failure": 10,
+    "failure": 11,
     "success": 19,
-    "total": 32
+    "total": 33
    },
    "latest": {
-    "completed_at": "2026-12-21T15:40:21Z",
+    "completed_at": "2026-12-21T23:06:11Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50836447061",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50921131459",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50836447061,
-    "run_number": 9,
+    "run_id": 50921131459,
+    "run_number": 10,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-hardtech-cad-wasm.yml"
@@ -459,18 +459,18 @@
   "keyboard": {
    "counts": {
     "cancelled": 3,
-    "failure": 16,
+    "failure": 17,
     "success": 19,
-    "total": 38
+    "total": 39
    },
    "latest": {
-    "completed_at": "2026-12-21T08:51:04Z",
+    "completed_at": "2026-12-21T19:49:32Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50763739734",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884494049",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50763739734,
-    "run_number": 11,
+    "run_id": 50884494049,
+    "run_number": 12,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-keyboard-wasm.yml"
@@ -503,18 +503,18 @@
   "kg-store": {
    "counts": {
     "cancelled": 1,
-    "failure": 12,
+    "failure": 13,
     "success": 23,
-    "total": 36
+    "total": 37
    },
    "latest": {
-    "completed_at": "2026-12-21T15:42:15Z",
+    "completed_at": "2026-12-21T23:06:13Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50836802086",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50921199728",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50836802086,
-    "run_number": 12,
+    "run_id": 50921199728,
+    "run_number": 13,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-kg-store-wasm.yml"
@@ -593,18 +593,18 @@
   "me": {
    "counts": {
     "cancelled": 7,
-    "failure": 36,
+    "failure": 37,
     "success": 37,
-    "total": 80
+    "total": 81
    },
    "latest": {
-    "completed_at": "2026-12-21T08:53:44Z",
+    "completed_at": "2026-12-21T19:50:03Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50764178335",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884550955",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50764178335,
-    "run_number": 176,
+    "run_id": 50884550955,
+    "run_number": 177,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-me-wasm.yml"
@@ -662,18 +662,18 @@
   "myterminal": {
    "counts": {
     "cancelled": 3,
-    "failure": 11,
+    "failure": 12,
     "success": 23,
-    "total": 37
+    "total": 38
    },
    "latest": {
-    "completed_at": "2026-12-21T08:51:17Z",
+    "completed_at": "2026-12-21T19:49:28Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50763737145",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884478721",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50763737145,
-    "run_number": 68,
+    "run_id": 50884478721,
+    "run_number": 69,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-myterminal-wasm.yml"
@@ -685,18 +685,18 @@
   "nav": {
    "counts": {
     "cancelled": 3,
-    "failure": 11,
+    "failure": 12,
     "success": 25,
-    "total": 39
+    "total": 40
    },
    "latest": {
-    "completed_at": "2026-12-21T08:55:24Z",
+    "completed_at": "2026-12-21T19:49:54Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50764410219",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884560227",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50764410219,
-    "run_number": 71,
+    "run_id": 50884560227,
+    "run_number": 72,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-nav-wasm.yml"
@@ -708,18 +708,18 @@
   "news": {
    "counts": {
     "cancelled": 2,
-    "failure": 11,
+    "failure": 12,
     "success": 24,
-    "total": 37
+    "total": 38
    },
    "latest": {
-    "completed_at": "2026-12-21T08:50:23Z",
+    "completed_at": "2026-12-21T19:48:58Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50763624269",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884326897",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50763624269,
-    "run_number": 70,
+    "run_id": 50884326897,
+    "run_number": 71,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-news-wasm.yml"
@@ -754,18 +754,18 @@
   "notes": {
    "counts": {
     "cancelled": 4,
-    "failure": 14,
+    "failure": 15,
     "success": 20,
-    "total": 38
+    "total": 39
    },
    "latest": {
-    "completed_at": "2026-12-21T15:46:51Z",
+    "completed_at": "2026-12-21T23:07:06Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50837711553",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50921362526",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50837711553,
-    "run_number": 68,
+    "run_id": 50921362526,
+    "run_number": 69,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-notes-wasm.yml"
@@ -777,18 +777,18 @@
   "office": {
    "counts": {
     "cancelled": 3,
-    "failure": 11,
+    "failure": 12,
     "success": 21,
-    "total": 35
+    "total": 36
    },
    "latest": {
-    "completed_at": "2026-12-21T08:50:00Z",
+    "completed_at": "2026-12-21T19:48:56Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50763581259",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884303020",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50763581259,
-    "run_number": 68,
+    "run_id": 50884303020,
+    "run_number": 69,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-office-wasm.yml"
@@ -800,18 +800,18 @@
   "search": {
    "counts": {
     "cancelled": 1,
-    "failure": 16,
+    "failure": 17,
     "success": 21,
-    "total": 38
+    "total": 39
    },
    "latest": {
-    "completed_at": "2026-12-21T15:28:46Z",
+    "completed_at": "2026-12-21T23:03:50Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50834147901",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50920799583",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50834147901,
-    "run_number": 75,
+    "run_id": 50920799583,
+    "run_number": 76,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-search-wasm.yml"
@@ -823,18 +823,18 @@
   "shopping": {
    "counts": {
     "cancelled": 1,
-    "failure": 11,
+    "failure": 12,
     "success": 22,
-    "total": 34
+    "total": 35
    },
    "latest": {
-    "completed_at": "2026-12-21T08:52:47Z",
+    "completed_at": "2026-12-21T19:50:08Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50764018081",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884576800",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50764018081,
-    "run_number": 11,
+    "run_id": 50884576800,
+    "run_number": 12,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-shopping-wasm.yml"
@@ -846,18 +846,18 @@
   "store": {
    "counts": {
     "cancelled": 8,
-    "failure": 19,
+    "failure": 20,
     "success": 24,
-    "total": 51
+    "total": 52
    },
    "latest": {
-    "completed_at": "2026-12-21T08:52:57Z",
+    "completed_at": "2026-12-21T19:50:09Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50764034100",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884565982",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50764034100,
-    "run_number": 92,
+    "run_id": 50884565982,
+    "run_number": 93,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-store-wasm.yml"
@@ -890,18 +890,18 @@
   "superintel": {
    "counts": {
     "cancelled": 2,
-    "failure": 18,
+    "failure": 19,
     "success": 16,
-    "total": 36
+    "total": 37
    },
    "latest": {
-    "completed_at": "2026-12-21T15:36:04Z",
+    "completed_at": "2026-12-21T23:05:08Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50835555543",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50921035467",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50835555543,
-    "run_number": 11,
+    "run_id": 50921035467,
+    "run_number": 12,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-superintel-wasm.yml"
@@ -959,18 +959,18 @@
   "tools-small-llms": {
    "counts": {
     "cancelled": 1,
-    "failure": 19,
+    "failure": 20,
     "success": 19,
-    "total": 39
+    "total": 40
    },
    "latest": {
-    "completed_at": "2026-12-21T15:35:45Z",
+    "completed_at": "2026-12-21T23:04:41Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50835516553",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50920954414",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50835516553,
-    "run_number": 71,
+    "run_id": 50920954414,
+    "run_number": 72,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-tools-small-llms-wasm.yml"
@@ -982,18 +982,18 @@
   "vault": {
    "counts": {
     "cancelled": 3,
-    "failure": 13,
+    "failure": 14,
     "success": 23,
-    "total": 39
+    "total": 40
    },
    "latest": {
-    "completed_at": "2026-12-21T15:32:29Z",
+    "completed_at": "2026-12-21T23:04:32Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50834867010",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50920868468",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50834867010,
-    "run_number": 71,
+    "run_id": 50920868468,
+    "run_number": 72,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-vault-wasm.yml"
@@ -1005,18 +1005,18 @@
   "wallet": {
    "counts": {
     "cancelled": 1,
-    "failure": 12,
+    "failure": 13,
     "success": 26,
-    "total": 39
+    "total": 40
    },
    "latest": {
-    "completed_at": "2026-12-21T15:24:33Z",
+    "completed_at": "2026-12-21T23:02:35Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50833246281",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50920580248",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50833246281,
-    "run_number": 70,
+    "run_id": 50920580248,
+    "run_number": 71,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-wallet-wasm.yml"
@@ -1074,18 +1074,18 @@
   "wiki": {
    "counts": {
     "cancelled": 1,
-    "failure": 11,
+    "failure": 12,
     "success": 23,
-    "total": 35
+    "total": 36
    },
    "latest": {
-    "completed_at": "2026-12-21T08:54:42Z",
+    "completed_at": "2026-12-21T19:50:08Z",
     "conclusion": "failure",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50764334634",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/50884584297",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 50764334634,
-    "run_number": 10,
+    "run_id": 50884584297,
+    "run_number": 11,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-cloud-wiki-wasm.yml"
@@ -1126,19 +1126,19 @@
   },
   "ship-cloud-browser.yml": {
    "done": false,
-   "floor": "2026-09-09T22:56:18Z"
+   "floor": "2026-08-26T11:08:55Z"
   },
   "ship-cloud-c3-webserver.yml": {
    "done": true,
    "floor": "2026-10-22T08:55:23Z"
   },
   "ship-cloud-c3.yml": {
-   "done": false,
+   "done": true,
    "floor": "2026-10-15T11:25:30Z"
   },
   "ship-cloud-calc.yml": {
    "done": false,
-   "floor": "2026-11-01T15:37:19Z"
+   "floor": "2026-10-29T04:03:59Z"
   },
   "ship-cloud-camera-wasm.yml": {
    "done": true,
@@ -1401,8 +1401,8 @@
    "floor": "2026-12-17T07:25:07Z"
   }
  },
- "cursor": "2026-12-21T15:45:45Z",
- "generated_at": "2026-12-21T18:52:17Z",
+ "cursor": "2026-12-21T23:06:06Z",
+ "generated_at": "2026-12-22T01:20:33Z",
  "schema": 1,
  "source": "diegonmarcos/cloudy-u-android",
  "workflows": {
