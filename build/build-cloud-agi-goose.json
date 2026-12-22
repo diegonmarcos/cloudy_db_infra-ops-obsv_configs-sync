@@ -88,6 +88,32 @@
         "auth": "bearer"
       }
     },
+    "c3-ml-routing-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 4190
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "C3 ML Routing API (#2217): the fleet's one AI gateway. OpenAI-compatible chat front door (whole and SSE), Decisions passthrough, model catalogue and key test in OpenRouter's shapes, and a typed POST /v1/route to self-hosted tiny and lite experts (language detection, PII redaction, prompt guard, a linear classifier trained in the gateway, an escalation gate). OpenRouter is the external escalation: every external call passes the service switch, the budget pre-check (every cap starts at 0 USD), PII redaction and the prompt guard, and lands in a per-service, per-model cost ledger. The provider key is entered once on the phone and sealed at rest under a SOPS key; it never appears in a log, an error or a response. One Rust binary, no model baked into the image. Mesh only; the public address is /ai/ml behind cloudy-ai-api (slice G5).",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/openapi.json",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "openapi",
+        "spec_path": "/openapi.json",
+        "base_path": "/",
+        "display_name": "C3 ML Routing API",
+        "description": "OpenAI-compatible chat, OpenRouter Decisions, catalogue and key shapes; typed /v1/route to local tiny and lite experts; /v1/train; usage ledger; owner admin plane (keys, budgets, switches, classifiers) behind a fleet bearer.",
+        "auth": "none",
+        "_doc_auth": "Data plane: no auth on the mesh; the public path (G5) takes the fleet bearer at the edge. Admin plane: a fleet bearer always, checked by the service.",
+        "endpoint_count": 27
+      }
+    },
     "cloudy-ai-api": {
       "ip": "10.0.0.6",
       "ports": {
@@ -95,7 +121,7 @@
       },
       "vm": "oci-apps",
       "healthcheck": "/health",
-      "description": "AI gateway: /ai/{tokens,embeddings,agents,claude,memory} -> separate backend containers (cloudy-ai-*-api); legacy /<old-name>/ paths kept for one release.",
+      "description": "AI gateway: /ai/{tokens,embeddings,agents,claude,memory,ml} -> separate backend containers (cloudy-ai-*-api); legacy /<old-name>/ paths kept for one release.",
       "api": {
         "has_api": true,
         "has_web_ui": false,
@@ -141,7 +167,7 @@
     "jev-sidecar": {
       "ip": "10.0.0.6",
       "ports": {
-        "app": 3110
+        "app": 3147
       },
       "vm": "oci-apps",
       "healthcheck": "/health",
@@ -159,11 +185,11 @@
     "jev-sidecar-go": {
       "ip": "10.0.0.6",
       "ports": {
-        "app": 3143
+        "app": 3110
       },
       "vm": "oci-apps",
       "healthcheck": "/health",
-      "description": "Go port of jev-gate (the Jev pre-flight gate: agent hooks, decide/outcome/precision and the sidecar `serve` with POST /decide/<use>, POST /outcome/<use>, GET /health, GET /precision), shadow stage: runs next to the Python jev-sidecar on its own port with no key, outcome journal and budget of its own, outside every request path (ticket #1879)",
+      "description": "Go jev-gate sidecar, live since the #1879 cutover: POST /decide/<use>, POST /outcome/<use>, GET /health, GET /precision on the WireGuard mesh :3110, on the jev-sidecar-data volume (journal, answer cache, budget ledger). The Python jev-sidecar is the rollback on :3147",
       "api": {
         "has_api": true,
         "has_web_ui": false,
@@ -175,7 +201,7 @@
         "type": "custom-rest",
         "base_path": "/",
         "endpoint_count": 4,
-        "display_name": "Jev gate sidecar (Go, shadow)",
+        "display_name": "Jev gate sidecar (Go)",
         "description": "Same contract as jev-sidecar: POST /decide/<use>, POST /outcome/<use>, GET /health, GET /precision.",
         "auth": "none"
       }
@@ -1939,6 +1965,24 @@
         "auth": "none"
       }
     },
+    "cloud-mail-intel-api": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 4193
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/health",
+      "description": "Cloud Mail Intelligence (#2214): the Smart Folder System (tier 1 local classifier and tier 2 escalation through the C3 ML Routing gateway, written as JMAP keywords the Stalwart jmap-sorter files) and the Search System (semantic and hybrid search on a local embedder, a knowledge graph from the headers served as tools of cloud-mail-mcp). Four independently switchable modules, each with its own SQLite file and its own JMAP change feed (a module that was off catches up without a rescan). Holds no model key: every model call goes to the gateway. M3 is the skeleton: change feeds, switches, /v1/status, /v1/taxonomy. Mesh only.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ]
+      }
+    },
     "cloud-webmail": {
       "ip": "10.0.0.6",
       "ports": {
@@ -2841,6 +2885,10 @@
     "agent-credential-scope": {
       "cmd": "node test-agent-credential-scope.mjs",
       "cwd": "../_shared"
+    },
+    "c3ml-upstream": {
+      "cmd": "node test-my-ai-c3ml-upstream.mjs",
+      "cwd": "src/code"
     }
   },
   "legacy_aliases": {

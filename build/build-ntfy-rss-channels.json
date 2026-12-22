@@ -6,9 +6,9 @@
   "base": "https://rss.diegonmarcos.com/feed",
   "counts": {
     "declared": 27,
-    "logs": 153,
-    "apps": 48,
-    "total": 228
+    "logs": 155,
+    "apps": 50,
+    "total": 232
   },
   "channels": [
     {
@@ -274,6 +274,17 @@
       "source": "logs",
       "vm": "oci-apps",
       "feed": "/feed/c/logs_am-api.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_c3-ml-routing-api",
+      "topic": "logs_c3-ml-routing-api",
+      "title": "c3-ml-routing-api",
+      "path": "Cloud-Infra/Logs/oci-apps/c3-ml-routing-api",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_c3-ml-routing-api.atom",
       "quiet": true
     },
     {
@@ -1575,6 +1586,17 @@
       "quiet": true
     },
     {
+      "id": "logs_cloud-mail-intel-api",
+      "topic": "logs_cloud-mail-intel-api",
+      "title": "cloud-mail-intel-api",
+      "path": "Cloud-Infra/Logs/oci-apps/cloud-mail-intel-api",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_cloud-mail-intel-api.atom",
+      "quiet": true
+    },
+    {
       "id": "logs_cloud-webmail",
       "topic": "logs_cloud-webmail",
       "title": "cloud-webmail",
@@ -1948,6 +1970,16 @@
       "quiet": true
     },
     {
+      "id": "app_c3-ml-routing-api",
+      "topic": "app_c3-ml-routing-api",
+      "title": "C3 ML Routing API (#2217): the fleet's one AI gateway. OpenAI-compatible chat front door (whole and SSE), Decisions passthrough, model catalogue and key test in OpenRouter's shapes, and a typed POST /v1/route to self-hosted tiny and lite experts (language detection, PII redaction, prompt guard, a linear classifier trained in the gateway, an escalation gate). OpenRouter is the external escalation: every external call passes the service switch, the budget pre-check (every cap starts at 0 USD), PII redaction and the prompt guard, and lands in a per-service, per-model cost ledger. The provider key is entered once on the phone and sealed at rest under a SOPS key; it never appears in a log, an error or a response. One Rust binary, no model baked into the image. Mesh only; the public address is /ai/ml behind cloudy-ai-api (slice G5).",
+      "path": "Cloud-Apps/agi/c3-ml-routing-api",
+      "category": "apps",
+      "source": "apps",
+      "feed": "/feed/c/app_c3-ml-routing-api.atom",
+      "quiet": true
+    },
+    {
       "id": "app_cloudy-ai-embeddings-api",
       "topic": "app_cloudy-ai-embeddings-api",
       "title": "Fleet embeddings + rerank + PDF text server, CPU, mesh-only on oci-apps. OpenAI-compatible POST /embeddings (BAAI/bge-m3) and POST /rerank (BAAI/bge-reranker-v2-m3) served by Infinity, plus POST /pdf (raw application/pdf body to plain text, pypdf), GET /models and GET /health. Consumers: Cloud SuperIntel Notebook retrieval and Cloud Tools Retrieval steps. Mesh address http://embeddings-api.mesh.diegonmarcos.com:7997 (direct, plain HTTP inside WireGuard); no public route. ON DEMAND (#2133): the model container is stopped by default; the always-on front on :7997 (cloudy-ai-embeddings-front, code/front.py) starts it on the first request that needs the models, holds that request until /ready, proxies it, and stops the container again after an idle period; the model volume is kept.",
@@ -2185,6 +2217,16 @@
       "category": "apps",
       "source": "apps",
       "feed": "/feed/c/app_chat-mattermost-go.atom",
+      "quiet": true
+    },
+    {
+      "id": "app_cloud-mail-intel-api",
+      "topic": "app_cloud-mail-intel-api",
+      "title": "Cloud Mail Intelligence (#2214): the Smart Folder System (tier 1 local classifier and tier 2 escalation through the C3 ML Routing gateway, written as JMAP keywords the Stalwart jmap-sorter files) and the Search System (semantic and hybrid search on a local embedder, a knowledge graph from the headers served as tools of cloud-mail-mcp). Four independently switchable modules, each with its own SQLite file and its own JMAP change feed (a module that was off catches up without a rescan). Holds no model key: every model call goes to the gateway. M3 is the skeleton: change feeds, switches, /v1/status, /v1/taxonomy. Mesh only.",
+      "path": "Cloud-Apps/app/cloud-mail-intel-api",
+      "category": "apps",
+      "source": "apps",
+      "feed": "/feed/c/app_cloud-mail-intel-api.atom",
       "quiet": true
     },
     {

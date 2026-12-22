@@ -485,6 +485,7 @@
       "instance_id": "ocid1.instance.oc1.eu-marseille-1.anwxeljruadvczacj7dfxl7uifar574je7fzlvtdjp4ghljdwuwdemsdbiva",
       "services": [
         "am-api",
+        "c3-ml-routing-api",
         "cloudy-ai-api",
         "cloudy-ai-embeddings-api",
         "jev-sidecar",
@@ -556,6 +557,7 @@
         "openclaw",
         "chat-mattermost",
         "chat-mattermost-go",
+        "cloud-mail-intel-api",
         "cloud-webmail",
         "matrix-continuwuity",
         "matrix-element",
@@ -582,7 +584,7 @@
         "send",
         "vaultwarden"
       ],
-      "container_count": 131
+      "container_count": 133
     },
     "gcp-E2-f_0": {
       "ip": "35.226.147.64",
@@ -900,11 +902,281 @@
         "auth": "bearer"
       }
     },
+    "c3-ml-routing-api": {
+      "category": "agi",
+      "vm": "oci-A1-f_0",
+      "folder": "infra-ai_c3-ml-routing-api",
+      "description": "C3 ML Routing API (#2217): the fleet's one AI gateway. OpenAI-compatible chat front door (whole and SSE), Decisions passthrough, model catalogue and key test in OpenRouter's shapes, and a typed POST /v1/route to self-hosted tiny and lite experts (language detection, PII redaction, prompt guard, a linear classifier trained in the gateway, an escalation gate). OpenRouter is the external escalation: every external call passes the service switch, the budget pre-check (every cap starts at 0 USD), PII redaction and the prompt guard, and lands in a per-service, per-model cost ledger. The provider key is entered once on the phone and sealed at rest under a SOPS key; it never appears in a log, an error or a response. One Rust binary, no model baked into the image. Mesh only; the public address is /ai/ml behind cloudy-ai-api (slice G5).",
+      "enabled": true,
+      "flake": "infra-ai_c3-ml-routing-api",
+      "port": 4190,
+      "dns": "c3-ml-routing-api.mesh.diegonmarcos.com",
+      "upstream": "10.0.0.6:4190",
+      "containers": {
+        "app": {
+          "container_name": "c3-ml-routing-api",
+          "image": "ghcr.io/diegonmarcos/c3-ml-routing-api:latest",
+          "port": 4190,
+          "port_env": "PORT",
+          "dns": "c3-ml-routing-api.mesh.diegonmarcos.com",
+          "public": false,
+          "healthcheck": "/health",
+          "monitoring": null,
+          "env_file": true,
+          "depends_on": [],
+          "resources": null,
+          "read_only": false,
+          "protocol": "http"
+        }
+      },
+      "container_names": [
+        "c3-ml-routing-api"
+      ],
+      "all_ports": [
+        "4190"
+      ],
+      "all_dns": [
+        "c3-ml-routing-api.mesh.diegonmarcos.com"
+      ],
+      "compose": {
+        "containers": [],
+        "ports": [],
+        "networks": []
+      },
+      "proxy": {
+        "_doc": "No route of its own (#2217 plan section 3): mesh first at http://c3-ml-routing-api.mesh.diegonmarcos.com:4190 (owned Hickory row, wg0 bind). The public address is one ROUTES row in cloudy-ai-api (/ai/ml on c3-pvt, cookie or bearer at the hub Caddy), added in slice G5. The admin plane checks a fleet bearer itself on the mesh too.",
+        "app_hub": false
+      },
+      "declared_ports": {
+        "app": 4190
+      },
+      "health": {
+        "path": "/health"
+      },
+      "monitoring": {
+        "tls_check": false,
+        "dns_check": true,
+        "endpoint_check": true
+      },
+      "taxonomy": {
+        "group": "Cloud Apps",
+        "category": "AGI"
+      },
+      "agent": {
+        "_comment": "#2217: category agi but NOT an agent (no CLI, no toolbelt, no shared tree): a stateless model server, the same opt-out as cloudy-ai-embeddings-api.",
+        "git_tree": false
+      },
+      "resources": {
+        "mem_limit": "768M",
+        "mem_reservation": "48M",
+        "cpus": "2.0"
+      },
+      "runtime": {
+        "oom_score_adj": 600,
+        "_why_oom_score_adj": "#2217 sacrificial tier: every caller falls back (the phone to the direct path or Cloud SI, the server consumers to their own copy until G5), and the state (ledger, sealed key, switches, classifiers) is on the c3-ml-data volume. Ordering: _shared/oom-priority.json.",
+        "gateway": {
+          "_doc": "The gateway's declaration (#2217 plan sections 4 to 6), rendered by compose.nix into C3ML_CONFIG. Runtime overrides from the admin API live in /data (switches.json, budgets.json) and never edit this file. Budgets: every cap is 0 USD until the owner sets one on the OpenRouter page; a cap of 0 refuses every paid call before any byte leaves.",
+          "upstream": {
+            "openrouter_base": "https://openrouter.ai/api",
+            "timeout_s": 120,
+            "connect_timeout_s": 10,
+            "models_ttl_s": 21600,
+            "default_price_per_mtok_usd": 20,
+            "_doc_default_price": "Pre-estimate for a model the cached catalogue does not price: deliberately high, so an unknown model meets the cap before it can overspend.",
+            "default_completion_tokens": 1024,
+            "decisions_est_call_cost_usd": 0.0005,
+            "_doc_decisions": "The same per-call estimate the jev gate uses (_shared/jev-gate/jev-gate.json budget.est_call_cost), charged when an answer carries no usage.cost."
+          },
+          "admin": {
+            "verify_url": "http://10.0.0.6:4192/auth",
+            "_doc_verify": "The fleet's bearer verifier (infra-sec_introspect-proxy /auth on oci-apps wg0): fleet ft_ tokens through the token engine, Authelia JWTs through the JWKS. 2xx = owner tooling allowed; anything else, or no answer, refuses (fail closed). Verdicts are cached for cache_s, keyed by a sha256 of the token.",
+            "cache_s": 60,
+            "timeout_s": 5
+          },
+          "lanes": {
+            "interactive": 8,
+            "bulk": 2,
+            "queue_timeout_s": 30,
+            "_doc": "Separate semaphores: interactive = chat and decisions, bulk = route, train and embeddings. A bulk backfill can never take an interactive permit."
+          },
+          "budgets": {
+            "global": {
+              "daily_usd": 0,
+              "monthly_usd": 0
+            },
+            "services": {},
+            "models": {},
+            "_doc": "A service without its own entry has caps of 0 (fail closed). A model cap applies only where one is declared."
+          },
+          "switches": {
+            "external_calls": true,
+            "services": {},
+            "experts": {},
+            "_doc": "Three independent layers; OFF always answers switched_off. A service or expert absent here is ON."
+          },
+          "free_models": {
+            "_doc": "#2217 decision 4: OpenRouter :free models are refused (model_not_allowed) unless the service declares free_models true.",
+            "default": false
+          },
+          "media": {
+            "_doc": "#2217 decision 5: images and audio cannot be redacted. A service may send them only when declared media allow; every such call is marked in the ledger (media = 1).",
+            "default": "block"
+          },
+          "meta_gate": {
+            "min_confidence": 0.8,
+            "min_margin": 0.2,
+            "max_pii_for_escalation": 50,
+            "require_reliable_language": false,
+            "_doc": "tabular/meta-gate thresholds: escalate to the external model when the local answer is unsure (confidence or margin under the floor). A 5-feature logistic replaces them once outcomes exist (plan 5.1)."
+          },
+          "classifiers": {
+            "max_artifacts": 8,
+            "max_artifact_mb": 16,
+            "keep_previous": 2,
+            "device_max_bytes": 2000000
+          },
+          "models": {
+            "disk_budget_mb": 400,
+            "ceiling_mb": 1000,
+            "min_free_gb": 6,
+            "idle_unload_s": 900,
+            "intra_threads": 2,
+            "max_tokens": 512,
+            "max_inputs": 256,
+            "auto_pull": true,
+            "embeddings_api": {
+              "base": "http://cloudy-ai-embeddings-api.mesh.diegonmarcos.com:7997",
+              "timeout_s": 480,
+              "_doc": "bge-m3 and the reranker are proxied to the fleet embeddings service (6.9 GB already on disk there, 0 new here). Its front wakes the model container on a request (up to 420 s), so the timeout covers a cold wake."
+            },
+            "_doc": "disk_budget_mb (release 1) and ceiling_mb (all releases) bound the declared bytes of data/models.json (test). A pull is refused under min_free_gb free on the volume filesystem. A loaded session is dropped after idle_unload_s without a call; files stay. auto_pull: the first call to a model that is not installed starts its pull in the background and answers expert_not_installed."
+          },
+          "aliases": {
+            "c3/cheap-json": "mistralai/mistral-small-3.2-24b-instruct",
+            "c3/mail-triage": "meta-llama/llama-3.1-8b-instruct",
+            "_doc": "Declared model aliases a caller may send as model; resolved before pricing and before the free-model rule."
+          },
+          "services": {
+            "relay-search-chat": {
+              "label": "Cloud Search chat (engine relay use search_ai_chat)",
+              "pii": "reversible",
+              "media": "block"
+            },
+            "relay-browser-search": {
+              "label": "Cloud Browser Search add-on (relay use browser_search_ai)",
+              "pii": "reversible",
+              "media": "block"
+            },
+            "relay-calc-jev": {
+              "label": "Cloud Calc Jev, camera Vision and SoundFlow (relay use calc_jev)",
+              "pii": "mask",
+              "media": "allow"
+            },
+            "relay-writer-routes": {
+              "label": "Cloud Keyboard Writer routes (relay use writer_routes)",
+              "pii": "reversible",
+              "media": "block"
+            },
+            "relay-keyboard-text-tools": {
+              "label": "Cloud Keyboard text tools for Mail and Browser (relay use keyboard_text_tools)",
+              "pii": "reversible",
+              "media": "block"
+            },
+            "relay-image-scan": {
+              "label": "lib-ml-l-image-mlkit image recognition for Camera, Calc and Mail (relay use image_scan_recognize)",
+              "pii": "mask",
+              "media": "allow"
+            },
+            "decisions-engine": {
+              "label": "Cloud-Lib-Decisions-Engine own uses (updater, folders, shelves, routes, styles, scopes, mail targets, alerts)",
+              "pii": "mask",
+              "media": "block"
+            },
+            "agents-api": {
+              "label": "cloudy-ai-agents-api (goose, OpenAI/Ollama/Anthropic mimic), upstream in G5",
+              "pii": "reversible",
+              "media": "block",
+              "free_models": true,
+              "_doc": "#2217 decision 4 opt-in: agents-api already defaults to a :free model (#2170, recursive/flint-v1.1:free, the OpenRouter credits are used up), so it opts in; a :free call costs 0 USD and passes the 0 USD cap."
+            },
+            "jev-sidecar": {
+              "label": "jev-sidecar host Jev gate, upstream in G5",
+              "pii": "mask",
+              "media": "block"
+            },
+            "si-engine": {
+              "label": "Cloud SuperIntel engine and image flow (IAiEngine provider c3ml)",
+              "pii": "reversible",
+              "media": "allow"
+            },
+            "small-llms": {
+              "label": "Cloud Tools Small LLMs (chat, decisions, catalogue, key test)",
+              "pii": "reversible",
+              "media": "block"
+            },
+            "canvas-enhance": {
+              "label": "Cloud Canvas Draw Enhancer (relay use canvas_enhance)",
+              "pii": "mask",
+              "media": "allow"
+            },
+            "notes": {
+              "label": "Cloud Notes AI (relay use notes_ai)",
+              "pii": "reversible",
+              "media": "block"
+            },
+            "omniverse-avatar": {
+              "label": "CG Omniverse describe-your-avatar (relay use omniverse_avatar)",
+              "pii": "reversible",
+              "media": "block"
+            },
+            "cloud-code-chat": {
+              "label": "Cloud Code chat (through the Cloud SI binder)",
+              "pii": "reversible",
+              "media": "block"
+            },
+            "mail-smart-folders": {
+              "label": "Mail Intelligence tier 1 and 2 folders (#2214)",
+              "pii": "mask",
+              "media": "block"
+            },
+            "mail-search-semantic": {
+              "label": "Mail semantic search embeddings (#2214)",
+              "pii": "mask",
+              "media": "block"
+            },
+            "mail-search-graph": {
+              "label": "Mail search graph (#2214)",
+              "pii": "mask",
+              "media": "block"
+            }
+          }
+        }
+      },
+      "_doc_volumes": "Declared in src/compose.nix: c3-ml-models:/models (model files, budgeted by runtime.gateway.models, filled from slice G4) and c3-ml-data:/data (ledger, sealed keys, switch and budget overrides, trained classifiers).",
+      "_doc_secrets": "Private vault cloud-me-pvt-vault Linux-Containers/infra-ai_c3-ml-routing-api/src/secrets.yaml (sops, fleet age recipient). C3ML_KEK: 32 random bytes, base64, the key that seals what the owner enters at runtime. C3ML_OPENROUTER_API_KEY: optional bootstrap until the first app entry (an app-entered key wins). Keys the binary reads: C3ML_KEK (required for key entry), C3ML_OPENROUTER_API_KEY (optional).",
+      "api": {
+        "has_api": true,
+        "has_web_ui": false,
+        "api_path": "/openapi.json",
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ],
+        "type": "openapi",
+        "spec_path": "/openapi.json",
+        "base_path": "/",
+        "display_name": "C3 ML Routing API",
+        "description": "OpenAI-compatible chat, OpenRouter Decisions, catalogue and key shapes; typed /v1/route to local tiny and lite experts; /v1/train; usage ledger; owner admin plane (keys, budgets, switches, classifiers) behind a fleet bearer.",
+        "auth": "none",
+        "_doc_auth": "Data plane: no auth on the mesh; the public path (G5) takes the fleet bearer at the edge. Admin plane: a fleet bearer always, checked by the service.",
+        "endpoint_count": 27
+      }
+    },
     "cloudy-ai-api": {
       "category": "sec",
       "vm": "oci-A1-f_0",
       "folder": "infra-ai_cloudy-ai-api",
-      "description": "AI gateway: /ai/{tokens,embeddings,agents,claude,memory} -> separate backend containers (cloudy-ai-*-api); legacy /<old-name>/ paths kept for one release.",
+      "description": "AI gateway: /ai/{tokens,embeddings,agents,claude,memory,ml} -> separate backend containers (cloudy-ai-*-api); legacy /<old-name>/ paths kept for one release.",
       "enabled": true,
       "flake": "infra-ai_cloudy-ai-api",
       "port": 4185,
@@ -1117,7 +1389,10 @@
       },
       "models": {
         "embed": "BAAI/bge-m3",
+        "embed_revision": "9a0624b896d81da7492a910ffa53731274b6cf3d",
         "rerank": "BAAI/bge-reranker-v2-m3",
+        "rerank_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "_doc_revision": "#2232 pinned Hugging Face commits that carry model.safetensors: the start downloads exactly these (no pytorch_model.bin) and deletes every other cached revision of the two models, so the volume holds one copy of each (about 4.6 GB). Unpinned, bge-m3 held its weights twice (main has only pytorch_model.bin; the loader then fetched safetensors from a PR revision). Moving a pin is the way to upgrade a model.",
         "batch_size": 8,
         "_doc": "Downloaded from Hugging Face on first start into the embeddings_api_hf volume (6.9 GB on disk, kept across stops: an on-demand start loads from disk; about 1.7 GB resident measured 2026-12, mem_limit 6G stays as the ceiling). gate.py answers /health at once (liveness) and /ready only once both are loaded; until then every other path is 503."
       },
@@ -1169,14 +1444,14 @@
       "description": "Jev decisions sidecar on oci-apps (#881) — `jev-gate serve`: POST /decide/<use> with {state, questions} on the WireGuard mesh for the sites that cannot carry a gate of their own (Dagu DAGs, journal-ntfy.sh, maddy post-hoc). One OPENROUTER_API_KEY, one answer cache, one daily USD cap and per-use hourly limits, one journal on stdout for the fleet's log-shipper (OpenObserve). Jev only suggests: every failure answers {ok:false, reason} and the caller keeps today's behaviour. Uses are declared in _shared/jev-gate/jev-gate.json, the same file the agent CLIs' gate reads. WG-only, never public.",
       "enabled": true,
       "flake": "infra-ai_jev-sidecar",
-      "port": 3110,
+      "port": 3147,
       "dns": "jev-sidecar.mesh.diegonmarcos.com",
-      "upstream": "10.0.0.6:3110",
+      "upstream": "10.0.0.6:3147",
       "containers": {
         "app": {
           "container_name": "jev-sidecar",
           "image": "ghcr.io/diegonmarcos/jev-sidecar:latest",
-          "port": 3110,
+          "port": 3147,
           "port_env": "JEV_GATE_PORT",
           "dns": "jev-sidecar.mesh.diegonmarcos.com",
           "public": false,
@@ -1193,7 +1468,7 @@
         "jev-sidecar"
       ],
       "all_ports": [
-        "3110"
+        "3147"
       ],
       "all_dns": [
         "jev-sidecar.mesh.diegonmarcos.com"
@@ -1207,7 +1482,7 @@
         "app_hub": false
       },
       "declared_ports": {
-        "app": 3110
+        "app": 3147
       },
       "health": {
         "path": "/health"
@@ -1241,24 +1516,24 @@
       "category": "tools",
       "vm": "oci-A1-f_0",
       "folder": "infra-ai_jev-sidecar-go",
-      "description": "Go port of jev-gate (the Jev pre-flight gate: agent hooks, decide/outcome/precision and the sidecar `serve` with POST /decide/<use>, POST /outcome/<use>, GET /health, GET /precision), shadow stage: runs next to the Python jev-sidecar on its own port with no key, outcome journal and budget of its own, outside every request path (ticket #1879)",
+      "description": "Go jev-gate sidecar, live since the #1879 cutover: POST /decide/<use>, POST /outcome/<use>, GET /health, GET /precision on the WireGuard mesh :3110, on the jev-sidecar-data volume (journal, answer cache, budget ledger). The Python jev-sidecar is the rollback on :3147",
       "enabled": true,
       "flake": "infra-ai_jev-sidecar-go",
-      "port": 3143,
+      "port": 3110,
       "dns": "jev-sidecar-go.mesh.diegonmarcos.com",
-      "upstream": "10.0.0.6:3143",
+      "upstream": "10.0.0.6:3110",
       "containers": {
         "app": {
           "container_name": "jev-sidecar-go",
           "image": "ghcr.io/diegonmarcos/jev-sidecar-go:latest",
-          "port": 3143,
+          "port": 3110,
           "port_env": "PORT",
           "public": false,
           "proxy": null,
           "healthcheck": "/health",
           "monitoring": null,
           "volumes": [],
-          "env_file": false,
+          "env_file": true,
           "depends_on": [],
           "resources": null,
           "read_only": true,
@@ -1269,7 +1544,7 @@
         "jev-sidecar-go"
       ],
       "all_ports": [
-        "3143"
+        "3110"
       ],
       "all_dns": [],
       "compose": {
@@ -1281,7 +1556,7 @@
         "app_hub": false
       },
       "declared_ports": {
-        "app": 3143
+        "app": 3110
       },
       "health": {
         "path": "/health"
@@ -1312,9 +1587,8 @@
           "_doc": "Mutation proof: the mock Decisions server skews its noul answers for the Go run only; the harness must report differing scenarios (the grep passes only then, not on a build error)."
         }
       },
-      "_doc_shadow": "Shadow stage (#1879). The live Python jev-sidecar (port 3110, OPENROUTER_API_KEY, volume jev-sidecar-data) and every in-image jev-gate (claude, goose, hermes) are untouched; hermes keeps the Python module as its plugin shim (select_tools and route_context stay in jev_gate.py). The config is embedded in the binary (a unit test keeps it identical to _shared/jev-gate/jev-gate.json). Known dialect notes: \\\\s and \\\\S follow Python's Unicode whitespace; \\\\b and \\\\w stay ASCII (a non-ASCII letter before a secret prefix counts as a boundary, so Go redacts slightly more, never less).",
       "_doc_mirror": "Mirrored parity (#1879, started 2026-12-14): the live Python sidecar (jev-sidecar, :3110) replays every answered POST /decide/<use> and /outcome/<use> to this shadow's POST /mirror/<kind>/<use> AFTER the caller has its answer, together with the Decisions answers it got from Jev. This container runs the same decision code (RunUse / Outcome) on those answers with a stub in place of the Decisions call, so it needs no OPENROUTER_API_KEY and spends nothing; both decisions are compared (verdict, reason, call, scores, picks, threshold, class; the final result too) and the Python sidecar journals one 'mirror' line per request (MATCH, DIFF, GATE-STATE = same decision but the two journals' evidence gate differs, UNCOMPARABLE = Python answered from its cache, GO-DOWN) and keeps the tally on GET http://10.0.0.6:3110/mirror (started_at, clean_since, clean_days, counts, cutover_ready). A DIFF restarts the clean clock; 7 clean days (cutover_ready=true) is the gate. The Go answer is never returned to a caller and a dead or slow shadow changes nothing: the gate keeps failing closed exactly as today (sidecar unreachable = deny; no fail-open path exists in either implementation).",
-      "_doc_cutover": "Cutover (not yet taken; decision 2026-12-14): a PORT SWAP on 10.0.0.6:3110 in a quiet window (no Dagu run in flight), after GET :3110/mirror reports cutover_ready=true. One change: this container takes the app port 3110 plus the env_file secret (OPENROUTER_API_KEY, same mounts as jev-sidecar) and the Python container moves to 3111 as the 14-day rollback; ship only this service so the engine parks the displaced Python container and restores it when the fail-closed cutover gate (deploy.cutover_probe) or the health check fails. The Python jev_gate.py stays as the hermes plugin shim and the CLI hook; rollback is the swap back.",
+      "_doc_cutover": "Cutover TAKEN 2026-12-22 (#1879, decision 2026-12-14 port swap; GET :3110/mirror read cutover_ready=true, 55/55 MATCH, 8.4 clean days): this container holds 10.0.0.6:3110 and the jev-sidecar-data volume (uid 10001:999, the owner of the files the Python sidecar wrote). The Python jev-sidecar stays declared on 10.0.0.6:3147 as the rollback until 2027-01-05 (14 days; 3111 of the decision is taken by cloud-vault-mcp on the same host). Rollback = swap the two ports back. The Python jev_gate.py stays as the hermes plugin shim and the CLI hook.",
       "api": {
         "has_api": true,
         "has_web_ui": false,
@@ -1326,7 +1600,7 @@
         "type": "custom-rest",
         "base_path": "/",
         "endpoint_count": 4,
-        "display_name": "Jev gate sidecar (Go, shadow)",
+        "display_name": "Jev gate sidecar (Go)",
         "description": "Same contract as jev-sidecar: POST /decide/<use>, POST /outcome/<use>, GET /health, GET /precision.",
         "auth": "none"
       }
@@ -4609,6 +4883,10 @@
           "cmd": "node test-ai-usage.ts",
           "cwd": "src"
         },
+        "ai-sessions": {
+          "cmd": "node test-ai-sessions.ts",
+          "cwd": "src"
+        },
         "async-ssh-wrap": {
           "cmd": "node test-async-ssh-wrap.ts",
           "cwd": "src"
@@ -7572,6 +7850,15 @@
         "health_mail-reconcile": {
           "cmd": "python3 src/dags/test_health_mail-reconcile.py"
         },
+        "health_service-endpoints": {
+          "cmd": "python3 src/dags/test_health_service-endpoints.py"
+        },
+        "alert-message-format": {
+          "cmd": "python3 src/dags/test_alert-message-format.py"
+        },
+        "ops_backup-offsite": {
+          "cmd": "python3 src/dags/test_ops_backup-offsite.py"
+        },
         "health_mail-ingest": {
           "cmd": "python3 src/dags/test_health_mail-ingest.py"
         },
@@ -8514,6 +8801,7 @@
         }
       },
       "_doc_live_2026-12-14": "#1878: notify-broker and topic-scanner are live (notify-broker without NTFY_DRY_RUN): the Python notify-broker.py and topic-scanner.py are not running on any VM (confirmed on oci-apps, oci-analytics, oci-mail, gcp-proxy: no container, process or systemd unit; both files are only assets mounted for the ntfy image). github-rss and syslog-bridge stay NTFY_DRY_RUN=1 beside their live Python twins; the 7-day clean side-by-side run restarted 2026-12-14 (Python is the contract: the Go log line is 'Sent [other] -> dev_releases: ...' and a dry-run records one publish per event, the topic=all inbox copy as a mirror).",
+      "_doc_live_2026-12-22": "#1878: syslog-bridge is live too (no NTFY_DRY_RUN; the Python one cannot deliver its emoji title, so nothing is sent twice; it stays declared until 2027-01-05). github-rss stays dry-run: the Python classifier changed on 2026-12-14 (#2117) and the Go one followed only on 2026-12-22, so its 7-day run starts again with that deploy (earliest switch 2026-12-29). Both keep state on a named volume.",
       "_doc_cutover": "#1878 2026-11-25: rss-gateway cut over. The Go gateway listens on 10.0.0.6:8091 (the Caddy /feed upstream, unchanged); the Python gateway container stays declared in infra-obs_ntfy and republishes on :8092 for rollback (stop ntfy-go-rss-gateway, start capital-stack-news-rss-api with host port 8091 by reverting this change). Parity: every route (health, profiles.json, channels.json, 5 profile atoms, 15 channel atoms, 404s, trailing slash, query strings) byte-identical live. Senders stay dry-run: only the read-only gateway took over.",
       "_doc_shadow": "Shadow stage (#1878). The live Python sidecars (containers syslog-bridge, rss-gateway, github-rss of the ntfy service) are untouched. These containers run the Go binary with NTFY_DRY_RUN=1: every sender logs what it WOULD publish and never reaches a ntfy topic, so no notification is duplicated. rss-gateway and topic-scanner only READ (ntfy poll, cache.db) on their own ports. The broker keeps its state on a tmpfs, never in the live notify state file. Switch-over (real publishing, public route for the gateway) is a separate step after the shadow has run clean next to the Python sidecars.",
       "_doc_addressing": "No mesh name, no Caddy route and no client wiring on purpose during the shadow stage: only the containers themselves and operators on the mesh dial the bind addresses (10.0.0.6:8191 gateway, :8192 scanner, :8193 broker), so no Hickory row and no Caddy fallback-map entry are needed.",
@@ -12641,6 +12929,10 @@
         "agent-credential-scope": {
           "cmd": "node test-agent-credential-scope.mjs",
           "cwd": "../_shared"
+        },
+        "c3ml-upstream": {
+          "cmd": "node test-my-ai-c3ml-upstream.mjs",
+          "cwd": "src/code"
         }
       },
       "legacy_aliases": {
@@ -14189,6 +14481,120 @@
         "auth": "none"
       }
     },
+    "cloud-mail-intel-api": {
+      "category": "app",
+      "vm": "oci-A1-f_0",
+      "folder": "user-comm_cloud-mail-intel-api",
+      "description": "Cloud Mail Intelligence (#2214): the Smart Folder System (tier 1 local classifier and tier 2 escalation through the C3 ML Routing gateway, written as JMAP keywords the Stalwart jmap-sorter files) and the Search System (semantic and hybrid search on a local embedder, a knowledge graph from the headers served as tools of cloud-mail-mcp). Four independently switchable modules, each with its own SQLite file and its own JMAP change feed (a module that was off catches up without a rescan). Holds no model key: every model call goes to the gateway. M3 is the skeleton: change feeds, switches, /v1/status, /v1/taxonomy. Mesh only.",
+      "enabled": true,
+      "flake": "user-comm_cloud-mail-intel-api",
+      "port": 4193,
+      "dns": "cloud-mail-intel-api.mesh.diegonmarcos.com",
+      "upstream": "10.0.0.6:4193",
+      "containers": {
+        "app": {
+          "container_name": "cloud-mail-intel-api",
+          "image": "ghcr.io/diegonmarcos/cloud-mail-intel-api:latest",
+          "port": 4193,
+          "port_env": "PORT",
+          "dns": "cloud-mail-intel-api.mesh.diegonmarcos.com",
+          "public": false,
+          "healthcheck": "/health",
+          "monitoring": null,
+          "env_file": true,
+          "_doc_env_file": "#2214 .secrets holds only JMAP_PASSWORD, imported from the Stalwart secrets by build.json secrets_from (no vault file of its own).",
+          "depends_on": [],
+          "resources": null,
+          "read_only": false,
+          "protocol": "http"
+        }
+      },
+      "container_names": [
+        "cloud-mail-intel-api"
+      ],
+      "all_ports": [
+        "4193"
+      ],
+      "all_dns": [
+        "cloud-mail-intel-api.mesh.diegonmarcos.com"
+      ],
+      "compose": {
+        "containers": [],
+        "ports": [],
+        "networks": []
+      },
+      "proxy": {
+        "_doc": "No route of its own in M3: mesh first at http://cloud-mail-intel-api.mesh.diegonmarcos.com:4193 (owned Hickory row, wg0 bind). The phone off the mesh reaches it later as c3-pvt.diegonmarcos.com/cloud-mail-intel-api (cookie or bearer at the hub Caddy), declared with the APK slices. Writes check the fleet bearer on the mesh too.",
+        "app_hub": false
+      },
+      "declared_ports": {
+        "app": 4193
+      },
+      "health": {
+        "path": "/health"
+      },
+      "taxonomy": {
+        "group": "Cloud Apps",
+        "category": "Inboxes"
+      },
+      "resources": {
+        "mem_limit": "384M",
+        "mem_reservation": "32M",
+        "cpus": "1.0"
+      },
+      "runtime": {
+        "oom_score_adj": 600,
+        "_why_oom_score_adj": "#2214 sacrificial tier: tier 0 filing (Sieve + jmap-sorter) never depends on this service, every module resumes from its own JMAP token after a restart, and its data (queues, indexes, graph) is rebuildable from the mailbox at 0 USD. Ordering: _shared/oom-priority.json.",
+        "mail_intel": {
+          "_doc": "#2214 the service's declaration, rendered by compose.nix into the environment. Every module starts OFF; spend starts at 0 USD (tier 2 and paid embeddings stay off, caps are the owner's on the OpenRouter page).",
+          "switches": {
+            "folders_tier1": false,
+            "folders_tier2": false,
+            "search_semantic": false,
+            "search_graph": false
+          },
+          "poll_interval_s": 300,
+          "queue_max": 20000,
+          "jmap_url": "https://10.0.0.6:2443",
+          "_doc_jmap_url": "Stalwart's JMAP listener on the oci-apps wg0 address (build.json extra_ports jmap_tls 2443, self-signed): the same server and account the jmap-sorter uses.",
+          "verify_url": "http://10.0.0.6:4192/auth",
+          "_doc_verify_url": "The fleet's bearer verifier (infra-sec_introspect-proxy /auth on wg0). 2xx = allowed; anything else, or no answer, refuses.",
+          "jmap_user": "me@diegonmarcos.com",
+          "_doc_jmap_user": "The sorter's account (mail-rules-profile-diego.json account), not a secret."
+        },
+        "volumes": {
+          "data_budget_mb": 400,
+          "_doc": "#2214 decision 5: service data up to 400 MB on the cloud-mail-intel-data volume (index 45 to 110 MB estimated for today's corpus). Rebuildable from the mailbox with the local embedder at 0 USD, so it is declared rebuildable, not backed up."
+        }
+      },
+      "agent": {
+        "_comment": "#2214: not an agent (no CLI, no toolbelt, no shared tree).",
+        "git_tree": false
+      },
+      "tests": {
+        "taxonomy": {
+          "cmd": "node ../_shared/lib/derive-mail-rules.ts --check"
+        }
+      },
+      "secrets_from": [
+        {
+          "service": "user-comm_tools-stalwart",
+          "keys": {
+            "ME_PASSWORD": "JMAP_PASSWORD"
+          },
+          "_doc": "#2214 the jmap-sorter's own account credential (ME_PASSWORD of the Stalwart sops file), imported per key by the Ship step (step_secrets secrets_from): this service receives that one key as JMAP_PASSWORD and nothing else of Stalwart's secrets, and the vault keeps one copy."
+        }
+      ],
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/health"
+        ]
+      }
+    },
     "cloud-webmail": {
       "category": "app",
       "vm": "oci-A1-f_0",
@@ -14874,7 +15280,7 @@
           "_doc": "#1883: `maddy-sorter integrity-check` (read-only, rusqlite) must print the same report as the shell `mail-sieve-subset-post-hoc integrity-check` (sqlite3 CLI + sort/comm/awk) on clean, broken and empty databases, and must not modify the database."
         }
       },
-      "_doc_shadow_timebox": "#1883 (decision 2026-12-14): DELIVER_ENGINE=shadow is time-boxed to 7 days from the day the recorder is confirmed live (/data/deliver-shadow/summary counting). Read: docker exec maddy cat /data/deliver-shadow/summary | sh src/deliver-shadow-gate.sh - <start date>. SWITCH = set DELIVER_ENGINE=rust (mismatch=0, rust_missing=0, ok >= 500 compared messages); TURN-OFF on day 7 without that evidence = DELIVER_ENGINE=shell until the mismatches are fixed. Rollback after a switch is the same switch; the shell scripts stay in the image. The shadow runs every message twice on the 1 GB mail VM (a suspect in #2067), which is why it is time-boxed.",
+      "_doc_shadow_timebox": "#1883 (decision 2026-12-14): DELIVER_ENGINE=shadow is time-boxed to 7 days from the day the recorder is confirmed live (/data/deliver-shadow/summary counting). Read: docker exec maddy cat /data/deliver-shadow/summary | sh src/deliver-shadow-gate.sh - <start date>. SWITCH = set DELIVER_ENGINE=rust (mismatch=0, rust_missing=0, ok >= 500 compared messages); TURN-OFF on day 7 without that evidence = DELIVER_ENGINE=shell until the mismatches are fixed. Rollback after a switch is the same switch; the shell scripts stay in the image. The shadow runs every message twice on the 1 GB mail VM (a suspect in #2067), which is why it is time-boxed. BOX 1 (2026-12-14 to 2026-12-21) ended ok=2985 mismatch=3 rust_missing=0: the 3 were the SHELL failing (exit 126, jq argv over 128 KiB) where Rust answered; fixed with --rawfile on 2026-12-22, its counters are kept as summary.box1 / compare.log.box1 and BOX 2 starts with that deploy.",
       "api": {
         "has_api": false,
         "has_web_ui": true,

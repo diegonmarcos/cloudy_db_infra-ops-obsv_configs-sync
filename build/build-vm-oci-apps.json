@@ -14,6 +14,16 @@
       "on_demand": false
     },
     {
+      "name": "c3-ml-routing-api",
+      "dir": "infra-ai_c3-ml-routing-api",
+      "compose_path": "/opt/containers/c3-ml-routing-api",
+      "images": [
+        "ghcr.io/diegonmarcos/c3-ml-routing-api:latest"
+      ],
+      "has_docker_build": true,
+      "on_demand": false
+    },
+    {
       "name": "cloudy-ai-api",
       "dir": "infra-ai_cloudy-ai-api",
       "compose_path": "/opt/containers/cloudy-ai-api",
@@ -733,6 +743,16 @@
       "compose_path": "/opt/containers/chat-mattermost-go",
       "images": [
         "ghcr.io/diegonmarcos/chat-mattermost-go:latest"
+      ],
+      "has_docker_build": true,
+      "on_demand": false
+    },
+    {
+      "name": "cloud-mail-intel-api",
+      "dir": "user-comm_cloud-mail-intel-api",
+      "compose_path": "/opt/containers/cloud-mail-intel-api",
+      "images": [
+        "ghcr.io/diegonmarcos/cloud-mail-intel-api:latest"
       ],
       "has_docker_build": true,
       "on_demand": false

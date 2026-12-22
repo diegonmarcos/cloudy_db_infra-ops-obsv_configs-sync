@@ -496,6 +496,19 @@
         "path": "/health"
       }
     },
+    "c3-ml-routing-api": {
+      "name": "c3-ml-routing-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "agi",
+      "ports": {
+        "app": 4190
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
     "cloudy-ai-api": {
       "name": "cloudy-ai-api",
       "vm": "oci-A1-f_0",
@@ -529,7 +542,7 @@
       "enabled": true,
       "category": "tools",
       "ports": {
-        "app": 3110
+        "app": 3147
       },
       "health": {
         "path": "/health"
@@ -542,7 +555,7 @@
       "enabled": true,
       "category": "tools",
       "ports": {
-        "app": 3143
+        "app": 3110
       },
       "health": {
         "path": "/health"
@@ -1594,6 +1607,19 @@
         "path": "/health"
       }
     },
+    "cloud-mail-intel-api": {
+      "name": "cloud-mail-intel-api",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 4193
+      },
+      "health": {
+        "path": "/health"
+      }
+    },
     "cloud-webmail": {
       "name": "cloud-webmail",
       "vm": "oci-A1-f_0",
@@ -1971,6 +1997,15 @@
       "service": "am-api",
       "container": "app",
       "dns": "am-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "c3-ml-routing-api",
+      "dns": "c3-ml-routing-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "c3-ml-routing-api",
+      "container": "app",
+      "dns": "c3-ml-routing-api.mesh.diegonmarcos.com"
     },
     {
       "service": "cloudy-ai-api",
@@ -2546,6 +2581,15 @@
       "dns": "chat-mattermost-go.mesh.diegonmarcos.com"
     },
     {
+      "service": "cloud-mail-intel-api",
+      "dns": "cloud-mail-intel-api.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "cloud-mail-intel-api",
+      "container": "app",
+      "dns": "cloud-mail-intel-api.mesh.diegonmarcos.com"
+    },
+    {
       "service": "cloud-webmail",
       "dns": "webmail.mesh.diegonmarcos.com"
     },
@@ -2894,6 +2938,7 @@
         "provider": null,
         "services": [
           "am-api",
+          "c3-ml-routing-api",
           "cloudy-ai-api",
           "cloudy-ai-embeddings-api",
           "jev-sidecar",
@@ -2965,6 +3010,7 @@
           "openclaw",
           "chat-mattermost",
           "chat-mattermost-go",
+          "cloud-mail-intel-api",
           "cloud-webmail",
           "matrix-continuwuity",
           "matrix-element",
@@ -3044,6 +3090,19 @@
           "path": "/health"
         }
       },
+      "c3-ml-routing-api": {
+        "name": "c3-ml-routing-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "agi",
+        "ports": {
+          "app": 4190
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
       "cloudy-ai-api": {
         "name": "cloudy-ai-api",
         "vm": "oci-A1-f_0",
@@ -3077,7 +3136,7 @@
         "enabled": true,
         "category": "tools",
         "ports": {
-          "app": 3110
+          "app": 3147
         },
         "health": {
           "path": "/health"
@@ -3090,7 +3149,7 @@
         "enabled": true,
         "category": "tools",
         "ports": {
-          "app": 3143
+          "app": 3110
         },
         "health": {
           "path": "/health"
@@ -4137,6 +4196,19 @@
         "category": "app",
         "ports": {
           "c3_shadow": 8897
+        },
+        "health": {
+          "path": "/health"
+        }
+      },
+      "cloud-mail-intel-api": {
+        "name": "cloud-mail-intel-api",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 4193
         },
         "health": {
           "path": "/health"

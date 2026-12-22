@@ -609,6 +609,17 @@
             "public_url": null
           },
           {
+            "id": "c3-ml-routing-api",
+            "name": "c3-ml-routing-api",
+            "vm": "oci-A1-f_0",
+            "category": "agi",
+            "subgroup": "AI-Agents",
+            "port": 4190,
+            "private_ip": "10.0.0.6",
+            "private_url": "https://c3-ml-routing-api.mesh.diegonmarcos.com",
+            "public_url": null
+          },
+          {
             "id": "cloudy-ai-embeddings-api",
             "name": "cloudy-ai-embeddings-api",
             "vm": "oci-A1-f_0",
@@ -867,6 +878,17 @@
             "port": 8897,
             "private_ip": "10.0.0.6",
             "private_url": "https://chat-mattermost-go.mesh.diegonmarcos.com",
+            "public_url": null
+          },
+          {
+            "id": "cloud-mail-intel-api",
+            "name": "cloud-mail-intel-api",
+            "vm": "oci-A1-f_0",
+            "category": "app",
+            "subgroup": "Productivity",
+            "port": 4193,
+            "private_ip": "10.0.0.6",
+            "private_url": "https://cloud-mail-intel-api.mesh.diegonmarcos.com",
             "public_url": null
           },
           {

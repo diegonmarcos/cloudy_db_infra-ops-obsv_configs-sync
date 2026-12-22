@@ -33,15 +33,15 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/kg-delta",
   "counts": {
-    "nodes": 461,
-    "edges": 629,
+    "nodes": 467,
+    "edges": 637,
     "by_table": {
       "vm": 3,
-      "service": 115,
-      "container": 153,
+      "service": 117,
+      "container": 155,
       "domain": 44,
       "repo": 3,
-      "module": 115,
+      "module": 117,
       "package": 28
     }
   },
@@ -154,12 +154,38 @@
     },
     {
       "table": "service",
+      "id": "c3_ml_routing_api",
+      "key": "service:c3_ml_routing_api",
+      "properties": {
+        "name": "c3-ml-routing-api",
+        "category": "agi",
+        "description": "C3 ML Routing API (#2217): the fleet's one AI gateway. OpenAI-compatible chat front door (whole and SSE), Decisions passthrough, model catalogue and key test in OpenRouter's shapes, and a typed POST /v1/route to self-hosted tiny and lite experts (language detection, PII redaction, prompt guard, a linear classifier trained in the gateway, an escalation gate). OpenRouter is the external escalation: every external call passes the service switch, the budget pre-check (every cap starts at 0 USD), PII redaction and the prompt guard, and lands in a per-service, per-model cost ledger. The provider key is entered once on the phone and sealed at rest under a SOPS key; it never appears in a log, an error or a response. One Rust binary, no model baked into the image. Mesh only; the public address is /ai/ml behind cloudy-ai-api (slice G5).",
+        "domain": null,
+        "port": 4190,
+        "vm": "oci-apps",
+        "folder": "infra-ai_c3-ml-routing-api"
+      }
+    },
+    {
+      "table": "container",
+      "id": "c3_ml_routing_api",
+      "key": "container:c3_ml_routing_api",
+      "properties": {
+        "name": "c3-ml-routing-api",
+        "image": "ghcr.io/diegonmarcos/c3-ml-routing-api:latest",
+        "role": "app",
+        "port": 4190,
+        "public": false
+      }
+    },
+    {
+      "table": "service",
       "id": "cloudy_ai_api",
       "key": "service:cloudy_ai_api",
       "properties": {
         "name": "cloudy-ai-api",
         "category": "sec",
-        "description": "AI gateway: /ai/{tokens,embeddings,agents,claude,memory} -> separate backend containers (cloudy-ai-*-api); legacy /<old-name>/ paths kept for one release.",
+        "description": "AI gateway: /ai/{tokens,embeddings,agents,claude,memory,ml} -> separate backend containers (cloudy-ai-*-api); legacy /<old-name>/ paths kept for one release.",
         "domain": null,
         "port": 4185,
         "vm": "oci-apps",
@@ -225,7 +251,7 @@
         "category": "tools",
         "description": "Jev decisions sidecar on oci-apps (#881) — `jev-gate serve`: POST /decide/<use> with {state, questions} on the WireGuard mesh for the sites that cannot carry a gate of their own (Dagu DAGs, journal-ntfy.sh, maddy post-hoc). One OPENROUTER_API_KEY, one answer cache, one daily USD cap and per-use hourly limits, one journal on stdout for the fleet's log-shipper (OpenObserve). Jev only suggests: every failure answers {ok:false, reason} and the caller keeps today's behaviour. Uses are declared in _shared/jev-gate/jev-gate.json, the same file the agent CLIs' gate reads. WG-only, never public.",
         "domain": null,
-        "port": 3110,
+        "port": 3147,
         "vm": "oci-apps",
         "folder": "infra-ai_jev-sidecar"
       }
@@ -238,7 +264,7 @@
         "name": "jev-sidecar",
         "image": "ghcr.io/diegonmarcos/jev-sidecar:latest",
         "role": "app",
-        "port": 3110,
+        "port": 3147,
         "public": false
       }
     },
@@ -249,9 +275,9 @@
       "properties": {
         "name": "jev-sidecar-go",
         "category": "tools",
-        "description": "Go port of jev-gate (the Jev pre-flight gate: agent hooks, decide/outcome/precision and the sidecar `serve` with POST /decide/<use>, POST /outcome/<use>, GET /health, GET /precision), shadow stage: runs next to the Python jev-sidecar on its own port with no key, outcome journal and budget of its own, outside every request path (ticket #1879)",
+        "description": "Go jev-gate sidecar, live since the #1879 cutover: POST /decide/<use>, POST /outcome/<use>, GET /health, GET /precision on the WireGuard mesh :3110, on the jev-sidecar-data volume (journal, answer cache, budget ledger). The Python jev-sidecar is the rollback on :3147",
         "domain": null,
-        "port": 3143,
+        "port": 3110,
         "vm": "oci-apps",
         "folder": "infra-ai_jev-sidecar-go"
       }
@@ -264,7 +290,7 @@
         "name": "jev-sidecar-go",
         "image": "ghcr.io/diegonmarcos/jev-sidecar-go:latest",
         "role": "app",
-        "port": 3143,
+        "port": 3110,
         "public": false
       }
     },
@@ -2774,6 +2800,32 @@
     },
     {
       "table": "service",
+      "id": "cloud_mail_intel_api",
+      "key": "service:cloud_mail_intel_api",
+      "properties": {
+        "name": "cloud-mail-intel-api",
+        "category": "app",
+        "description": "Cloud Mail Intelligence (#2214): the Smart Folder System (tier 1 local classifier and tier 2 escalation through the C3 ML Routing gateway, written as JMAP keywords the Stalwart jmap-sorter files) and the Search System (semantic and hybrid search on a local embedder, a knowledge graph from the headers served as tools of cloud-mail-mcp). Four independently switchable modules, each with its own SQLite file and its own JMAP change feed (a module that was off catches up without a rescan). Holds no model key: every model call goes to the gateway. M3 is the skeleton: change feeds, switches, /v1/status, /v1/taxonomy. Mesh only.",
+        "domain": null,
+        "port": 4193,
+        "vm": "oci-apps",
+        "folder": "user-comm_cloud-mail-intel-api"
+      }
+    },
+    {
+      "table": "container",
+      "id": "cloud_mail_intel_api",
+      "key": "container:cloud_mail_intel_api",
+      "properties": {
+        "name": "cloud-mail-intel-api",
+        "image": "ghcr.io/diegonmarcos/cloud-mail-intel-api:latest",
+        "role": "app",
+        "port": 4193,
+        "public": false
+      }
+    },
+    {
+      "table": "service",
       "id": "cloud_webmail",
       "key": "service:cloud_webmail",
       "properties": {
@@ -3931,6 +3983,17 @@
     },
     {
       "table": "module",
+      "id": "infra_ai_c3_ml_routing_api",
+      "key": "module:infra_ai_c3_ml_routing_api",
+      "properties": {
+        "name": "infra-ai_c3-ml-routing-api",
+        "repo": "cloud",
+        "category": "agi",
+        "service": "c3-ml-routing-api"
+      }
+    },
+    {
+      "table": "module",
       "id": "infra_ai_cloudy_ai_api",
       "key": "module:infra_ai_cloudy_ai_api",
       "properties": {
@@ -4877,6 +4940,17 @@
     },
     {
       "table": "module",
+      "id": "user_comm_cloud_mail_intel_api",
+      "key": "module:user_comm_cloud_mail_intel_api",
+      "properties": {
+        "name": "user-comm_cloud-mail-intel-api",
+        "repo": "cloud",
+        "category": "app",
+        "service": "cloud-mail-intel-api"
+      }
+    },
+    {
+      "table": "module",
       "id": "user_comm_cloud_webmail",
       "key": "module:user_comm_cloud_webmail",
       "properties": {
@@ -5554,6 +5628,22 @@
       "from": "service:am_api",
       "to": "container:am_api",
       "key": "service:am_api->runs_container->container:am_api",
+      "properties": {
+        "role": "app"
+      }
+    },
+    {
+      "table": "hosted_on",
+      "from": "service:c3_ml_routing_api",
+      "to": "vm:oci_apps",
+      "key": "service:c3_ml_routing_api->hosted_on->vm:oci_apps",
+      "properties": {}
+    },
+    {
+      "table": "runs_container",
+      "from": "service:c3_ml_routing_api",
+      "to": "container:c3_ml_routing_api",
+      "key": "service:c3_ml_routing_api->runs_container->container:c3_ml_routing_api",
       "properties": {
         "role": "app"
       }
@@ -7186,6 +7276,22 @@
     },
     {
       "table": "hosted_on",
+      "from": "service:cloud_mail_intel_api",
+      "to": "vm:oci_apps",
+      "key": "service:cloud_mail_intel_api->hosted_on->vm:oci_apps",
+      "properties": {}
+    },
+    {
+      "table": "runs_container",
+      "from": "service:cloud_mail_intel_api",
+      "to": "container:cloud_mail_intel_api",
+      "key": "service:cloud_mail_intel_api->runs_container->container:cloud_mail_intel_api",
+      "properties": {
+        "role": "app"
+      }
+    },
+    {
+      "table": "hosted_on",
       "from": "service:cloud_webmail",
       "to": "vm:oci_apps",
       "key": "service:cloud_webmail->hosted_on->vm:oci_apps",
@@ -8541,6 +8647,20 @@
     },
     {
       "table": "belongs_to_repo",
+      "from": "module:infra_ai_c3_ml_routing_api",
+      "to": "repo:cloud",
+      "key": "module:infra_ai_c3_ml_routing_api->belongs_to_repo->repo:cloud",
+      "properties": {}
+    },
+    {
+      "table": "implements",
+      "from": "module:infra_ai_c3_ml_routing_api",
+      "to": "service:c3_ml_routing_api",
+      "key": "module:infra_ai_c3_ml_routing_api->implements->service:c3_ml_routing_api",
+      "properties": {}
+    },
+    {
+      "table": "belongs_to_repo",
       "from": "module:infra_ai_cloudy_ai_api",
       "to": "repo:cloud",
       "key": "module:infra_ai_cloudy_ai_api->belongs_to_repo->repo:cloud",
@@ -9741,6 +9861,20 @@
       "from": "module:user_comm_chat_mattermost_go",
       "to": "service:chat_mattermost_go",
       "key": "module:user_comm_chat_mattermost_go->implements->service:chat_mattermost_go",
+      "properties": {}
+    },
+    {
+      "table": "belongs_to_repo",
+      "from": "module:user_comm_cloud_mail_intel_api",
+      "to": "repo:cloud",
+      "key": "module:user_comm_cloud_mail_intel_api->belongs_to_repo->repo:cloud",
+      "properties": {}
+    },
+    {
+      "table": "implements",
+      "from": "module:user_comm_cloud_mail_intel_api",
+      "to": "service:cloud_mail_intel_api",
+      "key": "module:user_comm_cloud_mail_intel_api->implements->service:cloud_mail_intel_api",
       "properties": {}
     },
     {

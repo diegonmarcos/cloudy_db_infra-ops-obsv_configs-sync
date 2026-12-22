@@ -70,6 +70,11 @@
         "vm": "oci-apps",
         "has_docker": true
       },
+      "c3-ml-routing-api": {
+        "dir": "infra-ai_c3-ml-routing-api",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
       "cloudy-ai-api": {
         "dir": "infra-ai_cloudy-ai-api",
         "vm": "oci-apps",
@@ -477,6 +482,11 @@
       },
       "chat-mattermost-go": {
         "dir": "user-comm_chat-mattermost-go",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "cloud-mail-intel-api": {
+        "dir": "user-comm_cloud-mail-intel-api",
         "vm": "oci-apps",
         "has_docker": true
       },
