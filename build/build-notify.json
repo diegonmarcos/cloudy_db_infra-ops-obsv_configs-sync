@@ -51,6 +51,7 @@
     "sec_tls",
     "sec_connections",
     "sec_yara",
+    "info_digest",
     "health_report_cloud-health-full-daily",
     "health_report_cloud-health-full-2",
     "health_report_cloud-mail-health-full",
@@ -973,7 +974,8 @@
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
-          "ops_reports"
+          "ops_reports",
+          "info_digest"
         ],
         "events": [
           "report.daily_ops_summary",

@@ -335,7 +335,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 182,
+        "tools_count": 193,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2935,6 +2935,13 @@
       "desc": "YARA malware scanner alerts & status"
     },
     {
+      "name": "info_digest",
+      "category": "info",
+      "title": "Info digest",
+      "path": "Cloud-Infra/Info",
+      "desc": "Errors only: successes, recoveries and routine reports that used to post to the alert topics (tag from-<topic> names the origin)"
+    },
+    {
       "name": "health_report_cloud-health-full-daily",
       "category": "health",
       "title": "Health — Daily Full",
@@ -2979,6 +2986,7 @@
     },
     "topic_pattern": "^al-(app|web|svc)-[a-z0-9-]{1,30}-[0-9a-f]{20}$",
     "health_report_topic": "health_targets",
+    "info_topic": "info_digest",
     "infra_extra": [
       {
         "name": "cloud-sa-notifications",

@@ -337,7 +337,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 182,
+        "tools_count": 193,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2794,6 +2794,7 @@
     "sec_tls",
     "sec_connections",
     "sec_yara",
+    "info_digest",
     "health_report_cloud-health-full-daily",
     "health_report_cloud-health-full-2",
     "health_report_cloud-mail-health-full",
@@ -3182,8 +3183,12 @@
     ],
     "errors_only": {
       "_doc_audit": "#2201 live audit of the 24 h before 2026-12-19 14:30Z: info_topics are activity feeds (push, PR, release: the Cloud C3 Stores pages read them from the git proxy), dropped below priority 4; noise_body drops journal lines that are only connection noise (sshd resets from scanners); a tier-1 restart ATTEMPT is dropped (the CIRCUIT OPEN after the third failed attempt is the error); dedup_s: the same error title still open in a channel is not posted again within 6 h.",
+      "info_topic": "info_digest",
+      "_doc_exempt": "#2243 the commits feed is owner-requested: every dev_commits push posts to c3-stores-1-src-commits, never dropped or de-duplicated by the errors-only rules. info_topic: where successes and recoveries are published (tag from-<topic>); the router handles them as that topic.",
+      "exempt_topics": [
+        "dev_commits"
+      ],
       "info_topics": [
-        "dev_commits",
         "ci_repos-commits",
         "dev_pull-requests",
         "dev_releases"
@@ -3242,6 +3247,7 @@
       "dev_commits": "c3-stores-1-src-commits",
       "dev_pull-requests": "c3-stores-1-src-prs",
       "dev_releases": "c3-stores-1-src-releases",
+      "info_digest": "c3-obsv-engines-ops-reports",
       "deploy_containers": "c3-stores-2-build-ghcr",
       "deploy_ship": "c3-stores-3-deploy-ship",
       "deploy_dagu": "c3-stores-3-deploy-dagu",

@@ -344,7 +344,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 182,
+        "tools_count": 193,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2842,6 +2842,9 @@
     },
     "ops_backup-gitea": {
       "cmd": "python3 src/dags/test_ops_backup-gitea.py"
+    },
+    "smtp-submission": {
+      "cmd": "python3 src/dags/test_smtp-submission.py"
     },
     "dag-persistence": {
       "cmd": "python3 src/dags/test_dag-persistence.py"

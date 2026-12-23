@@ -5,10 +5,10 @@
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/ntfy-rss-channels",
   "base": "https://rss.diegonmarcos.com/feed",
   "counts": {
-    "declared": 27,
+    "declared": 28,
     "logs": 155,
     "apps": 50,
-    "total": 232
+    "total": 233
   },
   "channels": [
     {
@@ -208,6 +208,15 @@
       "category": "sec",
       "source": "declared",
       "feed": "/feed/c/sec_yara.atom"
+    },
+    {
+      "id": "info_digest",
+      "topic": "info_digest",
+      "title": "Info digest",
+      "path": "Cloud-Infra/Info/info_digest",
+      "category": "info",
+      "source": "declared",
+      "feed": "/feed/c/info_digest.atom"
     },
     {
       "id": "health_report_cloud-health-full-daily",
