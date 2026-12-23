@@ -2799,6 +2799,66 @@
     "stalwart_smtp": 2465,
     "stalwart_jmap_https": 2443
   },
+  "mail_intel": {
+    "service": "cloud-mail-intel-api",
+    "_doc": "#2214 M7 the mail tool's search and knowledge-graph methods (mail_semantic_search, mail_graph_neighbors, mail_graph_path, mail_graph_threads, mail_thread) call this service on its wg0 address (compose.nix MAIL_INTEL_URL from cloud-data). It answers ids, headers and snippets; bodies stay with mail_read.",
+    "forward": [
+      {
+        "method": "GET",
+        "path": "/v1/status"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/taxonomy"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/messages/:id/classification"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/search"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/graph/stats"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/graph/neighbors"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/graph/path"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/graph/threads"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/graph/thread/:id"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/costs"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/feedback"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/tier1/rollback"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/tier1/resume"
+      }
+    ],
+    "verify_url": "http://10.0.0.6:4192/auth",
+    "_doc_forward": "#2214 GET/POST /v1/intel/<path> on this service forwards to cloud-mail-intel-api /v1/<path> for Cloud Mail's Intelligence pages, through this service's existing fleet endpoint (mesh first, then the public hub path with the fleet bearer, checked by verify_url; the mesh stays token-free). EXACT method + path only (:param = one segment); never /v1/reindex or /v1/switches, no wildcard (forward.ts validateRules refuses such a list at start; forward.test.ts pins this list). The caller's identity (bearer:<sha256 prefix> or mesh:<ip>) goes to the service as X-C3-Caller and to the log. A direct fleet_endpoints entry for the intel service was rejected for its fan-out (fleet-endpoints.json is read by every app build)."
+  },
   "runtime": {
     "oom_score_adj": -900,
     "job_oom_score_adj": 300,
@@ -2848,6 +2908,11 @@
     "delivery-api": {
       "cmd": "node --test delivery.test.ts recipients.test.ts rest.test.ts",
       "cwd": "src/code/mcp/delivery"
+    },
+    "mail-intel": {
+      "cmd": "node --test client.test.ts forward.test.ts",
+      "cwd": "src/code/mcp/intel",
+      "_doc": "#2214 M7 the intel methods of the mail tool and the /v1/intel forward (allowlist, bearer on the public path, caller identity) against fakes"
     },
     "imap-guard": {
       "cmd": "node --test imap-guard.test.ts fetch-connect-retry.test.ts",

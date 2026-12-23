@@ -2746,6 +2746,13 @@
     "category": "Inboxes"
   },
   "timezone": "Europe/Paris",
+  "tests": {
+    "nonroot": {
+      "cmd": "node test-nonroot.mjs",
+      "cwd": "src",
+      "_doc": "#1882: neither news-gdelt compose (Node, Go) runs a long-running service as uid 0; the one-shot volume owner gives the cache volume to the app uid."
+    }
+  },
   "legacy_aliases": {
     "names": [
       "news-gdelt"

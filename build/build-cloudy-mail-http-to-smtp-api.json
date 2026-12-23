@@ -2752,6 +2752,13 @@
     "group": "Infra Apps",
     "category": "Ops-API-MCP"
   },
+  "tests": {
+    "compose-render": {
+      "_comment": "Evaluates compose.nix against the real gen-configs slice (render-dist 51266398977 went red on a lookup without a default: an enabled=false service is absent from container.services), checks the render against the committed dist, that LISTEN_HOST follows container.services, and a mutant of the old lookup.",
+      "cmd": "node test-compose-render.mjs",
+      "cwd": "src"
+    }
+  },
   "legacy_aliases": {
     "names": [
       "http-to-smtp-proxy-api"

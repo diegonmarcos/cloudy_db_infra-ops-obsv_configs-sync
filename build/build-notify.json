@@ -777,14 +777,14 @@
   },
   "alert_layout": {
     "_comment": "#2184 ONE declarative alert layout: event type -> owning channel, page flag, dedup key, grace. Category 'Alerts' in Mattermost. Change-only plus the 08:00 digest; Telegram gets only the alerts-page stream. Merge, never delete: every legacy channel keeps its history and maps to exactly one new channel (legacy_topics). Anything not mapped goes to unrouted_channel tagged 'unrouted'. Tests: 9_others/test/test_alert_layout.py (parity: every event type seen in the 2026-12-18 P1 inventory has a channel; per-rule: a real error pages, a noise case does not). 2026-12-19 owner naming: the channels follow the Cloud C3 page hierarchy (C3 Infra, C3 Network, C3 Stores, C3 Obsv), see channels; c3_obsv_health is the consolidated health report AND the paging stream.",
-    "unrouted_channel": "c3_stores_dagu",
+    "unrouted_channel": "c3-stores-4-run-dagu",
     "unrouted_tag": "unrouted",
     "telegram_channels": [
-      "c3_obsv_health"
+      "c3-obsv-alerts-critical"
     ],
     "digest": {
       "time_local": "08:00",
-      "channel": "c3_obsv_engines_ops-reports",
+      "channel": "c3-obsv-engines-ops-reports",
       "only_when_open": true,
       "_note": "Errors only: the digest posts only when something is open and is skipped when everything is green."
     },
@@ -809,7 +809,10 @@
       }
     ],
     "channels": {
-      "app-<name>": {
+      "c3-svc-app-<name>": {
+        "legacy_names": [
+          "app-<name>"
+        ],
         "category": "Apps / Websites",
         "description": "Per-app channels (unchanged); cloud-sa-notifications joins app-cloud-superapp.",
         "page": "no",
@@ -824,7 +827,11 @@
           "sa.notification"
         ]
       },
-      "c3_infra_<peer>": {
+      "c3-infra-host-<peer>": {
+        "legacy_names": [
+          "c3_infra_<peer>",
+          "host-<peer>"
+        ],
         "category": "C3 Infra",
         "description": "One channel per declared mesh peer, display 'C3 Infra: <peer>': host-level issues only (OS: systemd, journal, disk, memory, kernel; home-manager / nix switch; container deployment errors; outdated or missing container drift; tier1; peer reachability). Service errors go to their web-/app-/c3_obsv channel. Errors only.",
         "page": "no",
@@ -845,7 +852,10 @@
           "tier1.restart_attempt"
         ]
       },
-      "c3_infra_backups": {
+      "c3-obsv-engines-backups": {
+        "legacy_names": [
+          "c3_infra_backups"
+        ],
         "category": "C3 Infra",
         "description": "Backups (vault borg, database dumps). Errors only.",
         "page": "no",
@@ -860,7 +870,10 @@
           "backup.vault_failed"
         ]
       },
-      "c3_network_dns": {
+      "c3-network-dns": {
+        "legacy_names": [
+          "c3_network_dns"
+        ],
         "category": "C3 Network",
         "description": "DNS resolution.",
         "page": "no",
@@ -872,7 +885,10 @@
           "dns.resolution_failed"
         ]
       },
-      "c3_network_edge": {
+      "c3-network-edge": {
+        "legacy_names": [
+          "c3_network_edge"
+        ],
         "category": "C3 Network",
         "description": "Caddy edge: endpoints, routes.",
         "page": "no",
@@ -884,7 +900,10 @@
           "endpoint.down"
         ]
       },
-      "c3_network_mesh": {
+      "c3-network-mesh": {
+        "legacy_names": [
+          "c3_network_mesh"
+        ],
         "category": "C3 Network",
         "description": "Mesh peers and mesh DNS.",
         "page": "no",
@@ -897,7 +916,10 @@
           "mesh.peer_unreachable"
         ]
       },
-      "c3_network_vpn": {
+      "c3-network-vpn": {
+        "legacy_names": [
+          "c3_network_vpn"
+        ],
         "category": "C3 Network",
         "description": "WireGuard VPN.",
         "page": "no",
@@ -907,9 +929,12 @@
           "vpn.peer_error"
         ]
       },
-      "c3_obsv_engines_health-full": {
+      "c3-obsv-engines-health-full": {
+        "legacy_names": [
+          "c3_obsv_engines_health-full"
+        ],
         "category": "C3 Obsv",
-        "description": "c3_obsv_engines_health-full",
+        "description": "c3-obsv-engines-health-full",
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
@@ -919,9 +944,12 @@
           "report.health_full"
         ]
       },
-      "c3_obsv_engines_mail-reconcile": {
+      "c3-obsv-engines-mail-reconcile": {
+        "legacy_names": [
+          "c3_obsv_engines_mail-reconcile"
+        ],
         "category": "C3 Obsv",
-        "description": "c3_obsv_engines_mail-reconcile",
+        "description": "c3-obsv-engines-mail-reconcile",
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
@@ -936,7 +964,10 @@
           "mail.sorter_down"
         ]
       },
-      "c3_obsv_engines_ops-reports": {
+      "c3-obsv-engines-ops-reports": {
+        "legacy_names": [
+          "c3_obsv_engines_ops-reports"
+        ],
         "category": "C3 Obsv",
         "description": "The ops reports and the digest: posted only when something is open, skipped when everything is green.",
         "page": "no",
@@ -950,9 +981,12 @@
           "digest.open_items"
         ]
       },
-      "c3_obsv_engines_sec-data": {
+      "c3-obsv-sec-data": {
+        "legacy_names": [
+          "c3_obsv_engines_sec-data"
+        ],
         "category": "C3 Obsv",
-        "description": "c3_obsv_engines_sec-data",
+        "description": "c3-obsv-sec-data",
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
@@ -962,7 +996,10 @@
           "report.sec_report"
         ]
       },
-      "c3_obsv_health": {
+      "c3-obsv-alerts-critical": {
+        "legacy_names": [
+          "c3_obsv_health"
+        ],
         "category": "C3 Obsv",
         "description": "The consolidated Containers / Infra / Web health report, posted ONLY when something is down; also the paging stream.",
         "page": "only c3_obsv_health (the paging stream; Telegram only for page-flagged events)",
@@ -986,9 +1023,12 @@
           "tier1.resolved"
         ]
       },
-      "c3_obsv_sec_advisory": {
+      "c3-obsv-sec-advisory": {
+        "legacy_names": [
+          "c3_obsv_sec_advisory"
+        ],
         "category": "C3 Obsv",
-        "description": "c3_obsv_sec_advisory",
+        "description": "c3-obsv-sec-advisory",
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
@@ -998,9 +1038,12 @@
           "fleet.advisory"
         ]
       },
-      "c3_obsv_sec_audit": {
+      "c3-obsv-sec-audit": {
+        "legacy_names": [
+          "c3_obsv_sec_audit"
+        ],
         "category": "C3 Obsv",
-        "description": "c3_obsv_sec_audit",
+        "description": "c3-obsv-sec-audit",
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
@@ -1011,9 +1054,12 @@
           "sec.evidence_vault"
         ]
       },
-      "c3_obsv_sec_connections": {
+      "c3-obsv-sec-connections": {
+        "legacy_names": [
+          "c3_obsv_sec_connections"
+        ],
         "category": "C3 Obsv",
-        "description": "c3_obsv_sec_connections",
+        "description": "c3-obsv-sec-connections",
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
@@ -1023,9 +1069,12 @@
           "sec.connection_report"
         ]
       },
-      "c3_obsv_sec_tls": {
+      "c3-obsv-sec-tls": {
+        "legacy_names": [
+          "c3_obsv_sec_tls"
+        ],
         "category": "C3 Obsv",
-        "description": "c3_obsv_sec_tls",
+        "description": "c3-obsv-sec-tls",
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
@@ -1035,9 +1084,12 @@
           "sec.tls_expiry"
         ]
       },
-      "c3_obsv_sec_yara": {
+      "c3-obsv-sec-yara": {
+        "legacy_names": [
+          "c3_obsv_sec_yara"
+        ],
         "category": "C3 Obsv",
-        "description": "c3_obsv_sec_yara",
+        "description": "c3-obsv-sec-yara. Producer: none (sauron stack archived 2026-05-07); silence is expected (#2196).",
         "page": "no",
         "dedup": "change-only; recoveries resolve the original post in place",
         "legacy_topics": [
@@ -1047,7 +1099,10 @@
           "sec.yara_scanner_down"
         ]
       },
-      "c3_stores_commits": {
+      "c3-stores-1-src-commits": {
+        "legacy_names": [
+          "c3_stores_commits"
+        ],
         "category": "C3 Stores",
         "description": "Commits (ci_repos-commits + dev_commits).",
         "page": "no",
@@ -1060,7 +1115,10 @@
           "dev.commit"
         ]
       },
-      "c3_stores_dagu": {
+      "c3-stores-4-run-dagu": {
+        "legacy_names": [
+          "c3_stores_dagu"
+        ],
         "category": "C3 Stores",
         "description": "Dagu job failures (also the unrouted sink, tagged unrouted).",
         "page": "no",
@@ -1074,7 +1132,10 @@
           "unrouted"
         ]
       },
-      "c3_stores_deploy-dagu": {
+      "c3-stores-3-deploy-dagu": {
+        "legacy_names": [
+          "c3_stores_deploy-dagu"
+        ],
         "category": "C3 Stores",
         "description": "Dagu deploys.",
         "page": "no",
@@ -1086,7 +1147,10 @@
           "deploy.dagu"
         ]
       },
-      "c3_stores_gha": {
+      "c3-stores-2-build-gha": {
+        "legacy_names": [
+          "c3_stores_gha"
+        ],
         "category": "C3 Stores",
         "description": "GitHub Actions workflow failures.",
         "page": "no",
@@ -1100,7 +1164,10 @@
           "ci.workflow_recovered"
         ]
       },
-      "c3_stores_ghcr": {
+      "c3-stores-2-build-ghcr": {
+        "legacy_names": [
+          "c3_stores_ghcr"
+        ],
         "category": "C3 Stores",
         "description": "GHCR images.",
         "page": "no",
@@ -1112,7 +1179,10 @@
           "deploy.container"
         ]
       },
-      "c3_stores_pull-requests": {
+      "c3-stores-1-src-prs": {
+        "legacy_names": [
+          "c3_stores_pull-requests"
+        ],
         "category": "C3 Stores",
         "description": "Pull requests.",
         "page": "no",
@@ -1124,7 +1194,10 @@
           "dev.pull_request"
         ]
       },
-      "c3_stores_releases": {
+      "c3-stores-1-src-releases": {
+        "legacy_names": [
+          "c3_stores_releases"
+        ],
         "category": "C3 Stores",
         "description": "Releases and tags.",
         "page": "no",
@@ -1136,7 +1209,10 @@
           "dev.release"
         ]
       },
-      "c3_stores_ship": {
+      "c3-stores-3-deploy-ship": {
+        "legacy_names": [
+          "c3_stores_ship"
+        ],
         "category": "C3 Stores",
         "description": "Ship runs and container deploys that failed. Errors only.",
         "page": "no",
@@ -1149,7 +1225,13 @@
           "deploy.container_failed"
         ]
       },
-      "web-<name>": {
+      "c3-svc-web-<name>": {
+        "legacy_names": [
+          "web-<name>",
+          "site-<name>",
+          "svc-<name>",
+          "pages-<name>"
+        ],
         "category": "Apps / Websites",
         "description": "Per-website channels (unchanged: site-/svc-/pages-).",
         "page": "no",
@@ -1171,7 +1253,10 @@
         "events": [],
         "kept": true
       },
-      "c3_obsv_engines_health-full-daily": {
+      "c3-obsv-engines-health-daily": {
+        "legacy_names": [
+          "c3_obsv_engines_health-full-daily"
+        ],
         "category": "C3 Obsv",
         "description": "Engine report channel. Errors only (a clean report is never posted).",
         "page": "no",
@@ -1181,7 +1266,10 @@
         ],
         "events": []
       },
-      "c3_obsv_engines_mail-health-full": {
+      "c3-obsv-engines-mail-health-full": {
+        "legacy_names": [
+          "c3_obsv_engines_mail-health-full"
+        ],
         "category": "C3 Obsv",
         "description": "Engine report channel. Errors only (a clean report is never posted).",
         "page": "no",
@@ -1191,7 +1279,10 @@
         ],
         "events": []
       },
-      "c3_obsv_engines_sec-network": {
+      "c3-obsv-sec-network": {
+        "legacy_names": [
+          "c3_obsv_engines_sec-network"
+        ],
         "category": "C3 Obsv",
         "description": "Engine report channel. Errors only (a clean report is never posted).",
         "page": "no",
@@ -1200,11 +1291,261 @@
           "health_report_cloud-sec-network-report"
         ],
         "events": []
+      },
+      "c3-infra-host-gcp-gpu-embed": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Host-level issues of the GCP GPU embedding host (not a mesh peer): OS, deploy, drift, reachability. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-host-vast-ollama": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Host-level issues of the vast.ai Ollama host (not a mesh peer): OS, deploy, drift, reachability. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-vps-aws": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Provider-level errors of aws (c_vps/vps_aws): API auth, free-tier drift, quota, account state. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-vps-cloud-mesh": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Provider-level errors of cloud-mesh (the cloud mesh (WireGuard hub and its provider accounts)): API auth, free-tier drift, quota, account state. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-vps-cloudflare": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Provider-level errors of cloudflare (c_vps/ba-clo_cloudflare): API auth, free-tier drift, quota, account state. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-vps-gcp": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Provider-level errors of gcp (c_vps/vps_gcloud): API auth, free-tier drift, quota, account state. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-vps-github": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Provider-level errors of github (the GitHub account (Actions, GHCR, Pages)): API auth, free-tier drift, quota, account state. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-vps-hetzner": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Provider-level errors of hetzner (c_vps/vps_hetzner): API auth, free-tier drift, quota, account state. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-vps-nvidia": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Provider-level errors of nvidia (c_vps/vps_nvidia-llm-api): API auth, free-tier drift, quota, account state. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-vps-oci": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Provider-level errors of oci (c_vps/vps_oci): API auth, free-tier drift, quota, account state. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-vps-resend": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Provider-level errors of resend (c_vps/vps_resend): API auth, free-tier drift, quota, account state. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-vps-vast": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Provider-level errors of vast (c_vps/vps_vast-ai): API auth, free-tier drift, quota, account state. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-check-host-resources": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Verdict of the fleet-wide host resource check: the check could not run, or it found a fleet-wide breach; per-host and per-provider findings stay in their own channel. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-check-host-uptime": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Verdict of the fleet-wide host uptime check: the check could not run, or it found a fleet-wide breach; per-host and per-provider findings stay in their own channel. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-check-vps-billing": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Verdict of the provider billing check (free tier, 0 USD): the check could not run, or it found a fleet-wide breach; per-host and per-provider findings stay in their own channel. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-infra-check-vps-quotas": {
+        "legacy_names": [],
+        "category": "C3 Infra",
+        "description": "Verdict of the provider quota check: the check could not run, or it found a fleet-wide breach; per-host and per-provider findings stay in their own channel. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-network-caddy": {
+        "legacy_names": [],
+        "category": "C3 Network",
+        "description": "Caddy process, config and certificate-reload errors; endpoint probes stay in c3-network-edge. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-obsv-alerts-warn": {
+        "legacy_names": [],
+        "category": "C3 Obsv",
+        "description": "Non-paging warnings; page-flagged events and their recoveries stay in c3-obsv-alerts-critical (a recovery resolves its post in place). Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-obsv-analytics-costs": {
+        "legacy_names": [],
+        "category": "C3 Obsv",
+        "description": "Analytics cost errors. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-obsv-analytics-metrics": {
+        "legacy_names": [],
+        "category": "C3 Obsv",
+        "description": "Analytics metric-threshold errors. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-obsv-analytics-traffic": {
+        "legacy_names": [],
+        "category": "C3 Obsv",
+        "description": "Analytics traffic-anomaly errors. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-obsv-check-alerts-rules": {
+        "legacy_names": [],
+        "category": "C3 Obsv",
+        "description": "The observability pipeline checking itself: an alert rule file that does not load. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-obsv-check-analytics-ingest": {
+        "legacy_names": [],
+        "category": "C3 Obsv",
+        "description": "The observability pipeline checking itself: an analytics ingest that stopped. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-obsv-check-engines-jobs": {
+        "legacy_names": [],
+        "category": "C3 Obsv",
+        "description": "The observability pipeline checking itself: an engine job that did not run. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
+      },
+      "c3-obsv-check-sec-scanners": {
+        "legacy_names": [],
+        "category": "C3 Obsv",
+        "description": "The observability pipeline checking itself: a security scanner that produced nothing. Errors only. #2243 owner full tree 2026-12-23 (4___ASSETS___/2243/channel-tree-full.txt), created in phase B with no producer yet: silence is expected until one is declared.",
+        "page": "no",
+        "dedup": "change-only; recoveries resolve the original post in place",
+        "legacy_topics": [],
+        "events": [],
+        "created": "2243"
       }
     },
     "event_types": {
       "tier1.circuit_open": {
-        "channel": "c3_obsv_health",
+        "channel": "c3-obsv-alerts-critical",
         "page": true,
         "dedup_key": "{host}:{service}",
         "repage_secs": 21600,
@@ -1213,140 +1554,140 @@
         "needs": "3 failed restarts outside grace"
       },
       "tier1.resolved": {
-        "channel": "c3_obsv_health",
+        "channel": "c3-obsv-alerts-critical",
         "page": false,
         "dedup_key": "{host}:{service}"
       },
       "tier1.restart_attempt": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": false,
         "dedup_key": "{host}:{service}",
         "grace": "deploy_grace",
         "_note": "logged only; the watchdog posts none (#2184)"
       },
       "tier1.config_absent": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": false,
         "dedup_key": "{host}:{service}",
         "repeat_secs": 86400
       },
       "host.disk_over_90": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": true,
         "dedup_key": "{host}:disk",
         "repage_secs": 21600
       },
       "host.memory_pressure": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": false,
         "dedup_key": "{host}:mem",
         "repeat_secs": 3600
       },
       "journal.unit_failed": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": false,
         "dedup_key": "{host}:{unit}",
         "repeat_secs": 3600,
         "count": true
       },
       "journal.unit_resolved": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": false,
         "dedup_key": "{host}:{unit}"
       },
       "journal.kernel_warning": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": false,
         "dedup_key": "{host}:{message_hash}",
         "repeat_secs": 3600,
         "count": true
       },
       "journal.systemd_warning": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": false,
         "dedup_key": "{host}:{message_hash}",
         "repeat_secs": 3600,
         "count": true
       },
       "disk_watchdog.failed": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": false,
         "dedup_key": "{host}:disk-watchdog",
         "repeat_secs": 3600,
         "count": true
       },
       "probe.report": {
-        "channel": "c3_obsv_health",
+        "channel": "c3-obsv-alerts-critical",
         "page": false,
         "dedup_key": "down-set",
         "on_change_only": true
       },
       "probe.report_digest": {
-        "channel": "c3_obsv_health",
+        "channel": "c3-obsv-alerts-critical",
         "page": false,
         "dedup_key": "digest",
         "schedule": "digest"
       },
       "probe.public_or_tier1_down_2x": {
-        "channel": "c3_obsv_health",
+        "channel": "c3-obsv-alerts-critical",
         "page": true,
         "dedup_key": "{target}",
         "repage_secs": 21600,
         "needs": "2 consecutive probes"
       },
       "endpoint.down": {
-        "channel": "c3_network_edge",
+        "channel": "c3-network-edge",
         "page": false,
         "dedup_key": "down-set",
         "on_change_only": true
       },
       "dns.resolution_failed": {
-        "channel": "c3_network_dns",
+        "channel": "c3-network-dns",
         "page": false,
         "dedup_key": "{name}",
         "on_change_only": true
       },
       "mesh.peer_unreachable": {
-        "channel": "c3_network_mesh",
+        "channel": "c3-network-mesh",
         "page": false,
         "dedup_key": "{peer}",
         "on_change_only": true,
         "retired_suppressed": true
       },
       "mesh.majority_down": {
-        "channel": "c3_obsv_health",
+        "channel": "c3-obsv-alerts-critical",
         "page": true,
         "dedup_key": "mesh",
         "repage_secs": 21600,
         "needs": "more than half the peers down"
       },
       "mesh.peer_retired": {
-        "channel": "c3_network_mesh",
+        "channel": "c3-network-mesh",
         "page": false,
         "dedup_key": "{peer}",
         "once": true
       },
       "mail.stalwart_down": {
-        "channel": "c3_obsv_health",
+        "channel": "c3-obsv-alerts-critical",
         "page": true,
         "dedup_key": "stalwart",
         "repage_secs": 21600
       },
       "mail.maddy_down": {
-        "channel": "c3_obsv_health",
+        "channel": "c3-obsv-alerts-critical",
         "page": true,
         "dedup_key": "maddy",
         "repage_secs": 21600
       },
       "mail.sorter_down": {
-        "channel": "c3_obsv_engines_mail-reconcile",
+        "channel": "c3-obsv-engines-mail-reconcile",
         "page": false,
         "dedup_key": "sorter",
         "on_change_only": true,
         "_note": "stalwart-sorter is not tier-1: non-fatal, no restart paging"
       },
       "mail.reconcile_unreadable": {
-        "channel": "c3_obsv_engines_mail-reconcile",
+        "channel": "c3-obsv-engines-mail-reconcile",
         "page": false,
         "dedup_key": "reconcile",
         "on_change_only": true,
@@ -1354,253 +1695,253 @@
         "escalates_to": "mail.reconcile_unreadable_over_2_runs"
       },
       "mail.reconcile_unreadable_over_2_runs": {
-        "channel": "c3_obsv_health",
+        "channel": "c3-obsv-alerts-critical",
         "page": true,
         "dedup_key": "reconcile",
         "repage_secs": 21600
       },
       "mail.autorepair_failed": {
-        "channel": "c3_obsv_engines_mail-reconcile",
+        "channel": "c3-obsv-engines-mail-reconcile",
         "page": false,
         "dedup_key": "autorepair",
         "on_change_only": true
       },
       "mail.autorepair_ok": {
-        "channel": "c3_obsv_engines_mail-reconcile",
+        "channel": "c3-obsv-engines-mail-reconcile",
         "page": false,
         "dedup_key": "autorepair",
         "on_change_only": true
       },
       "mail.health_ok": {
-        "channel": "c3_obsv_engines_mail-reconcile",
+        "channel": "c3-obsv-engines-mail-reconcile",
         "page": false,
         "dedup_key": "health",
         "schedule": "digest"
       },
       "mail.maddy_queue": {
-        "channel": "c3_obsv_engines_mail-reconcile",
+        "channel": "c3-obsv-engines-mail-reconcile",
         "page": false,
         "dedup_key": "queue",
         "on_change_only": true
       },
       "backup.vault_failed": {
-        "channel": "c3_infra_backups",
+        "channel": "c3-obsv-engines-backups",
         "page": false,
         "dedup_key": "vault",
         "escalate_after_runs": 1,
         "escalates_to": "backup.vault_failed_twice"
       },
       "backup.vault_failed_twice": {
-        "channel": "c3_obsv_health",
+        "channel": "c3-obsv-alerts-critical",
         "page": true,
         "dedup_key": "vault",
         "repage_secs": 21600
       },
       "backup.daily_ok": {
-        "channel": "c3_infra_backups",
+        "channel": "c3-obsv-engines-backups",
         "page": false,
         "dedup_key": "daily",
         "schedule": "digest"
       },
       "backup.first_success_after_failure": {
-        "channel": "c3_infra_backups",
+        "channel": "c3-obsv-engines-backups",
         "page": false,
         "dedup_key": "{job}"
       },
       "backup.freshness_stale": {
-        "channel": "c3_infra_backups",
+        "channel": "c3-obsv-engines-backups",
         "page": false,
         "dedup_key": "{host}",
         "on_change_only": true
       },
       "dagu.failed": {
-        "channel": "c3_stores_dagu",
+        "channel": "c3-stores-4-run-dagu",
         "page": false,
         "dedup_key": "{dag}",
         "one_per_streak": true,
         "count": true
       },
       "dagu.recovered": {
-        "channel": "c3_stores_dagu",
+        "channel": "c3-stores-4-run-dagu",
         "page": false,
         "dedup_key": "{dag}"
       },
       "ci.workflow_failed": {
-        "channel": "c3_stores_gha",
+        "channel": "c3-stores-2-build-gha",
         "page": false,
         "dedup_key": "{workflow}",
         "one_per_streak": true
       },
       "ci.workflow_recovered": {
-        "channel": "c3_stores_gha",
+        "channel": "c3-stores-2-build-gha",
         "page": false,
         "dedup_key": "{workflow}"
       },
       "ci.gha_status": {
-        "channel": "c3_stores_gha",
+        "channel": "c3-stores-2-build-gha",
         "page": false,
         "dedup_key": "{repo}:{workflow}",
         "one_per_streak": true
       },
       "report.daily_ops_summary": {
-        "channel": "c3_obsv_engines_ops-reports",
+        "channel": "c3-obsv-engines-ops-reports",
         "page": false,
         "dedup_key": "day"
       },
       "report.weekly_capacity": {
-        "channel": "c3_obsv_engines_ops-reports",
+        "channel": "c3-obsv-engines-ops-reports",
         "page": false,
         "dedup_key": "week"
       },
       "report.health_full": {
-        "channel": "c3_obsv_engines_health-full",
+        "channel": "c3-obsv-engines-health-full",
         "page": false,
         "dedup_key": "day"
       },
       "report.sec_report": {
-        "channel": "c3_obsv_engines_sec-data",
+        "channel": "c3-obsv-sec-data",
         "page": false,
         "dedup_key": "day"
       },
       "sec.yara_scanner_down": {
-        "channel": "c3_obsv_sec_yara",
+        "channel": "c3-obsv-sec-yara",
         "page": false,
         "dedup_key": "{host}",
         "on_change_only": true
       },
       "sec.auth_log_analysis": {
-        "channel": "c3_obsv_sec_audit",
+        "channel": "c3-obsv-sec-audit",
         "page": false,
         "dedup_key": "day"
       },
       "sec.connection_report": {
-        "channel": "c3_obsv_sec_connections",
+        "channel": "c3-obsv-sec-connections",
         "page": false,
         "dedup_key": "day"
       },
       "sec.evidence_vault": {
-        "channel": "c3_obsv_sec_audit",
+        "channel": "c3-obsv-sec-audit",
         "page": false,
         "dedup_key": "day"
       },
       "sec.tls_expiry": {
-        "channel": "c3_obsv_sec_tls",
+        "channel": "c3-obsv-sec-tls",
         "page": false,
         "dedup_key": "{domain}",
         "on_change_only": true
       },
       "deploy.ship": {
-        "channel": "c3_stores_ship",
+        "channel": "c3-stores-3-deploy-ship",
         "page": false,
         "dedup_key": "{run}"
       },
       "deploy.container": {
-        "channel": "c3_stores_ghcr",
+        "channel": "c3-stores-2-build-ghcr",
         "page": false,
         "dedup_key": "{run}"
       },
       "deploy.dagu": {
-        "channel": "c3_stores_deploy-dagu",
+        "channel": "c3-stores-3-deploy-dagu",
         "page": false,
         "dedup_key": "{run}"
       },
       "dev.commit": {
-        "channel": "c3_stores_commits",
+        "channel": "c3-stores-1-src-commits",
         "page": false,
         "dedup_key": "{sha}"
       },
       "dev.pull_request": {
-        "channel": "c3_stores_pull-requests",
+        "channel": "c3-stores-1-src-prs",
         "page": false,
         "dedup_key": "{pr}"
       },
       "dev.release": {
-        "channel": "c3_stores_releases",
+        "channel": "c3-stores-1-src-releases",
         "page": false,
         "dedup_key": "{tag}"
       },
       "fleet.advisory": {
-        "channel": "c3_obsv_sec_advisory",
+        "channel": "c3-obsv-sec-advisory",
         "page": false,
         "dedup_key": "{id}"
       },
       "unrouted": {
-        "channel": "c3_stores_dagu",
+        "channel": "c3-stores-4-run-dagu",
         "page": false,
         "dedup_key": "{source}:{class}",
         "tag": "unrouted"
       },
       "app.crash": {
-        "channel": "app-<name>",
+        "channel": "c3-svc-app-<name>",
         "page": false,
         "dedup_key": "{app}",
         "on_change_only": true,
         "_note": "crash_rate counts the worst single build by the crash's own time (test-crash-rate.ts)"
       },
       "app.release_stale": {
-        "channel": "app-<name>",
+        "channel": "c3-svc-app-<name>",
         "page": false,
         "dedup_key": "{app}",
         "on_change_only": true
       },
       "app.http_down": {
-        "channel": "app-<name>",
+        "channel": "c3-svc-app-<name>",
         "page": false,
         "dedup_key": "{app}",
         "on_change_only": true
       },
       "site.http_down": {
-        "channel": "web-<name>",
+        "channel": "c3-svc-web-<name>",
         "page": false,
         "dedup_key": "{site}",
         "on_change_only": true
       },
       "site.tls_expiring": {
-        "channel": "web-<name>",
+        "channel": "c3-svc-web-<name>",
         "page": false,
         "dedup_key": "{site}",
         "on_change_only": true
       },
       "sa.notification": {
-        "channel": "app-<name>",
+        "channel": "c3-svc-app-<name>",
         "page": false,
         "dedup_key": "{id}"
       },
       "vpn.peer_error": {
-        "channel": "c3_network_vpn",
+        "channel": "c3-network-vpn",
         "page": false,
         "dedup_key": "{id}",
         "on_change_only": true
       },
       "deploy.container_failed": {
-        "channel": "c3_stores_ship",
+        "channel": "c3-stores-3-deploy-ship",
         "page": false,
         "dedup_key": "{id}",
         "on_change_only": true
       },
       "digest.open_items": {
-        "channel": "c3_obsv_engines_ops-reports",
+        "channel": "c3-obsv-engines-ops-reports",
         "page": false,
         "dedup_key": "{id}",
         "schedule": "digest",
         "only_when_open": true
       },
       "host.nix_switch_failed": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": false,
         "dedup_key": "{host}:nix",
         "repeat_secs": 3600,
         "count": true
       },
       "host.deploy_failed": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": false,
         "dedup_key": "{host}:deploy",
         "repeat_secs": 3600,
         "count": true
       },
       "host.container_drift": {
-        "channel": "c3_infra_<peer>",
+        "channel": "c3-infra-host-<peer>",
         "page": false,
         "dedup_key": "{host}:drift",
         "repeat_secs": 3600,
@@ -1609,7 +1950,7 @@
     },
     "per_app_channels": {
       "_comment": "app-<name> channels are moved out of General into their own category, unchanged otherwise (#2163 owns the Cloud Chat grouping).",
-      "prefix": "app-",
+      "prefix": "c3-svc-app-",
       "category": "Apps",
       "source": "1_cloud-configs derive computeRssChannels + infra-api_cloudy-c3-api api/alert-channels.json (one ntfy+RSS channel per app, website and web service, #2119)",
       "event_types": [
@@ -1619,7 +1960,7 @@
         "site.http_down",
         "site.tls_expiring"
       ],
-      "channel": "app-<name>"
+      "channel": "c3-svc-app-<name>"
     },
     "classifiers": {
       "_comment": "First match on 'title + body' wins; no match = unrouted. Order matters (resolved before failed).",
@@ -1837,7 +2178,7 @@
     },
     "hosts": {
       "_comment": "2026-12-19 owner: one channel c3_infra_<peer> per DECLARED mesh peer (every non-retired entry of mesh.json: VMs, the hub, phones, desktops, gadgets), category C3 Infra, same pattern as app-<name> and web-<name>. Host-level events (resources, journal, tier1 restarts, disk, peer up/down) go to the host's channel; health_resources, logs_journal, health_mesh and health_containers are split per host. Never a hand list: the peers come from native.mesh_peers.peers (derived into build-mattermost.json#mesh_peers).",
-      "channel": "c3_infra_<peer>",
+      "channel": "c3-infra-host-<peer>",
       "category": "C3 Infra",
       "source": "mesh.json#entries (status != retired) -> consolidated native.mesh_peers.peers -> build-mattermost.json mesh_peers",
       "split_topics": [
@@ -1863,12 +2204,13 @@
       ],
       "applied_by": "user-comm_chat-mattermost build.json alert_routing (hosts)",
       "legacy_prefixes": [
-        "host-"
+        "host-",
+        "c3_infra_"
       ],
       "also_base_topics": [
         "health_mesh"
       ],
-      "display": "C3 Infra: {peer}",
+      "display": "C3-Infra: Host-{peer}",
       "host_level": {
         "_comment": "2026-12-19 owner (#2211 P4b): a c3_infra_<peer> channel carries ONLY host-level issues of that peer: the OS (systemd units, journal, disk, memory, kernel), home-manager / nix switch failures, container DEPLOYMENT errors on the host, outdated or missing container drift on the host, the tier1 watchdog and peer reachability. A SERVICE or APPLICATION error (a container unhealthy, an endpoint down, an app crash) is not host-level: it goes to its web-/app- channel and the consolidated c3_obsv_health stream, never to the host. always_topics are host-level by nature; on the other split topics a message is host-level when its title or body matches one of `match` (case-insensitive when prefixed (?i)).",
         "always_topics": [
@@ -1882,8 +2224,228 @@
           "(?i)drift|outdated (container|image)|stale image|missing container|declared.*not (present|running|deployed)|not deployed here",
           "(?i)\\bdisk\\b|inode|\\bmemory\\b|\\bswap\\b|\\boom\\b|kernel|systemd|\\.service\\b|\\.timer\\b|journal|fsck|reboot|load average|filesystem|read-only file"
         ],
-        "service_errors_route_to": "c3_obsv_health"
+        "service_errors_route_to": "c3-obsv-alerts-critical"
       }
     }
+  },
+  "chat_tree": {
+    "_comment": "#2215 the ONE declaration of the Cloud Chat channel tree (unlimited nesting). A node has id, label, optional children (nodes, any depth) and optional members (rules); siblings keep the declared order. Membership is by slug: a channel belongs to the node whose rule has the longest matching prefix (plus suffix when given), so a new app, website, host or provider lands in its folder with no edit here. dm_username / dm_username_prefix place a direct message by the other user (a DM cannot be renamed; key is its id in the tree). Slugs: lowercase letters, digits and hyphens, at most 64 characters. A channel no rule matches is shown under UNFILED by both clients and fails the tree-coverage test. Derived (never edited): build-mattermost.json#chat_tree (mm-provision: the flat category projection and the cloud_chat/channel_tree preference), build-notify.json#chat_tree (the c3-api catalogue: tree + a path on every row), Cloud C3 data/alert_layout.json#tree. Display templates: {rest} = the slug after the prefix (before the suffix), {Rest} = the same with its first word capitalised (1-src-commits -> 1-Src-commits), {label} = the catalogue label; words in upper are written in capitals. Mattermost projection: one sidebar category per node with members, named by its label path without the top-level folder (the folder itself when it is top-level), joined by separator, ordered depth-first.",
+    "version": 1,
+    "separator": " / ",
+    "slug": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "max_len": 64
+    },
+    "projection": {
+      "category_name": "path_below_root",
+      "category_max_len": 64
+    },
+    "unfiled": {
+      "id": "unfiled",
+      "label": "UNFILED"
+    },
+    "outside": [
+      "all",
+      "town-square",
+      "off-topic"
+    ],
+    "assignment": {
+      "_comment": "#2243 the default rule: every channel belongs to a group and a project, assigned at creation. project = the top-level node above it (its declared project), group = the node whose member rule files it (the sidebar category of the flat projection is that group's path). An outside channel takes outside_project / outside_group. A declared channel (alert_layout, catalogue row, chat_groups topic, agent group) or a live team channel that resolves to neither fails: 9_others/test/test_alert_layout.sh for the declarations, mm-provision.py guard_assignment for the live server.",
+      "project_of": "top_level_node",
+      "group_of": "filing_node",
+      "outside_project": "general",
+      "outside_group": "GENERAL"
+    },
+    "nodes": [
+      {
+        "id": "agents",
+        "label": "AGENTS",
+        "project": "agents",
+        "members": [
+          {
+            "dm_username": "c3-bot",
+            "key": "agent-c3-bot",
+            "label": "Agent: c3-bot"
+          },
+          {
+            "dm_username_prefix": "cloud-agent-",
+            "key": "agent-{rest}-bot",
+            "label": "Agent: {rest}-bot"
+          },
+          {
+            "prefix": "agent-",
+            "suffix": "-group",
+            "display": "Agent: {rest}-group"
+          }
+        ]
+      },
+      {
+        "id": "c3-bot",
+        "label": "C3-BOT",
+        "project": "c3-bot",
+        "members": [
+          {
+            "prefix": "c3-bot-",
+            "display": "C3-Bot: {Rest}",
+            "order": "slug"
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "label": "C3",
+        "project": "c3",
+        "children": [
+          {
+            "id": "c3-infra",
+            "label": "C3-INFRA",
+            "children": [
+              {
+                "id": "c3-infra-hosts",
+                "label": "HOSTS",
+                "members": [
+                  {
+                    "prefix": "c3-infra-host-",
+                    "display": "C3-Infra: Host-{rest}",
+                    "source": "mesh_peers"
+                  }
+                ]
+              },
+              {
+                "id": "c3-infra-vps",
+                "label": "VPS",
+                "members": [
+                  {
+                    "prefix": "c3-infra-vps-",
+                    "display": "C3-Infra: Vps-{rest}",
+                    "source": "vps_providers"
+                  }
+                ]
+              },
+              {
+                "id": "c3-infra-checks",
+                "label": "CHECKS",
+                "members": [
+                  {
+                    "prefix": "c3-infra-check-",
+                    "display": "C3-Infra: Check-{rest}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c3-network",
+            "label": "C3-NETWORK",
+            "members": [
+              {
+                "prefix": "c3-network-",
+                "display": "C3-Network: {Rest}",
+                "upper": [
+                  "dns",
+                  "vpn"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c3-obsv",
+            "label": "C3-OBSV",
+            "children": [
+              {
+                "id": "c3-obsv-alerts",
+                "label": "ALERTS",
+                "members": [
+                  {
+                    "prefix": "c3-obsv-alerts-",
+                    "display": "C3-Obsv: Alerts-{rest}"
+                  }
+                ]
+              },
+              {
+                "id": "c3-obsv-analytics",
+                "label": "ANALYTICS",
+                "members": [
+                  {
+                    "prefix": "c3-obsv-analytics-",
+                    "display": "C3-Obsv: Analytics-{rest}"
+                  }
+                ]
+              },
+              {
+                "id": "c3-obsv-engines",
+                "label": "ENGINES",
+                "members": [
+                  {
+                    "prefix": "c3-obsv-engines-",
+                    "display": "C3-Obsv: Engines-{rest}"
+                  }
+                ]
+              },
+              {
+                "id": "c3-obsv-sec",
+                "label": "SEC",
+                "members": [
+                  {
+                    "prefix": "c3-obsv-sec-",
+                    "display": "C3-Obsv: Sec-{rest}"
+                  }
+                ]
+              },
+              {
+                "id": "c3-obsv-checks",
+                "label": "CHECKS",
+                "members": [
+                  {
+                    "prefix": "c3-obsv-check-",
+                    "display": "C3-Obsv: Check-{rest}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c3-services",
+            "label": "C3-SERVICES",
+            "children": [
+              {
+                "id": "c3-svc-apps",
+                "label": "SVC-APPS",
+                "members": [
+                  {
+                    "prefix": "c3-svc-app-",
+                    "display": "Svc-App: {rest}",
+                    "source": "catalogue:apps"
+                  }
+                ]
+              },
+              {
+                "id": "c3-svc-websites",
+                "label": "SVC-WEBSITES",
+                "members": [
+                  {
+                    "prefix": "c3-svc-web-",
+                    "display": "Svc-Web: {label}",
+                    "source": "catalogue:websites",
+                    "address": "a row is named by its address, dots to hyphens: the mesh alias <first label of the public domain>.mesh.diegonmarcos.com when the service declares it (mesh first), else its first public domain, else (a web service without a domain) its name; {label} is that address"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c3-stores",
+            "label": "C3-STORES",
+            "members": [
+              {
+                "prefix": "c3-stores-",
+                "display": "C3-Stores: {Rest}",
+                "order": "slug"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

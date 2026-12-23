@@ -2767,6 +2767,11 @@
     "mem_reservation": "32M"
   },
   "runtime": {
+    "semantic": {
+      "_doc": "The index backfill shares oci-apps: batches of 2, one in flight, then a rest of 1.2 times the batch's duration, so the two-core embeddings service averages under one core.",
+      "batch": 2,
+      "pause_ratio": 1.2
+    },
     "_doc": "Read by server.mjs from the build.json the image-wrapper copies beside it. Same Authelia values as infra-api_cloudy-drive-git-proxy-api, so a token minted for any existing Authelia client is accepted with no new OIDC client.",
     "authelia": {
       "jwks_url": "https://auth.diegonmarcos.com/jwks.json",

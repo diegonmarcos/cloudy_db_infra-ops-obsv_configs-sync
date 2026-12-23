@@ -2783,7 +2783,7 @@
       "_doc": "#2110 the generated catalogue is fresh; every tool has a full schema and an untruncated description with access and identity; no write tool in a read-only group; the router surface is exactly search_tools/describe_tool/call_tool/list_servers under 2048 B; every router server and -mcp alias has a c3-pvt route (vault excepted); the two example searches top-rank. 12 planted mutants must go red."
     },
     "router-unit": {
-      "cmd": "node --test mcp/router.test.ts mcp/facade.test.ts",
+      "cmd": "node --test mcp/router.test.ts mcp/facade.test.ts mcp/errclass.test.ts mcp/mail-switches.test.ts",
       "cwd": "src/code"
     }
   }

@@ -862,6 +862,11 @@
         "mem_reservation": "32M"
       },
       "runtime": {
+        "semantic": {
+          "_doc": "The index backfill shares oci-apps: batches of 2, one in flight, then a rest of 1.2 times the batch's duration, so the two-core embeddings service averages under one core.",
+          "batch": 2,
+          "pause_ratio": 1.2
+        },
         "_doc": "Read by server.mjs from the build.json the image-wrapper copies beside it. Same Authelia values as infra-api_cloudy-drive-git-proxy-api, so a token minted for any existing Authelia client is accepted with no new OIDC client.",
         "authelia": {
           "jwks_url": "https://auth.diegonmarcos.com/jwks.json",
@@ -4153,6 +4158,11 @@
           "cwd": "src/code",
           "_doc": "Reference = the TypeScript router (infra-api_cloudy-all-mcp/src/code, node type stripping) run next to the Go router in front of one fake child MCP; the same 40 requests go to both and the normalised responses must be identical. See parity/parity_test.go."
         },
+        "sampler-mutation": {
+          "cmd": "o=$(mktemp); for m in any-error-equal unknown-is-a-class one-class no-rule old-timeout; do if SAMPLER_MUTATE=$m go test -count=1 ./sampler/ >\"$o\" 2>&1; then echo \"mutant $m survived\"; exit 1; fi; grep -q -- '--- FAIL: Test' \"$o\" || { cat \"$o\"; exit 1; }; done",
+          "cwd": "src/code",
+          "_doc": "Mutation proof of the both-unreachable rule (decision of 2026-12-23): each planted wrong rule must turn a sampler test red (a test failure, not a build error)."
+        },
         "parity-mutation": {
           "cmd": "o=$(mktemp); PARITY_MUTATE=1 PARITY_REQUIRE=1 go test -count=1 -tags parity -run TestParity ./parity/ >\"$o\" 2>&1; grep -q 'steps differ' \"$o\"",
           "cwd": "src/code",
@@ -4164,7 +4174,7 @@
         "oom_score_adj": -900,
         "_why_oom_score_adj": "#1659: every MCP server on oci-apps is in the last tier the kernel OOM killer picks (_shared/test/oom-mcp-tier.json, tier mcp; _shared/oom-priority.json). This Go port of the fleet MCP router (#1874, shadow stage) declares an mcp block on oci-apps, so it joins the tier like cloudy-all-mcp. Restart policy stays no. Applied by _shared/oom-priority.nix to the rendered compose on this service's next ship."
       },
-      "_doc_sampler": "Continuous live parity sampler (#1874, started 2026-12-14): container cloudy-all-parity-sampler runs this same binary with -sampler. Every 300 s it replays initialize, tools/list, list_servers, the 2.0.0 search surface (search_tools overview and fixed queries, describe_tool, call_tool errors) and the hidden legacy list_tools (once per listed server) against the live TypeScript router (:3112, the reference) and this port (:3140), normalises SDK-only fields, and appends one JSON line per comparison to /data/parity.jsonl (docker volume cloudy-all-parity-data) and every non-MATCH line to the container log; the clock and tally are /data/state.json and GET http://10.0.0.6:3141/summary (started_at, clean_since, clean_days, verdicts, cutover_ready). A difference is re-sampled at once: confirmed DIFF resets the clean clock, TRANSIENT (equal on the re-sample) is logged but does not; SHADOW-NO-BEARER marks servers only the TypeScript router can reach through the public fallback (the shadow has no ROUTER_BEARER by design). No log, no switch: the cutover needs cutover_ready=true (7 clean days).",
+      "_doc_sampler": "Continuous live parity sampler (#1874, started 2026-12-14): container cloudy-all-parity-sampler runs this same binary with -sampler. Every 300 s it replays initialize, tools/list, list_servers, the 2.0.0 search surface (search_tools overview and fixed queries, describe_tool, call_tool errors) and the hidden legacy list_tools (once per listed server) against the live TypeScript router (:3112, the reference) and this port (:3140), normalises SDK-only fields, and appends one JSON line per comparison to /data/parity.jsonl (docker volume cloudy-all-parity-data) and every non-MATCH line to the container log; the clock and tally are /data/state.json and GET http://10.0.0.6:3141/summary (started_at, clean_since, clean_days, verdicts, cutover_ready). One router answer is awaited for 75 s (above the TypeScript router's worst case, 30 s mesh + 30 s public). When both routers fail list_tools on a backend, the errors are classed per dialled url (connection refused, timeout, upstream 5xx, reset, dns; sampler/unreach.go): the same class is BOTH-UNREACHABLE (not counted, clock kept), anything else is a difference. A difference is re-sampled at once: confirmed DIFF resets the clean clock, TRANSIENT (equal on the re-sample) is logged but does not; SHADOW-NO-BEARER marks servers only the TypeScript router can reach through the public fallback (the shadow has no ROUTER_BEARER by design). No log, no switch: the cutover needs cutover_ready=true (7 clean days).",
       "_doc_cutover": "Cutover (not yet taken; decision 2026-12-14): a PORT SWAP on 10.0.0.6:3112, not a hub Caddy change, so the auth plane (mcp.diegonmarcos.com/cloudy-all-mcp route, mesh name cloudy-all-mcp) is untouched. Preconditions: 7 clean days in the sampler log (summary.cutover_ready=true), then ONE change that (1) gives this container the app port 3112, env_file .secrets (ROUTER_BEARER, same mounts as the TypeScript compose) and the name of the live router's role, (2) moves the TypeScript container to 3113 declared as the rollback for 14 days, and (3) re-points the sampler at 3113 vs 3112. Ship only the Go service first: the engine parks the displaced TypeScript container and restores it when the cutover gate (deploy.cutover_probe, fail-closed) or the health check fails. Rollback is the swap back. The TypeScript router is retired in its own change after 14 days.",
       "api": {
         "has_api": true,
@@ -4293,7 +4303,7 @@
           "_doc": "#2110 the generated catalogue is fresh; every tool has a full schema and an untruncated description with access and identity; no write tool in a read-only group; the router surface is exactly search_tools/describe_tool/call_tool/list_servers under 2048 B; every router server and -mcp alias has a c3-pvt route (vault excepted); the two example searches top-rank. 12 planted mutants must go red."
         },
         "router-unit": {
-          "cmd": "node --test mcp/router.test.ts mcp/facade.test.ts",
+          "cmd": "node --test mcp/router.test.ts mcp/facade.test.ts mcp/errclass.test.ts mcp/mail-switches.test.ts",
           "cwd": "src/code"
         }
       },
@@ -4425,6 +4435,66 @@
         "stalwart_smtp": 2465,
         "stalwart_jmap_https": 2443
       },
+      "mail_intel": {
+        "service": "cloud-mail-intel-api",
+        "_doc": "#2214 M7 the mail tool's search and knowledge-graph methods (mail_semantic_search, mail_graph_neighbors, mail_graph_path, mail_graph_threads, mail_thread) call this service on its wg0 address (compose.nix MAIL_INTEL_URL from cloud-data). It answers ids, headers and snippets; bodies stay with mail_read.",
+        "forward": [
+          {
+            "method": "GET",
+            "path": "/v1/status"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/taxonomy"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/messages/:id/classification"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/search"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/graph/stats"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/graph/neighbors"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/graph/path"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/graph/threads"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/graph/thread/:id"
+          },
+          {
+            "method": "GET",
+            "path": "/v1/costs"
+          },
+          {
+            "method": "POST",
+            "path": "/v1/feedback"
+          },
+          {
+            "method": "POST",
+            "path": "/v1/tier1/rollback"
+          },
+          {
+            "method": "POST",
+            "path": "/v1/tier1/resume"
+          }
+        ],
+        "verify_url": "http://10.0.0.6:4192/auth",
+        "_doc_forward": "#2214 GET/POST /v1/intel/<path> on this service forwards to cloud-mail-intel-api /v1/<path> for Cloud Mail's Intelligence pages, through this service's existing fleet endpoint (mesh first, then the public hub path with the fleet bearer, checked by verify_url; the mesh stays token-free). EXACT method + path only (:param = one segment); never /v1/reindex or /v1/switches, no wildcard (forward.ts validateRules refuses such a list at start; forward.test.ts pins this list). The caller's identity (bearer:<sha256 prefix> or mesh:<ip>) goes to the service as X-C3-Caller and to the log. A direct fleet_endpoints entry for the intel service was rejected for its fan-out (fleet-endpoints.json is read by every app build)."
+      },
       "_env_note": "env_file must carry the mail vars (MADDY_ME_*/MAIL_*, RESEND, STALWART) AND the mattermost vars (MM_URL, MM_CLAUDE_PASSWORD, MM_TEAM_ID, MM_ADMIN_USERNAME).",
       "_dns_aliases_at_cutover": [
         "cloud-mail-mcp.mesh.diegonmarcos.com",
@@ -4481,6 +4551,11 @@
         "delivery-api": {
           "cmd": "node --test delivery.test.ts recipients.test.ts rest.test.ts",
           "cwd": "src/code/mcp/delivery"
+        },
+        "mail-intel": {
+          "cmd": "node --test client.test.ts forward.test.ts",
+          "cwd": "src/code/mcp/intel",
+          "_doc": "#2214 M7 the intel methods of the mail tool and the /v1/intel forward (allowlist, bearer on the public path, caller identity) against fakes"
         },
         "imap-guard": {
           "cmd": "node --test imap-guard.test.ts fetch-connect-retry.test.ts",
@@ -5699,6 +5774,13 @@
       },
       "_decommissioned": "2026-05-21",
       "_decommission_reason": "Replaced by bc-obs_c3-public-api/mail/http-to-smtp on oci-analytics. CF Worker repointed in commit 47d19acd (cloudflare-worker/src/wrangler.toml: HTTP_TO_SMTP_PROXY_API_URL → https://api.diegonmarcos.com/c3-public-api/mail/http-to-smtp). End-to-end Gmail-Send-As → CF MX → Worker → c3-public-api round trip verified 2026-05-21 (msg_id <CAKkpMnkF8N_B8Q1ghdc5cRGO1+xwqHpaLUe63-wxvYV+pT29=g@mail.gmail.com>, smtp.delivered to Maddy:25). Container on gcp-proxy remains running until next vm-pilot reconciliation drops it from build-vm-gcp-proxy.json — Caddy route + monitoring stop immediately when this enabled=false propagates through gen-configs.",
+      "tests": {
+        "compose-render": {
+          "_comment": "Evaluates compose.nix against the real gen-configs slice (render-dist 51266398977 went red on a lookup without a default: an enabled=false service is absent from container.services), checks the render against the committed dist, that LISTEN_HOST follows container.services, and a mutant of the old lookup.",
+          "cmd": "node test-compose-render.mjs",
+          "cwd": "src"
+        }
+      },
       "legacy_aliases": {
         "names": [
           "http-to-smtp-proxy-api"
@@ -6729,7 +6811,19 @@
             "cloud-me_vault",
             "cloud-me-pvt-vault"
           ],
-          "_exclude_doc": "Repo names to skip entirely (exact match against github-repos.json .repos[].name — see expandGiteaMirrors in 1_cloud-configs/src/derive/cloud-data-config-consolidated.ts). Empty = mirror every non-fork repo in the inventory. cloud-vault is hard-excluded as defense in depth: mirror privacy otherwise depends solely on the inventory's private:true flag, and that same derived-flag mechanism already republished cloud-data (also private) as a public mirror once before it existed (see _mirrors_doc above). A credential store must not depend on a single flag being right every time. cloud-me_vault is the SAME credential store under its current GitHub name: api.github.com/repos/diegonmarcos/cloud-vault answers 301 to repository id 1138187048, which is cloud-me_vault (measured 2026-10-01). Excluding only the old name let the renamed vault back into the derived mirror set as an empty private mirror, and GITHUB_MIRROR_TOKEN would have filled it. A rename must update this list; the flake also drops excluded names from the derived set, so a stale inventory cannot re-create one."
+          "_exclude_doc": "Repo names to skip entirely (exact match against github-repos.json .repos[].name — see expandGiteaMirrors in 1_cloud-configs/src/derive/cloud-data-config-consolidated.ts). Empty = mirror every non-fork repo in the inventory. cloud-vault is hard-excluded as defense in depth: mirror privacy otherwise depends solely on the inventory's private:true flag, and that same derived-flag mechanism already republished cloud-data (also private) as a public mirror once before it existed (see _mirrors_doc above). A credential store must not depend on a single flag being right every time. cloud-me_vault is the SAME credential store under its current GitHub name: api.github.com/repos/diegonmarcos/cloud-vault answers 301 to repository id 1138187048, which is cloud-me_vault (measured 2026-10-01). Excluding only the old name let the renamed vault back into the derived mirror set as an empty private mirror, and GITHUB_MIRROR_TOKEN would have filled it. A rename must update this list; the flake also drops excluded names from the derived set, so a stale inventory cannot re-create one.",
+          "retire_duplicates": {
+            "cloud-u-android": "cloudy-u-android",
+            "cloud-android": "cloudy-u-android",
+            "cloud-t-infra": "cloudy-t-infra",
+            "cloud-infra-desktop": "cloudy-u-desktop",
+            "cloud-unix": "cloudy-u-desktop",
+            "cloud-h-webapps": "cloudy-h-webapps-mob",
+            "cloud-webapps": "cloudy-h-webapps-mob",
+            "cloudy-h-webapps": "cloudy-h-webapps-mob"
+          },
+          "retire_apply": [],
+          "_retire_doc": "#2239 D1 (Fable Dedupe 2): old-name mirrors left behind by GitHub renames, keyed old -> current-name twin (lower-case Gitea names). init-mirrors retire_duplicate checks each on every run: R1 both are mirrors, R2 GitHub resolves the old name to the SAME repository id as the twin's upstream, R3 no Gitea-only data (issues, pulls, releases, webhooks, deploy keys, wiki, any LFS object), R4 every object reachable from any ref of the old repo exists in the twin. A failure KEEPS the repo and lists it. Only names in retire_apply are really deleted (canary first, then one at a time, each its own ship); there both mirrors' sync is paused, R4 re-run, df logged before and after, the DELETE issued and the twin's interval restored. ffront (twin front) and cloud_db_lfs (twin cloudy_db_lfs) are deliberately NOT listed until their twin is named and an LFS oid compare exists. Measured 2026-12-23: the eight listed hold ~3.06 GiB; cloud-android and cloud-unix could not be resolved from the agent session, so R2 decides them live."
         },
         "mirror_interval": "1h",
         "mirror_interval_overrides": {
@@ -7910,11 +8004,23 @@
         "ops_backup-offsite": {
           "cmd": "python3 src/dags/test_ops_backup-offsite.py"
         },
+        "ops_git-drive-backup": {
+          "cmd": "python3 src/dags/test_ops_git-drive-backup.py"
+        },
         "health_ntfy-mattermost-sync": {
           "cmd": "python3 src/dags/test_health_ntfy-mattermost-sync.py"
         },
         "sync_gitea-mirrors": {
           "cmd": "python3 src/dags/test_sync_gitea-mirrors.py"
+        },
+        "git-remote-creds": {
+          "cmd": "python3 src/dags/test_git-remote-creds.py"
+        },
+        "ops_backup-gitea": {
+          "cmd": "python3 src/dags/test_ops_backup-gitea.py"
+        },
+        "dag-persistence": {
+          "cmd": "python3 src/dags/test_dag-persistence.py"
         },
         "health_mail-ingest": {
           "cmd": "python3 src/dags/test_health_mail-ingest.py"
@@ -7957,6 +8063,14 @@
         "held-vms": {
           "cmd": "python3 src/dags/test_held_vms.py",
           "_doc": "#2184 a VM stopped on purpose (gcp-proxy) is HELD: skipped by the mesh and disk-guard DAGs, one held post, reversible."
+        },
+        "git-partial-plan": {
+          "cmd": "python3 src/dags/test_git-partial-plan.py",
+          "_doc": "#2239 the one-shot conversion plan refuses fail-closed (private repos, security_data_scan history walkers derived from repo_scan + registry renames, unreadable sources, origin off Gitea) and names the gitea promisor; each rule proven red."
+        },
+        "git-partial-convert": {
+          "cmd": "python3 src/dags/test_git-partial-convert.py",
+          "_doc": "#2239 D2-alt in-place blob:none conversion with the gitea promisor: real git fixtures (clean, unpushed commit, stash, dirty tree, gitea stopped, rewrite + prune, dry run, keep-set hole, post-repack faults restored), each guard proven red by a mutant."
         },
         "gha-status-repos": {
           "cmd": "python3 src/dags/test_gha_status_repos.py",
@@ -11549,7 +11663,9 @@
           "proxy": null,
           "healthcheck": "/health",
           "monitoring": null,
-          "volumes": [],
+          "volumes": [
+            "introspect-proxy-shadow-state:/app/shadow-state"
+          ],
           "env_file": true,
           "depends_on": [],
           "resources": null,
@@ -13112,17 +13228,33 @@
         "_repos_size_warning": "front-assets-cdn is ~1.4GB and front-diegonmarcos ~460MB. oci-apps root was at 94% after #492 reclaimed 5.3GB. If the volume runs out, DROP A LINE HERE rather than hand-deleting a checkout — a hand-deleted repo is re-cloned on the next boot.",
         "repos": [
           {
-            "repo": "cloud-infra",
-            "submodules": true
+            "repo": "cloudy-t-infra",
+            "dir": "cloud-infra",
+            "submodules": true,
+            "renamed_from": [
+              "cloud-infra"
+            ]
           },
           {
-            "repo": "cloud-u-containers"
+            "repo": "cloudy-u-containers",
+            "dir": "cloud-u-containers",
+            "renamed_from": [
+              "cloud-u-containers"
+            ]
           },
           {
-            "repo": "cloud-u-android"
+            "repo": "cloudy-u-android",
+            "dir": "cloud-u-android",
+            "renamed_from": [
+              "cloud-u-android"
+            ]
           },
           {
-            "repo": "cloud-u-linux"
+            "repo": "cloudy-u-linux",
+            "dir": "cloud-u-linux",
+            "renamed_from": [
+              "cloud-u-linux"
+            ]
           },
           {
             "repo": "cloud-me-pvt-data",
@@ -13147,10 +13279,18 @@
             "dir": "front-diegonmarcos"
           },
           {
-            "repo": "front-assets-cdn"
+            "repo": "cloudy_db_assets-cdn",
+            "dir": "front-assets-cdn",
+            "renamed_from": [
+              "front-assets-cdn"
+            ]
           },
           {
-            "repo": "front-data"
+            "repo": "z-archived_front-data",
+            "dir": "front-data",
+            "renamed_from": [
+              "front-data"
+            ]
           },
           {
             "repo": "front-galaxy-gaia"
@@ -13159,7 +13299,8 @@
             "repo": "front-unity"
           }
         ],
-        "_memory_comment": "MOVED (#556). runtime.memory used to be declared here and reached ONLY this container: measured 2026-09-24, cloud-agi-claude had AGENT_MEMORY_DIR while my-ai-api (goose) and hermes-agent had none, so two of the three oci-apps agents still ran with zero recall behind a ticket that read as done. The memory system is now declared once in _shared/engine.nix next to gitTreeMountPath and published to EVERY container with agent.git_tree as AGENT_MEMORY_DIR / _INDEX / _ENTRIES / _TYPES / _BRIEFING. Setting runtime.memory here again is a build error."
+        "_memory_comment": "MOVED (#556). runtime.memory used to be declared here and reached ONLY this container: measured 2026-09-24, cloud-agi-claude had AGENT_MEMORY_DIR while my-ai-api (goose) and hermes-agent had none, so two of the three oci-apps agents still ran with zero recall behind a ticket that read as done. The memory system is now declared once in _shared/engine.nix next to gitTreeMountPath and published to EVERY container with agent.git_tree as AGENT_MEMORY_DIR / _INDEX / _ENTRIES / _TYPES / _BRIEFING. Setting runtime.memory here again is a build error.",
+        "_repos_inplace_rename_doc": "#2239 step (a): an upstream rename whose checkout KEEPS its directory is declared as repo=<current GitHub name>, dir=<old dir>, renamed_from=[<old name>]. bootstrap_repos then repoints origin to the current-name Gitea mirror IN PLACE (no move, no re-clone; worktrees under _work keep their absolute gitdir paths). Each old name was resolved on GitHub (api.github.com/repos/diegonmarcos/<old> -> the current full_name, 2026-12-23): cloud-infra->cloudy-t-infra, cloud-u-containers->cloudy-u-containers, cloud-u-android->cloudy-u-android, cloud-u-linux->cloudy-u-linux, front-assets-cdn->cloudy_db_assets-cdn, front-data->z-archived_front-data. front, front-galaxy-gaia and front-unity also redirect (Projects-___, CG-galaxy-gaia, CG-unity) but those current names have NO Gitea mirror yet, so they stay on their working old-name mirrors until one exists. Guarded by test-bootstrap-repos-declared.mjs R4/N1/N2."
       },
       "tests": {
         "jev-gate": {
@@ -14610,13 +14751,46 @@
             "search_semantic": false,
             "search_graph": true
           },
-          "_doc_switches": "#2214 M3: search_graph is the first module ON, to run the live JMAP change feed: it reads headers only (Email/get of no ids, Email/changes), writes nothing to the mailbox and calls no model, so it costs 0 USD; its queue (bounded by queue_max) waits for the M7 graph builder. The other three stay OFF until their slice ships. M4: folders_tier1 ON in SHADOW: it trains the gateway's local linear classifier (mail-sender) on the sender groups tier 0 already filed, scores new mail and records the decisions in its own DB only; it writes nothing to the mailbox (the client has no Email/set; keywords are M4b) and calls no paid model, so it costs 0 USD. folders_tier2 and search_semantic stay OFF.",
+          "_doc_switches": "#2214 M3: search_graph is the first module ON, to run the live JMAP change feed: it reads headers only (Email/get of no ids, Email/changes), writes nothing to the mailbox and calls no model, so it costs 0 USD. M7: the graph builder drains that queue and reads the history once by its own backfill cursor (oldest first, headers only: From, To, Cc, Message-ID, In-Reply-To, threadId, mailboxes), into two SQLite tables in search_graph.db; served as GET /v1/graph/{stats,neighbors,path,threads,thread/:id} and as the mail_graph_* / mail_thread methods of the mail MCP tool. The other three stay OFF until their slice ships. M4: folders_tier1 ON in SHADOW: it trains the gateway's local linear classifier (mail-sender) on the sender groups tier 0 already filed, scores new mail and records the decisions in its own DB only; it writes nothing to the mailbox (the client has no Email/set; keywords are M4b) and calls no paid model, so it costs 0 USD. folders_tier2 and search_semantic stay OFF.",
           "poll_interval_s": 300,
           "queue_max": 20000,
           "jmap_url": "https://10.0.0.6:2443",
           "_doc_jmap_url": "Stalwart's JMAP listener on the oci-apps wg0 address (build.json extra_ports jmap_tls 2443, self-signed): the same server and account the jmap-sorter uses.",
           "verify_url": "http://10.0.0.6:4192/auth",
           "gateway_url": "http://10.0.0.6:4190",
+          "graph": {
+            "no_person_merge": [
+              "noreply",
+              "no-reply",
+              "no_reply",
+              "donotreply",
+              "do-not-reply",
+              "do_not_reply",
+              "notification",
+              "notify",
+              "mailer-daemon",
+              "bounce",
+              "postmaster"
+            ],
+            "_doc": "#2214 M7 fix: an address whose local part contains one of these is automated (notifications@github.com carries the account holder's display name), so its display name never makes it a person and it never joins a sender to the owner. A merge an earlier ingest made is removed when the mail is read again (the graph epoch re-reads the history once, idempotently)."
+          },
+          "own_domains": "diegonmarcos.com",
+          "_doc_own_domains": "#2214 M7 the owner's mail domains (subdomains included): the graph marks a thread whose last message is from one of them awaiting_them, otherwise awaiting_me (mail_graph_threads state).",
+          "tier1": {
+            "mode": "shadow",
+            "_doc_flip": "#2214 flipped to apply 2026-12-23 on main's go after the 87dae4a6 live measurement: label_domains recorded for every label, the only unfiled predictions are 36 x 1c1 all from github.com (one of 1c1's three training domains, not collapsed), so at most 20 $c3s_1c1 + $c3s_t1 writes a day. The sorter already homes github.com under 1C1 by its tier 0 rule. Rollback: POST /v1/tier1/rollback (dry run first); the sorter re-files at its next full rescan (senders::tests::a_rolled_back_tier1_claim_re_homes_the_sender_at_the_next_full_rescan).",
+            "target_precision": "0.95",
+            "min_holdout": 20,
+            "daily_write_cap": 200,
+            "ood": "sender_domain_seen",
+            "label_daily_write_cap": 20,
+            "min_unfiled_n": 10,
+            "collapse_min_domains": 5,
+            "collapse_max_sd": 0.05,
+            "_doc_ood": "#2214 after the shadow distribution showed all 24 unfiled mails scored 1c1 at ~1.0: tier 1 writes only where it has evidence the label applies to unfiled mail. ood sender_domain_seen: the mail's sender domain must be one the label was trained on (recorded with the promoted model; a model promoted before this has no record and abstains). label_daily_write_cap: at most 20 writes of one label per UTC day. min_unfiled_n: a label is written only after 10 unfiled mails were scored for it. collapse_min_domains / collapse_max_sd (main decision (b), after the sample check found the 24 unfiled 1c1 mails were all github.com and plausibly right): the gate catches COLLAPSE, many different senders funnelled into one label at near-certain confidence: a label whose unfiled predictions come from at least 5 distinct sender domains while the standard deviation of their per-domain mean confidence is under 0.05 is refused (label_collapse); a label with fewer domains is judged by the OOD rule and the caps. A served model with no record of its training domains is retrained within the hour. The next flip to apply needs main's go on the new unfiled distribution.",
+            "_doc_gate": "#2214 decided after the live M4 measurement: a label is also written only when its held-out precision was measured on min_holdout (20) hold-out mails or more (measured live 2026-12-23: 1a2, 1a3, 1b1, 1c2 and 1b4 with 2, 5, 6, 15 and 18 stay shadow-only, 1b4 is also under 0.95, 1c3 is untrained; 1a1, 1b2, 1b3, 1c1 and 1c4 qualify, until a retrain changes it), and at most daily_write_cap (200) keywords are written per UTC day; at the cap apply pauses itself for the day (/v1/status tier1.apply.paused_by_daily_cap) and every mail is still scored in shadow. /v1/status tier1.score_distribution reports the confidence per label on unfiled mail beside rule-filed mail.",
+            "_doc": "#2214 M4b tier 1 APPLY. mode shadow: decisions go to the module DB only (M4). mode apply: a decision is also written as the sender keyword $c3s_<code> with its provenance $c3s_t1 (a $c3-keyword-only Email/set; the jmap-sorter files by it, this service never sets mailboxIds), and only when no tier 0 rule files the mail, its confidence clears the trainer's calibrated threshold_for_precision[target_precision], the label's held-out precision reaches target_precision and the label was trained on 10 mails or more. A manual ($c3s_m) or tier 2 ($c3s_t2) axis is never overwritten. Rollback: POST /v1/tier1/rollback (fleet bearer, dry run by default) removes every keyword tier 1 wrote and halts applying until POST /v1/tier1/resume. Stays shadow until the M4 held-out metrics and the agreement with tier 0 are measured live; then this word is the switch."
+          },
           "_doc_gateway_url": "#2214 M4 the C3 ML Routing gateway (c3-ml-routing-api, wg0): /v1/train and /v1/route tabular/linear-classify, as service mail-smart-folders. Plain HTTP on the mesh.",
           "_doc_verify_url": "The fleet's bearer verifier (infra-sec_introspect-proxy /auth on wg0). 2xx = allowed; anything else, or no answer, refuses.",
           "jmap_user": "me@diegonmarcos.com",
@@ -16572,6 +16746,13 @@
         "category": "Inboxes"
       },
       "timezone": "Europe/Paris",
+      "tests": {
+        "nonroot": {
+          "cmd": "node test-nonroot.mjs",
+          "cwd": "src",
+          "_doc": "#1882: neither news-gdelt compose (Node, Go) runs a long-running service as uid 0; the one-shot volume owner gives the cache volume to the app uid."
+        }
+      },
       "legacy_aliases": {
         "names": [
           "news-gdelt"

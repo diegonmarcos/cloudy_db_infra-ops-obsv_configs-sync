@@ -2792,17 +2792,33 @@
     "_repos_size_warning": "front-assets-cdn is ~1.4GB and front-diegonmarcos ~460MB. oci-apps root was at 94% after #492 reclaimed 5.3GB. If the volume runs out, DROP A LINE HERE rather than hand-deleting a checkout — a hand-deleted repo is re-cloned on the next boot.",
     "repos": [
       {
-        "repo": "cloud-infra",
-        "submodules": true
+        "repo": "cloudy-t-infra",
+        "dir": "cloud-infra",
+        "submodules": true,
+        "renamed_from": [
+          "cloud-infra"
+        ]
       },
       {
-        "repo": "cloud-u-containers"
+        "repo": "cloudy-u-containers",
+        "dir": "cloud-u-containers",
+        "renamed_from": [
+          "cloud-u-containers"
+        ]
       },
       {
-        "repo": "cloud-u-android"
+        "repo": "cloudy-u-android",
+        "dir": "cloud-u-android",
+        "renamed_from": [
+          "cloud-u-android"
+        ]
       },
       {
-        "repo": "cloud-u-linux"
+        "repo": "cloudy-u-linux",
+        "dir": "cloud-u-linux",
+        "renamed_from": [
+          "cloud-u-linux"
+        ]
       },
       {
         "repo": "cloud-me-pvt-data",
@@ -2827,10 +2843,18 @@
         "dir": "front-diegonmarcos"
       },
       {
-        "repo": "front-assets-cdn"
+        "repo": "cloudy_db_assets-cdn",
+        "dir": "front-assets-cdn",
+        "renamed_from": [
+          "front-assets-cdn"
+        ]
       },
       {
-        "repo": "front-data"
+        "repo": "z-archived_front-data",
+        "dir": "front-data",
+        "renamed_from": [
+          "front-data"
+        ]
       },
       {
         "repo": "front-galaxy-gaia"
@@ -2839,7 +2863,8 @@
         "repo": "front-unity"
       }
     ],
-    "_memory_comment": "MOVED (#556). runtime.memory used to be declared here and reached ONLY this container: measured 2026-09-24, cloud-agi-claude had AGENT_MEMORY_DIR while my-ai-api (goose) and hermes-agent had none, so two of the three oci-apps agents still ran with zero recall behind a ticket that read as done. The memory system is now declared once in _shared/engine.nix next to gitTreeMountPath and published to EVERY container with agent.git_tree as AGENT_MEMORY_DIR / _INDEX / _ENTRIES / _TYPES / _BRIEFING. Setting runtime.memory here again is a build error."
+    "_memory_comment": "MOVED (#556). runtime.memory used to be declared here and reached ONLY this container: measured 2026-09-24, cloud-agi-claude had AGENT_MEMORY_DIR while my-ai-api (goose) and hermes-agent had none, so two of the three oci-apps agents still ran with zero recall behind a ticket that read as done. The memory system is now declared once in _shared/engine.nix next to gitTreeMountPath and published to EVERY container with agent.git_tree as AGENT_MEMORY_DIR / _INDEX / _ENTRIES / _TYPES / _BRIEFING. Setting runtime.memory here again is a build error.",
+    "_repos_inplace_rename_doc": "#2239 step (a): an upstream rename whose checkout KEEPS its directory is declared as repo=<current GitHub name>, dir=<old dir>, renamed_from=[<old name>]. bootstrap_repos then repoints origin to the current-name Gitea mirror IN PLACE (no move, no re-clone; worktrees under _work keep their absolute gitdir paths). Each old name was resolved on GitHub (api.github.com/repos/diegonmarcos/<old> -> the current full_name, 2026-12-23): cloud-infra->cloudy-t-infra, cloud-u-containers->cloudy-u-containers, cloud-u-android->cloudy-u-android, cloud-u-linux->cloudy-u-linux, front-assets-cdn->cloudy_db_assets-cdn, front-data->z-archived_front-data. front, front-galaxy-gaia and front-unity also redirect (Projects-___, CG-galaxy-gaia, CG-unity) but those current names have NO Gitea mirror yet, so they stay on their working old-name mirrors until one exists. Guarded by test-bootstrap-repos-declared.mjs R4/N1/N2."
   },
   "tests": {
     "jev-gate": {

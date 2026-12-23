@@ -2821,11 +2821,23 @@
     "ops_backup-offsite": {
       "cmd": "python3 src/dags/test_ops_backup-offsite.py"
     },
+    "ops_git-drive-backup": {
+      "cmd": "python3 src/dags/test_ops_git-drive-backup.py"
+    },
     "health_ntfy-mattermost-sync": {
       "cmd": "python3 src/dags/test_health_ntfy-mattermost-sync.py"
     },
     "sync_gitea-mirrors": {
       "cmd": "python3 src/dags/test_sync_gitea-mirrors.py"
+    },
+    "git-remote-creds": {
+      "cmd": "python3 src/dags/test_git-remote-creds.py"
+    },
+    "ops_backup-gitea": {
+      "cmd": "python3 src/dags/test_ops_backup-gitea.py"
+    },
+    "dag-persistence": {
+      "cmd": "python3 src/dags/test_dag-persistence.py"
     },
     "health_mail-ingest": {
       "cmd": "python3 src/dags/test_health_mail-ingest.py"
@@ -2868,6 +2880,14 @@
     "held-vms": {
       "cmd": "python3 src/dags/test_held_vms.py",
       "_doc": "#2184 a VM stopped on purpose (gcp-proxy) is HELD: skipped by the mesh and disk-guard DAGs, one held post, reversible."
+    },
+    "git-partial-plan": {
+      "cmd": "python3 src/dags/test_git-partial-plan.py",
+      "_doc": "#2239 the one-shot conversion plan refuses fail-closed (private repos, security_data_scan history walkers derived from repo_scan + registry renames, unreadable sources, origin off Gitea) and names the gitea promisor; each rule proven red."
+    },
+    "git-partial-convert": {
+      "cmd": "python3 src/dags/test_git-partial-convert.py",
+      "_doc": "#2239 D2-alt in-place blob:none conversion with the gitea promisor: real git fixtures (clean, unpushed commit, stash, dirty tree, gitea stopped, rewrite + prune, dry run, keep-set hole, post-repack faults restored), each guard proven red by a mutant."
     },
     "gha-status-repos": {
       "cmd": "python3 src/dags/test_gha_status_repos.py",

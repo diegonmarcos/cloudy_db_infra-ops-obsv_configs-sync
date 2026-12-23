@@ -2769,6 +2769,11 @@
       "cwd": "src/code",
       "_doc": "Reference = the TypeScript router (infra-api_cloudy-all-mcp/src/code, node type stripping) run next to the Go router in front of one fake child MCP; the same 40 requests go to both and the normalised responses must be identical. See parity/parity_test.go."
     },
+    "sampler-mutation": {
+      "cmd": "o=$(mktemp); for m in any-error-equal unknown-is-a-class one-class no-rule old-timeout; do if SAMPLER_MUTATE=$m go test -count=1 ./sampler/ >\"$o\" 2>&1; then echo \"mutant $m survived\"; exit 1; fi; grep -q -- '--- FAIL: Test' \"$o\" || { cat \"$o\"; exit 1; }; done",
+      "cwd": "src/code",
+      "_doc": "Mutation proof of the both-unreachable rule (decision of 2026-12-23): each planted wrong rule must turn a sampler test red (a test failure, not a build error)."
+    },
     "parity-mutation": {
       "cmd": "o=$(mktemp); PARITY_MUTATE=1 PARITY_REQUIRE=1 go test -count=1 -tags parity -run TestParity ./parity/ >\"$o\" 2>&1; grep -q 'steps differ' \"$o\"",
       "cwd": "src/code",
