@@ -4309,7 +4309,7 @@
           "_doc": "#2110 the generated catalogue is fresh; every tool has a full schema and an untruncated description with access and identity; no write tool in a read-only group; the router surface is exactly search_tools/describe_tool/call_tool/list_servers under 2048 B; every router server and -mcp alias has a c3-pvt route (vault excepted); the two example searches top-rank. 12 planted mutants must go red."
         },
         "router-unit": {
-          "cmd": "node --test mcp/router.test.ts mcp/facade.test.ts mcp/errclass.test.ts mcp/mail-switches.test.ts",
+          "cmd": "node --test mcp/router.test.ts mcp/facade.test.ts mcp/errclass.test.ts mcp/mail-switches.test.ts mcp/redact.test.ts",
           "cwd": "src/code"
         }
       },
@@ -4954,6 +4954,11 @@
         "10.1.0.4"
       ],
       "tests": {
+        "host-probe": {
+          "cmd": "node test-host-probe.ts",
+          "cwd": "src",
+          "_doc": "#2248 host headroom (load, CPU, IO wait, net, disk, conntrack) and mesh path probes parse into real figures; what a host did not say is null."
+        },
         "drift-multi-container": {
           "cmd": "node test-drift-multi-container.ts",
           "cwd": "src"
@@ -6828,8 +6833,16 @@
             "cloud-webapps": "cloudy-h-webapps-mob",
             "cloudy-h-webapps": "cloudy-h-webapps-mob"
           },
-          "retire_apply": [],
-          "_retire_doc": "#2239 D1 (Fable Dedupe 2): old-name mirrors left behind by GitHub renames, keyed old -> current-name twin (lower-case Gitea names). init-mirrors retire_duplicate checks each on every run: R1 both are mirrors, R2 GitHub resolves the old name to the SAME repository id as the twin's upstream, R3 no Gitea-only data (issues, pulls, releases, webhooks, deploy keys, wiki, any LFS object), R4 every object reachable from any ref of the old repo exists in the twin. A failure KEEPS the repo and lists it. Only names in retire_apply are really deleted (canary first, then one at a time, each its own ship); there both mirrors' sync is paused, R4 re-run, df logged before and after, the DELETE issued and the twin's interval restored. ffront (twin front) and cloud_db_lfs (twin cloudy_db_lfs) are deliberately NOT listed until their twin is named and an LFS oid compare exists. Measured 2026-12-23: the eight listed hold ~3.06 GiB; cloud-android and cloud-unix could not be resolved from the agent session, so R2 decides them live."
+          "retire_apply": [
+            "cloud-h-webapps"
+          ],
+          "clone_reference_volumes": [
+            "octocode_repos",
+            "cloud-git-tree"
+          ],
+          "clone_probe_image": "alpine/git:latest",
+          "_clone_reference_doc": "#2239 D1 R5 (Fable Dedupe item 1 amendment: D1 treats remote.gitea.url as a reference). The oci-apps volumes that hold git clones (the D2-alt partial-clone set: octocode_repos, cloud-git-tree). retire_duplicate reads every .git/config there (clone, submodule, nested submodule) through clone_probe_image with --pull never, --network none and read-only mounts; a remote url naming the old repo (Gitea or GitHub, the agents rewrite GitHub to Gitea) keeps it, and so does a missing volume or one without a clone config. Measured 2026-12-23: 35 configs, 0 references to the eight candidates.",
+          "_retire_doc": "#2239 D1 (Fable Dedupe 2): old-name mirrors left behind by GitHub renames, keyed old -> current-name twin (lower-case Gitea names). init-mirrors retire_duplicate checks each on every run: R1 both are mirrors, R2 GitHub resolves the old name to the SAME repository id as the twin's upstream, R3 no Gitea-only data (issues, pulls, releases, webhooks, deploy keys, wiki, any LFS object; a pull mirror has the pull-request unit off and Gitea answers /pulls 404, so its PRs are counted read-only in the Gitea database), R4 every object reachable from any ref of the old repo exists in the twin, R5 no clone in clone_reference_volumes names the old repo in a remote url. A failure KEEPS the repo and lists it. Only names in retire_apply are really deleted (canary first, then one at a time, each its own ship); there both mirrors' sync is paused, R4 and R5 re-run, df logged before and after, the DELETE issued and the twin's interval restored. ffront (twin front) and cloud_db_lfs (twin cloudy_db_lfs) are deliberately NOT listed until their twin is named and an LFS oid compare exists. Measured 2026-12-23: the eight listed hold ~3.06 GiB; cloud-android and cloud-unix could not be resolved from the agent session, so R2 decides them live."
         },
         "mirror_interval": "1h",
         "mirror_interval_overrides": {
@@ -8046,6 +8059,9 @@
         "health_disk-guard": {
           "cmd": "python3 src/dags/test_health_disk-guard.py"
         },
+        "health_disk-budget": {
+          "cmd": "python3 src/dags/test_health_disk-budget.py"
+        },
         "ops_backup-databases": {
           "cmd": "python3 src/dags/test_ops_backup-databases.py"
         },
@@ -8073,6 +8089,14 @@
         "git-partial-plan": {
           "cmd": "python3 src/dags/test_git-partial-plan.py",
           "_doc": "#2239 the one-shot conversion plan refuses fail-closed (private repos, security_data_scan history walkers derived from repo_scan + registry renames, unreadable sources, origin off Gitea) and names the gitea promisor; each rule proven red."
+        },
+        "git-partial-sync": {
+          "cmd": "python3 src/dags/test_git-partial-sync.py",
+          "_doc": "#2239 ops_git-sync: new clones are blobless with the gitea promisor (full clone for private repos, history walkers, gitea down), and the weekly resolve check backfills or alerts; real git fixtures, each guard proven red by a mutant."
+        },
+        "git-sync-failures": {
+          "cmd": "python3 src/dags/test_ops_git-sync.py",
+          "_doc": "#2261 ops_git-sync fails (and alerts, naming the repos) when a repo does not sync; a tree with LFS pointers whose objects do not exist syncs when .lfsconfig excludes that path."
         },
         "git-partial-convert": {
           "cmd": "python3 src/dags/test_git-partial-convert.py",
@@ -12410,6 +12434,13 @@
         "git_root": "/repos",
         "data_path": "/data",
         "octocode": {
+          "_git_reader_env_comment": "#2239 D2-alt (Fable Dedupe cond 5 (ii)): the octocode_repos clones become blob:none partial clones whose promisor is the gitea remote, so a reader that touches a dropped history blob would lazily fetch it. These readers (both MCPs, the index and reindex jobs; Dagu security_data_scan carries the same pairs) must never open a transport: protocol.allow=never through the GIT_CONFIG_COUNT command scope, which a repo-level protocol.<name>.allow=always overrides (proven on git 2.43.0 with GIT_TRACE=1: blob fetched), so GIT_ALLOW_PROTOCOL=none as well, which nothing in a repo config can loosen (refused, no upload-pack, blob still missing). GIT_NO_LAZY_FETCH joins at the next scheduled image rebuild (2.43 predates it); this block stays. ops_git-sync is the only writer and never carries it.",
+          "git_reader_env": {
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "protocol.allow",
+            "GIT_CONFIG_VALUE_0": "never",
+            "GIT_ALLOW_PROTOCOL": "none"
+          },
           "repos_volume": "octocode_repos",
           "repos_path": "/repos",
           "noindex_patterns": [
@@ -12682,6 +12713,11 @@
         }
       },
       "tests": {
+        "git-reader-block": {
+          "_comment": "#2239 D2-alt (Fable Dedupe cond 5 (ii)): both MCPs and the index/reindex jobs carry runtime.octocode.git_reader_env (evaluated compose.nix; every service mounting octocode_repos), the reader code's only transport call is reindex.sh's pull gated off by OCTOCODE_PULL=0, and on real git a blob:none clone refuses the lazy fetch of a missing blob with no upload-pack under GIT_TRACE=1, also against a repo-level protocol.file.allow=always, while the unblocked control fetches it. Mutants red: MCP or job without the block, GIT_ALLOW_PROTOCOL dropped, a planted fetch.",
+          "cmd": "node test-git-reader-block.mjs",
+          "cwd": "src/code"
+        },
         "pub-surface-isolation": {
           "_comment": "Fails when any private repo (runtime.octocode.private_repos + sync_exclude + the surface.ts hard floor) is reachable through cloud-cgc-pub-mcp: evaluates compose.nix (pub mounts only public repos, by subpath), checks surface.ts fail-closed policy, and registers the REAL tool modules against a capturing fake server over a scratch GIT_ROOT that DOES hold private checkouts, asserting enums and handlers refuse every private name. Audit 2026-10-13.",
           "cmd": "node --experimental-strip-types test-pub-surface-isolation.mjs",
@@ -12728,6 +12764,8 @@
           "port": 8001,
           "protocol": "http",
           "db_engine": "surrealdb",
+          "_public_comment": "#2247: the engine binds 127.0.0.1 only, so no mesh or hub route may exist for it (the derive skips public:false containers); a route answered 502.",
+          "public": false,
           "image": "ghcr.io/diegonmarcos/cloud-me-cgc-pvt-graph-api:latest",
           "resources": {
             "_comment": "THE ONE DECLARATION of this container's memory budget. src/compose.nix reads mem_limit as the cgroup ceiling (deploy.resources.limits.memory) and rocksdb_block_cache / rocksdb_write_buffer below as SurrealDB's own RocksDB budget (SURREAL_ROCKSDB_BLOCK_CACHE_SIZE, SURREAL_ROCKSDB_WRITE_BUFFER_SIZE). Both halves are required: the cgroup alone converts the leak into an OOM kill, and the engine budget alone leaves nothing enforcing it. No literal is written in compose.nix. Sized from measurement: kg-store's resident set on oci-apps 2026-09-24 was 140.6MiB at rest, but a full graph refresh peaked at ~945MiB on 2026-10-10, hence 2G. Raised to 4G on 2026-10-21: a pvt restore (407k-edge cloud-u-android repo-scoped delete) hit the 2G ceiling, the kernel OOM-killed surreal at 2.09GB anon-rss and the ingest aborted with ECONNREFUSED (#1061).",
@@ -13482,6 +13520,8 @@
           "port": 8002,
           "protocol": "http",
           "db_engine": "surrealdb",
+          "_public_comment": "#2247: the engine binds 127.0.0.1 only, so no mesh or hub route may exist for it (the derive skips public:false containers); a route answered 502.",
+          "public": false,
           "image": "ghcr.io/diegonmarcos/cloudy-cgc-pub-graph-api:latest",
           "resources": {
             "_comment": "THE ONE DECLARATION of this container's memory budget — see user-ai_cloud-me-cgc-pvt-graph-api/build.json for the full note. src/compose.nix takes the cgroup ceiling from mem_limit and SurrealDB's RocksDB budget from rocksdb_block_cache / rocksdb_write_buffer; no literal is written in compose.nix. Measured resident set on oci-apps 2026-09-24: 131.1MiB at rest; ~945MiB peak during a full graph refresh on 2026-10-10, hence 2G.",
@@ -13770,7 +13810,7 @@
         "_memory_briefing_env_doc": "#556. The memory system itself is declared once in _shared/agent-memory.nix and published by engine.nix as AGENT_MEMORY_DIR/_INDEX/_ENTRIES/_TYPES/_BRIEFING. hermes reads no AGENT_* var: its system-prompt extension is HERMES_EPHEMERAL_SYSTEM_PROMPT, which gateway/run_config_loaders.py resolves BEFORE display.personality / agent.system_prompt (neither is set in src/configs/config.yaml) and agent/turn_context.py APPENDS to the base prompt at API-call time, so the tool instructions hermes needs are not replaced. What is declared here is the env var NAME, never the briefing text — a second copy of the text is how claude, goose and hermes came to be told three different things. NOTE: HERMES_WRITE_SAFE_ROOT=/opt/data is an image default, so hermes must write entries with the terminal toolset; its file toolset is sandboxed away from the shared tree.",
         "memory_briefing_env": "HERMES_EPHEMERAL_SYSTEM_PROMPT"
       },
-      "upstream_image": "ghcr.io/diegonmarcos/hermes-agent:latest",
+      "upstream_image": "ghcr.io/diegonmarcos/hermes-agent:upstream",
       "tests": {
         "jev-gate": {
           "cmd": "python3 test-jev-gate.py",
@@ -14065,22 +14105,34 @@
           "Hosts",
           "Alerts",
           "Infra"
+        ],
+        "_tree_legacy_categories_doc": "#2215 with the chat_tree projection active these flat categories are legacy too: the tree's path-named categories (C3-INFRA / HOSTS ...) replace them, and each is removed once none of its ids is a live channel of the user (never one that holds a channel).",
+        "tree_legacy_categories": [
+          "C3 Infra",
+          "C3 Network",
+          "C3 Stores",
+          "C3 Obsv",
+          "Apps",
+          "Websites",
+          "C3 Bot"
         ]
       },
       "_alert_routing_doc": "#2184 #2201 (owner 2026-12-19) ONE declared routing for the alert channels, read by mm-provision.py and ntfy-bridge.py (MM_ALERT_ROUTING). hosts: one c3_infra_<peer> channel per DECLARED mesh peer (compose.nix reads container.mesh_peers, derived from mesh.json by cloudy-t-infra; VMs, phones, desktops, gadgets; retired peers excluded) in the C3 Infra category; messages of the split topics go to the channel of the peer they are about (title [host], tags, '- peer (ip)' lines; aliases map OS hostnames: web-server = oci-mail, services-server = oci-analytics, arm-server-1 = oci-apps, checked against c_vps terraform.json by cloudy-t-infra 9_others/test/test_host_aliases.sh). errors_only: a channel gets a post ONLY for an error; all-good posts and informational reports with nothing open are dropped; a recovery never makes a new post, it resolves the original error post in place (thread reply + [RESOLVED] prefix). topic_channels + moves + extra_channels: the notify-policy.json#alert_layout merges (the Alerts category: health-hosts, health-probes, health-mesh, alerts-mail, alerts-backup, alerts-ci, alerts-digest, alerts-page): a legacy channel is renamed into its target or, when the target exists, archived with a header that points to it (history kept, nothing deleted). Every legacy topic maps to exactly one channel (parity: test-alert-routing.py). 2026-12-19 owner naming: channels follow the Cloud C3 page hierarchy: C3 Infra (c3_infra_<peer>, c3_infra_backups), C3 Network (c3_network_mesh/dns/edge/vpn), C3 Stores (c3_stores_gha/ghcr/dagu/commits/pull-requests/releases/ship/deploy-*), C3 Obsv (c3_obsv_health = the consolidated report posted only when something is down and the paging stream, c3_obsv_sec_*, c3_obsv_engines_*). app-<name> / web-<name> (site-/svc-/pages-) / all unchanged; cloud-sa-notifications joins app-cloud-superapp.",
       "alert_routing": {
         "apply_layout": true,
         "name_family": {
-          "site": "web",
-          "svc": "web",
-          "pages": "web"
+          "app": "c3-svc-app",
+          "site": "c3-svc-web",
+          "svc": "c3-svc-web",
+          "pages": "c3-svc-web"
         },
-        "_name_family_doc": "#2201 the owner's channel families are app-<name>, web-<name> and c3_*: a website (site:), a web service (svc:) and a Pages site (pages:) are all web-<name>; the catalogue ids (and so the unguessable ntfy topics) are unchanged, only the channel name. mm-provision renames an existing site-/svc-/pages- channel in place (history kept).",
+        "_name_family_doc": "#2201 #2215 the channel families: an app is c3-svc-app-<name>, a website (site:), a web service (svc:) and a Pages site (pages:) are all c3-svc-web-<name> (the SVC-APPS / SVC-WEBSITES folders of the chat_tree). The catalogue ids (and so the unguessable ntfy topics) are unchanged, only the channel name. mm-provision renames an existing channel in place (history kept), newest family first: legacy_families (web-<name>), then the raw row name (site-/svc-/pages-/app-<name>); a target that exists is never overwritten.",
         "layout_category": "C3 Obsv",
         "hosts": {
-          "prefix": "c3_infra_",
+          "prefix": "c3-infra-host-",
           "legacy_prefixes": [
-            "host-"
+            "host-",
+            "c3_infra_"
           ],
           "split_topics": [
             "health_resources",
@@ -14096,7 +14148,7 @@
             "services-server": "oci-analytics",
             "arm-server-1": "oci-apps"
           },
-          "display": "C3 Infra: {peer}",
+          "display": "C3-Infra: Host-{peer}",
           "host_level": {
             "always_topics": [
               "logs_journal",
@@ -14109,13 +14161,16 @@
               "(?i)drift|outdated (container|image)|stale image|missing container|declared.*not (present|running|deployed)|not deployed here",
               "(?i)\\bdisk\\b|inode|\\bmemory\\b|\\bswap\\b|\\boom\\b|kernel|systemd|\\.service\\b|\\.timer\\b|journal|fsck|reboot|load average|filesystem|read-only file"
             ]
-          }
+          },
+          "rename_only_prefixes": [
+            "c3_infra_"
+          ]
         },
         "tier1_declared": {
           "_doc": "#2201 a tier1 event (title 'Tier-1 <word>: <service> / <service>') for a service that is not a container declared on its host (deploy.host in the container's build.json, GET declared_containers_url; host aliases web-server = oci-mail through hosts.aliases) becomes ONE config warning in that host's channel and never pages; a declared container still pages. Unreadable declarations: fail open (page as before).",
           "title": "(?i)tier-?1\\s+(?!config)[a-z ]+:\\s*(.+)$"
         },
-        "page_channel": "c3_obsv_health",
+        "page_channel": "c3-obsv-alerts-critical",
         "page_title": [
           "CIRCUIT OPEN"
         ],
@@ -14167,49 +14222,202 @@
           ]
         },
         "topic_channels": {
-          "health_resources": "c3_obsv_health",
-          "logs_journal": "c3_obsv_health",
-          "health_containers": "c3_obsv_health",
-          "health_targets": "c3_obsv_health",
-          "health_mesh": "c3_network_mesh",
-          "health_dns": "c3_network_dns",
-          "health_endpoints": "c3_network_edge",
-          "ops_backups": "c3_infra_backups",
-          "ci_gha": "c3_stores_gha",
-          "ci_dagu": "c3_stores_dagu",
-          "ci_repos-commits": "c3_stores_commits",
-          "dev_commits": "c3_stores_commits",
-          "dev_pull-requests": "c3_stores_pull-requests",
-          "dev_releases": "c3_stores_releases",
-          "deploy_containers": "c3_stores_ghcr",
-          "deploy_ship": "c3_stores_ship",
-          "deploy_dagu": "c3_stores_deploy-dagu",
-          "sec_audit": "c3_obsv_sec_audit",
-          "sec_connections": "c3_obsv_sec_connections",
-          "sec_tls": "c3_obsv_sec_tls",
-          "sec_yara": "c3_obsv_sec_yara",
-          "fleet_advisory": "c3_obsv_sec_advisory",
-          "health_report_cloud-health-full-2": "c3_obsv_engines_health-full",
-          "health_report_cloud-health-full-daily": "c3_obsv_engines_health-full-daily",
-          "health_report_cloud-mail-health-full": "c3_obsv_engines_mail-health-full",
-          "infra_mail-health": "c3_obsv_engines_mail-reconcile",
-          "health_report_cloud-sec-data-report": "c3_obsv_engines_sec-data",
-          "health_report_cloud-sec-network-report": "c3_obsv_engines_sec-network",
-          "ops_reports": "c3_obsv_engines_ops-reports",
-          "cloud-sa-notifications": "app-cloud-superapp"
+          "health_resources": "c3-obsv-alerts-critical",
+          "logs_journal": "c3-obsv-alerts-critical",
+          "health_containers": "c3-obsv-alerts-critical",
+          "health_targets": "c3-obsv-alerts-critical",
+          "health_mesh": "c3-network-mesh",
+          "health_dns": "c3-network-dns",
+          "health_endpoints": "c3-network-edge",
+          "ops_backups": "c3-obsv-engines-backups",
+          "ci_gha": "c3-stores-2-build-gha",
+          "ci_dagu": "c3-stores-4-run-dagu",
+          "ci_repos-commits": "c3-stores-1-src-commits",
+          "dev_commits": "c3-stores-1-src-commits",
+          "dev_pull-requests": "c3-stores-1-src-prs",
+          "dev_releases": "c3-stores-1-src-releases",
+          "deploy_containers": "c3-stores-2-build-ghcr",
+          "deploy_ship": "c3-stores-3-deploy-ship",
+          "deploy_dagu": "c3-stores-3-deploy-dagu",
+          "sec_audit": "c3-obsv-sec-audit",
+          "sec_connections": "c3-obsv-sec-connections",
+          "sec_tls": "c3-obsv-sec-tls",
+          "sec_yara": "c3-obsv-sec-yara",
+          "fleet_advisory": "c3-obsv-sec-advisory",
+          "health_report_cloud-health-full-2": "c3-obsv-engines-health-full",
+          "health_report_cloud-health-full-daily": "c3-obsv-engines-health-daily",
+          "health_report_cloud-mail-health-full": "c3-obsv-engines-mail-health-full",
+          "infra_mail-health": "c3-obsv-engines-mail-reconcile",
+          "health_report_cloud-sec-data-report": "c3-obsv-sec-data",
+          "health_report_cloud-sec-network-report": "c3-obsv-sec-network",
+          "ops_reports": "c3-obsv-engines-ops-reports",
+          "cloud-sa-notifications": "c3-svc-app-cloud-superapp"
         },
         "extra_channels": [
           {
-            "name": "c3_network_vpn",
-            "display": "C3 Network: VPN",
+            "name": "c3-infra-host-gcp-gpu-embed",
+            "display": "C3-Infra: Host-gcp-gpu-embed",
+            "purpose": "Host-level issues of the GCP GPU embedding host (not a mesh peer): OS, deploy, drift, reachability. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-host-vast-ollama",
+            "display": "C3-Infra: Host-vast-ollama",
+            "purpose": "Host-level issues of the vast.ai Ollama host (not a mesh peer): OS, deploy, drift, reachability. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-vps-aws",
+            "display": "C3-Infra: Vps-aws",
+            "purpose": "Provider-level errors of aws (c_vps/vps_aws): API auth, free-tier drift, quota, account state. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-vps-cloud-mesh",
+            "display": "C3-Infra: Vps-cloud-mesh",
+            "purpose": "Provider-level errors of cloud-mesh (the cloud mesh (WireGuard hub and its provider accounts)): API auth, free-tier drift, quota, account state. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-vps-cloudflare",
+            "display": "C3-Infra: Vps-cloudflare",
+            "purpose": "Provider-level errors of cloudflare (c_vps/ba-clo_cloudflare): API auth, free-tier drift, quota, account state. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-vps-gcp",
+            "display": "C3-Infra: Vps-gcp",
+            "purpose": "Provider-level errors of gcp (c_vps/vps_gcloud): API auth, free-tier drift, quota, account state. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-vps-github",
+            "display": "C3-Infra: Vps-github",
+            "purpose": "Provider-level errors of github (the GitHub account (Actions, GHCR, Pages)): API auth, free-tier drift, quota, account state. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-vps-hetzner",
+            "display": "C3-Infra: Vps-hetzner",
+            "purpose": "Provider-level errors of hetzner (c_vps/vps_hetzner): API auth, free-tier drift, quota, account state. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-vps-nvidia",
+            "display": "C3-Infra: Vps-nvidia",
+            "purpose": "Provider-level errors of nvidia (c_vps/vps_nvidia-llm-api): API auth, free-tier drift, quota, account state. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-vps-oci",
+            "display": "C3-Infra: Vps-oci",
+            "purpose": "Provider-level errors of oci (c_vps/vps_oci): API auth, free-tier drift, quota, account state. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-vps-resend",
+            "display": "C3-Infra: Vps-resend",
+            "purpose": "Provider-level errors of resend (c_vps/vps_resend): API auth, free-tier drift, quota, account state. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-vps-vast",
+            "display": "C3-Infra: Vps-vast",
+            "purpose": "Provider-level errors of vast (c_vps/vps_vast-ai): API auth, free-tier drift, quota, account state. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-check-host-resources",
+            "display": "C3-Infra: Check-host-resources",
+            "purpose": "Verdict of the fleet-wide host resource check: the check could not run, or it found a fleet-wide breach; per-host and per-provider findings stay in their own channel. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-check-host-uptime",
+            "display": "C3-Infra: Check-host-uptime",
+            "purpose": "Verdict of the fleet-wide host uptime check: the check could not run, or it found a fleet-wide breach; per-host and per-provider findings stay in their own channel. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-check-vps-billing",
+            "display": "C3-Infra: Check-vps-billing",
+            "purpose": "Verdict of the provider billing check (free tier, 0 USD): the check could not run, or it found a fleet-wide breach; per-host and per-provider findings stay in their own channel. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-infra-check-vps-quotas",
+            "display": "C3-Infra: Check-vps-quotas",
+            "purpose": "Verdict of the provider quota check: the check could not run, or it found a fleet-wide breach; per-host and per-provider findings stay in their own channel. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-network-caddy",
+            "display": "C3-Network: Caddy",
+            "purpose": "Caddy process, config and certificate-reload errors; endpoint probes stay in c3-network-edge. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-obsv-alerts-warn",
+            "display": "C3-Obsv: Alerts-warn",
+            "purpose": "Non-paging warnings; page-flagged events and their recoveries stay in c3-obsv-alerts-critical (a recovery resolves its post in place). Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-obsv-analytics-costs",
+            "display": "C3-Obsv: Analytics-costs",
+            "purpose": "Analytics cost errors. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-obsv-analytics-metrics",
+            "display": "C3-Obsv: Analytics-metrics",
+            "purpose": "Analytics metric-threshold errors. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-obsv-analytics-traffic",
+            "display": "C3-Obsv: Analytics-traffic",
+            "purpose": "Analytics traffic-anomaly errors. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-obsv-check-alerts-rules",
+            "display": "C3-Obsv: Check-alerts-rules",
+            "purpose": "The observability pipeline checking itself: an alert rule file that does not load. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-obsv-check-analytics-ingest",
+            "display": "C3-Obsv: Check-analytics-ingest",
+            "purpose": "The observability pipeline checking itself: an analytics ingest that stopped. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-obsv-check-engines-jobs",
+            "display": "C3-Obsv: Check-engines-jobs",
+            "purpose": "The observability pipeline checking itself: an engine job that did not run. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-obsv-check-sec-scanners",
+            "display": "C3-Obsv: Check-sec-scanners",
+            "purpose": "The observability pipeline checking itself: a security scanner that produced nothing. Errors only.",
+            "created": "2243"
+          },
+          {
+            "name": "c3-network-vpn",
+            "display": "C3-Network: VPN",
             "purpose": "WireGuard (mesh VPN) health errors. Errors only."
           }
         ],
         "moves": [
           {
-            "to": "c3_obsv_health",
-            "display": "C3 Obsv: Health",
+            "to": "c3-obsv-alerts-critical",
+            "display": "C3-Obsv: Alerts-critical",
             "purpose": "Posted only when something is down: the consolidated health report and the paging stream (circuit open). Errors only.",
+            "renamed_from": [
+              "c3_obsv_health"
+            ],
             "from": [
               "health-probes",
               "health_targets",
@@ -14221,141 +14429,198 @@
             ]
           },
           {
-            "to": "c3_network_mesh",
-            "display": "C3 Network: Mesh",
+            "to": "c3-network-mesh",
+            "display": "C3-Network: Mesh",
+            "renamed_from": [
+              "c3_network_mesh"
+            ],
             "from": [
               "health-mesh",
               "health_mesh"
             ]
           },
           {
-            "to": "c3_network_dns",
-            "display": "C3 Network: DNS",
+            "to": "c3-network-dns",
+            "display": "C3-Network: DNS",
+            "renamed_from": [
+              "c3_network_dns"
+            ],
             "from": [
               "health_dns"
             ]
           },
           {
-            "to": "c3_network_edge",
-            "display": "C3 Network: Edge",
+            "to": "c3-network-edge",
+            "display": "C3-Network: Edge",
+            "renamed_from": [
+              "c3_network_edge"
+            ],
             "from": [
               "health_endpoints"
             ]
           },
           {
-            "to": "c3_infra_backups",
-            "display": "C3 Infra: Backups",
+            "to": "c3-obsv-engines-backups",
+            "display": "C3-Obsv: Engines-backups",
+            "renamed_from": [
+              "c3_infra_backups"
+            ],
             "from": [
               "alerts-backup",
               "ops_backups"
             ]
           },
           {
-            "to": "c3_stores_gha",
-            "display": "C3 Stores: GHA",
+            "to": "c3-stores-2-build-gha",
+            "display": "C3-Stores: 2-Build-gha",
+            "renamed_from": [
+              "c3_stores_gha"
+            ],
             "from": [
               "alerts-ci",
               "ci_gha"
             ]
           },
           {
-            "to": "c3_stores_dagu",
-            "display": "C3 Stores: Dagu",
+            "to": "c3-stores-4-run-dagu",
+            "display": "C3-Stores: 4-Run-dagu",
+            "renamed_from": [
+              "c3_stores_dagu"
+            ],
             "from": [
               "ci_dagu"
             ]
           },
           {
-            "to": "c3_stores_commits",
-            "display": "C3 Stores: Commits",
+            "to": "c3-stores-1-src-commits",
+            "display": "C3-Stores: 1-Src-commits",
+            "renamed_from": [
+              "c3_stores_commits"
+            ],
             "from": [
               "ci_repos-commits",
               "dev_commits"
             ]
           },
           {
-            "to": "c3_stores_pull-requests",
-            "display": "C3 Stores: Pull requests",
+            "to": "c3-stores-1-src-prs",
+            "display": "C3-Stores: 1-Src-prs",
+            "renamed_from": [
+              "c3_stores_pull-requests"
+            ],
             "from": [
               "dev_pull-requests"
             ]
           },
           {
-            "to": "c3_stores_releases",
-            "display": "C3 Stores: Releases",
+            "to": "c3-stores-1-src-releases",
+            "display": "C3-Stores: 1-Src-releases",
+            "renamed_from": [
+              "c3_stores_releases"
+            ],
             "from": [
               "dev_releases"
             ]
           },
           {
-            "to": "c3_stores_ghcr",
-            "display": "C3 Stores: GHCR",
+            "to": "c3-stores-2-build-ghcr",
+            "display": "C3-Stores: 2-Build-ghcr",
+            "renamed_from": [
+              "c3_stores_ghcr"
+            ],
             "from": [
               "deploy_containers"
             ]
           },
           {
-            "to": "c3_stores_ship",
-            "display": "C3 Stores: Ship",
+            "to": "c3-stores-3-deploy-ship",
+            "display": "C3-Stores: 3-Deploy-ship",
+            "renamed_from": [
+              "c3_stores_ship"
+            ],
             "from": [
               "deploy_ship",
               "c3_stores_deploy-containers"
             ]
           },
           {
-            "to": "c3_stores_deploy-dagu",
-            "display": "C3 Stores: Deploy dagu",
+            "to": "c3-stores-3-deploy-dagu",
+            "display": "C3-Stores: 3-Deploy-dagu",
+            "renamed_from": [
+              "c3_stores_deploy-dagu"
+            ],
             "from": [
               "deploy_dagu"
             ]
           },
           {
-            "to": "c3_obsv_sec_audit",
-            "display": "C3 Obsv: Sec audit",
+            "to": "c3-obsv-sec-audit",
+            "display": "C3-Obsv: Sec-audit",
+            "renamed_from": [
+              "c3_obsv_sec_audit"
+            ],
             "from": [
               "sec_audit"
             ]
           },
           {
-            "to": "c3_obsv_sec_connections",
-            "display": "C3 Obsv: Sec connections",
+            "to": "c3-obsv-sec-connections",
+            "display": "C3-Obsv: Sec-connections",
+            "renamed_from": [
+              "c3_obsv_sec_connections"
+            ],
             "from": [
               "sec_connections"
             ]
           },
           {
-            "to": "c3_obsv_sec_tls",
-            "display": "C3 Obsv: Sec TLS",
+            "to": "c3-obsv-sec-tls",
+            "display": "C3-Obsv: Sec-tls",
+            "renamed_from": [
+              "c3_obsv_sec_tls"
+            ],
             "from": [
               "sec_tls"
             ]
           },
           {
-            "to": "c3_obsv_sec_yara",
-            "display": "C3 Obsv: Sec yara",
+            "to": "c3-obsv-sec-yara",
+            "display": "C3-Obsv: Sec-yara",
+            "renamed_from": [
+              "c3_obsv_sec_yara"
+            ],
             "from": [
               "sec_yara"
             ]
           },
           {
-            "to": "c3_obsv_sec_advisory",
-            "display": "C3 Obsv: Sec advisory",
+            "to": "c3-obsv-sec-advisory",
+            "display": "C3-Obsv: Sec-advisory",
+            "renamed_from": [
+              "c3_obsv_sec_advisory"
+            ],
             "from": [
               "fleet_advisory"
             ]
           },
           {
-            "to": "c3_obsv_engines_mail-reconcile",
-            "display": "C3 Obsv: Engines mail-reconcile",
+            "to": "c3-obsv-engines-mail-reconcile",
+            "display": "C3-Obsv: Engines-mail-reconcile",
+            "renamed_from": [
+              "c3_obsv_engines_mail-reconcile"
+            ],
             "from": [
               "alerts-mail",
               "infra_mail-health"
             ]
           },
           {
-            "to": "c3_obsv_engines_ops-reports",
-            "display": "C3 Obsv: Engines ops-reports",
+            "to": "c3-obsv-engines-ops-reports",
+            "display": "C3-Obsv: Engines-ops-reports",
             "purpose": "The ops reports: posted only when something is open, skipped when everything is green. Errors only.",
+            "renamed_from": [
+              "c3_obsv_engines_ops-reports"
+            ],
             "from": [
               "alerts-digest",
               "ops_reports",
@@ -14363,63 +14628,123 @@
             ]
           },
           {
-            "to": "c3_obsv_engines_health-full",
-            "display": "C3 Obsv: Engines health-full",
+            "to": "c3-obsv-engines-health-full",
+            "display": "C3-Obsv: Engines-health-full",
+            "renamed_from": [
+              "c3_obsv_engines_health-full"
+            ],
             "from": [
               "health_report_cloud-health-full-2"
             ]
           },
           {
-            "to": "c3_obsv_engines_health-full-daily",
-            "display": "C3 Obsv: Engines health-full-daily",
+            "to": "c3-obsv-engines-health-daily",
+            "display": "C3-Obsv: Engines-health-daily",
+            "renamed_from": [
+              "c3_obsv_engines_health-full-daily"
+            ],
             "from": [
               "health_report_cloud-health-full-daily"
             ]
           },
           {
-            "to": "c3_obsv_engines_mail-health-full",
-            "display": "C3 Obsv: Engines mail-health-full",
+            "to": "c3-obsv-engines-mail-health-full",
+            "display": "C3-Obsv: Engines-mail-health-full",
+            "renamed_from": [
+              "c3_obsv_engines_mail-health-full"
+            ],
             "from": [
               "health_report_cloud-mail-health-full"
             ]
           },
           {
-            "to": "c3_obsv_engines_sec-data",
-            "display": "C3 Obsv: Engines sec-data",
+            "to": "c3-obsv-sec-data",
+            "display": "C3-Obsv: Sec-data",
+            "renamed_from": [
+              "c3_obsv_engines_sec-data"
+            ],
             "from": [
               "health_report_cloud-sec-data-report"
             ]
           },
           {
-            "to": "c3_obsv_engines_sec-network",
-            "display": "C3 Obsv: Engines sec-network",
+            "to": "c3-obsv-sec-network",
+            "display": "C3-Obsv: Sec-network",
+            "renamed_from": [
+              "c3_obsv_engines_sec-network"
+            ],
             "from": [
               "health_report_cloud-sec-network-report"
             ]
           },
           {
-            "to": "app-cloud-superapp",
-            "display": "cloud-superapp",
+            "to": "c3-svc-app-cloud-superapp",
+            "display": "Svc-App: cloud-superapp",
+            "renamed_from": [
+              "app-cloud-superapp"
+            ],
             "from": [
               "cloud-sa-notifications"
             ]
+          },
+          {
+            "to": "c3-network-vpn",
+            "display": "C3-Network: VPN",
+            "renamed_from": [
+              "c3_network_vpn"
+            ],
+            "from": []
+          },
+          {
+            "to": "agent-claude-group",
+            "display": "Agent: claude-group",
+            "renamed_from": [
+              "agent-claude"
+            ],
+            "from": []
+          },
+          {
+            "to": "agent-hermes-group",
+            "display": "Agent: hermes-group",
+            "renamed_from": [
+              "agent-hermes"
+            ],
+            "from": []
+          },
+          {
+            "to": "agent-goose-group",
+            "display": "Agent: goose-group",
+            "renamed_from": [
+              "agent-goose"
+            ],
+            "from": []
           }
         ],
-        "category_by_prefix": {
-          "c3_infra_": "C3 Infra",
-          "c3_network_": "C3 Network",
-          "c3_stores_": "C3 Stores",
-          "c3_obsv_": "C3 Obsv"
-        }
+        "legacy_families": {
+          "app": [],
+          "site": [
+            "web"
+          ],
+          "svc": [
+            "web"
+          ],
+          "pages": [
+            "web"
+          ]
+        },
+        "_moves_doc": "#2215 renamed_from: the former names of a channel, renamed IN PLACE (PUT /channels/{id}/patch name + display_name: same id, posts, members, pins, filing and unread state kept); when the target already exists the former channel is left alone and reported, never archived or overwritten. from: the #2184 #2201 merges (renamed when the target is missing, else archived with a pointer header, history kept). The tree folder of every channel is the chat_tree (cloudy-t-infra notify-policy.json, container.chat_tree -> MM_CHAT_TREE), which replaced category_by_prefix."
       },
       "_sidebar_reset_doc": "#2163 the sidebar rule of mm-provision.py: it files a declared channel only when it is unfiled (default Channels or Direct Messages) or when it still sits where it last put it and its catalogue section changed (state: /state/sidebar.json on the provisioner volume ./data/provision); custom categories, Favorites, order, collapse, mute and channels the owner moved are never touched. sidebar_reset is the explicit full reset to the declared layout, set only by the chat-sidebar-reset workflow_dispatch: mode preview logs the moves (container log, /state/sidebar.json#preview) and writes nothing; mode apply applies them, but only after the same id was previewed, and once per id. off/empty = normal operation.",
       "sidebar_reset": {
         "mode": "apply",
-        "id": "2026-12-18a"
+        "id": "2026-12-22-2215"
       },
       "alert_channels_url": "http://c3-infra-api.mesh.diegonmarcos.com:8081/alerts/channels?posts=0",
       "declared_containers_url": "http://c3-infra-api.mesh.diegonmarcos.com:8081/alerts/declared-containers",
       "_hidden_channels_doc": "#2163 the General group (Town Square, Off-Topic) is gone from Cloud Chat: it left chat_groups. Mattermost cannot archive town-square, so how=hide writes the purpose marker cloud-chat-hidden:1 that the Cloud Chat app drops from the sidebar (the channel, its members and history stay); how=archive archives the channel (history kept, restorable). mm-provision.py applies this and strips the stale catch-all General marker.",
+      "channel_sources": {
+        "c3-stores-1-src-commits": "https://github.com/diegonmarcos.atom"
+      },
       "hidden_channels": [
         {
           "name": "town-square",
@@ -14446,8 +14771,8 @@
             "model": "claude-opus-5",
             "telegram_bot": "Cloud_agent_claude",
             "telegram_group": "___Cloud_agent_claude",
-            "group_channel": "agent-claude",
-            "group_display_name": "Claude agent group",
+            "group_channel": "agent-claude-group",
+            "group_display_name": "Agent: claude-group",
             "description": "The Claude agent (same as Telegram Cloud_agent_claude). DM me."
           },
           {
@@ -14457,8 +14782,8 @@
             "agent_mode": "hermes",
             "telegram_bot": "Cloud_agent_hermes",
             "telegram_group": "___Cloud_agent_hermes",
-            "group_channel": "agent-hermes",
-            "group_display_name": "Hermes agent group",
+            "group_channel": "agent-hermes-group",
+            "group_display_name": "Agent: hermes-group",
             "description": "The Hermes agent (same as Telegram Cloud_agent_hermes). DM me."
           },
           {
@@ -14468,8 +14793,8 @@
             "agent_mode": "goose",
             "telegram_bot": "Cloud_agent_goose",
             "telegram_group": "___Cloud_agent_goose",
-            "group_channel": "agent-goose",
-            "group_display_name": "Goose agent group",
+            "group_channel": "agent-goose-group",
+            "group_display_name": "Agent: goose-group",
             "description": "The Goose agent (same as Telegram Cloud_agent_goose). DM me."
           }
         ]
@@ -14479,7 +14804,7 @@
         "groups": [
           {
             "slug": "c3-bot",
-            "name": "C3 Bot",
+            "name": "C3-BOT",
             "icon": "🤖",
             "aggregate_all": true,
             "telegram": {
@@ -14491,17 +14816,25 @@
             ],
             "topics": [
               {
-                "slug": "summary",
-                "label": "Summary",
+                "slug": "approvals",
+                "channel": "c3-bot-1-approvals",
+                "legacy_channels": [
+                  "c3-bot--approvals"
+                ],
+                "display": "C3-Bot: 1-Approvals",
+                "label": "Approvals",
                 "order": 1,
-                "general": true,
-                "pinned": true,
-                "icon": "#",
-                "telegram_thread": null,
-                "purpose": "Overview of everything the C3 bot publishes"
+                "icon": "🛡",
+                "telegram_thread": 27,
+                "purpose": "Safeguard approvals the owner must give"
               },
               {
                 "slug": "questions",
+                "channel": "c3-bot-2-questions",
+                "legacy_channels": [
+                  "c3-bot--questions"
+                ],
+                "display": "C3-Bot: 2-Questions",
                 "label": "Questions",
                 "order": 2,
                 "icon": "🎙",
@@ -14509,15 +14842,27 @@
                 "purpose": "Architecture questions for the owner"
               },
               {
-                "slug": "approvals",
-                "label": "Approvals",
+                "slug": "summary",
+                "channel": "c3-bot-3-summary",
+                "legacy_channels": [
+                  "c3-bot--summary"
+                ],
+                "display": "C3-Bot: 3-Summary",
+                "label": "Summary",
                 "order": 3,
-                "icon": "🛡",
-                "telegram_thread": 27,
-                "purpose": "Safeguard approvals the owner must give"
+                "general": true,
+                "pinned": false,
+                "icon": "#",
+                "telegram_thread": null,
+                "purpose": "Overview of everything the C3 bot publishes"
               },
               {
                 "slug": "running",
+                "channel": "c3-bot-4-running",
+                "legacy_channels": [
+                  "c3-bot--running"
+                ],
+                "display": "C3-Bot: 4-Running",
                 "label": "Running",
                 "order": 4,
                 "icon": "⚡",
@@ -14526,6 +14871,11 @@
               },
               {
                 "slug": "waiting",
+                "channel": "c3-bot-5-waiting",
+                "legacy_channels": [
+                  "c3-bot--waiting"
+                ],
+                "display": "C3-Bot: 5-Waiting",
                 "label": "Waiting",
                 "order": 5,
                 "icon": "🏔",
@@ -14534,6 +14884,11 @@
               },
               {
                 "slug": "done",
+                "channel": "c3-bot-6-done",
+                "legacy_channels": [
+                  "c3-bot--done"
+                ],
+                "display": "C3-Bot: 6-Done",
                 "label": "Done",
                 "order": 6,
                 "icon": null,
@@ -15354,6 +15709,13 @@
               "desc": "SMTPS — dual-bind wg0+wg-public, reached via Caddy L4 from oci-analytics"
             },
             {
+              "port": 587,
+              "protocol": "tcp",
+              "bind": "10.0.0.3",
+              "service": "smtp_submission",
+              "desc": "Submission with mandatory STARTTLS before AUTH, mesh address only (Dagu failure mails); not routed publicly"
+            },
+            {
               "port": 993,
               "protocol": "tls",
               "bind": [
@@ -15494,6 +15856,10 @@
         "port": "587"
       },
       "tests": {
+        "submission-587": {
+          "cmd": "python3 src/test-submission-587.py",
+          "_doc": "The mesh-only :587 listener: a real maddy of the image's version serves the rendered template; STARTTLS is offered, AUTH is absent and refused before TLS, the declared bind is 10.0.0.3 only. A mutant with insecure_auth must go red."
+        },
         "jev-fallback": {
           "cmd": "bash src/test-jev-fallback.sh"
         },

@@ -32,6 +32,8 @@
     "port": 8001,
     "protocol": "http",
     "db_engine": "surrealdb",
+    "_public_comment": "#2247: the engine binds 127.0.0.1 only, so no mesh or hub route may exist for it (the derive skips public:false containers); a route answered 502.",
+    "public": false,
     "image": "ghcr.io/diegonmarcos/cloud-me-cgc-pvt-graph-api:latest",
     "resources": {
       "_comment": "THE ONE DECLARATION of this container's memory budget. src/compose.nix reads mem_limit as the cgroup ceiling (deploy.resources.limits.memory) and rocksdb_block_cache / rocksdb_write_buffer below as SurrealDB's own RocksDB budget (SURREAL_ROCKSDB_BLOCK_CACHE_SIZE, SURREAL_ROCKSDB_WRITE_BUFFER_SIZE). Both halves are required: the cgroup alone converts the leak into an OOM kill, and the engine budget alone leaves nothing enforcing it. No literal is written in compose.nix. Sized from measurement: kg-store's resident set on oci-apps 2026-09-24 was 140.6MiB at rest, but a full graph refresh peaked at ~945MiB on 2026-10-10, hence 2G. Raised to 4G on 2026-10-21: a pvt restore (407k-edge cloud-u-android repo-scoped delete) hit the 2G ceiling, the kernel OOM-killed surreal at 2.09GB anon-rss and the ingest aborted with ECONNREFUSED (#1061).",
@@ -2147,6 +2149,13 @@
           ],
           "desc": "SMTPS — dual-bind wg0+wg-public, reached via Caddy L4 from oci-analytics",
           "service": "smtp_ssl",
+          "role": "app"
+        },
+        "587": {
+          "protocol": "tcp",
+          "bind": "10.0.0.3",
+          "desc": "Submission with mandatory STARTTLS before AUTH, mesh address only (Dagu failure mails); not routed publicly",
+          "service": "smtp_submission",
           "role": "app"
         },
         "993": {

@@ -2168,6 +2168,13 @@
           "service": "smtp_ssl",
           "role": "app"
         },
+        "587": {
+          "protocol": "tcp",
+          "bind": "10.0.0.3",
+          "desc": "Submission with mandatory STARTTLS before AUTH, mesh address only (Dagu failure mails); not routed publicly",
+          "service": "smtp_submission",
+          "role": "app"
+        },
         "993": {
           "protocol": "tls",
           "bind": [

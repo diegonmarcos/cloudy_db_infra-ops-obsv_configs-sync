@@ -2149,6 +2149,13 @@
           "service": "smtp_ssl",
           "role": "app"
         },
+        "587": {
+          "protocol": "tcp",
+          "bind": "10.0.0.3",
+          "desc": "Submission with mandatory STARTTLS before AUTH, mesh address only (Dagu failure mails); not routed publicly",
+          "service": "smtp_submission",
+          "role": "app"
+        },
         "993": {
           "protocol": "tls",
           "bind": [
@@ -2763,7 +2770,7 @@
     "_memory_briefing_env_doc": "#556. The memory system itself is declared once in _shared/agent-memory.nix and published by engine.nix as AGENT_MEMORY_DIR/_INDEX/_ENTRIES/_TYPES/_BRIEFING. hermes reads no AGENT_* var: its system-prompt extension is HERMES_EPHEMERAL_SYSTEM_PROMPT, which gateway/run_config_loaders.py resolves BEFORE display.personality / agent.system_prompt (neither is set in src/configs/config.yaml) and agent/turn_context.py APPENDS to the base prompt at API-call time, so the tool instructions hermes needs are not replaced. What is declared here is the env var NAME, never the briefing text — a second copy of the text is how claude, goose and hermes came to be told three different things. NOTE: HERMES_WRITE_SAFE_ROOT=/opt/data is an image default, so hermes must write entries with the terminal toolset; its file toolset is sandboxed away from the shared tree.",
     "memory_briefing_env": "HERMES_EPHEMERAL_SYSTEM_PROMPT"
   },
-  "upstream_image": "ghcr.io/diegonmarcos/hermes-agent:latest",
+  "upstream_image": "ghcr.io/diegonmarcos/hermes-agent:upstream",
   "tests": {
     "jev-gate": {
       "cmd": "python3 test-jev-gate.py",

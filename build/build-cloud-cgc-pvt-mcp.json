@@ -2159,6 +2159,13 @@
           "service": "smtp_ssl",
           "role": "app"
         },
+        "587": {
+          "protocol": "tcp",
+          "bind": "10.0.0.3",
+          "desc": "Submission with mandatory STARTTLS before AUTH, mesh address only (Dagu failure mails); not routed publicly",
+          "service": "smtp_submission",
+          "role": "app"
+        },
         "993": {
           "protocol": "tls",
           "bind": [
@@ -2797,6 +2804,13 @@
     "git_root": "/repos",
     "data_path": "/data",
     "octocode": {
+      "_git_reader_env_comment": "#2239 D2-alt (Fable Dedupe cond 5 (ii)): the octocode_repos clones become blob:none partial clones whose promisor is the gitea remote, so a reader that touches a dropped history blob would lazily fetch it. These readers (both MCPs, the index and reindex jobs; Dagu security_data_scan carries the same pairs) must never open a transport: protocol.allow=never through the GIT_CONFIG_COUNT command scope, which a repo-level protocol.<name>.allow=always overrides (proven on git 2.43.0 with GIT_TRACE=1: blob fetched), so GIT_ALLOW_PROTOCOL=none as well, which nothing in a repo config can loosen (refused, no upload-pack, blob still missing). GIT_NO_LAZY_FETCH joins at the next scheduled image rebuild (2.43 predates it); this block stays. ops_git-sync is the only writer and never carries it.",
+      "git_reader_env": {
+        "GIT_CONFIG_COUNT": "1",
+        "GIT_CONFIG_KEY_0": "protocol.allow",
+        "GIT_CONFIG_VALUE_0": "never",
+        "GIT_ALLOW_PROTOCOL": "none"
+      },
       "repos_volume": "octocode_repos",
       "repos_path": "/repos",
       "noindex_patterns": [
@@ -3069,6 +3083,11 @@
     }
   },
   "tests": {
+    "git-reader-block": {
+      "_comment": "#2239 D2-alt (Fable Dedupe cond 5 (ii)): both MCPs and the index/reindex jobs carry runtime.octocode.git_reader_env (evaluated compose.nix; every service mounting octocode_repos), the reader code's only transport call is reindex.sh's pull gated off by OCTOCODE_PULL=0, and on real git a blob:none clone refuses the lazy fetch of a missing blob with no upload-pack under GIT_TRACE=1, also against a repo-level protocol.file.allow=always, while the unblocked control fetches it. Mutants red: MCP or job without the block, GIT_ALLOW_PROTOCOL dropped, a planted fetch.",
+      "cmd": "node test-git-reader-block.mjs",
+      "cwd": "src/code"
+    },
     "pub-surface-isolation": {
       "_comment": "Fails when any private repo (runtime.octocode.private_repos + sync_exclude + the surface.ts hard floor) is reachable through cloud-cgc-pub-mcp: evaluates compose.nix (pub mounts only public repos, by subpath), checks surface.ts fail-closed policy, and registers the REAL tool modules against a capturing fake server over a scratch GIT_ROOT that DOES hold private checkouts, asserting enums and handlers refuse every private name. Audit 2026-10-13.",
       "cmd": "node --experimental-strip-types test-pub-surface-isolation.mjs",

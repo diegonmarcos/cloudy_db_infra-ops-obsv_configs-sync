@@ -32,6 +32,8 @@
     "port": 8002,
     "protocol": "http",
     "db_engine": "surrealdb",
+    "_public_comment": "#2247: the engine binds 127.0.0.1 only, so no mesh or hub route may exist for it (the derive skips public:false containers); a route answered 502.",
+    "public": false,
     "image": "ghcr.io/diegonmarcos/cloudy-cgc-pub-graph-api:latest",
     "resources": {
       "_comment": "THE ONE DECLARATION of this container's memory budget — see user-ai_cloud-me-cgc-pvt-graph-api/build.json for the full note. src/compose.nix takes the cgroup ceiling from mem_limit and SurrealDB's RocksDB budget from rocksdb_block_cache / rocksdb_write_buffer; no literal is written in compose.nix. Measured resident set on oci-apps 2026-09-24: 131.1MiB at rest; ~945MiB peak during a full graph refresh on 2026-10-10, hence 2G.",
@@ -2147,6 +2149,13 @@
           ],
           "desc": "SMTPS — dual-bind wg0+wg-public, reached via Caddy L4 from oci-analytics",
           "service": "smtp_ssl",
+          "role": "app"
+        },
+        "587": {
+          "protocol": "tcp",
+          "bind": "10.0.0.3",
+          "desc": "Submission with mandatory STARTTLS before AUTH, mesh address only (Dagu failure mails); not routed publicly",
+          "service": "smtp_submission",
           "role": "app"
         },
         "993": {

@@ -2166,6 +2166,13 @@
           "service": "smtp_ssl",
           "role": "app"
         },
+        "587": {
+          "protocol": "tcp",
+          "bind": "10.0.0.3",
+          "desc": "Submission with mandatory STARTTLS before AUTH, mesh address only (Dagu failure mails); not routed publicly",
+          "service": "smtp_submission",
+          "role": "app"
+        },
         "993": {
           "protocol": "tls",
           "bind": [
@@ -2774,6 +2781,11 @@
     "10.1.0.4"
   ],
   "tests": {
+    "host-probe": {
+      "cmd": "node test-host-probe.ts",
+      "cwd": "src",
+      "_doc": "#2248 host headroom (load, CPU, IO wait, net, disk, conntrack) and mesh path probes parse into real figures; what a host did not say is null."
+    },
     "drift-multi-container": {
       "cmd": "node test-drift-multi-container.ts",
       "cwd": "src"

@@ -961,22 +961,6 @@
       "comment": "c3 container cloud-cgc-pub-mcp (mesh-only; cloud-cgc-pub-mcp-http-3105.mesh.diegonmarcos.com)"
     },
     {
-      "domain": "c3-cloud-me-cgc-pvt-graph-api.diegonmarcos.com",
-      "upstream": "10.0.0.6:8001",
-      "auth": "none",
-      "wg_only": true,
-      "container": "cloud-me-cgc-pvt-graph-api",
-      "comment": "c3 container cloud-me-cgc-pvt-graph-api (mesh-only; cloud-me-cgc-pvt-graph-api-http-8001.mesh.diegonmarcos.com)"
-    },
-    {
-      "domain": "c3-cloudy-cgc-pub-graph-api.diegonmarcos.com",
-      "upstream": "10.0.0.6:8002",
-      "auth": "none",
-      "wg_only": true,
-      "container": "cloudy-cgc-pub-graph-api",
-      "comment": "c3 container cloudy-cgc-pub-graph-api (mesh-only; cloudy-cgc-pub-graph-api-http-8002.mesh.diegonmarcos.com)"
-    },
-    {
       "domain": "c3-mattermost.diegonmarcos.com",
       "upstream": "10.0.0.6:8065",
       "auth": "none",
@@ -2409,16 +2393,6 @@
       "private_name": "cloud.cloud-cgc-pub-mcp.mesh.diegonmarcos.com"
     },
     {
-      "service": "cloud-me-cgc-pvt-graph-api.mesh.diegonmarcos.com",
-      "upstream": "10.0.0.6:8001",
-      "private_name": "cloud.cloud-me-cgc-pvt-graph-api.mesh.diegonmarcos.com"
-    },
-    {
-      "service": "cloudy-cgc-pub-graph-api.mesh.diegonmarcos.com",
-      "upstream": "10.0.0.6:8002",
-      "private_name": "cloud.cloudy-cgc-pub-graph-api.mesh.diegonmarcos.com"
-    },
-    {
       "service": "mattermost.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:8065",
       "private_name": "cloud.mattermost.mesh.diegonmarcos.com"
@@ -2865,18 +2839,6 @@
       "source": "internal_routes"
     },
     {
-      "service": "cloud.cloud-me-cgc-pvt-graph-api.mesh.diegonmarcos.com",
-      "upstream": "10.0.0.6:8001",
-      "alias_of": "cloud-me-cgc-pvt-graph-api.mesh.diegonmarcos.com",
-      "source": "internal_routes"
-    },
-    {
-      "service": "cloud.cloudy-cgc-pub-graph-api.mesh.diegonmarcos.com",
-      "upstream": "10.0.0.6:8002",
-      "alias_of": "cloudy-cgc-pub-graph-api.mesh.diegonmarcos.com",
-      "source": "internal_routes"
-    },
-    {
       "service": "cloud.mattermost.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:8065",
       "alias_of": "mattermost.mesh.diegonmarcos.com",
@@ -3297,18 +3259,6 @@
       "source": "url_scheme"
     },
     {
-      "service": "c3-cloud-me-cgc-pvt-graph-api.mesh.diegonmarcos.com",
-      "upstream": "10.0.0.6:8001",
-      "scheme": "c3",
-      "source": "url_scheme"
-    },
-    {
-      "service": "c3-cloudy-cgc-pub-graph-api.mesh.diegonmarcos.com",
-      "upstream": "10.0.0.6:8002",
-      "scheme": "c3",
-      "source": "url_scheme"
-    },
-    {
       "service": "c3-mattermost.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:8065",
       "scheme": "c3",
@@ -3693,16 +3643,6 @@
         "host": "c3-cloud-cgc-pub-mcp.diegonmarcos.com",
         "container": "cloud-cgc-pub-mcp",
         "private": "c3-cloud-cgc-pub-mcp.mesh.diegonmarcos.com"
-      },
-      {
-        "host": "c3-cloud-me-cgc-pvt-graph-api.diegonmarcos.com",
-        "container": "cloud-me-cgc-pvt-graph-api",
-        "private": "c3-cloud-me-cgc-pvt-graph-api.mesh.diegonmarcos.com"
-      },
-      {
-        "host": "c3-cloudy-cgc-pub-graph-api.diegonmarcos.com",
-        "container": "cloudy-cgc-pub-graph-api",
-        "private": "c3-cloudy-cgc-pub-graph-api.mesh.diegonmarcos.com"
       },
       {
         "host": "c3-mattermost.diegonmarcos.com",
@@ -5031,48 +4971,6 @@
     },
     {
       "kind": "redirect",
-      "service": "cloud-me-cgc-pvt-graph-api.mesh.diegonmarcos.com",
-      "redirect_to": "https://cloud-me-cgc-pvt-graph-api-http-8001.mesh.diegonmarcos.com",
-      "container": "cloud-me-cgc-pvt-graph-api",
-      "container_key": "app",
-      "svc": "cloud-me-cgc-pvt-graph-api",
-      "vm": "oci-A1-f_0"
-    },
-    {
-      "kind": "canonical",
-      "service": "cloud-me-cgc-pvt-graph-api-http-8001.mesh.diegonmarcos.com",
-      "container": "cloud-me-cgc-pvt-graph-api",
-      "container_key": "app",
-      "svc": "cloud-me-cgc-pvt-graph-api",
-      "vm": "oci-A1-f_0",
-      "port": 8001,
-      "protocol": "http",
-      "upstream": "10.0.0.6:8001",
-      "source": "containers.app.port"
-    },
-    {
-      "kind": "redirect",
-      "service": "cloudy-cgc-pub-graph-api.mesh.diegonmarcos.com",
-      "redirect_to": "https://cloudy-cgc-pub-graph-api-http-8002.mesh.diegonmarcos.com",
-      "container": "cloudy-cgc-pub-graph-api",
-      "container_key": "app",
-      "svc": "cloudy-cgc-pub-graph-api",
-      "vm": "oci-A1-f_0"
-    },
-    {
-      "kind": "canonical",
-      "service": "cloudy-cgc-pub-graph-api-http-8002.mesh.diegonmarcos.com",
-      "container": "cloudy-cgc-pub-graph-api",
-      "container_key": "app",
-      "svc": "cloudy-cgc-pub-graph-api",
-      "vm": "oci-A1-f_0",
-      "port": 8002,
-      "protocol": "http",
-      "upstream": "10.0.0.6:8002",
-      "source": "containers.app.port"
-    },
-    {
-      "kind": "redirect",
       "service": "mattermost.mesh.diegonmarcos.com",
       "redirect_to": "https://mattermost-http-8065.mesh.diegonmarcos.com",
       "container": "mattermost",
@@ -5723,28 +5621,6 @@
       "engine": "sqlite",
       "port": null,
       "path": "/data/db.sqlite3"
-    },
-    {
-      "kind": "container",
-      "service": "cloud-me-cgc-pvt-graph-api-surrealdb-8001.db",
-      "container": "cloud-me-cgc-pvt-graph-api",
-      "container_key": "app",
-      "svc": "cloud-me-cgc-pvt-graph-api",
-      "vm": "oci-A1-f_0",
-      "engine": "surrealdb",
-      "port": 8001,
-      "upstream": "10.0.0.6:8001"
-    },
-    {
-      "kind": "container",
-      "service": "cloudy-cgc-pub-graph-api-surrealdb-8002.db",
-      "container": "cloudy-cgc-pub-graph-api",
-      "container_key": "app",
-      "svc": "cloudy-cgc-pub-graph-api",
-      "vm": "oci-A1-f_0",
-      "engine": "surrealdb",
-      "port": 8002,
-      "upstream": "10.0.0.6:8002"
     },
     {
       "kind": "embedded",
@@ -6618,26 +6494,6 @@
       "zone": "com",
       "service": null,
       "notes": "c3 container cloud-cgc-pub-mcp (mesh-only; cloud-cgc-pub-mcp-http-3105.mesh.diegonmarcos.com)"
-    },
-    {
-      "host": "c3-cloud-me-cgc-pvt-graph-api.diegonmarcos.com",
-      "path": null,
-      "upstream": "10.0.0.6:8001",
-      "kind": "reverse_proxy",
-      "tls": "public",
-      "zone": "com",
-      "service": null,
-      "notes": "c3 container cloud-me-cgc-pvt-graph-api (mesh-only; cloud-me-cgc-pvt-graph-api-http-8001.mesh.diegonmarcos.com)"
-    },
-    {
-      "host": "c3-cloudy-cgc-pub-graph-api.diegonmarcos.com",
-      "path": null,
-      "upstream": "10.0.0.6:8002",
-      "kind": "reverse_proxy",
-      "tls": "public",
-      "zone": "com",
-      "service": null,
-      "notes": "c3 container cloudy-cgc-pub-graph-api (mesh-only; cloudy-cgc-pub-graph-api-http-8002.mesh.diegonmarcos.com)"
     },
     {
       "host": "c3-mattermost.diegonmarcos.com",
@@ -7842,26 +7698,6 @@
       "notes": null
     },
     {
-      "host": "cloud-me-cgc-pvt-graph-api.mesh.diegonmarcos.com",
-      "path": null,
-      "upstream": "10.0.0.6:8001",
-      "kind": "reverse_proxy",
-      "tls": "internal",
-      "zone": "com",
-      "service": null,
-      "notes": null
-    },
-    {
-      "host": "cloudy-cgc-pub-graph-api.mesh.diegonmarcos.com",
-      "path": null,
-      "upstream": "10.0.0.6:8002",
-      "kind": "reverse_proxy",
-      "tls": "internal",
-      "zone": "com",
-      "service": null,
-      "notes": null
-    },
-    {
       "host": "mattermost.mesh.diegonmarcos.com",
       "path": null,
       "upstream": "10.0.0.6:8065",
@@ -8524,26 +8360,6 @@
       "notes": null
     },
     {
-      "host": "cloud-me-cgc-pvt-graph-api-http-8001.mesh.diegonmarcos.com",
-      "path": null,
-      "upstream": "10.0.0.6:8001",
-      "kind": "reverse_proxy",
-      "tls": "on_demand",
-      "zone": "com",
-      "service": "cloud-me-cgc-pvt-graph-api",
-      "notes": null
-    },
-    {
-      "host": "cloudy-cgc-pub-graph-api-http-8002.mesh.diegonmarcos.com",
-      "path": null,
-      "upstream": "10.0.0.6:8002",
-      "kind": "reverse_proxy",
-      "tls": "on_demand",
-      "zone": "com",
-      "service": "cloudy-cgc-pub-graph-api",
-      "notes": null
-    },
-    {
       "host": "mattermost-http-8065.mesh.diegonmarcos.com",
       "path": null,
       "upstream": "10.0.0.6:8065",
@@ -8916,26 +8732,6 @@
       "zone": "db",
       "service": "authelia",
       "notes": "engine=sqlite vm=oci-A1-f_0"
-    },
-    {
-      "host": "cloud-me-cgc-pvt-graph-api-surrealdb-8001.db",
-      "path": null,
-      "upstream": "10.0.0.6:8001",
-      "kind": "catalog",
-      "tls": "on_demand",
-      "zone": "db",
-      "service": "cloud-me-cgc-pvt-graph-api",
-      "notes": "engine=surrealdb vm=oci-A1-f_0"
-    },
-    {
-      "host": "cloudy-cgc-pub-graph-api-surrealdb-8002.db",
-      "path": null,
-      "upstream": "10.0.0.6:8002",
-      "kind": "catalog",
-      "tls": "on_demand",
-      "zone": "db",
-      "service": "cloudy-cgc-pub-graph-api",
-      "notes": "engine=surrealdb vm=oci-A1-f_0"
     },
     {
       "host": "stalwart-rocksdb-null.db",
