@@ -3011,6 +3011,10 @@
     "session-tracer": {
       "cmd": "python3 test-apply-tracers.py",
       "cwd": "src"
+    },
+    "mailbox-tree": {
+      "cmd": "python3 test-apply-mailbox-tree.py",
+      "cwd": "src"
     }
   }
 }

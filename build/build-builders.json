@@ -50,6 +50,7 @@
         "ssh_secret": "OCI_SSH_KEY",
         "user": "ubuntu",
         "host": "82.70.229.129",
+        "runner_label": "oci-apps-ship",
         "min_free_gb": 12
       },
       "gcp-proxy": {

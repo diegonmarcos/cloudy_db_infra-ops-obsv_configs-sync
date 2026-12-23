@@ -2817,6 +2817,11 @@
       "cmd": "node test-startup-imports.mjs",
       "cwd": "src"
     },
+    "proxy-tools": {
+      "cmd": "(cd code && npm ci --omit=dev --no-audit --no-fund) && node --experimental-strip-types test-proxy-tools.mjs",
+      "cwd": "src",
+      "_doc": "#1874: a new MCP session offers every proxied child tool at once, so tools/list does not depend on how fast the client asks."
+    },
     "analytics-reports": {
       "cmd": "node test-analytics-reports.mjs",
       "cwd": "src"

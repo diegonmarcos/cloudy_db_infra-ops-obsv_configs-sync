@@ -2784,6 +2784,30 @@
       "google_compute_engine.pub"
     ]
   },
+  "secrets_from": [
+    {
+      "service": "infra-api_cloudy-apps-drive-mcp",
+      "keys": {
+        "GITEA_TOKEN": "GITEA_TOKEN"
+      },
+      "_doc": "#2227 read-only Gitea token (vault-provision): the mirror freshness check of sync_gitea-mirrors."
+    },
+    {
+      "service": "user-media_photoprism",
+      "keys": {
+        "OCI_S3_ACCESS_KEY": "BACKUP_S3_ACCESS_KEY",
+        "OCI_S3_SECRET_KEY": "BACKUP_S3_SECRET_KEY"
+      },
+      "_doc": "#2235 the S3 pair of the offsite backups (it lists cloud-backups-db). Imported under its own names: the dagu fragment holds an OCI_S3_ACCESS_KEY without its secret."
+    },
+    {
+      "shared": "bc-obs_dagu-secrets.yaml",
+      "keys": {
+        "RESTIC_PASSWORD": "RUSTIC_PASSWORD"
+      },
+      "_doc": "#2235 the rustic repository password, in the legacy shared vault file."
+    }
+  ],
   "tests": {
     "health_mail-reconcile": {
       "cmd": "python3 src/dags/test_health_mail-reconcile.py"
@@ -2796,6 +2820,12 @@
     },
     "ops_backup-offsite": {
       "cmd": "python3 src/dags/test_ops_backup-offsite.py"
+    },
+    "health_ntfy-mattermost-sync": {
+      "cmd": "python3 src/dags/test_health_ntfy-mattermost-sync.py"
+    },
+    "sync_gitea-mirrors": {
+      "cmd": "python3 src/dags/test_sync_gitea-mirrors.py"
     },
     "health_mail-ingest": {
       "cmd": "python3 src/dags/test_health_mail-ingest.py"

@@ -2835,12 +2835,16 @@
         "max_tokens": 512,
         "max_inputs": 256,
         "auto_pull": true,
+        "cpu_arena": false,
+        "memory_pattern": false,
+        "trim_on_unload": true,
+        "prepacking": false,
         "embeddings_api": {
           "base": "http://cloudy-ai-embeddings-api.mesh.diegonmarcos.com:7997",
           "timeout_s": 480,
           "_doc": "bge-m3 and the reranker are proxied to the fleet embeddings service (6.9 GB already on disk there, 0 new here). Its front wakes the model container on a request (up to 420 s), so the timeout covers a cold wake."
         },
-        "_doc": "disk_budget_mb (release 1) and ceiling_mb (all releases) bound the declared bytes of data/models.json (test). A pull is refused under min_free_gb free on the volume filesystem. A loaded session is dropped after idle_unload_s without a call; files stay. auto_pull: the first call to a model that is not installed starts its pull in the background and answers expert_not_installed."
+        "_doc": "disk_budget_mb (release 1) and ceiling_mb (all releases) bound the declared bytes of data/models.json (test). A pull is refused under min_free_gb free on the volume filesystem. A loaded session is dropped after idle_unload_s without a call; files stay. auto_pull: the first call to a model that is not installed starts its pull in the background and answers expert_not_installed. #2217 G4 memory (risk 11, measured 2026-12-22 with the arena on: 457 MiB loaded, 349 MiB after the unload): cpu_arena and memory_pattern off (the arena keeps every peak buffer for the session's life; one text per run gives the planner nothing to reuse), trim_on_unload hands the freed heap back to the kernel after an idle unload. mem_limit stays 768M. Re-measured 2026-12-22 23:55Z with the arena and memory pattern off (image a8430d2d): 466,252 kB RSS loaded (cgroup anon 429 MiB), 1 input p50 12.4 ms p95 17.7 ms (n=60), 32 inputs p50 287.3 ms p95 305.0 ms (n=20), still over 400 MB, so risk 11's next step: intra_threads 1 was tried (cf0c06ea) and measured 2026-12-23 00:06Z: 467,516 kB loaded, no gain, 32 inputs p50 339.4 / p95 396.6 ms (18% slower), so intra_threads is back to 2. Next: prepacking false (session.disable_prepacking: no second reordered copy of the MatMul weights), measured after its deploy; if loaded RSS stays over about 300 MiB, an int8 e5-small with a cosine parity test is next."
       },
       "aliases": {
         "c3/cheap-json": "mistralai/mistral-small-3.2-24b-instruct",
@@ -2922,6 +2926,16 @@
         },
         "cloud-code-chat": {
           "label": "Cloud Code chat (through the Cloud SI binder)",
+          "pii": "reversible",
+          "media": "block"
+        },
+        "termux-agents": {
+          "label": "Cloud Termux agent CLIs (goose, hermes) through the opt-in gateway profile (c3-gateway-profile; the default stays the person's own key until A7)",
+          "pii": "reversible",
+          "media": "block"
+        },
+        "nix-agents": {
+          "label": "Cloud Nix-on-Droid agent CLIs (goose, hermes) through the opt-in gateway profile (c3-gateway-profile; the default stays the person's own key until A7)",
           "pii": "reversible",
           "media": "block"
         },

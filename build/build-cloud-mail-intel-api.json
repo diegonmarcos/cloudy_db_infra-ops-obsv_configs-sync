@@ -2765,16 +2765,19 @@
     "mail_intel": {
       "_doc": "#2214 the service's declaration, rendered by compose.nix into the environment. Every module starts OFF; spend starts at 0 USD (tier 2 and paid embeddings stay off, caps are the owner's on the OpenRouter page).",
       "switches": {
-        "folders_tier1": false,
+        "folders_tier1": true,
         "folders_tier2": false,
         "search_semantic": false,
-        "search_graph": false
+        "search_graph": true
       },
+      "_doc_switches": "#2214 M3: search_graph is the first module ON, to run the live JMAP change feed: it reads headers only (Email/get of no ids, Email/changes), writes nothing to the mailbox and calls no model, so it costs 0 USD; its queue (bounded by queue_max) waits for the M7 graph builder. The other three stay OFF until their slice ships. M4: folders_tier1 ON in SHADOW: it trains the gateway's local linear classifier (mail-sender) on the sender groups tier 0 already filed, scores new mail and records the decisions in its own DB only; it writes nothing to the mailbox (the client has no Email/set; keywords are M4b) and calls no paid model, so it costs 0 USD. folders_tier2 and search_semantic stay OFF.",
       "poll_interval_s": 300,
       "queue_max": 20000,
       "jmap_url": "https://10.0.0.6:2443",
       "_doc_jmap_url": "Stalwart's JMAP listener on the oci-apps wg0 address (build.json extra_ports jmap_tls 2443, self-signed): the same server and account the jmap-sorter uses.",
       "verify_url": "http://10.0.0.6:4192/auth",
+      "gateway_url": "http://10.0.0.6:4190",
+      "_doc_gateway_url": "#2214 M4 the C3 ML Routing gateway (c3-ml-routing-api, wg0): /v1/train and /v1/route tabular/linear-classify, as service mail-smart-folders. Plain HTTP on the mesh.",
       "_doc_verify_url": "The fleet's bearer verifier (infra-sec_introspect-proxy /auth on wg0). 2xx = allowed; anything else, or no answer, refuses.",
       "jmap_user": "me@diegonmarcos.com",
       "_doc_jmap_user": "The sorter's account (mail-rules-profile-diego.json account), not a secret."

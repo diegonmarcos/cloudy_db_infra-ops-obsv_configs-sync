@@ -2843,6 +2843,11 @@
       "cwd": "src",
       "_doc": "#2149 P6 GET /hosts/:host/catalog | installed | registry | history for a VM (memory and CPU from docker stats) and a phone, read-only, ETag / 304, 404 for an unknown host, and mutations."
     },
+    "report-readers": {
+      "cmd": "node test-report-readers.ts",
+      "cwd": "src",
+      "_doc": "#1978 the report bodies of the private cloud-data repo are read through git-proxy-api over the mesh (no GITHUB_TOKEN on this service), GitHub with a token only as the fallback; both routes use it. Mutant: a directory answer is never a body."
+    },
     "ship-progress": {
       "cmd": "node test-ship-progress.ts",
       "cwd": "src",
