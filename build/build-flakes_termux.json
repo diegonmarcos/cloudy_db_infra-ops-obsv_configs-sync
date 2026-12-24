@@ -2637,6 +2637,10 @@
           "cmd": "node --experimental-strip-types test-mesh-route.mts",
           "cwd": "src/code"
         },
+        "phone-versions": {
+          "cmd": "node --experimental-strip-types --no-warnings test-peers-versions.mts",
+          "cwd": "src/code"
+        },
         "phone-route": {
           "cmd": "node --experimental-strip-types test-phone-route.mts",
           "cwd": "src/code"
@@ -2720,7 +2724,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 193,
+        "tools_count": 196,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
