@@ -5363,7 +5363,8 @@
             "diegonmarcos/cloudy-u-desktop",
             "diegonmarcos/cloudy-h-webapps-mob",
             "diegonmarcos/cloudy-a-docs",
-            "diegonmarcos/cloud-data"
+            "diegonmarcos/cloud-data",
+            "diegonmarcos/cloud-me-pvt-tasks"
           ],
           "max_log_bytes": 2097152,
           "_doc_p6": "P6 (#2140): the same allow-list and TTL also gate runs filters, jobs, job logs, tree and contents. max_log_bytes bounds what GET .../jobs/:job_id/logs returns (the tail) and, at twice that, the memory it holds while reading. Generic cache bounds live in code (upstream.mjs JSON_CACHE_MAX 64 entries, JSON_CACHE_ENTRY_MAX 1 MiB) and are mirrored in the Go port.",
@@ -5625,7 +5626,8 @@
             "diegonmarcos/cloudy-u-desktop",
             "diegonmarcos/cloudy-h-webapps-mob",
             "diegonmarcos/cloudy-a-docs",
-            "diegonmarcos/cloud-data"
+            "diegonmarcos/cloud-data",
+            "diegonmarcos/cloud-me-pvt-tasks"
           ],
           "max_log_bytes": 2097152,
           "_doc_p6": "P6 (#2140): the same allow-list and TTL also gate runs filters, jobs, job logs, tree and contents. max_log_bytes bounds what GET .../jobs/:job_id/logs returns (the tail) and, at twice that, the memory it holds while reading. Generic cache bounds live in code (upstream.mjs JSON_CACHE_MAX 64 entries, JSON_CACHE_ENTRY_MAX 1 MiB) and are mirrored in the Go port.",
@@ -8111,6 +8113,10 @@
         "gha-status-repos": {
           "cmd": "python3 src/dags/test_gha_status_repos.py",
           "_doc": "#2199 dev_gha-status polls current repo names only and fails loudly on a repo that returns no run."
+        },
+        "gha-status-feed": {
+          "cmd": "python3 src/dags/test_gha_status_feed.py",
+          "_doc": "#2243 dev_gha-status posts every failed run of the last 24 h once, resolves it on a later success, and reports the newest run; the step runs under sh with a stub GitHub API."
         }
       },
       "api": {
