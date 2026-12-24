@@ -7980,6 +7980,13 @@
       },
       "secrets_from": [
         {
+          "service": "user-comm_tools-maddy",
+          "keys": {
+            "NOREPLY_PASSWORD": "MADDY_NOREPLY_PASSWORD"
+          },
+          "_doc": "#2258 the SMTP login of base.yaml (maddy :587, no-reply account) uses maddy's own password, the value maddy's init.sh writes into its credentials db. One source: no second copy in Dagu's own file. base.yaml declares it under secrets: (provider env), the only way Dagu expands it in smtp. Guard: src/dags/test_smtp-submission.py."
+        },
+        {
           "service": "infra-api_cloudy-apps-drive-mcp",
           "keys": {
             "GITEA_TOKEN": "GITEA_TOKEN"
@@ -8032,6 +8039,10 @@
         },
         "smtp-submission": {
           "cmd": "python3 src/dags/test_smtp-submission.py"
+        },
+        "mail-failure": {
+          "cmd": "python3 src/dags/test_mail-failure.py",
+          "_doc": "#2258 the failure mail sent RFC-correct by lib/mail-failure.sh from the base failure handler (Dagu 2.5.0 writes unwrapped base64); each rule red by a mutant."
         },
         "dag-persistence": {
           "cmd": "python3 src/dags/test_dag-persistence.py"
