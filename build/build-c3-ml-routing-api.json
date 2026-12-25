@@ -323,7 +323,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2802,7 +2802,12 @@
           "daily_usd": 0,
           "monthly_usd": 0
         },
-        "services": {},
+        "services": {
+          "jev-sidecar": {
+            "daily_usd": 0,
+            "monthly_usd": 0
+          }
+        },
         "models": {},
         "_doc": "A service without its own entry has caps of 0 (fail closed). A model cap applies only where one is declared."
       },
@@ -2904,7 +2909,15 @@
         "jev-sidecar": {
           "label": "jev-sidecar host Jev gate, upstream in G5",
           "pii": "mask",
-          "media": "block"
+          "media": "block",
+          "free_models": true,
+          "free_only": true,
+          "decisions_model": "recursive/flint-v1.1:free",
+          "refused_purposes": [
+            "jev-gate:claude_permission",
+            "jev-gate:goose_pretool"
+          ],
+          "_doc": "#2390 free tier only: free_only refuses every paid model for this service whatever the caps say. Jev's paid Decisions model (jev-gate.json) is answered by decisions_model over chat (no free Decisions model exists). refused_purposes are the two uses that approve a tool call on their own: they stay without an opinion until the free model is validated for them."
         },
         "si-engine": {
           "label": "Cloud SuperIntel engine and image flow (IAiEngine provider c3ml)",
@@ -2963,5 +2976,14 @@
         }
       }
     }
-  }
+  },
+  "secrets_from": [
+    {
+      "service": "user-ai_cloudy-ai-agents-api",
+      "keys": {
+        "OPENROUTER_API_KEY": "C3ML_OPENROUTER_API_KEY"
+      },
+      "_doc": "#2390 the fleet's OpenRouter key as the gateway's bootstrap key (one vault copy, per-key import by the Ship step). A key entered in the app still wins. Caps stay 0 USD."
+    }
+  ]
 }

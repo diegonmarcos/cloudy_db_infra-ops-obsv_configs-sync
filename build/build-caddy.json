@@ -359,6 +359,11 @@
         "reason": "Owner ruling 2026-10-22 (#1104): GitHub Pages custom domain, explicit public HTML host without auth; the content is public on github.io anyway."
       },
       {
+        "host": "search.diegonmarcos.com",
+        "scope": "host",
+        "reason": "Owner task 2026-12-25 (#2371): Cloud Search is a public site, a GitHub Pages static page without auth; the content is public on github.io anyway."
+      },
+      {
         "host": "*.diegonmarcos.com",
         "scope": "host",
         "reason": "Routing tier (#1104, owner ruling 2026-10-22): there is NO public wildcard route. This catch-all serves nothing: an undeclared subdomain is redirected to the apex and reaches no upstream. Guard: _shared/test-fleet-addressing.mjs."
@@ -2003,6 +2008,11 @@
     {
       "domain": "maps.diegonmarcos.com",
       "github_path": "mymaps"
+    },
+    {
+      "domain": "search.diegonmarcos.com",
+      "github_path": "cloud-search",
+      "comment": "Cloud Search (#2371), published from cloudy-h-webapps-mob WebApps-Static/cloud-search"
     }
   ],
   "mcp_routes": [
@@ -3450,7 +3460,8 @@
           "linktree.diegonmarcos.com",
           "nexus.diegonmarcos.com",
           "suite.diegonmarcos.com",
-          "maps.diegonmarcos.com"
+          "maps.diegonmarcos.com",
+          "search.diegonmarcos.com"
         ],
         "comment": "Authelia must be open (wg_only:false); the rest are GitHub Pages."
       },
@@ -7184,6 +7195,16 @@
       "zone": "com",
       "service": null,
       "notes": "github_path=mymaps"
+    },
+    {
+      "host": "search.diegonmarcos.com",
+      "path": null,
+      "upstream": "https://diegonmarcos.github.io",
+      "kind": "reverse_proxy",
+      "tls": "public",
+      "zone": "com",
+      "service": null,
+      "notes": "github_path=cloud-search"
     },
     {
       "host": "mail.diegonmarcos.com",

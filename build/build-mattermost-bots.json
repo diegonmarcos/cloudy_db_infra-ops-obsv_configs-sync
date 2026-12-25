@@ -329,7 +329,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -3169,13 +3169,23 @@
       "_doc": "#2201 a tier1 event (title 'Tier-1 <word>: <service> / <service>') for a service that is not a container declared on its host (deploy.host in the container's build.json, GET declared_containers_url; host aliases web-server = oci-mail through hosts.aliases) becomes ONE config warning in that host's channel and never pages; a declared container still pages. Unreadable declarations: fail open (page as before).",
       "title": "(?i)tier-?1\\s+(?!config)[a-z ]+:\\s*(.+)$"
     },
+    "ntfy_fanout": {
+      "_doc": "#2398 ntfy-bridge.py copies every message of a legacy topic to the ntfy topic named like its c3 channel (the topic Cloud C3 > Obsv > Alerts reads): errors only, never a success, recovery or digest. feeds are not error channels: every message is copied (the commits feed only).",
+      "feeds": [
+        "dev_commits"
+      ]
+    },
     "page_channel": "c3-obsv-alerts-critical",
     "page_title": [
       "CIRCUIT OPEN"
     ],
     "errors_only": {
       "_doc_audit": "#2201 live audit of the 24 h before 2026-12-19 14:30Z: info_topics are activity feeds (push, PR, release: the Cloud C3 Stores pages read them from the git proxy), dropped below priority 4; noise_body drops journal lines that are only connection noise (sshd resets from scanners); a tier-1 restart ATTEMPT is dropped (the CIRCUIT OPEN after the third failed attempt is the error); dedup_s: the same error title still open in a channel is not posted again within 6 h.",
-      "info_topic": "info_digest",
+      "info_topic": "alert_resolve",
+      "_doc_info_topic": "#2398 owner rule: every channel carries errors only (the commits feed excepted). info_topic is the control topic, listed in no channel: a message there may only close an open error post. legacy_info_topics: publishers not yet redeployed still publish recoveries there, tagged from-<topic>.",
+      "legacy_info_topics": [
+        "info_digest"
+      ],
       "_doc_exempt": "#2243 the commits feed is owner-requested: every dev_commits push posts to c3-stores-1-src-commits, never dropped or de-duplicated by the errors-only rules. info_topic: where successes and recoveries are published (tag from-<topic>); the router handles them as that topic.",
       "exempt_topics": [
         "dev_commits"
@@ -3923,6 +3933,10 @@
     },
     "alert-routing": {
       "cmd": "python3 -I test-alert-routing.py",
+      "cwd": "src/code"
+    },
+    "ntfy-fanout": {
+      "cmd": "python3 -I test-ntfy-fanout.py",
       "cwd": "src/code"
     },
     "provision": {

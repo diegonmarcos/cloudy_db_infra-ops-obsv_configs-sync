@@ -344,7 +344,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2823,6 +2823,10 @@
     }
   ],
   "tests": {
+    "deploy-hold": {
+      "cmd": "python3 src/dags/test_deploy-hold.py",
+      "_doc": "#2365 lib/deploy-hold.sh against the pinned Dagu server: a redeploy waits for runs in flight, past the bound records them interrupted by deploy with no ci_dagu post, re-runs an idempotent one once, a real failure still posts; #2381 runs killed with an earlier container are recorded interrupted at start; mutants red."
+    },
     "dagu-engine": {
       "cmd": "python3 src/dags/test_dagu-engine.py",
       "_doc": "#2259 downloads the Dockerfile's pinned Dagu release: validates every DAG, runs a failing fixture (one ntfy post, one mail, no native mail, same step behaviour as 2.5.0) and the server's Host allow-list; mutants red."
@@ -2830,6 +2834,10 @@
     "health_mail-suppression": {
       "cmd": "python3 src/dags/test_health_mail-suppression.py",
       "_doc": "#2315 OCI suppression list watch: one priority-5 alert while a fleet-domain address is suppressed, an unreadable list fails; each rule red by a mutant."
+    },
+    "ops_maddy-tls-sync": {
+      "cmd": "python3 src/dags/test_ops_maddy-tls-sync.py",
+      "_doc": "#2331 mail certificate sync: fingerprint gated, hot reload only, rollback, served expiry alert; each rule red by a mutant."
     },
     "health_mail-reconcile": {
       "cmd": "python3 src/dags/test_health_mail-reconcile.py"
@@ -2848,6 +2856,10 @@
     },
     "health_ntfy-mattermost-sync": {
       "cmd": "python3 src/dags/test_health_ntfy-mattermost-sync.py"
+    },
+    "report-routing": {
+      "cmd": "python3 src/dags/test_report-routing.py",
+      "_doc": "#2348 ops reports and the deploy digest go to info_digest, never an alert topic; declared VMs, no placeholder; retired proof DAGs stay gone; mutants red."
     },
     "sync_gitea-mirrors": {
       "cmd": "python3 src/dags/test_sync_gitea-mirrors.py"
@@ -2898,6 +2910,10 @@
     "ops_memory-lifecycle": {
       "cmd": "python3 src/dags/test_ops_memory-lifecycle.py"
     },
+    "security_data_scan": {
+      "cmd": "python3 src/dags/test_security_data_scan.py",
+      "_doc": "#2382 the scan alert digest: one post per unresolved finding class, never per line, nothing resolved after an incomplete scan; mutants red."
+    },
     "alert-senders": {
       "cmd": "python3 src/dags/test_alert-senders.py"
     },
@@ -2939,6 +2955,10 @@
     "ssh-mux-and-df-bounds": {
       "cmd": "python3 src/dags/test_ssh-mux-and-df-bounds.py",
       "_doc": "DAG ssh shares one connection per user@host (sshd MaxStartups), and every `docker system df` a DAG or the health report runs is time-bounded (unbounded copies starved the nightly prune on oci-analytics); each rule proven red by a mutant."
+    },
+    "gha-zero-steps": {
+      "cmd": "python3 src/dags/test_gha_zero_steps.py",
+      "_doc": "#2384 dev_gha-zero-steps posts one alert per GitHub reason for runs refused before any step (billing, quota), resolves it on a later success; stub API with the recorded refusal; mutants red."
     },
     "gha-status-feed": {
       "cmd": "python3 src/dags/test_gha_status_feed.py",

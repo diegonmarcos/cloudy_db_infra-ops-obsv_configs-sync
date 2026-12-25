@@ -398,7 +398,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2843,9 +2843,15 @@
   },
   "oci_relay": {
     "host": "smtp.email.eu-marseille-1.oci.oraclecloud.com",
-    "port": "587"
+    "port": "587",
+    "list_unsubscribe_url": "https://diegonmarcos.com/?fleet-mail=stays-subscribed",
+    "_doc_list_unsubscribe_url": "#2379 added by maddy (src/mail-list-unsubscribe.sh) to mail that carries no List-Unsubscribe of its own; accepts no unsubscribe."
   },
   "tests": {
+    "relay-headers": {
+      "cmd": "python3 src/test-relay-headers.py",
+      "_doc": "#2379 a real maddy relays to a fake relay: our List-Unsubscribe is added once (a sender's own is kept) and maddy adds no DKIM signature (the relay signs). Mutants red."
+    },
     "submission-587": {
       "cmd": "python3 src/test-submission-587.py",
       "_doc": "The mesh-only :587 listener: a real maddy of the image's version serves the rendered template; STARTTLS is offered, AUTH is absent and refused before TLS, the declared bind is 10.0.0.3 only. A mutant with insecure_auth must go red."

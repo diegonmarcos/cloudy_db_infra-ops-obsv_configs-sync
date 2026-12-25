@@ -315,7 +315,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2754,7 +2754,8 @@
   },
   "timezone": "Europe/Berlin",
   "resources": {
-    "mem_reservation": "32m"
+    "mem_limit": "24M",
+    "mem_reservation": "8M"
   },
   "runtime": {
     "mesh_v4": "10.0.0.4",

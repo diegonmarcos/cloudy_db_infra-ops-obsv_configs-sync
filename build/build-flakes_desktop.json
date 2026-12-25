@@ -780,6 +780,11 @@
       "health": {
         "path": "/api/health"
       },
+      "resources": {
+        "_doc_budget": "#2340 oci-analytics memory budget (_shared/memory-budget.json): sized over the measured anonymous+swap working set of 2026-12-25.",
+        "mem_limit": "80M",
+        "mem_reservation": "48M"
+      },
       "taxonomy": {
         "group": "Infra Apps",
         "category": "Ops-Observability"
@@ -1016,7 +1021,12 @@
               "daily_usd": 0,
               "monthly_usd": 0
             },
-            "services": {},
+            "services": {
+              "jev-sidecar": {
+                "daily_usd": 0,
+                "monthly_usd": 0
+              }
+            },
             "models": {},
             "_doc": "A service without its own entry has caps of 0 (fail closed). A model cap applies only where one is declared."
           },
@@ -1118,7 +1128,15 @@
             "jev-sidecar": {
               "label": "jev-sidecar host Jev gate, upstream in G5",
               "pii": "mask",
-              "media": "block"
+              "media": "block",
+              "free_models": true,
+              "free_only": true,
+              "decisions_model": "recursive/flint-v1.1:free",
+              "refused_purposes": [
+                "jev-gate:claude_permission",
+                "jev-gate:goose_pretool"
+              ],
+              "_doc": "#2390 free tier only: free_only refuses every paid model for this service whatever the caps say. Jev's paid Decisions model (jev-gate.json) is answered by decisions_model over chat (no free Decisions model exists). refused_purposes are the two uses that approve a tool call on their own: they stay without an opinion until the free model is validated for them."
             },
             "si-engine": {
               "label": "Cloud SuperIntel engine and image flow (IAiEngine provider c3ml)",
@@ -1178,6 +1196,15 @@
           }
         }
       },
+      "secrets_from": [
+        {
+          "service": "user-ai_cloudy-ai-agents-api",
+          "keys": {
+            "OPENROUTER_API_KEY": "C3ML_OPENROUTER_API_KEY"
+          },
+          "_doc": "#2390 the fleet's OpenRouter key as the gateway's bootstrap key (one vault copy, per-key import by the Ship step). A key entered in the app still wins. Caps stay 0 USD."
+        }
+      ],
       "_doc_volumes": "Declared in src/compose.nix: c3-ml-models:/models (model files, budgeted by runtime.gateway.models, filled from slice G4) and c3-ml-data:/data (ledger, sealed keys, switch and budget overrides, trained classifiers).",
       "_doc_secrets": "Private vault cloud-me-pvt-vault Linux-Containers/infra-ai_c3-ml-routing-api/src/secrets.yaml (sops, fleet age recipient). C3ML_KEK: 32 random bytes, base64, the key that seals what the owner enters at runtime. C3ML_OPENROUTER_API_KEY: optional bootstrap until the first app entry (an app-entered key wins). Keys the binary reads: C3ML_KEK (required for key entry), C3ML_OPENROUTER_API_KEY (optional).",
       "api": {
@@ -2502,6 +2529,16 @@
         "android_endpoint": "/mcp-android",
         "_doc": "#1495 cloudy-android-mcp (cloud-superapp-mcp) is merged into this server as the peers-control tool group. Its old names stay as aliases for one release (#1450 alias policy): the old DNS names and the base paths /cloud-superapp-mcp and /cloudy-android-mcp are rewritten by the edge to this container's /mcp-android endpoint, which serves the same server plus the old `superapp` + `superapp_help` dispatchers so a client keeps its tool names. Remove with the other #1450 aliases and delete infra-api_cloud-superapp-mcp."
       },
+      "secrets_from": [
+        {
+          "service": "infra-dat_gitea",
+          "keys": {
+            "GITEA_ADMIN_USER": "GITEA_ADMIN_USER",
+            "GITEA_ADMIN_PASSWORD": "GITEA_ADMIN_PASSWORD"
+          },
+          "_doc": "#2404 gitea.tokens lists and deletes access tokens through the Gitea admin API; one copy of the credential, in Gitea's own secrets."
+        }
+      ],
       "env_config": {
         "mattermost_url": "http://mattermost.mesh.diegonmarcos.com",
         "chat_publish_url": "http://mattermost-bots.mesh.diegonmarcos.com:8887",
@@ -2615,6 +2652,10 @@
         ]
       },
       "tests": {
+        "fleet-maint": {
+          "cmd": "node --experimental-strip-types --no-warnings test-fleet-maint.mts",
+          "cwd": "src/code"
+        },
         "c3-tree": {
           "cmd": "node --experimental-strip-types test-c3-tree.mts",
           "cwd": "src/code"
@@ -2730,7 +2771,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -3034,8 +3075,8 @@
         "category": "Me"
       },
       "resources": {
-        "_doc": "Clones live on a size-capped tmpfs (compose.nix), never on the VM disk: oci disks have sat at 87-97%. mem_limit covers node plus that tmpfs.",
-        "mem_limit": "192M",
+        "_doc": "Clones live on a size-capped tmpfs (compose.nix), never on the VM disk: oci disks have sat at 87-97%. mem_limit (#2340 budget, _shared/memory-budget.json) covers node; a filled tmpfs spills to swap (memory+swap = twice the limit).",
+        "mem_limit": "96M",
         "mem_reservation": "48M"
       },
       "runtime": {
@@ -3245,7 +3286,7 @@
       },
       "bind_host": "10.0.0.4",
       "resources": {
-        "mem_limit": "192M",
+        "mem_limit": "24M",
         "mem_reservation": "16M"
       },
       "runtime": {
@@ -5259,7 +5300,7 @@
       },
       "resources": {
         "_doc": "A tarball is streamed, never buffered, so memory does not scale with repository size. 128M is headroom for node's baseline plus the JWKS cache.",
-        "mem_limit": "128M",
+        "mem_limit": "80M",
         "mem_reservation": "32M"
       },
       "runtime": {
@@ -5522,7 +5563,7 @@
       },
       "bind_host": "10.0.0.4",
       "resources": {
-        "mem_limit": "64M",
+        "mem_limit": "16M",
         "mem_reservation": "8M"
       },
       "runtime": {
@@ -7273,6 +7314,11 @@
       "declared_ports": {
         "dns": 53
       },
+      "resources": {
+        "_doc_budget": "#2340 oci-analytics memory budget (_shared/memory-budget.json): sized over the measured anonymous+swap working set of 2026-12-25.",
+        "mem_limit": "24M",
+        "mem_reservation": "16M"
+      },
       "taxonomy": {
         "group": "Infra Apps",
         "category": "Net-Mesh"
@@ -7368,7 +7414,8 @@
       },
       "timezone": "Europe/Berlin",
       "resources": {
-        "mem_reservation": "32m"
+        "mem_limit": "24M",
+        "mem_reservation": "8M"
       },
       "runtime": {
         "mesh_v4": "10.0.0.4",
@@ -7476,6 +7523,11 @@
       },
       "declared_ports": {
         "dns": 53
+      },
+      "resources": {
+        "_doc_budget": "#2340 oci-analytics memory budget (_shared/memory-budget.json): sized over the measured anonymous+swap working set of 2026-12-25.",
+        "mem_limit": "24M",
+        "mem_reservation": "16M"
       },
       "taxonomy": {
         "group": "Infra Apps",
@@ -7641,7 +7693,8 @@
           "env_file": true,
           "depends_on": [],
           "resources": {
-            "mem_limit": "64M"
+            "mem_limit": "24M",
+            "mem_reservation": "8M"
           },
           "healthcheck": null,
           "monitoring": {
@@ -8022,6 +8075,10 @@
         }
       ],
       "tests": {
+        "deploy-hold": {
+          "cmd": "python3 src/dags/test_deploy-hold.py",
+          "_doc": "#2365 lib/deploy-hold.sh against the pinned Dagu server: a redeploy waits for runs in flight, past the bound records them interrupted by deploy with no ci_dagu post, re-runs an idempotent one once, a real failure still posts; #2381 runs killed with an earlier container are recorded interrupted at start; mutants red."
+        },
         "dagu-engine": {
           "cmd": "python3 src/dags/test_dagu-engine.py",
           "_doc": "#2259 downloads the Dockerfile's pinned Dagu release: validates every DAG, runs a failing fixture (one ntfy post, one mail, no native mail, same step behaviour as 2.5.0) and the server's Host allow-list; mutants red."
@@ -8029,6 +8086,10 @@
         "health_mail-suppression": {
           "cmd": "python3 src/dags/test_health_mail-suppression.py",
           "_doc": "#2315 OCI suppression list watch: one priority-5 alert while a fleet-domain address is suppressed, an unreadable list fails; each rule red by a mutant."
+        },
+        "ops_maddy-tls-sync": {
+          "cmd": "python3 src/dags/test_ops_maddy-tls-sync.py",
+          "_doc": "#2331 mail certificate sync: fingerprint gated, hot reload only, rollback, served expiry alert; each rule red by a mutant."
         },
         "health_mail-reconcile": {
           "cmd": "python3 src/dags/test_health_mail-reconcile.py"
@@ -8047,6 +8108,10 @@
         },
         "health_ntfy-mattermost-sync": {
           "cmd": "python3 src/dags/test_health_ntfy-mattermost-sync.py"
+        },
+        "report-routing": {
+          "cmd": "python3 src/dags/test_report-routing.py",
+          "_doc": "#2348 ops reports and the deploy digest go to info_digest, never an alert topic; declared VMs, no placeholder; retired proof DAGs stay gone; mutants red."
         },
         "sync_gitea-mirrors": {
           "cmd": "python3 src/dags/test_sync_gitea-mirrors.py"
@@ -8097,6 +8162,10 @@
         "ops_memory-lifecycle": {
           "cmd": "python3 src/dags/test_ops_memory-lifecycle.py"
         },
+        "security_data_scan": {
+          "cmd": "python3 src/dags/test_security_data_scan.py",
+          "_doc": "#2382 the scan alert digest: one post per unresolved finding class, never per line, nothing resolved after an incomplete scan; mutants red."
+        },
         "alert-senders": {
           "cmd": "python3 src/dags/test_alert-senders.py"
         },
@@ -8138,6 +8207,10 @@
         "ssh-mux-and-df-bounds": {
           "cmd": "python3 src/dags/test_ssh-mux-and-df-bounds.py",
           "_doc": "DAG ssh shares one connection per user@host (sshd MaxStartups), and every `docker system df` a DAG or the health report runs is time-bounded (unbounded copies starved the nightly prune on oci-analytics); each rule proven red by a mutant."
+        },
+        "gha-zero-steps": {
+          "cmd": "python3 src/dags/test_gha_zero_steps.py",
+          "_doc": "#2384 dev_gha-zero-steps posts one alert per GitHub reason for runs refused before any step (billing, quota), resolves it on a later success; stub API with the recorded refusal; mutants red."
         },
         "gha-status-feed": {
           "cmd": "python3 src/dags/test_gha_status_feed.py",
@@ -8793,7 +8866,7 @@
         },
         "topic_pattern": "^al-(app|web|svc)-[a-z0-9-]{1,30}-[0-9a-f]{20}$",
         "health_report_topic": "health_targets",
-        "info_topic": "info_digest",
+        "info_topic": "alert_resolve",
         "infra_extra": [
           {
             "name": "cloud-sa-notifications",
@@ -9198,10 +9271,20 @@
         "category": "Ops-Observability"
       },
       "tests": {
+        "unsubscribe-note": {
+          "cmd": "python3 test-unsubscribe-note.py",
+          "cwd": "src",
+          "_doc": "#2315 the daily report mail carries the never-tap-Unsubscribe note; mutant red."
+        },
         "repo-scan-list": {
           "cmd": "python3 test-repo-scan-list.py",
           "cwd": "src",
           "_doc": "#2244 the security scan's declared repo list resolves to at least 5 checkouts on the volume it mounts, and the image has git; mutants red."
+        },
+        "repo-scan-allow": {
+          "cmd": "python3 test-repo-scan-allow.py",
+          "cwd": "src",
+          "_doc": "#2360 the triaged false positives: every allow entry is narrow (repo, rule, exact paths, fingerprints of the matched strings, a reason), no detection rule is weakened, real-looking tokens still alert in allow-listed files; mutants red."
         },
         "fleet-reach-mirror": {
           "cmd": "bash test-fleet-reach-mirror.sh",
@@ -9948,6 +10031,11 @@
         "cookie_expire": "12h",
         "cookie_expire_seconds": 43200,
         "rd_domain": "diegonmarcos.com",
+        "session_origins": [
+          "https://cloud.diegonmarcos.com",
+          "https://auth.diegonmarcos.com",
+          "https://account.diegonmarcos.com"
+        ],
         "providers": [
           {
             "id": "google",
@@ -10941,6 +11029,11 @@
               "reason": "Owner ruling 2026-10-22 (#1104): GitHub Pages custom domain, explicit public HTML host without auth; the content is public on github.io anyway."
             },
             {
+              "host": "search.diegonmarcos.com",
+              "scope": "host",
+              "reason": "Owner task 2026-12-25 (#2371): Cloud Search is a public site, a GitHub Pages static page without auth; the content is public on github.io anyway."
+            },
+            {
               "host": "*.diegonmarcos.com",
               "scope": "host",
               "reason": "Routing tier (#1104, owner ruling 2026-10-22): there is NO public wildcard route. This catch-all serves nothing: an undeclared subdomain is redirected to the apex and reaches no upstream. Guard: _shared/test-fleet-addressing.mjs."
@@ -11113,7 +11206,8 @@
                 "linktree.diegonmarcos.com",
                 "nexus.diegonmarcos.com",
                 "suite.diegonmarcos.com",
-                "maps.diegonmarcos.com"
+                "maps.diegonmarcos.com",
+                "search.diegonmarcos.com"
               ],
               "comment": "Authelia must be open (wg_only:false); the rest are GitHub Pages."
             },
@@ -11309,6 +11403,11 @@
           "type": "special",
           "comment": "Caddy-public IS the public-edge reverse proxy — allowlist + forward-to-gcp-proxy"
         }
+      },
+      "resources": {
+        "_doc_budget": "#2340 oci-analytics memory budget (_shared/memory-budget.json): sized over the measured anonymous+swap working set of 2026-12-25.",
+        "mem_limit": "128M",
+        "mem_reservation": "48M"
       },
       "taxonomy": {
         "group": "Infra Apps",
@@ -13407,6 +13506,10 @@
           "cmd": "python3 test-jev-gate.py",
           "cwd": "../_shared"
         },
+        "agent-tracker-carriers": {
+          "cmd": "node test-agent-tracker-carriers.mjs",
+          "cwd": "src/code"
+        },
         "resume-by-name": {
           "cmd": "node test-my-ai-resume-by-name.mjs",
           "cwd": "src/code"
@@ -14226,13 +14329,23 @@
           "_doc": "#2201 a tier1 event (title 'Tier-1 <word>: <service> / <service>') for a service that is not a container declared on its host (deploy.host in the container's build.json, GET declared_containers_url; host aliases web-server = oci-mail through hosts.aliases) becomes ONE config warning in that host's channel and never pages; a declared container still pages. Unreadable declarations: fail open (page as before).",
           "title": "(?i)tier-?1\\s+(?!config)[a-z ]+:\\s*(.+)$"
         },
+        "ntfy_fanout": {
+          "_doc": "#2398 ntfy-bridge.py copies every message of a legacy topic to the ntfy topic named like its c3 channel (the topic Cloud C3 > Obsv > Alerts reads): errors only, never a success, recovery or digest. feeds are not error channels: every message is copied (the commits feed only).",
+          "feeds": [
+            "dev_commits"
+          ]
+        },
         "page_channel": "c3-obsv-alerts-critical",
         "page_title": [
           "CIRCUIT OPEN"
         ],
         "errors_only": {
           "_doc_audit": "#2201 live audit of the 24 h before 2026-12-19 14:30Z: info_topics are activity feeds (push, PR, release: the Cloud C3 Stores pages read them from the git proxy), dropped below priority 4; noise_body drops journal lines that are only connection noise (sshd resets from scanners); a tier-1 restart ATTEMPT is dropped (the CIRCUIT OPEN after the third failed attempt is the error); dedup_s: the same error title still open in a channel is not posted again within 6 h.",
-          "info_topic": "info_digest",
+          "info_topic": "alert_resolve",
+          "_doc_info_topic": "#2398 owner rule: every channel carries errors only (the commits feed excepted). info_topic is the control topic, listed in no channel: a message there may only close an open error post. legacy_info_topics: publishers not yet redeployed still publish recoveries there, tagged from-<topic>.",
+          "legacy_info_topics": [
+            "info_digest"
+          ],
           "_doc_exempt": "#2243 the commits feed is owner-requested: every dev_commits push posts to c3-stores-1-src-commits, never dropped or de-duplicated by the errors-only rules. info_topic: where successes and recoveries are published (tag from-<topic>); the router handles them as that topic.",
           "exempt_topics": [
             "dev_commits"
@@ -14984,6 +15097,10 @@
         },
         "alert-routing": {
           "cmd": "python3 -I test-alert-routing.py",
+          "cwd": "src/code"
+        },
+        "ntfy-fanout": {
+          "cmd": "python3 -I test-ntfy-fanout.py",
           "cwd": "src/code"
         },
         "provision": {
@@ -15919,9 +16036,15 @@
       },
       "oci_relay": {
         "host": "smtp.email.eu-marseille-1.oci.oraclecloud.com",
-        "port": "587"
+        "port": "587",
+        "list_unsubscribe_url": "https://diegonmarcos.com/?fleet-mail=stays-subscribed",
+        "_doc_list_unsubscribe_url": "#2379 added by maddy (src/mail-list-unsubscribe.sh) to mail that carries no List-Unsubscribe of its own; accepts no unsubscribe."
       },
       "tests": {
+        "relay-headers": {
+          "cmd": "python3 src/test-relay-headers.py",
+          "_doc": "#2379 a real maddy relays to a fake relay: our List-Unsubscribe is added once (a sender's own is kept) and maddy adds no DKIM signature (the relay signs). Mutants red."
+        },
         "submission-587": {
           "cmd": "python3 src/test-submission-587.py",
           "_doc": "The mesh-only :587 listener: a real maddy of the image's version serves the rendered template; STARTTLS is offered, AUTH is absent and refused before TLS, the declared bind is 10.0.0.3 only. A mutant with insecure_auth must go red."
@@ -16396,6 +16519,10 @@
         "mailbox-tree": {
           "cmd": "python3 test-apply-mailbox-tree.py",
           "cwd": "src"
+        },
+        "tls-cert-reload": {
+          "cmd": "python3 test-apply-tls-cert.py",
+          "cwd": "src"
         }
       },
       "api": {
@@ -16848,10 +16975,10 @@
         "mem_limit": "64M"
       },
       "finterm": {
-        "_doc": "The page base path is the c3-pvt route of this container (/capital-stack-finterminal-web); the API it reads same-origin is the c3-pvt route of the api container. The image ships the FinTerm pages of cloudy-h-webapps-mob's committed SvelteKit output (sites/cloudy-webapps/dist: _app + capital-stack-finterminal/) at the pinned commit webapps_ref, rebased at image build from /cloud-webapps to base_path, with the mesh API base replaced by the same-origin route /<api_container> (the gate's session, no CORS, no token). A symlink base_path -> . serves the same tree on the mesh name. Bump webapps_ref to ship a newer FinTerm web build.",
+        "_doc": "The page base path is the c3-pvt route of this container (/capital-stack-finterminal-web); the API it reads same-origin is the c3-pvt route of the api container. The image ships the FinTerm pages of cloudy-h-webapps-mob's committed SvelteKit output (WebApps-Static/cloudy-webapps/dist: _app + capital-stack-finterminal/) at the pinned commit webapps_ref, rebased at image build from /cloud-webapps to base_path, with the mesh API base replaced by the same-origin route /<api_container> (the gate's session, no CORS, no token). A symlink base_path -> . serves the same tree on the mesh name. Bump webapps_ref to ship a newer FinTerm web build.",
         "base_path": "/capital-stack-finterminal-web",
         "api_container": "capital-stack-finterm-api",
-        "webapps_ref": "df55fd534ccb694f766874395686bd84de1a5d63"
+        "webapps_ref": "ad9ca054b60c520495a7729f304409a37d42b775"
       },
       "api": {
         "has_api": false,
@@ -18240,6 +18367,12 @@
         "category": "Data Apps"
       },
       "upstream_image": "quay.io/hedgedoc/hedgedoc:latest",
+      "tests": {
+        "db-not-published": {
+          "cmd": "python3 src/test-db-not-published.py",
+          "_doc": "#2382 the database password equals its user: the database port is never published; mutants red."
+        }
+      },
       "api": {
         "has_api": true,
         "has_web_ui": true,
@@ -18599,6 +18732,11 @@
           {
             "domain": "maps.diegonmarcos.com",
             "github_path": "mymaps"
+          },
+          {
+            "domain": "search.diegonmarcos.com",
+            "github_path": "cloud-search",
+            "comment": "Cloud Search (#2371), published from cloudy-h-webapps-mob WebApps-Static/cloud-search"
           }
         ]
       },

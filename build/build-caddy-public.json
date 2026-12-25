@@ -347,7 +347,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2779,6 +2779,11 @@
         "auth": "bearer"
       }
     }
+  },
+  "resources": {
+    "_doc_budget": "#2340 oci-analytics memory budget (_shared/memory-budget.json): sized over the measured anonymous+swap working set of 2026-12-25.",
+    "mem_limit": "128M",
+    "mem_reservation": "48M"
   },
   "taxonomy": {
     "group": "Infra Apps",

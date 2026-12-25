@@ -337,7 +337,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2776,7 +2776,7 @@
   },
   "resources": {
     "_doc": "A tarball is streamed, never buffered, so memory does not scale with repository size. 128M is headroom for node's baseline plus the JWKS cache.",
-    "mem_limit": "128M",
+    "mem_limit": "80M",
     "mem_reservation": "32M"
   },
   "runtime": {

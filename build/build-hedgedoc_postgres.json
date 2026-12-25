@@ -334,7 +334,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2771,5 +2771,11 @@
     "group": "Cloud Apps",
     "category": "Data Apps"
   },
-  "upstream_image": "quay.io/hedgedoc/hedgedoc:latest"
+  "upstream_image": "quay.io/hedgedoc/hedgedoc:latest",
+  "tests": {
+    "db-not-published": {
+      "cmd": "python3 src/test-db-not-published.py",
+      "_doc": "#2382 the database password equals its user: the database port is never published; mutants red."
+    }
+  }
 }

@@ -340,7 +340,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2796,6 +2796,16 @@
     "android_endpoint": "/mcp-android",
     "_doc": "#1495 cloudy-android-mcp (cloud-superapp-mcp) is merged into this server as the peers-control tool group. Its old names stay as aliases for one release (#1450 alias policy): the old DNS names and the base paths /cloud-superapp-mcp and /cloudy-android-mcp are rewritten by the edge to this container's /mcp-android endpoint, which serves the same server plus the old `superapp` + `superapp_help` dispatchers so a client keeps its tool names. Remove with the other #1450 aliases and delete infra-api_cloud-superapp-mcp."
   },
+  "secrets_from": [
+    {
+      "service": "infra-dat_gitea",
+      "keys": {
+        "GITEA_ADMIN_USER": "GITEA_ADMIN_USER",
+        "GITEA_ADMIN_PASSWORD": "GITEA_ADMIN_PASSWORD"
+      },
+      "_doc": "#2404 gitea.tokens lists and deletes access tokens through the Gitea admin API; one copy of the credential, in Gitea's own secrets."
+    }
+  ],
   "env_config": {
     "mattermost_url": "http://mattermost.mesh.diegonmarcos.com",
     "chat_publish_url": "http://mattermost-bots.mesh.diegonmarcos.com:8887",
@@ -2909,6 +2919,10 @@
     ]
   },
   "tests": {
+    "fleet-maint": {
+      "cmd": "node --experimental-strip-types --no-warnings test-fleet-maint.mts",
+      "cwd": "src/code"
+    },
     "c3-tree": {
       "cmd": "node --experimental-strip-types test-c3-tree.mts",
       "cwd": "src/code"

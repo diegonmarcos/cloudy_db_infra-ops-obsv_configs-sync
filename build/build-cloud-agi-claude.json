@@ -323,7 +323,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2877,6 +2877,10 @@
     "jev-gate": {
       "cmd": "python3 test-jev-gate.py",
       "cwd": "../_shared"
+    },
+    "agent-tracker-carriers": {
+      "cmd": "node test-agent-tracker-carriers.mjs",
+      "cwd": "src/code"
     },
     "resume-by-name": {
       "cmd": "node test-my-ai-resume-by-name.mjs",

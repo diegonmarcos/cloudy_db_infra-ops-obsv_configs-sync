@@ -324,7 +324,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2763,7 +2763,7 @@
   },
   "bind_host": "10.0.0.4",
   "resources": {
-    "mem_limit": "192M",
+    "mem_limit": "24M",
     "mem_reservation": "16M"
   },
   "runtime": {

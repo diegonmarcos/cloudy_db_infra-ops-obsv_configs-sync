@@ -328,7 +328,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2766,8 +2766,8 @@
     "category": "Me"
   },
   "resources": {
-    "_doc": "Clones live on a size-capped tmpfs (compose.nix), never on the VM disk: oci disks have sat at 87-97%. mem_limit covers node plus that tmpfs.",
-    "mem_limit": "192M",
+    "_doc": "Clones live on a size-capped tmpfs (compose.nix), never on the VM disk: oci disks have sat at 87-97%. mem_limit (#2340 budget, _shared/memory-budget.json) covers node; a filled tmpfs spills to swap (memory+swap = twice the limit).",
+    "mem_limit": "96M",
     "mem_reservation": "48M"
   },
   "runtime": {

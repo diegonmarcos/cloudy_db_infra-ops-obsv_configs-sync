@@ -332,7 +332,7 @@
         "mcp_url": "https://mcp.diegonmarcos.com/c3-infra-mcp/mcp",
         "transport": "streamable-http",
         "endpoint_path": "/mcp",
-        "tools_count": 196,
+        "tools_count": 203,
         "resources_count": 0,
         "prompts_count": 0,
         "display_name": "C3 Infra MCP",
@@ -2780,9 +2780,9 @@
     "mem_limit": "64M"
   },
   "finterm": {
-    "_doc": "The page base path is the c3-pvt route of this container (/capital-stack-finterminal-web); the API it reads same-origin is the c3-pvt route of the api container. The image ships the FinTerm pages of cloudy-h-webapps-mob's committed SvelteKit output (sites/cloudy-webapps/dist: _app + capital-stack-finterminal/) at the pinned commit webapps_ref, rebased at image build from /cloud-webapps to base_path, with the mesh API base replaced by the same-origin route /<api_container> (the gate's session, no CORS, no token). A symlink base_path -> . serves the same tree on the mesh name. Bump webapps_ref to ship a newer FinTerm web build.",
+    "_doc": "The page base path is the c3-pvt route of this container (/capital-stack-finterminal-web); the API it reads same-origin is the c3-pvt route of the api container. The image ships the FinTerm pages of cloudy-h-webapps-mob's committed SvelteKit output (WebApps-Static/cloudy-webapps/dist: _app + capital-stack-finterminal/) at the pinned commit webapps_ref, rebased at image build from /cloud-webapps to base_path, with the mesh API base replaced by the same-origin route /<api_container> (the gate's session, no CORS, no token). A symlink base_path -> . serves the same tree on the mesh name. Bump webapps_ref to ship a newer FinTerm web build.",
     "base_path": "/capital-stack-finterminal-web",
     "api_container": "capital-stack-finterm-api",
-    "webapps_ref": "df55fd534ccb694f766874395686bd84de1a5d63"
+    "webapps_ref": "ad9ca054b60c520495a7729f304409a37d42b775"
   }
 }
