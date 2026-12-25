@@ -2823,6 +2823,14 @@
     }
   ],
   "tests": {
+    "dagu-engine": {
+      "cmd": "python3 src/dags/test_dagu-engine.py",
+      "_doc": "#2259 downloads the Dockerfile's pinned Dagu release: validates every DAG, runs a failing fixture (one ntfy post, one mail, no native mail, same step behaviour as 2.5.0) and the server's Host allow-list; mutants red."
+    },
+    "health_mail-suppression": {
+      "cmd": "python3 src/dags/test_health_mail-suppression.py",
+      "_doc": "#2315 OCI suppression list watch: one priority-5 alert while a fleet-domain address is suppressed, an unreadable list fails; each rule red by a mutant."
+    },
     "health_mail-reconcile": {
       "cmd": "python3 src/dags/test_health_mail-reconcile.py"
     },
@@ -2865,6 +2873,9 @@
     },
     "dag-secret-text": {
       "cmd": "python3 src/dags/test_dag-secret-text.py"
+    },
+    "security_tls-expiry": {
+      "cmd": "python3 src/dags/test_security_tls-expiry.py"
     },
     "dag-keys": {
       "cmd": "python3 src/dags/test_dag-keys.py"
@@ -2924,6 +2935,10 @@
     "gha-status-repos": {
       "cmd": "python3 src/dags/test_gha_status_repos.py",
       "_doc": "#2199 dev_gha-status polls current repo names only and fails loudly on a repo that returns no run."
+    },
+    "ssh-mux-and-df-bounds": {
+      "cmd": "python3 src/dags/test_ssh-mux-and-df-bounds.py",
+      "_doc": "DAG ssh shares one connection per user@host (sshd MaxStartups), and every `docker system df` a DAG or the health report runs is time-bounded (unbounded copies starved the nightly prune on oci-analytics); each rule proven red by a mutant."
     },
     "gha-status-feed": {
       "cmd": "python3 src/dags/test_gha_status_feed.py",

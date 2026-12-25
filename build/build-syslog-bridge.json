@@ -3011,6 +3011,7 @@
       "every_ticks": 5,
       "down_after": 2,
       "up_after": 1,
+      "ship_window_max_min": 10,
       "report_every_min": 60,
       "timeout_ms": 10000,
       "tls_warn_days": 14,

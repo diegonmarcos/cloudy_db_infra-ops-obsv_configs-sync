@@ -4720,47 +4720,41 @@
     }
   },
   "repo_scan": {
-    "_comment": "cloud-sec-data-report::repo_scan config. Zero VM CPU — laptop-local. `~/git/cloud-vault/` NEVER scanned: intentional secrets store.",
+    "_comment": "cloud-sec-data-report::repo_scan config. Paths are the checkouts Dagu security_data_scan mounts at /repos (#2244). `~/git/cloud-vault/` NEVER scanned: intentional secrets store.",
     "enabled": true,
     "repos": [
       {
-        "path": "~/git/cloud-data",
+        "path": "/repos/cloud-me-pvt-data",
+        "visibility": "private",
+        "scan_history": true,
+        "scan_tree": true
+      },
+      {
+        "path": "/repos/cloudy-t-infra",
         "visibility": "public",
         "scan_history": true,
         "scan_tree": true
       },
       {
-        "path": "~/git/cloud-t-infra",
+        "path": "/repos/cloudy-u-desktop",
         "visibility": "public",
         "scan_history": true,
         "scan_tree": true
       },
       {
-        "path": "~/git/cloud-mykonsole-dtk",
+        "path": "/repos/cloudy-u-linux",
         "visibility": "public",
         "scan_history": true,
         "scan_tree": true
       },
       {
-        "path": "~/git/cloud-infra-desktop",
+        "path": "/repos/cloudy-u-containers",
         "visibility": "public",
         "scan_history": true,
         "scan_tree": true
       },
       {
-        "path": "~/git/cloud-u-linux",
-        "visibility": "public",
-        "scan_history": true,
-        "scan_tree": true
-      },
-      {
-        "path": "~/git/cloud-u-containers",
-        "visibility": "public",
-        "scan_history": true,
-        "scan_tree": true
-      },
-      {
-        "path": "~/git/front-diegonmarcos",
+        "path": "/repos/cloudy-h-webapps-desk",
         "visibility": "public",
         "scan_history": true,
         "scan_tree": true

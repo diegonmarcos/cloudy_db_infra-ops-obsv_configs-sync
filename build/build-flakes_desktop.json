@@ -8022,6 +8022,14 @@
         }
       ],
       "tests": {
+        "dagu-engine": {
+          "cmd": "python3 src/dags/test_dagu-engine.py",
+          "_doc": "#2259 downloads the Dockerfile's pinned Dagu release: validates every DAG, runs a failing fixture (one ntfy post, one mail, no native mail, same step behaviour as 2.5.0) and the server's Host allow-list; mutants red."
+        },
+        "health_mail-suppression": {
+          "cmd": "python3 src/dags/test_health_mail-suppression.py",
+          "_doc": "#2315 OCI suppression list watch: one priority-5 alert while a fleet-domain address is suppressed, an unreadable list fails; each rule red by a mutant."
+        },
         "health_mail-reconcile": {
           "cmd": "python3 src/dags/test_health_mail-reconcile.py"
         },
@@ -8064,6 +8072,9 @@
         },
         "dag-secret-text": {
           "cmd": "python3 src/dags/test_dag-secret-text.py"
+        },
+        "security_tls-expiry": {
+          "cmd": "python3 src/dags/test_security_tls-expiry.py"
         },
         "dag-keys": {
           "cmd": "python3 src/dags/test_dag-keys.py"
@@ -8123,6 +8134,10 @@
         "gha-status-repos": {
           "cmd": "python3 src/dags/test_gha_status_repos.py",
           "_doc": "#2199 dev_gha-status polls current repo names only and fails loudly on a repo that returns no run."
+        },
+        "ssh-mux-and-df-bounds": {
+          "cmd": "python3 src/dags/test_ssh-mux-and-df-bounds.py",
+          "_doc": "DAG ssh shares one connection per user@host (sshd MaxStartups), and every `docker system df` a DAG or the health report runs is time-bounded (unbounded copies starved the nightly prune on oci-analytics); each rule proven red by a mutant."
         },
         "gha-status-feed": {
           "cmd": "python3 src/dags/test_gha_status_feed.py",
@@ -8804,6 +8819,7 @@
           "every_ticks": 5,
           "down_after": 2,
           "up_after": 1,
+          "ship_window_max_min": 10,
           "report_every_min": 60,
           "timeout_ms": 10000,
           "tls_warn_days": 14,
@@ -9182,9 +9198,19 @@
         "category": "Ops-Observability"
       },
       "tests": {
+        "repo-scan-list": {
+          "cmd": "python3 test-repo-scan-list.py",
+          "cwd": "src",
+          "_doc": "#2244 the security scan's declared repo list resolves to at least 5 checkouts on the volume it mounts, and the image has git; mutants red."
+        },
         "fleet-reach-mirror": {
           "cmd": "bash test-fleet-reach-mirror.sh",
           "cwd": "src"
+        },
+        "mail-check-list": {
+          "cmd": "python3 test-mail-check-list.py",
+          "cwd": "src",
+          "_doc": "#2341 the mail health probes against the declarations: none on a retired or undeclared endpoint, no live mail name without one; mutants red."
         },
         "stalwart-endpoint": {
           "cmd": "bash test-stalwart-endpoint.sh",
@@ -14211,6 +14237,10 @@
           "exempt_topics": [
             "dev_commits"
           ],
+          "_doc_dedup_exempt": "#2323 one ci_gha message is one failed run (the dev_gha-status DAG posts each run once), and runs of one workflow share a title: every one posts to c3-stores-2-build-gha, never de-duplicated by title, and a later success resolves all of them.",
+          "dedup_exempt_topics": [
+            "ci_gha"
+          ],
           "info_topics": [
             "ci_repos-commits",
             "dev_pull-requests",
@@ -14778,7 +14808,8 @@
       "declared_containers_url": "http://c3-infra-api.mesh.diegonmarcos.com:8081/alerts/declared-containers",
       "_hidden_channels_doc": "#2163 the General group (Town Square, Off-Topic) is gone from Cloud Chat: it left chat_groups. Mattermost cannot archive town-square, so how=hide writes the purpose marker cloud-chat-hidden:1 that the Cloud Chat app drops from the sidebar (the channel, its members and history stay); how=archive archives the channel (history kept, restorable). mm-provision.py applies this and strips the stale catch-all General marker.",
       "channel_sources": {
-        "c3-stores-1-src-commits": "https://github.com/diegonmarcos.atom"
+        "c3-stores-1-src-commits": "https://github.com/diegonmarcos.atom",
+        "c3-stores-2-build-gha": "https://rss.diegonmarcos.com/feed/c/ci_gha.atom"
       },
       "hidden_channels": [
         {
@@ -15173,8 +15204,8 @@
           "own_domains": "diegonmarcos.com",
           "_doc_own_domains": "#2214 M7 the owner's mail domains (subdomains included): the graph marks a thread whose last message is from one of them awaiting_them, otherwise awaiting_me (mail_graph_threads state).",
           "tier1": {
-            "mode": "shadow",
-            "_doc_flip": "#2214 flipped to apply 2026-12-23 on main's go after the 87dae4a6 live measurement: label_domains recorded for every label, the only unfiled predictions are 36 x 1c1 all from github.com (one of 1c1's three training domains, not collapsed), so at most 20 $c3s_1c1 + $c3s_t1 writes a day. The sorter already homes github.com under 1C1 by its tier 0 rule. Rollback: POST /v1/tier1/rollback (dry run first); the sorter re-files at its next full rescan (senders::tests::a_rolled_back_tier1_claim_re_homes_the_sender_at_the_next_full_rescan).",
+            "mode": "apply",
+            "_doc_flip": "#2214 flipped to apply 2026-12-25 on the owner's approval and Fable's go, based on the 2026-12-23 shadow measurement (only 1c1/github.com passes the full gate; at most 20 $c3s_1c1 + $c3s_t1 writes a day; expected ~0 moves since tier 0 homes github.com). Rollback: mode back to shadow (POST /v1/tier1/rollback dry run first).",
             "target_precision": "0.95",
             "min_holdout": 20,
             "daily_write_cap": 200,

@@ -3180,6 +3180,10 @@
       "exempt_topics": [
         "dev_commits"
       ],
+      "_doc_dedup_exempt": "#2323 one ci_gha message is one failed run (the dev_gha-status DAG posts each run once), and runs of one workflow share a title: every one posts to c3-stores-2-build-gha, never de-duplicated by title, and a later success resolves all of them.",
+      "dedup_exempt_topics": [
+        "ci_gha"
+      ],
       "info_topics": [
         "ci_repos-commits",
         "dev_pull-requests",
@@ -3745,7 +3749,8 @@
   "alert_channels_url": "http://c3-infra-api.mesh.diegonmarcos.com:8081/alerts/channels?posts=0",
   "declared_containers_url": "http://c3-infra-api.mesh.diegonmarcos.com:8081/alerts/declared-containers",
   "channel_sources": {
-    "c3-stores-1-src-commits": "https://github.com/diegonmarcos.atom"
+    "c3-stores-1-src-commits": "https://github.com/diegonmarcos.atom",
+    "c3-stores-2-build-gha": "https://rss.diegonmarcos.com/feed/c/ci_gha.atom"
   },
   "hidden_channels": [
     {
