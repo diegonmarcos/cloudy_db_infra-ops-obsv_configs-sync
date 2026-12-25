@@ -2792,7 +2792,9 @@
   "caddy_config": {
     "global": {
       "debug": true,
-      "admin_bind": "localhost:2019",
+      "admin_bind": "unix//run/caddy-admin.sock",
+      "_doc_admin_bind": "#2420 a socket inside the container, not a host port: during a redeploy two caddy instances run on the host network and each must be addressable alone.",
+      "grace_period": "30s",
       "order": "respond before handle",
       "auto_https": "disable_redirects",
       "https_port": 8443,

@@ -7360,7 +7360,7 @@
       "category": "cloud",
       "vm": "local",
       "folder": "infra-cloud_cloudflare-worker",
-      "description": "Cloudflare Email Worker — inbound mail forwarder. Parallel legs (Promise.allSettled): Google Workspace (Gmail API) and Maddy (via c3-public-api http-to-smtp; Maddy's durable stalwart_queue feeds Stalwart). Accept if either lands, reject only if both fail; each leg has its own retries and lost-leg log. live.com disaster backup when mail health is unhealthy.",
+      "description": "Cloudflare Email Worker — inbound mail forwarder. Parallel legs (Promise.allSettled): Google Workspace (Gmail API) and Maddy (via c3-public-api http-to-smtp; Maddy's durable stalwart_queue feeds Stalwart). Accept if either lands, reject only if both fail; each leg has its own retries and lost-leg log; the maddy and stalwart legs retry at 1,2,4,8,16 s with jitter inside the 30 s waitUntil limit (#2420). live.com disaster backup when mail health is unhealthy.",
       "enabled": true,
       "flake": "infra-cloud_cloudflare-worker",
       "containers": {
@@ -11571,7 +11571,9 @@
         },
         "global": {
           "debug": true,
-          "admin_bind": "localhost:2019",
+          "admin_bind": "unix//run/caddy-admin.sock",
+          "_doc_admin_bind": "#2420 a socket inside the container, not a host port: during a redeploy two caddy instances run on the host network and each must be addressable alone.",
+          "grace_period": "30s",
           "order": "respond before handle",
           "auto_https": "disable_redirects",
           "_doc_wg_bind_ip": "Caddy's wg0 IP on its host: oci-apps (10.0.0.6) since #2124 (2026-12-15), gcp-proxy (10.0.0.1) before it was lost with its suspended GCP project. Every public *.diegonmarcos.com site block dual-binds to (0.0.0.0, wg_bind_ip). Public clients reach this Caddy through the front edge caddy-public on oci-analytics (raw-TLS passthrough with PROXY v2 over wg-public to this host's wg-public address, trusted via front_edge); mesh clients dial it directly (hickory answers the Caddy host for every mesh name). Reverse-proxy upstreams traverse the meshes; resolveVmIpForCaddy() still prefers wg-public IPs (10.1.0.x) when both endpoints are wg-public peers (oci-apps is 10.1.0.4).",
@@ -12271,7 +12273,9 @@
       "caddy_config": {
         "global": {
           "debug": true,
-          "admin_bind": "localhost:2019",
+          "admin_bind": "unix//run/caddy-admin.sock",
+          "_doc_admin_bind": "#2420 a socket inside the container, not a host port: during a redeploy two caddy instances run on the host network and each must be addressable alone.",
+          "grace_period": "30s",
           "order": "respond before handle",
           "auto_https": "disable_redirects",
           "https_port": 8443,
@@ -14279,6 +14283,7 @@
           ]
         },
         "_repos_comment": "The ONE declaration of what lands in the shared agent tree (docker volume cloud-git-tree, mounted at $HOME/git in EVERY agi container by _shared/engine.nix). bootstrap_repos() in src/code/start.sh iterates THIS list; it used to carry a hardcoded four-repo shell loop, which is why the tree had drifted to seven — cloud-data, cloud-me-my-ai and cloud-vault were cloned by hand and would have vanished on the next volume recreate. They are declared here now. Clones run as appuser (uid 10001), NOT as root: gitea used to hold a rw mount on this same tree and its root-owned writes left 260 unwritable paths (#558). `dir` overrides the checkout directory when it differs from the repo name — the front family names its members front-<thing>, so diegonmarcos.github.io is checked out as front-diegonmarcos exactly as front/repos.json (the front registry index, the repo formerly named ffront) declares. `renamed_from` lists the names a repo was checked out under before an upstream rename: bootstrap_repos MOVES such a checkout to the declared dir and repoints its remotes, so the tree never keeps a stale old-name clone beside a fresh one. `submodules` is only for cloud-infra, whose a_solutions is empty without it. #2134: every repo here is cloned and fetched from its Gitea pull-mirror over the mesh (engine.nix routes github.com/diegonmarcos URLs to Gitea and a push back upstream); a repo with no Gitea mirror fails loudly, it is never fetched from GitHub. The vault (cloud-me-pvt-vault, dir cloud-vault) was REMOVED from this list: the key audit (#2122) recommended that this container stop cloning the plaintext-heavy vault, and the Gitea mirror policy excludes it on purpose, so it has no Gitea source.",
+        "_repos_sparse_doc": "#2423: `sparse_exclude` names directories left out of a checkout in the agent tree (git sparse-checkout, non-cone). bootstrap_repos applies it to a new clone and to an existing checkout on every boot. cloudy_db_assets-cdn tracks b-Media only as the public URL alias of b_Media (same blobs), so the tree does not materialise it. Guarded by test-git-tree-sparse.mjs.",
         "_repos_size_warning": "front-assets-cdn is ~1.4GB and front-diegonmarcos ~460MB. oci-apps root was at 94% after #492 reclaimed 5.3GB. If the volume runs out, DROP A LINE HERE rather than hand-deleting a checkout — a hand-deleted repo is re-cloned on the next boot.",
         "repos": [
           {
@@ -14337,6 +14342,9 @@
             "dir": "front-assets-cdn",
             "renamed_from": [
               "front-assets-cdn"
+            ],
+            "sparse_exclude": [
+              "b-Media"
             ]
           },
           {
@@ -14379,6 +14387,10 @@
         },
         "resume-cwd-missing": {
           "cmd": "node test-resume-cwd-missing.mjs",
+          "cwd": "src/code"
+        },
+        "git-tree-sparse": {
+          "cmd": "node test-git-tree-sparse.mjs",
           "cwd": "src/code"
         },
         "bootstrap-repos-declared": {
