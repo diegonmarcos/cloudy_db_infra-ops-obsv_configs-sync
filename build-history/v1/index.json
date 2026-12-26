@@ -278,10 +278,10 @@
   },
   "contacts": {
    "counts": {
-    "cancelled": 62,
-    "failure": 28,
-    "success": 473,
-    "total": 563
+    "cancelled": 68,
+    "failure": 31,
+    "success": 564,
+    "total": 663
    },
    "latest": {
     "completed_at": "2026-12-26T14:20:37Z",
@@ -301,10 +301,10 @@
   },
   "dialer": {
    "counts": {
-    "cancelled": 24,
-    "failure": 66,
-    "success": 290,
-    "total": 380
+    "cancelled": 43,
+    "failure": 79,
+    "success": 357,
+    "total": 479
    },
    "latest": {
     "completed_at": "2026-12-26T14:19:35Z",
@@ -324,10 +324,10 @@
   },
   "drive": {
    "counts": {
-    "cancelled": 32,
-    "failure": 73,
-    "success": 214,
-    "total": 319
+    "cancelled": 42,
+    "failure": 107,
+    "success": 270,
+    "total": 419
    },
    "latest": {
     "completed_at": "2026-12-26T14:21:37Z",
@@ -368,10 +368,10 @@
   },
   "gallery": {
    "counts": {
-    "cancelled": 30,
-    "failure": 17,
-    "success": 104,
-    "total": 151
+    "cancelled": 35,
+    "failure": 20,
+    "success": 117,
+    "total": 172
    },
    "latest": {
     "completed_at": "2026-12-26T14:21:00Z",
@@ -482,8 +482,10 @@
   },
   "keyboard-libs": {
    "counts": {
-    "success": 13,
-    "total": 13
+    "cancelled": 2,
+    "failure": 3,
+    "success": 74,
+    "total": 79
    },
    "latest": {
     "completed_at": "2026-12-26T12:44:37Z",
@@ -1171,7 +1173,7 @@
   },
   "ship-cloud-contacts.yml": {
    "done": false,
-   "floor": "2026-10-16T13:32:42Z"
+   "floor": "2026-09-09T06:55:29Z"
   },
   "ship-cloud-dialer-wasm.yml": {
    "done": true,
@@ -1179,7 +1181,7 @@
   },
   "ship-cloud-dialer.yml": {
    "done": false,
-   "floor": "2026-11-07T09:56:11Z"
+   "floor": "2026-10-31T16:07:48Z"
   },
   "ship-cloud-drive-wasm.yml": {
    "done": false,
@@ -1187,11 +1189,11 @@
   },
   "ship-cloud-drive.yml": {
    "done": false,
-   "floor": "2026-12-04T11:51:33Z"
+   "floor": "2026-11-26T12:41:57Z"
   },
   "ship-cloud-gallery.yml": {
    "done": false,
-   "floor": "2026-12-17T06:47:54Z"
+   "floor": "2026-11-17T19:13:33Z"
   },
   "ship-cloud-keyboard-libs.yml": {
    "done": false,
@@ -1403,7 +1405,7 @@
   }
  },
  "cursor": "2026-12-26T14:45:17Z",
- "generated_at": "2026-12-26T19:40:35Z",
+ "generated_at": "2026-12-26T23:00:22Z",
  "schema": 1,
  "source": "diegonmarcos/cloudy-u-android",
  "workflows": {
