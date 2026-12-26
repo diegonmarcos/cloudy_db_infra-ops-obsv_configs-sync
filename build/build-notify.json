@@ -139,6 +139,7 @@
     "logs_c3bot-relay-go",
     "logs_c3bot-relay-parity-sampler",
     "logs_disk-janitor",
+    "logs_idle-waker",
     "logs_cloudy-auth-google-api",
     "logs_cloudy-auth-github-api",
     "logs_cloudy-auth-cloudflare-api",

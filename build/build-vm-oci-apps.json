@@ -496,6 +496,14 @@
       "on_demand": false
     },
     {
+      "name": "idle-waker",
+      "dir": "infra-ops_idle-waker",
+      "compose_path": "/opt/containers/idle-waker",
+      "images": [],
+      "has_docker_build": true,
+      "on_demand": false
+    },
+    {
       "name": "auth-broker",
       "dir": "infra-sec_auth-broker",
       "compose_path": "/opt/containers/auth-broker",

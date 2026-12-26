@@ -1397,6 +1397,27 @@
         "healthcheck_paths": []
       }
     },
+    "idle-waker": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "control": 4198,
+        "wake_revealmd": 23014,
+        "wake_zap": 28102,
+        "wake_steel_browser": 23010,
+        "wake_openclaw": 28789,
+        "wake_paca": 28095
+      },
+      "vm": "oci-apps",
+      "healthcheck": "cmd",
+      "description": "#2460 waker: per-port socket proxy that starts an idle-class service on its first request and stops it again (Dagu ops_idle-stopper). Services, their ports and Caddy routes are unchanged: a nat redirect puts this process in front of each declared port. Classes: _shared/run-classes.json; managed services: waker.targets below.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
     "auth-broker": {
       "ip": "10.0.0.6",
       "ports": {

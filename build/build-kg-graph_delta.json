@@ -33,15 +33,15 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/kg-delta",
   "counts": {
-    "nodes": 467,
-    "edges": 637,
+    "nodes": 470,
+    "edges": 641,
     "by_table": {
       "vm": 3,
-      "service": 117,
-      "container": 155,
+      "service": 118,
+      "container": 156,
       "domain": 44,
       "repo": 3,
-      "module": 117,
+      "module": 118,
       "package": 28
     }
   },
@@ -1946,6 +1946,32 @@
       "key": "container:disk_janitor",
       "properties": {
         "name": "disk-janitor",
+        "image": null,
+        "role": "app",
+        "port": null,
+        "public": false
+      }
+    },
+    {
+      "table": "service",
+      "id": "idle_waker",
+      "key": "service:idle_waker",
+      "properties": {
+        "name": "idle-waker",
+        "category": "tools",
+        "description": "#2460 waker: per-port socket proxy that starts an idle-class service on its first request and stops it again (Dagu ops_idle-stopper). Services, their ports and Caddy routes are unchanged: a nat redirect puts this process in front of each declared port. Classes: _shared/run-classes.json; managed services: waker.targets below.",
+        "domain": null,
+        "port": null,
+        "vm": "oci-apps",
+        "folder": "infra-ops_idle-waker"
+      }
+    },
+    {
+      "table": "container",
+      "id": "idle_waker",
+      "key": "container:idle_waker",
+      "properties": {
+        "name": "idle-waker",
         "image": null,
         "role": "app",
         "port": null,
@@ -4643,6 +4669,17 @@
     },
     {
       "table": "module",
+      "id": "infra_ops_idle_waker",
+      "key": "module:infra_ops_idle_waker",
+      "properties": {
+        "name": "infra-ops_idle-waker",
+        "repo": "cloud",
+        "category": "tools",
+        "service": "idle-waker"
+      }
+    },
+    {
+      "table": "module",
       "id": "infra_sec_auth_broker",
       "key": "module:infra_sec_auth_broker",
       "properties": {
@@ -5584,10 +5621,10 @@
     },
     {
       "table": "repo",
-      "id": "cloud_infra_desktop",
-      "key": "repo:cloud_infra_desktop",
+      "id": "cloudy_u_desktop",
+      "key": "repo:cloudy_u_desktop",
       "properties": {
-        "name": "cloud-infra-desktop"
+        "name": "cloudy-u-desktop"
       }
     },
     {
@@ -6726,6 +6763,22 @@
       "from": "service:disk_janitor",
       "to": "container:disk_janitor",
       "key": "service:disk_janitor->runs_container->container:disk_janitor",
+      "properties": {
+        "role": "app"
+      }
+    },
+    {
+      "table": "hosted_on",
+      "from": "service:idle_waker",
+      "to": "vm:oci_apps",
+      "key": "service:idle_waker->hosted_on->vm:oci_apps",
+      "properties": {}
+    },
+    {
+      "table": "runs_container",
+      "from": "service:idle_waker",
+      "to": "container:idle_waker",
+      "key": "service:idle_waker->runs_container->container:idle_waker",
       "properties": {
         "role": "app"
       }
@@ -9487,6 +9540,20 @@
     },
     {
       "table": "belongs_to_repo",
+      "from": "module:infra_ops_idle_waker",
+      "to": "repo:cloud",
+      "key": "module:infra_ops_idle_waker->belongs_to_repo->repo:cloud",
+      "properties": {}
+    },
+    {
+      "table": "implements",
+      "from": "module:infra_ops_idle_waker",
+      "to": "service:idle_waker",
+      "key": "module:infra_ops_idle_waker->implements->service:idle_waker",
+      "properties": {}
+    },
+    {
+      "table": "belongs_to_repo",
       "from": "module:infra_sec_auth_broker",
       "to": "repo:cloud",
       "key": "module:infra_sec_auth_broker->belongs_to_repo->repo:cloud",
@@ -10509,9 +10576,9 @@
     },
     {
       "table": "consumes",
-      "from": "repo:cloud_infra_desktop",
+      "from": "repo:cloudy_u_desktop",
       "to": "repo:cloud",
-      "key": "repo:cloud_infra_desktop->consumes->repo:cloud",
+      "key": "repo:cloudy_u_desktop->consumes->repo:cloud",
       "properties": {
         "consumer": "flakes_desktop",
         "via": "cloud-data slice"
@@ -10519,9 +10586,9 @@
     },
     {
       "table": "consumes",
-      "from": "repo:cloud_infra_desktop",
+      "from": "repo:cloudy_u_desktop",
       "to": "repo:cloud",
-      "key": "repo:cloud_infra_desktop->consumes->repo:cloud",
+      "key": "repo:cloudy_u_desktop->consumes->repo:cloud",
       "properties": {
         "consumer": "flakes_termux",
         "via": "cloud-data slice"
@@ -10529,9 +10596,9 @@
     },
     {
       "table": "consumes",
-      "from": "repo:cloud_infra_desktop",
+      "from": "repo:cloudy_u_desktop",
       "to": "repo:cloud",
-      "key": "repo:cloud_infra_desktop->consumes->repo:cloud",
+      "key": "repo:cloudy_u_desktop->consumes->repo:cloud",
       "properties": {
         "consumer": "builders",
         "via": "cloud-data slice"

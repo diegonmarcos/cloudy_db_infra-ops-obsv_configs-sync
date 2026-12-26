@@ -227,6 +227,7 @@
         "c3bot-relay",
         "c3bot-relay-go",
         "disk-janitor",
+        "idle-waker",
         "auth-broker",
         "auth-broker-go",
         "authelia",
@@ -278,7 +279,7 @@
         "send",
         "vaultwarden"
       ],
-      "container_count": 133
+      "container_count": 134
     },
     "gcp-E2-f_0": {
       "ip": "35.226.147.64",
@@ -5923,6 +5924,11 @@
           "cwd": "src",
           "_doc": "#2149 P4 Cloud Store's per-app install-state report of a phone: schema, the caller rule (mesh without bearer or the public route with the fleet bearer, never anonymous), the four derived stages (Fetch, Download with progress and size, Install with the installer result, Verify = installed versionCode == built) with the parity check, ETag, rate limit, staleness and mutations."
         },
+        "deploy-truth": {
+          "cmd": "node test-deploy-truth.ts",
+          "cwd": "src",
+          "_doc": "#2459 what Deployed calls up to date: the registry digest of each running tag and each VM's deployed home-manager revision against main's commits to its paths."
+        },
         "host-factory": {
           "cmd": "node test-host-factory.ts",
           "cwd": "src",
@@ -8930,9 +8936,21 @@
         }
       ],
       "tests": {
+        "errors-only-routing": {
+          "cmd": "python3 src/dags/test_errors_only_routing.py",
+          "_doc": "only error posts reach alert topics; alert_resolve takes from- tagged recoveries and reports and is no channel; mutants red."
+        },
         "ops_private-repo-jobs": {
           "cmd": "python3 src/dags/test_ops_private-repo-jobs.py",
           "_doc": "#2437 the private-repo jobs off GitHub Actions: backlog build, test, commit and push as the former workflow did; nothing pushed on red; mutants red."
+        },
+        "ops_idle-stopper": {
+          "cmd": "python3 src/dags/test_ops_idle-stopper.py",
+          "_doc": "#2460 idle stopper clock; containers stopped by design are not reported down; mutant red."
+        },
+        "ops_gh-token-repo": {
+          "cmd": "python3 src/dags/test_ops_gh-token-repo.py",
+          "_doc": "#2455 GH_TOKEN_REPO from the vault to the listed repos: value on stdin only, dry run, one ops_reports error when a repo lacks it; mutants red."
         },
         "deploy-hold": {
           "cmd": "python3 src/dags/test_deploy-hold.py",
@@ -8980,6 +8998,10 @@
         },
         "ops_backup-gitea": {
           "cmd": "python3 src/dags/test_ops_backup-gitea.py"
+        },
+        "ops_backup-retention": {
+          "cmd": "python3 src/dags/test_ops_backup-retention.py",
+          "_doc": "#2452 local dumps removed only after a verified bucket copy, one day kept; mutants red."
         },
         "smtp-submission": {
           "cmd": "python3 src/dags/test_smtp-submission.py"
@@ -10775,6 +10797,95 @@
         "healthcheck_paths": []
       }
     },
+    "idle-waker": {
+      "category": "tools",
+      "vm": "oci-A1-f_0",
+      "folder": "infra-ops_idle-waker",
+      "description": "#2460 waker: per-port socket proxy that starts an idle-class service on its first request and stops it again (Dagu ops_idle-stopper). Services, their ports and Caddy routes are unchanged: a nat redirect puts this process in front of each declared port. Classes: _shared/run-classes.json; managed services: waker.targets below.",
+      "enabled": true,
+      "flake": "infra-ops_idle-waker",
+      "containers": {
+        "app": {
+          "container_name": "idle-waker",
+          "public": false,
+          "env_file": false,
+          "read_only": false,
+          "protocol": "http",
+          "healthcheck": "cmd"
+        }
+      },
+      "container_names": [
+        "idle-waker"
+      ],
+      "all_ports": [],
+      "all_dns": [],
+      "compose": {
+        "containers": [],
+        "ports": [],
+        "networks": []
+      },
+      "declared_ports": {
+        "control": 4198,
+        "wake_revealmd": 23014,
+        "wake_zap": 28102,
+        "wake_steel_browser": 23010,
+        "wake_openclaw": 28789,
+        "wake_paca": 28095
+      },
+      "taxonomy": {
+        "group": "Infra Apps",
+        "category": "Ops-Infra"
+      },
+      "timezone": "Europe/Madrid",
+      "runtime": {
+        "oom_score_adj": -800,
+        "_why_oom_score_adj": "#2460 it is in the request path of every managed idle-class service; same tier as the hub Caddy."
+      },
+      "resources": {
+        "mem_limit": "96M",
+        "mem_reservation": "24M"
+      },
+      "tests": {
+        "unit": {
+          "cmd": "python3 -B -m unittest discover -s test -v",
+          "cwd": "src/code"
+        }
+      },
+      "waker": {
+        "_doc": "Rollout list: only a service named here is redirected, woken and stopped. containers = what is stopped, in that order (databases are left out and keep running). ports = the host ports dialled. health = the path that must answer below 500 before held requests pass. loopback = also dialled on 127.0.0.1. probe_paths = further polled paths that must not wake. canary = registry digests a CI stop -> wake cycle passed with (job waker-canary, ci_canary = run it); the stopper stops nothing else. docker_health = also wait for the containers' own healthchecks.",
+        "control_port": 4198,
+        "mesh4": "10.0.0.6",
+        "mesh6": "fd0c:1d00::6",
+        "ntfy": "http://10.0.0.6:8090/health_containers",
+        "hold_s": 90,
+        "wake_timeout_s": 900,
+        "targets": [
+          {
+            "name": "user-prod_revealmd",
+            "project": "revealmd",
+            "containers": [
+              "revealmd_app"
+            ],
+            "ports": [
+              3014
+            ],
+            "health": "/",
+            "ci_canary": true,
+            "canary": [
+              "ghcr.io/diegonmarcos/revealmd-binaries@sha256:5772223b71c254eff63b8d2637feafb96ed3758f0b24381d60117b1694327bd2"
+            ],
+            "canary_run": 51933086572
+          }
+        ]
+      },
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
     "auth-broker": {
       "category": "sec",
       "vm": "oci-A1-f_0",
@@ -11840,29 +11951,9 @@
               "paths": [
                 "/_matrix/federation/*",
                 "/_matrix/key/*",
-                "/.well-known/matrix/*",
-                "/_matrix/client/*"
+                "/.well-known/matrix/*"
               ],
-              "reason": "Owner decision 2026-10-16: other homeservers federate and discover this one without credentials. Owner decision 22: the Matrix client API (/_matrix/client/*) is open for Element web and token-less clients -- the homeserver does its own auth. Media and everything else stays protected."
-            },
-            {
-              "host": "chat.diegonmarcos.com",
-              "scope": "paths",
-              "paths": [
-                "/api/v4/*"
-              ],
-              "reason": "Owner decision 22: Mattermost mobile login and API -- Mattermost does its own authentication on /api/v4/*. The web UI stays gated."
-            },
-            {
-              "host": "git.diegonmarcos.com",
-              "scope": "paths",
-              "paths": [
-                "/*/*/info/refs",
-                "/*/*/git-upload-pack",
-                "/*/*/git-receive-pack",
-                "/api/v1/*"
-              ],
-              "reason": "Owner decision 22: git-over-HTTPS (smart HTTP) with Basic auth and the Gitea API -- Gitea does its own authentication; git clients cannot do a cookie/bearer handshake. The web UI stays gated."
+              "reason": "Owner decision 2026-10-16: other homeservers federate and discover this one without credentials. #2458: the client API is no longer public (its users can join the mesh); everything else on this host is mesh only."
             },
             {
               "host": "diegonmarcos.com",
@@ -11910,6 +12001,121 @@
               "reason": "Owner decision 2026-10-16: the wstunnel client opens a WebSocket upgrade to a secret path prefix and cannot do a cookie/bearer handshake. The exemption is `Upgrade: websocket` only; wstunnel itself rejects every upgrade whose path is not its secret --http-upgrade-path-prefix, and every non-upgrade request to vpn. is gated."
             }
           ],
+          "essential": {
+            "_doc": "#2458 (owner 2026-12-26): a door with bearer-or-cookie stays public only for a client that cannot join the mesh. Every gated host not listed here and every c3-pvt container not listed here is mesh only: off-mesh requests get a redirect to redirect_to (the name keeps resolving). Declared tier c paths (public_open) stay anonymous. APK web hosts that serve GitHub Pages keep the gate (derived from the routes, their source is public). These lists only shrink: 1_cloud-configs/src/derive/url-exposure.py in cloudy-t-infra pins the ceiling.",
+            "redirect_to": "https://diegonmarcos.com/",
+            "redirect_hosts": [
+              "git.diegonmarcos.com"
+            ],
+            "gated_hosts": [
+              {
+                "host": "c3-pvt.diegonmarcos.com",
+                "consumer": "path router; restricted per container below"
+              },
+              {
+                "host": "mcp.diegonmarcos.com",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer); OAuth sign-in"
+              },
+              {
+                "host": "mail.diegonmarcos.com",
+                "consumer": "redirect-only host kept behind sign-in by the #1292 ruling (test-fleet-addressing.mjs)"
+              },
+              {
+                "host": "fin-api.diegonmarcos.com",
+                "consumer": "redirect-only host kept behind sign-in by the #1292 ruling (test-fleet-addressing.mjs)"
+              },
+              {
+                "host": "api.diegonmarcos.com",
+                "consumer": "Cloudflare email worker posts inbound mail to /pub/mail/http-to-smtp; its other paths are already mesh only"
+              },
+              {
+                "host": "jmap.diegonmarcos.com",
+                "consumer": "off-mesh mail clients; target of the apex JMAP autoconfig"
+              },
+              {
+                "host": "mails.diegonmarcos.com",
+                "consumer": "same JMAP surface as jmap."
+              },
+              {
+                "host": "app.diegonmarcos.com",
+                "consumer": "GitHub Pages landing page; its service paths are already mesh only"
+              },
+              {
+                "host": "cloud.diegonmarcos.com",
+                "consumer": "GitHub Pages landing page; its service paths are already mesh only"
+              }
+            ],
+            "c3pvt": [
+              {
+                "container": "am-api",
+                "consumer": "Claude cloud sessions"
+              },
+              {
+                "container": "cloudy-c3-api",
+                "consumer": "Claude cloud sessions (also the c3-infra-api alias)"
+              },
+              {
+                "container": "c3bot-relay",
+                "consumer": "agent tracker and owner relay calls from Claude cloud sessions"
+              },
+              {
+                "container": "ntfy",
+                "consumer": "GitHub Actions runners post alerts (secret NTFY_URL)"
+              },
+              {
+                "container": "mcp-oauth",
+                "consumer": "claude.ai connector sign-in (/authorize)"
+              },
+              {
+                "container": "cloud-cgc-pub-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              },
+              {
+                "container": "cloud-drive-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              },
+              {
+                "container": "cloud-infra-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              },
+              {
+                "container": "cloud-mail-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              },
+              {
+                "container": "cloud-mattermost-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              },
+              {
+                "container": "cloud-services-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              },
+              {
+                "container": "cloud-superapp-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              },
+              {
+                "container": "cloudy-all-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              },
+              {
+                "container": "cloudy-apps-communication-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              },
+              {
+                "container": "cloudy-apps-drive-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              },
+              {
+                "container": "google-personal-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              },
+              {
+                "container": "google-workspace-mcp",
+                "consumer": "claude.ai connectors and Claude cloud sessions (MCP over streamable HTTP with the fleet bearer)"
+              }
+            ]
+          },
           "bearer_passthrough": [
             {
               "host": "jmap.diegonmarcos.com",
@@ -15787,6 +15993,44 @@
       "sidebar_reset": {
         "mode": "apply",
         "id": "2026-12-22-2215"
+      },
+      "_theme_migration_doc": "#2457 dark by default: mm-provision.py runs this once per id (recorded in /state/sidebar.json). from: the stock light presets (Denim, Mattermost's default) by type and backgrounds; an edited theme has type custom and matches none, so it is kept. to: the Onyx theme of cloud-chat-ui src/lib/theme.ts (parity: test-provision.py). Accounts with no saved theme get it from the plugin.",
+      "theme_migration": {
+        "id": "2457-stock-light-to-onyx",
+        "from": [
+          {
+            "type": "Denim",
+            "sidebarBg": "#1e325c",
+            "centerChannelBg": "#ffffff"
+          }
+        ],
+        "to": {
+          "type": "Onyx",
+          "sidebarBg": "#202228",
+          "sidebarText": "#ffffff",
+          "sidebarUnreadText": "#ffffff",
+          "sidebarTextHoverBg": "#25262a",
+          "sidebarTextActiveBorder": "#4a7ce8",
+          "sidebarTextActiveColor": "#ffffff",
+          "sidebarHeaderBg": "#24272d",
+          "sidebarHeaderTextColor": "#ffffff",
+          "sidebarTeamBarBg": "#292c33",
+          "onlineIndicator": "#3db887",
+          "awayIndicator": "#f5ab00",
+          "dndIndicator": "#d24b4e",
+          "mentionBg": "#4b7ce7",
+          "mentionColor": "#ffffff",
+          "centerChannelBg": "#191b1f",
+          "centerChannelColor": "#e3e4e8",
+          "newMessageSeparator": "#1adbdb",
+          "linkColor": "#5d89ea",
+          "buttonBg": "#4a7ce8",
+          "buttonColor": "#ffffff",
+          "errorTextColor": "#da6c6e",
+          "mentionHighlightBg": "#0d6e6e",
+          "mentionHighlightLink": "#a4f4f4",
+          "codeTheme": "monokai"
+        }
       },
       "alert_channels_url": "http://c3-infra-api.mesh.diegonmarcos.com:8081/alerts/channels?posts=0",
       "declared_containers_url": "http://c3-infra-api.mesh.diegonmarcos.com:8081/alerts/declared-containers",
@@ -23364,6 +23608,7 @@
           "c3bot-relay",
           "c3bot-relay-go",
           "disk-janitor",
+          "idle-waker",
           "auth-broker",
           "auth-broker-go",
           "authelia",
@@ -24191,6 +24436,11 @@
       },
       "disk-janitor": {
         "dir": "infra-ops_disk-janitor",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "idle-waker": {
+        "dir": "infra-ops_idle-waker",
         "vm": "oci-apps",
         "has_docker": true
       },

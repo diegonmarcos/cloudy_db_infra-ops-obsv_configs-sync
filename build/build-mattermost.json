@@ -1419,6 +1419,27 @@
         "healthcheck_paths": []
       }
     },
+    "idle-waker": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "control": 4198,
+        "wake_revealmd": 23014,
+        "wake_zap": 28102,
+        "wake_steel_browser": 23010,
+        "wake_openclaw": 28789,
+        "wake_paca": 28095
+      },
+      "vm": "oci-apps",
+      "healthcheck": "cmd",
+      "description": "#2460 waker: per-port socket proxy that starts an idle-class service on its first request and stops it again (Dagu ops_idle-stopper). Services, their ports and Caddy routes are unchanged: a nat redirect puts this process in front of each declared port. Classes: _shared/run-classes.json; managed services: waker.targets below.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
     "auth-broker": {
       "ip": "10.0.0.6",
       "ports": {
@@ -3763,6 +3784,43 @@
   "sidebar_reset": {
     "mode": "apply",
     "id": "2026-12-22-2215"
+  },
+  "theme_migration": {
+    "id": "2457-stock-light-to-onyx",
+    "from": [
+      {
+        "type": "Denim",
+        "sidebarBg": "#1e325c",
+        "centerChannelBg": "#ffffff"
+      }
+    ],
+    "to": {
+      "type": "Onyx",
+      "sidebarBg": "#202228",
+      "sidebarText": "#ffffff",
+      "sidebarUnreadText": "#ffffff",
+      "sidebarTextHoverBg": "#25262a",
+      "sidebarTextActiveBorder": "#4a7ce8",
+      "sidebarTextActiveColor": "#ffffff",
+      "sidebarHeaderBg": "#24272d",
+      "sidebarHeaderTextColor": "#ffffff",
+      "sidebarTeamBarBg": "#292c33",
+      "onlineIndicator": "#3db887",
+      "awayIndicator": "#f5ab00",
+      "dndIndicator": "#d24b4e",
+      "mentionBg": "#4b7ce7",
+      "mentionColor": "#ffffff",
+      "centerChannelBg": "#191b1f",
+      "centerChannelColor": "#e3e4e8",
+      "newMessageSeparator": "#1adbdb",
+      "linkColor": "#5d89ea",
+      "buttonBg": "#4a7ce8",
+      "buttonColor": "#ffffff",
+      "errorTextColor": "#da6c6e",
+      "mentionHighlightBg": "#0d6e6e",
+      "mentionHighlightLink": "#a4f4f4",
+      "codeTheme": "monokai"
+    }
   },
   "alert_channels_url": "http://c3-infra-api.mesh.diegonmarcos.com:8081/alerts/channels?posts=0",
   "declared_containers_url": "http://c3-infra-api.mesh.diegonmarcos.com:8081/alerts/declared-containers",

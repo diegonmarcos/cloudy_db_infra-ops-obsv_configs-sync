@@ -359,6 +359,11 @@
       "vm": "oci-apps",
       "has_docker": true
     },
+    "idle-waker": {
+      "dir": "infra-ops_idle-waker",
+      "vm": "oci-apps",
+      "has_docker": true
+    },
     "auth-broker": {
       "dir": "infra-sec_auth-broker",
       "vm": "oci-apps",

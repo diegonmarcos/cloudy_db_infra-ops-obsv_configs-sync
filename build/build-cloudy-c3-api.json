@@ -1422,6 +1422,27 @@
         "healthcheck_paths": []
       }
     },
+    "idle-waker": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "control": 4198,
+        "wake_revealmd": 23014,
+        "wake_zap": 28102,
+        "wake_steel_browser": 23010,
+        "wake_openclaw": 28789,
+        "wake_paca": 28095
+      },
+      "vm": "oci-apps",
+      "healthcheck": "cmd",
+      "description": "#2460 waker: per-port socket proxy that starts an idle-class service on its first request and stops it again (Dagu ops_idle-stopper). Services, their ports and Caddy routes are unchanged: a nat redirect puts this process in front of each declared port. Classes: _shared/run-classes.json; managed services: waker.targets below.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
     "auth-broker": {
       "ip": "10.0.0.6",
       "ports": {
@@ -2849,6 +2870,11 @@
       "cmd": "node test-phone-store.ts",
       "cwd": "src",
       "_doc": "#2149 P4 Cloud Store's per-app install-state report of a phone: schema, the caller rule (mesh without bearer or the public route with the fleet bearer, never anonymous), the four derived stages (Fetch, Download with progress and size, Install with the installer result, Verify = installed versionCode == built) with the parity check, ETag, rate limit, staleness and mutations."
+    },
+    "deploy-truth": {
+      "cmd": "node test-deploy-truth.ts",
+      "cwd": "src",
+      "_doc": "#2459 what Deployed calls up to date: the registry digest of each running tag and each VM's deployed home-manager revision against main's commits to its paths."
     },
     "host-factory": {
       "cmd": "node test-host-factory.ts",

@@ -1426,6 +1426,27 @@
         "healthcheck_paths": []
       }
     },
+    "idle-waker": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "control": 4198,
+        "wake_revealmd": 23014,
+        "wake_zap": 28102,
+        "wake_steel_browser": 23010,
+        "wake_openclaw": 28789,
+        "wake_paca": 28095
+      },
+      "vm": "oci-apps",
+      "healthcheck": "cmd",
+      "description": "#2460 waker: per-port socket proxy that starts an idle-class service on its first request and stops it again (Dagu ops_idle-stopper). Services, their ports and Caddy routes are unchanged: a nat redirect puts this process in front of each declared port. Classes: _shared/run-classes.json; managed services: waker.targets below.",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": []
+      }
+    },
     "auth-broker": {
       "ip": "10.0.0.6",
       "ports": {
@@ -2823,9 +2844,21 @@
     }
   ],
   "tests": {
+    "errors-only-routing": {
+      "cmd": "python3 src/dags/test_errors_only_routing.py",
+      "_doc": "only error posts reach alert topics; alert_resolve takes from- tagged recoveries and reports and is no channel; mutants red."
+    },
     "ops_private-repo-jobs": {
       "cmd": "python3 src/dags/test_ops_private-repo-jobs.py",
       "_doc": "#2437 the private-repo jobs off GitHub Actions: backlog build, test, commit and push as the former workflow did; nothing pushed on red; mutants red."
+    },
+    "ops_idle-stopper": {
+      "cmd": "python3 src/dags/test_ops_idle-stopper.py",
+      "_doc": "#2460 idle stopper clock; containers stopped by design are not reported down; mutant red."
+    },
+    "ops_gh-token-repo": {
+      "cmd": "python3 src/dags/test_ops_gh-token-repo.py",
+      "_doc": "#2455 GH_TOKEN_REPO from the vault to the listed repos: value on stdin only, dry run, one ops_reports error when a repo lacks it; mutants red."
     },
     "deploy-hold": {
       "cmd": "python3 src/dags/test_deploy-hold.py",
@@ -2873,6 +2906,10 @@
     },
     "ops_backup-gitea": {
       "cmd": "python3 src/dags/test_ops_backup-gitea.py"
+    },
+    "ops_backup-retention": {
+      "cmd": "python3 src/dags/test_ops_backup-retention.py",
+      "_doc": "#2452 local dumps removed only after a verified bucket copy, one day kept; mutants red."
     },
     "smtp-submission": {
       "cmd": "python3 src/dags/test_smtp-submission.py"

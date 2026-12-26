@@ -6,9 +6,9 @@
   "base": "https://rss.diegonmarcos.com/feed",
   "counts": {
     "declared": 28,
-    "logs": 155,
+    "logs": 156,
     "apps": 50,
-    "total": 233
+    "total": 234
   },
   "channels": [
     {
@@ -1163,6 +1163,17 @@
       "source": "logs",
       "vm": "oci-apps",
       "feed": "/feed/c/logs_disk-janitor.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_idle-waker",
+      "topic": "logs_idle-waker",
+      "title": "idle-waker",
+      "path": "Cloud-Infra/Logs/oci-apps/idle-waker",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_idle-waker.atom",
       "quiet": true
     },
     {

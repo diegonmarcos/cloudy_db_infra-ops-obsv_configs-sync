@@ -1263,6 +1263,22 @@
       "ports": null,
       "health": null
     },
+    "idle-waker": {
+      "name": "idle-waker",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "tools",
+      "ports": {
+        "control": 4198,
+        "wake_revealmd": 23014,
+        "wake_zap": 28102,
+        "wake_steel_browser": 23010,
+        "wake_openclaw": 28789,
+        "wake_paca": 28095
+      },
+      "health": null
+    },
     "auth-broker": {
       "name": "auth-broker",
       "vm": "oci-A1-f_0",
@@ -2986,6 +3002,7 @@
           "c3bot-relay",
           "c3bot-relay-go",
           "disk-janitor",
+          "idle-waker",
           "auth-broker",
           "auth-broker-go",
           "authelia",
@@ -3857,6 +3874,22 @@
         "ports": null,
         "health": null
       },
+      "idle-waker": {
+        "name": "idle-waker",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "tools",
+        "ports": {
+          "control": 4198,
+          "wake_revealmd": 23014,
+          "wake_zap": 28102,
+          "wake_steel_browser": 23010,
+          "wake_openclaw": 28789,
+          "wake_paca": 28095
+        },
+        "health": null
+      },
       "auth-broker": {
         "name": "auth-broker",
         "vm": "oci-A1-f_0",
@@ -4655,7 +4688,7 @@
       "repos": [
         "diegonmarcos/cloudy-t-infra",
         "diegonmarcos/cloud-data",
-        "diegonmarcos/cloud-infra-desktop",
+        "diegonmarcos/cloudy-u-desktop",
         "diegonmarcos/cloudy-u-linux",
         "diegonmarcos/front",
         "diegonmarcos/cloud-mykonsole-dtk"
