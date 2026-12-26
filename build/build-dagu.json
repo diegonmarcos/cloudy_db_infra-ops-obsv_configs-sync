@@ -2823,6 +2823,10 @@
     }
   ],
   "tests": {
+    "ops_private-repo-jobs": {
+      "cmd": "python3 src/dags/test_ops_private-repo-jobs.py",
+      "_doc": "#2437 the private-repo jobs off GitHub Actions: backlog build, test, commit and push as the former workflow did; nothing pushed on red; mutants red."
+    },
     "deploy-hold": {
       "cmd": "python3 src/dags/test_deploy-hold.py",
       "_doc": "#2365 lib/deploy-hold.sh against the pinned Dagu server: a redeploy waits for runs in flight, past the bound records them interrupted by deploy with no ci_dagu post, re-runs an idempotent one once, a real failure still posts; #2381 runs killed with an earlier container are recorded interrupted at start; mutants red."
