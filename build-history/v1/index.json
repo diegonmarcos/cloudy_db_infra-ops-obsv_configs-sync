@@ -279,9 +279,9 @@
   "contacts": {
    "counts": {
     "cancelled": 71,
-    "failure": 45,
-    "success": 646,
-    "total": 762
+    "failure": 47,
+    "success": 647,
+    "total": 765
    },
    "latest": {
     "completed_at": "2026-12-26T14:20:37Z",
@@ -301,10 +301,10 @@
   },
   "dialer": {
    "counts": {
-    "cancelled": 71,
-    "failure": 87,
-    "success": 420,
-    "total": 578
+    "cancelled": 94,
+    "failure": 94,
+    "success": 489,
+    "total": 677
    },
    "latest": {
     "completed_at": "2026-12-26T14:19:35Z",
@@ -324,10 +324,10 @@
   },
   "drive": {
    "counts": {
-    "cancelled": 54,
-    "failure": 141,
-    "success": 323,
-    "total": 518
+    "cancelled": 81,
+    "failure": 172,
+    "success": 367,
+    "total": 620
    },
    "latest": {
     "completed_at": "2026-12-26T14:21:37Z",
@@ -370,8 +370,8 @@
    "counts": {
     "cancelled": 53,
     "failure": 43,
-    "success": 168,
-    "total": 264
+    "success": 175,
+    "total": 271
    },
    "latest": {
     "completed_at": "2026-12-26T14:21:00Z",
@@ -459,10 +459,10 @@
   },
   "keyboard": {
    "counts": {
-    "cancelled": 10,
-    "failure": 21,
-    "success": 94,
-    "total": 125
+    "cancelled": 26,
+    "failure": 43,
+    "success": 156,
+    "total": 225
    },
    "latest": {
     "completed_at": "2026-12-26T14:22:52Z",
@@ -482,10 +482,10 @@
   },
   "keyboard-libs": {
    "counts": {
-    "cancelled": 2,
-    "failure": 3,
-    "success": 74,
-    "total": 79
+    "cancelled": 5,
+    "failure": 4,
+    "success": 104,
+    "total": 113
    },
    "latest": {
     "completed_at": "2026-12-26T12:44:37Z",
@@ -506,9 +506,9 @@
   "kg-store": {
    "counts": {
     "cancelled": 2,
-    "failure": 16,
-    "success": 106,
-    "total": 124
+    "failure": 21,
+    "success": 139,
+    "total": 162
    },
    "latest": {
     "completed_at": "2026-12-26T14:22:10Z",
@@ -1172,7 +1172,7 @@
    "floor": "2026-10-03T11:31:26Z"
   },
   "ship-cloud-contacts.yml": {
-   "done": false,
+   "done": true,
    "floor": "2026-08-26T11:16:01Z"
   },
   "ship-cloud-dialer-wasm.yml": {
@@ -1181,7 +1181,7 @@
   },
   "ship-cloud-dialer.yml": {
    "done": false,
-   "floor": "2026-10-25T14:02:17Z"
+   "floor": "2026-10-17T01:47:06Z"
   },
   "ship-cloud-drive-wasm.yml": {
    "done": false,
@@ -1189,15 +1189,15 @@
   },
   "ship-cloud-drive.yml": {
    "done": false,
-   "floor": "2026-11-14T18:49:51Z"
+   "floor": "2026-11-12T18:50:39Z"
   },
   "ship-cloud-gallery.yml": {
    "done": false,
-   "floor": "2026-11-17T19:13:33Z"
+   "floor": "2026-11-05T23:15:34Z"
   },
   "ship-cloud-keyboard-libs.yml": {
    "done": false,
-   "floor": "2026-12-17T06:47:54Z"
+   "floor": "2026-11-11T13:31:57Z"
   },
   "ship-cloud-keyboard-wasm.yml": {
    "done": false,
@@ -1205,7 +1205,7 @@
   },
   "ship-cloud-keyboard.yml": {
    "done": false,
-   "floor": "2026-12-17T06:47:54Z"
+   "floor": "2026-11-21T09:28:48Z"
   },
   "ship-cloud-kg-store-wasm.yml": {
    "done": false,
@@ -1405,7 +1405,7 @@
   }
  },
  "cursor": "2026-12-26T14:45:17Z",
- "generated_at": "2026-12-27T02:29:19Z",
+ "generated_at": "2026-12-27T09:24:03Z",
  "schema": 1,
  "source": "diegonmarcos/cloudy-u-android",
  "workflows": {
