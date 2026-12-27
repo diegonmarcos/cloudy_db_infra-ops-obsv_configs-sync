@@ -278,10 +278,10 @@
   },
   "contacts": {
    "counts": {
-    "cancelled": 68,
-    "failure": 31,
-    "success": 564,
-    "total": 663
+    "cancelled": 71,
+    "failure": 45,
+    "success": 646,
+    "total": 762
    },
    "latest": {
     "completed_at": "2026-12-26T14:20:37Z",
@@ -301,10 +301,10 @@
   },
   "dialer": {
    "counts": {
-    "cancelled": 43,
-    "failure": 79,
-    "success": 357,
-    "total": 479
+    "cancelled": 71,
+    "failure": 87,
+    "success": 420,
+    "total": 578
    },
    "latest": {
     "completed_at": "2026-12-26T14:19:35Z",
@@ -324,10 +324,10 @@
   },
   "drive": {
    "counts": {
-    "cancelled": 42,
-    "failure": 107,
-    "success": 270,
-    "total": 419
+    "cancelled": 54,
+    "failure": 141,
+    "success": 323,
+    "total": 518
    },
    "latest": {
     "completed_at": "2026-12-26T14:21:37Z",
@@ -368,10 +368,10 @@
   },
   "gallery": {
    "counts": {
-    "cancelled": 35,
-    "failure": 20,
-    "success": 117,
-    "total": 172
+    "cancelled": 53,
+    "failure": 43,
+    "success": 168,
+    "total": 264
    },
    "latest": {
     "completed_at": "2026-12-26T14:21:00Z",
@@ -1173,7 +1173,7 @@
   },
   "ship-cloud-contacts.yml": {
    "done": false,
-   "floor": "2026-09-09T06:55:29Z"
+   "floor": "2026-08-26T11:16:01Z"
   },
   "ship-cloud-dialer-wasm.yml": {
    "done": true,
@@ -1181,7 +1181,7 @@
   },
   "ship-cloud-dialer.yml": {
    "done": false,
-   "floor": "2026-10-31T16:07:48Z"
+   "floor": "2026-10-25T14:02:17Z"
   },
   "ship-cloud-drive-wasm.yml": {
    "done": false,
@@ -1189,7 +1189,7 @@
   },
   "ship-cloud-drive.yml": {
    "done": false,
-   "floor": "2026-11-26T12:41:57Z"
+   "floor": "2026-11-14T18:49:51Z"
   },
   "ship-cloud-gallery.yml": {
    "done": false,
@@ -1405,7 +1405,7 @@
   }
  },
  "cursor": "2026-12-26T14:45:17Z",
- "generated_at": "2026-12-26T23:00:22Z",
+ "generated_at": "2026-12-27T02:29:19Z",
  "schema": 1,
  "source": "diegonmarcos/cloudy-u-android",
  "workflows": {
