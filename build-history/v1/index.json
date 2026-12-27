@@ -233,9 +233,9 @@
   "cloud-libs": {
    "counts": {
     "cancelled": 40,
-    "failure": 29,
-    "success": 89,
-    "total": 158
+    "failure": 30,
+    "success": 96,
+    "total": 166
    },
    "latest": {
     "completed_at": "2026-12-26T14:46:06Z",
@@ -324,10 +324,10 @@
   },
   "drive": {
    "counts": {
-    "cancelled": 102,
-    "failure": 208,
-    "success": 414,
-    "total": 724
+    "cancelled": 120,
+    "failure": 243,
+    "success": 461,
+    "total": 824
    },
    "latest": {
     "completed_at": "2026-12-26T14:21:37Z",
@@ -368,10 +368,10 @@
   },
   "gallery": {
    "counts": {
-    "cancelled": 102,
-    "failure": 46,
-    "success": 222,
-    "total": 370
+    "cancelled": 122,
+    "failure": 51,
+    "success": 296,
+    "total": 469
    },
    "latest": {
     "completed_at": "2026-12-26T14:21:00Z",
@@ -459,10 +459,10 @@
   },
   "keyboard": {
    "counts": {
-    "cancelled": 26,
-    "failure": 43,
-    "success": 156,
-    "total": 225
+    "cancelled": 41,
+    "failure": 82,
+    "success": 202,
+    "total": 325
    },
    "latest": {
     "completed_at": "2026-12-26T14:22:52Z",
@@ -484,8 +484,8 @@
    "counts": {
     "cancelled": 9,
     "failure": 8,
-    "success": 181,
-    "total": 198
+    "success": 195,
+    "total": 212
    },
    "latest": {
     "completed_at": "2026-12-26T12:44:37Z",
@@ -505,10 +505,10 @@
   },
   "kg-store": {
    "counts": {
-    "cancelled": 2,
-    "failure": 21,
-    "success": 139,
-    "total": 162
+    "cancelled": 7,
+    "failure": 25,
+    "success": 193,
+    "total": 225
    },
    "latest": {
     "completed_at": "2026-12-26T14:22:10Z",
@@ -1189,15 +1189,15 @@
   },
   "ship-cloud-drive.yml": {
    "done": false,
-   "floor": "2026-11-06T14:19:54Z"
+   "floor": "2026-11-04T04:41:39Z"
   },
   "ship-cloud-gallery.yml": {
    "done": false,
-   "floor": "2026-10-31T09:38:13Z"
+   "floor": "2026-10-22T15:42:42Z"
   },
   "ship-cloud-keyboard-libs.yml": {
    "done": false,
-   "floor": "2026-11-11T13:31:57Z"
+   "floor": "2026-10-30T23:27:44Z"
   },
   "ship-cloud-keyboard-wasm.yml": {
    "done": false,
@@ -1205,7 +1205,7 @@
   },
   "ship-cloud-keyboard.yml": {
    "done": false,
-   "floor": "2026-11-21T09:28:48Z"
+   "floor": "2026-11-13T12:07:24Z"
   },
   "ship-cloud-kg-store-wasm.yml": {
    "done": false,
@@ -1213,7 +1213,7 @@
   },
   "ship-cloud-kg-store.yml": {
    "done": false,
-   "floor": "2026-12-17T06:47:54Z"
+   "floor": "2026-11-26T11:41:29Z"
   },
   "ship-cloud-libs.yml": {
    "done": false,
@@ -1405,7 +1405,7 @@
   }
  },
  "cursor": "2026-12-27T11:50:30Z",
- "generated_at": "2026-12-27T16:36:16Z",
+ "generated_at": "2026-12-27T20:58:32Z",
  "schema": 1,
  "source": "diegonmarcos/cloudy-u-android",
  "workflows": {
