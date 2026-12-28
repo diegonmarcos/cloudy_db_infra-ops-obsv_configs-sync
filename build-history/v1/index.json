@@ -232,10 +232,10 @@
   },
   "cloud-libs": {
    "counts": {
-    "cancelled": 44,
-    "failure": 31,
-    "success": 106,
-    "total": 181
+    "cancelled": 61,
+    "failure": 38,
+    "success": 159,
+    "total": 258
    },
    "latest": {
     "completed_at": "2026-12-26T14:46:06Z",
@@ -324,10 +324,10 @@
   },
   "drive": {
    "counts": {
-    "cancelled": 199,
-    "failure": 304,
-    "success": 521,
-    "total": 1024
+    "cancelled": 220,
+    "failure": 347,
+    "success": 557,
+    "total": 1124
    },
    "latest": {
     "completed_at": "2026-12-26T14:21:37Z",
@@ -459,10 +459,10 @@
   },
   "keyboard": {
    "counts": {
-    "cancelled": 79,
-    "failure": 148,
-    "success": 299,
-    "total": 526
+    "cancelled": 109,
+    "failure": 159,
+    "success": 357,
+    "total": 625
    },
    "latest": {
     "completed_at": "2026-12-26T14:22:52Z",
@@ -483,9 +483,9 @@
   "keyboard-libs": {
    "counts": {
     "cancelled": 27,
-    "failure": 23,
-    "success": 361,
-    "total": 411
+    "failure": 25,
+    "success": 366,
+    "total": 418
    },
    "latest": {
     "completed_at": "2026-12-26T12:44:37Z",
@@ -505,10 +505,10 @@
   },
   "kg-store": {
    "counts": {
-    "cancelled": 13,
-    "failure": 37,
-    "success": 277,
-    "total": 327
+    "cancelled": 23,
+    "failure": 48,
+    "success": 355,
+    "total": 426
    },
    "latest": {
     "completed_at": "2026-12-26T14:22:10Z",
@@ -550,9 +550,9 @@
   "mail": {
    "counts": {
     "cancelled": 15,
-    "failure": 51,
+    "failure": 54,
     "success": 67,
-    "total": 133
+    "total": 136
    },
    "latest": {
     "completed_at": "2026-12-26T14:21:12Z",
@@ -871,17 +871,17 @@
   },
   "superapp-data-regen": {
    "counts": {
-    "success": 13,
-    "total": 13
+    "success": 14,
+    "total": 14
    },
    "latest": {
-    "completed_at": "2026-12-27T11:52:17Z",
+    "completed_at": "2026-12-28T14:24:54Z",
     "conclusion": "success",
-    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/52104169845",
+    "html_url": "https://github.com/diegonmarcos/cloudy-u-android/actions/runs/52314474915",
     "release_tag": null,
     "run_attempt": 1,
-    "run_id": 52104169845,
-    "run_number": 123,
+    "run_id": 52314474915,
+    "run_number": 124,
     "version_code": null,
     "version_name": null,
     "workflow": "ship-superapp-data-regen.yml"
@@ -1189,14 +1189,14 @@
   },
   "ship-cloud-drive.yml": {
    "done": false,
-   "floor": "2026-10-30T01:19:31Z"
+   "floor": "2026-10-27T20:48:04Z"
   },
   "ship-cloud-gallery.yml": {
    "done": true,
    "floor": "2026-10-22T15:42:42Z"
   },
   "ship-cloud-keyboard-libs.yml": {
-   "done": false,
+   "done": true,
    "floor": "2026-08-27T22:19:12Z"
   },
   "ship-cloud-keyboard-wasm.yml": {
@@ -1205,7 +1205,7 @@
   },
   "ship-cloud-keyboard.yml": {
    "done": false,
-   "floor": "2026-10-31T19:29:33Z"
+   "floor": "2026-10-24T12:58:03Z"
   },
   "ship-cloud-kg-store-wasm.yml": {
    "done": false,
@@ -1213,11 +1213,11 @@
   },
   "ship-cloud-kg-store.yml": {
    "done": false,
-   "floor": "2026-11-12T22:44:36Z"
+   "floor": "2026-11-05T19:41:08Z"
   },
   "ship-cloud-libs.yml": {
    "done": false,
-   "floor": "2026-12-17T06:47:54Z"
+   "floor": "2026-12-11T14:26:02Z"
   },
   "ship-cloud-mail.yml": {
    "done": false,
@@ -1404,8 +1404,8 @@
    "floor": "2026-12-17T07:25:07Z"
   }
  },
- "cursor": "2026-12-27T11:50:30Z",
- "generated_at": "2026-12-28T07:59:04Z",
+ "cursor": "2026-12-28T14:23:28Z",
+ "generated_at": "2026-12-28T18:55:32Z",
  "schema": 1,
  "source": "diegonmarcos/cloudy-u-android",
  "workflows": {
