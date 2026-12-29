@@ -2400,6 +2400,16 @@
       "private_name": "cloud.google-workspace-mcp.mesh.diegonmarcos.com"
     },
     {
+      "service": "backup-borg.mesh.diegonmarcos.com",
+      "upstream": "10.0.0.6:2224",
+      "private_name": "cloud.backup-borg.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "backup-bup.mesh.diegonmarcos.com",
+      "upstream": "10.0.0.6:2223",
+      "private_name": "cloud.backup-bup.mesh.diegonmarcos.com"
+    },
+    {
       "service": "gitea.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:3002",
       "private_name": "cloud.gitea.mesh.diegonmarcos.com"
@@ -2823,6 +2833,18 @@
       "service": "cloud.google-workspace-mcp.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:3104",
       "alias_of": "google-workspace-mcp.mesh.diegonmarcos.com",
+      "source": "internal_routes"
+    },
+    {
+      "service": "cloud.backup-borg.mesh.diegonmarcos.com",
+      "upstream": "10.0.0.6:2224",
+      "alias_of": "backup-borg.mesh.diegonmarcos.com",
+      "source": "internal_routes"
+    },
+    {
+      "service": "cloud.backup-bup.mesh.diegonmarcos.com",
+      "upstream": "10.0.0.6:2223",
+      "alias_of": "backup-bup.mesh.diegonmarcos.com",
       "source": "internal_routes"
     },
     {
@@ -4697,6 +4719,48 @@
       "port": 3104,
       "protocol": "http",
       "upstream": "10.0.0.6:3104",
+      "source": "containers.app.port"
+    },
+    {
+      "kind": "redirect",
+      "service": "borg-server.mesh.diegonmarcos.com",
+      "redirect_to": "https://borg-server-tcp-2224.mesh.diegonmarcos.com",
+      "container": "borg-server",
+      "container_key": "app",
+      "svc": "backup-borg",
+      "vm": "oci-A1-f_0"
+    },
+    {
+      "kind": "canonical",
+      "service": "borg-server-tcp-2224.mesh.diegonmarcos.com",
+      "container": "borg-server",
+      "container_key": "app",
+      "svc": "backup-borg",
+      "vm": "oci-A1-f_0",
+      "port": 2224,
+      "protocol": "tcp",
+      "upstream": "10.0.0.6:2224",
+      "source": "containers.app.port"
+    },
+    {
+      "kind": "redirect",
+      "service": "bup-server.mesh.diegonmarcos.com",
+      "redirect_to": "https://bup-server-tcp-2223.mesh.diegonmarcos.com",
+      "container": "bup-server",
+      "container_key": "app",
+      "svc": "backup-bup",
+      "vm": "oci-A1-f_0"
+    },
+    {
+      "kind": "canonical",
+      "service": "bup-server-tcp-2223.mesh.diegonmarcos.com",
+      "container": "bup-server",
+      "container_key": "app",
+      "svc": "backup-bup",
+      "vm": "oci-A1-f_0",
+      "port": 2223,
+      "protocol": "tcp",
+      "upstream": "10.0.0.6:2223",
       "source": "containers.app.port"
     },
     {
@@ -7616,6 +7680,26 @@
       "notes": null
     },
     {
+      "host": "backup-borg.mesh.diegonmarcos.com",
+      "path": null,
+      "upstream": "10.0.0.6:2224",
+      "kind": "reverse_proxy",
+      "tls": "internal",
+      "zone": "com",
+      "service": null,
+      "notes": null
+    },
+    {
+      "host": "backup-bup.mesh.diegonmarcos.com",
+      "path": null,
+      "upstream": "10.0.0.6:2223",
+      "kind": "reverse_proxy",
+      "tls": "internal",
+      "zone": "com",
+      "service": null,
+      "notes": null
+    },
+    {
       "host": "gitea.mesh.diegonmarcos.com",
       "path": null,
       "upstream": "10.0.0.6:3002",
@@ -8295,6 +8379,26 @@
       "tls": "on_demand",
       "zone": "com",
       "service": "google-workspace-mcp",
+      "notes": null
+    },
+    {
+      "host": "borg-server-tcp-2224.mesh.diegonmarcos.com",
+      "path": null,
+      "upstream": "10.0.0.6:2224",
+      "kind": "reverse_proxy",
+      "tls": "on_demand",
+      "zone": "com",
+      "service": "backup-borg",
+      "notes": null
+    },
+    {
+      "host": "bup-server-tcp-2223.mesh.diegonmarcos.com",
+      "path": null,
+      "upstream": "10.0.0.6:2223",
+      "kind": "reverse_proxy",
+      "tls": "on_demand",
+      "zone": "com",
+      "service": "backup-bup",
       "notes": null
     },
     {

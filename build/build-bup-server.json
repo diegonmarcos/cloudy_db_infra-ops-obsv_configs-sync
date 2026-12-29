@@ -30,7 +30,7 @@
   "container": {
     "container_name": "bup-server",
     "port": 2223,
-    "protocol": "http"
+    "protocol": "tcp"
   },
   "service": "backup-bup",
   "role": "app",

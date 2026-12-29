@@ -6,9 +6,9 @@
   "base": "https://rss.diegonmarcos.com/feed",
   "counts": {
     "declared": 28,
-    "logs": 156,
+    "logs": 158,
     "apps": 50,
-    "total": 234
+    "total": 236
   },
   "channels": [
     {
@@ -778,6 +778,28 @@
       "source": "logs",
       "vm": "local",
       "feed": "/feed/c/logs_google-apps-script-workspace.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_borg-server",
+      "topic": "logs_borg-server",
+      "title": "borg-server",
+      "path": "Cloud-Infra/Logs/oci-apps/borg-server",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_borg-server.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_bup-server",
+      "topic": "logs_bup-server",
+      "title": "bup-server",
+      "path": "Cloud-Infra/Logs/oci-apps/bup-server",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_bup-server.atom",
       "quiet": true
     },
     {

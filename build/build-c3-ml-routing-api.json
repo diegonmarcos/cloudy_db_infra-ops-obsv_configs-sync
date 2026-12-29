@@ -2901,6 +2901,11 @@
           "pii": "reversible",
           "media": "block"
         },
+        "relay-browser-web-agent": {
+          "label": "Cloud Browser WebView agents, page text and one page picture per turn (relay use browser_web_agent)",
+          "pii": "reversible",
+          "media": "allow"
+        },
         "relay-calc-jev": {
           "label": "Cloud Calc Jev, camera Vision and SoundFlow (relay use calc_jev)",
           "pii": "mask",

@@ -30,7 +30,7 @@
   "container": {
     "container_name": "borg-server",
     "port": 2224,
-    "protocol": "http"
+    "protocol": "tcp"
   },
   "service": "backup-borg",
   "role": "app",

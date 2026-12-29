@@ -104,6 +104,8 @@
     "logs_gcloud",
     "logs_google-apps-script-personal",
     "logs_google-apps-script-workspace",
+    "logs_borg-server",
+    "logs_bup-server",
     "logs_gitea",
     "logs_redis",
     "logs_cloudflared",

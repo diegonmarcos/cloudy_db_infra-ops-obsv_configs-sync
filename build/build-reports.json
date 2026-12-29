@@ -929,7 +929,7 @@
       "name": "backup-borg",
       "vm": "oci-A1-f_0",
       "domain": null,
-      "enabled": false,
+      "enabled": true,
       "category": "data",
       "ports": {
         "app": 2224
@@ -940,7 +940,7 @@
       "name": "backup-bup",
       "vm": "oci-A1-f_0",
       "domain": null,
-      "enabled": false,
+      "enabled": true,
       "category": "data",
       "ports": {
         "app": 2223
@@ -3540,7 +3540,7 @@
         "name": "backup-borg",
         "vm": "oci-A1-f_0",
         "domain": null,
-        "enabled": false,
+        "enabled": true,
         "category": "data",
         "ports": {
           "app": 2224
@@ -3551,7 +3551,7 @@
         "name": "backup-bup",
         "vm": "oci-A1-f_0",
         "domain": null,
-        "enabled": false,
+        "enabled": true,
         "category": "data",
         "ports": {
           "app": 2223

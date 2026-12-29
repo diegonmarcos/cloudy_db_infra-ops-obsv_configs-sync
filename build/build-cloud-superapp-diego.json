@@ -1648,7 +1648,7 @@
         "vm": "oci-A1-f_0",
         "private_dns": "borg-server:2224",
         "port": 2224,
-        "protocol": "http",
+        "protocol": "tcp",
         "category": "data",
         "db_engine": null
       },
@@ -1658,7 +1658,7 @@
         "vm": "oci-A1-f_0",
         "private_dns": "bup-server:2223",
         "port": 2223,
-        "protocol": "http",
+        "protocol": "tcp",
         "category": "data",
         "db_engine": null
       },

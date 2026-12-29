@@ -33,15 +33,15 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/kg-delta",
   "counts": {
-    "nodes": 470,
-    "edges": 641,
+    "nodes": 476,
+    "edges": 649,
     "by_table": {
       "vm": 3,
-      "service": 118,
-      "container": 156,
+      "service": 120,
+      "container": 158,
       "domain": 44,
       "repo": 3,
-      "module": 118,
+      "module": 120,
       "package": 28
     }
   },
@@ -1179,6 +1179,58 @@
         "image": "",
         "role": "app",
         "port": null,
+        "public": false
+      }
+    },
+    {
+      "table": "service",
+      "id": "backup_borg",
+      "key": "service:backup_borg",
+      "properties": {
+        "name": "backup-borg",
+        "category": "data",
+        "description": "Media Backups SSH Server (Borg deduplication)",
+        "domain": null,
+        "port": 2224,
+        "vm": "oci-apps",
+        "folder": "infra-dat_backup-borg"
+      }
+    },
+    {
+      "table": "container",
+      "id": "borg_server",
+      "key": "container:borg_server",
+      "properties": {
+        "name": "borg-server",
+        "image": null,
+        "role": "app",
+        "port": 2224,
+        "public": false
+      }
+    },
+    {
+      "table": "service",
+      "id": "backup_bup",
+      "key": "service:backup_bup",
+      "properties": {
+        "name": "backup-bup",
+        "category": "data",
+        "description": "Database Backups SSH Server (bup)",
+        "domain": null,
+        "port": 2223,
+        "vm": "oci-apps",
+        "folder": "infra-dat_backup-bup"
+      }
+    },
+    {
+      "table": "container",
+      "id": "bup_server",
+      "key": "container:bup_server",
+      "properties": {
+        "name": "bup-server",
+        "image": null,
+        "role": "app",
+        "port": 2223,
         "public": false
       }
     },
@@ -4394,6 +4446,28 @@
     },
     {
       "table": "module",
+      "id": "infra_dat_backup_borg",
+      "key": "module:infra_dat_backup_borg",
+      "properties": {
+        "name": "infra-dat_backup-borg",
+        "repo": "cloud",
+        "category": "data",
+        "service": "backup-borg"
+      }
+    },
+    {
+      "table": "module",
+      "id": "infra_dat_backup_bup",
+      "key": "module:infra_dat_backup_bup",
+      "properties": {
+        "name": "infra-dat_backup-bup",
+        "repo": "cloud",
+        "category": "data",
+        "service": "backup-bup"
+      }
+    },
+    {
+      "table": "module",
       "id": "infra_dat_gitea",
       "key": "module:infra_dat_gitea",
       "properties": {
@@ -6280,6 +6354,38 @@
       "from": "service:google_apps_script_workspace",
       "to": "container:google_apps_script_workspace",
       "key": "service:google_apps_script_workspace->runs_container->container:google_apps_script_workspace",
+      "properties": {
+        "role": "app"
+      }
+    },
+    {
+      "table": "hosted_on",
+      "from": "service:backup_borg",
+      "to": "vm:oci_apps",
+      "key": "service:backup_borg->hosted_on->vm:oci_apps",
+      "properties": {}
+    },
+    {
+      "table": "runs_container",
+      "from": "service:backup_borg",
+      "to": "container:borg_server",
+      "key": "service:backup_borg->runs_container->container:borg_server",
+      "properties": {
+        "role": "app"
+      }
+    },
+    {
+      "table": "hosted_on",
+      "from": "service:backup_bup",
+      "to": "vm:oci_apps",
+      "key": "service:backup_bup->hosted_on->vm:oci_apps",
+      "properties": {}
+    },
+    {
+      "table": "runs_container",
+      "from": "service:backup_bup",
+      "to": "container:bup_server",
+      "key": "service:backup_bup->runs_container->container:bup_server",
       "properties": {
         "role": "app"
       }
@@ -9186,6 +9292,34 @@
       "from": "module:infra_cloud_google_apps_script_workspace",
       "to": "service:google_apps_script_workspace",
       "key": "module:infra_cloud_google_apps_script_workspace->implements->service:google_apps_script_workspace",
+      "properties": {}
+    },
+    {
+      "table": "belongs_to_repo",
+      "from": "module:infra_dat_backup_borg",
+      "to": "repo:cloud",
+      "key": "module:infra_dat_backup_borg->belongs_to_repo->repo:cloud",
+      "properties": {}
+    },
+    {
+      "table": "implements",
+      "from": "module:infra_dat_backup_borg",
+      "to": "service:backup_borg",
+      "key": "module:infra_dat_backup_borg->implements->service:backup_borg",
+      "properties": {}
+    },
+    {
+      "table": "belongs_to_repo",
+      "from": "module:infra_dat_backup_bup",
+      "to": "repo:cloud",
+      "key": "module:infra_dat_backup_bup->belongs_to_repo->repo:cloud",
+      "properties": {}
+    },
+    {
+      "table": "implements",
+      "from": "module:infra_dat_backup_bup",
+      "to": "service:backup_bup",
+      "key": "module:infra_dat_backup_bup->implements->service:backup_bup",
       "properties": {}
     },
     {
