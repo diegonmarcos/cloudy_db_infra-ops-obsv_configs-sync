@@ -10086,6 +10086,10 @@
             "openobserve_data:/data"
           ],
           "env_file": false,
+          "environment": {
+            "ZO_COMPACT_DATA_RETENTION_DAYS": "6",
+            "_doc": "Stream data older than this is deleted by the compactor (image default 3650, i.e. never). Sized to the 2 GiB cap of openobserve_openobserve_data in infra-obs_dagu lib/disk-budget.json: measured 2026-12-17..29 the streams grow 164-325 MiB/day; the largest 7 calendar days held 1712 MiB, plus ~75 MiB of geo database, sqlite and wal."
+          },
           "depends_on": [],
           "resources": {},
           "read_only": false,
