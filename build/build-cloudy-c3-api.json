@@ -2808,6 +2808,11 @@
     "10.1.0.4"
   ],
   "tests": {
+    "dispatch-guard": {
+      "cmd": "node test-dispatch-guard.ts",
+      "cwd": "src",
+      "_doc": "POST /workflows/dispatch refuses any publish input that is not true."
+    },
     "health-signals": {
       "cmd": "node test-health-signals.ts",
       "cwd": "src",
