@@ -8143,6 +8143,10 @@
         "ops_git-drive-backup": {
           "cmd": "python3 src/dags/test_ops_git-drive-backup.py"
         },
+        "dev_commits-feed": {
+          "cmd": "python3 src/dags/test_dev_commits-feed.py",
+          "_doc": "#2243 commits channel from the authenticated commits API; mutants red."
+        },
         "ops_backup-mail": {
           "cmd": "python3 src/dags/test_ops_backup-mail.py",
           "_doc": "#2235 #2473 mail-store backup to Drive; mutants red."
