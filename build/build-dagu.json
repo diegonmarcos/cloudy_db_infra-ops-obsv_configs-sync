@@ -880,7 +880,7 @@
       },
       "vm": "oci-apps",
       "healthcheck": "/api/v1/health",
-      "description": "#2107 the fleet's own MOTIS 2 timetable service (official image, MIT) on open-licence GTFS / GTFS-RT feeds only: the SuperApp Mobility board's departures (/api/v6/stoptimes). Mesh motis-api.mesh.diegonmarcos.com:8093, public c3-pvt.diegonmarcos.com/motis-api behind the shared gate (fleet bearer). Held until oci-apps has the disk (#1994).",
+      "description": "#2107 the fleet's own MOTIS 2 timetable service (official image, MIT) on open-licence GTFS / GTFS-RT feeds only: the SuperApp Mobility board's departures (/api/v6/stoptimes). Mesh motis-api.mesh.diegonmarcos.com:8093, public c3-pvt.diegonmarcos.com/motis-api behind the shared gate (fleet bearer).",
       "api": {
         "has_api": true,
         "has_web_ui": false,
@@ -2142,7 +2142,10 @@
         },
         "admin": {
           "name": "me",
-          "pass_env": "ME_PASSWORD"
+          "pass_env": "ME_PASSWORD",
+          "aliases": [
+            "postmaster"
+          ]
         },
         "noreply": {
           "name": "no-reply",
@@ -2245,7 +2248,10 @@
         },
         "admin": {
           "name": "me",
-          "pass_env": "ME_PASSWORD"
+          "pass_env": "ME_PASSWORD",
+          "aliases": [
+            "postmaster"
+          ]
         },
         "noreply": {
           "name": "no-reply",
@@ -2851,6 +2857,10 @@
     "ops_private-repo-jobs": {
       "cmd": "python3 src/dags/test_ops_private-repo-jobs.py",
       "_doc": "#2437 the private-repo jobs off GitHub Actions: backlog build, test, commit and push as the former workflow did; nothing pushed on red; mutants red."
+    },
+    "ops_configs-sync": {
+      "cmd": "python3 src/dags/test_ops_configs-sync.py",
+      "_doc": "#2462 the configs-sync workflow is started every 15 min from the fleet; a refused start or a failed run is red; mutants red."
     },
     "ops_idle-stopper": {
       "cmd": "python3 src/dags/test_ops_idle-stopper.py",

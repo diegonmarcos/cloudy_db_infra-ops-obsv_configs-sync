@@ -870,7 +870,7 @@
       },
       "vm": "oci-apps",
       "healthcheck": "/api/v1/health",
-      "description": "#2107 the fleet's own MOTIS 2 timetable service (official image, MIT) on open-licence GTFS / GTFS-RT feeds only: the SuperApp Mobility board's departures (/api/v6/stoptimes). Mesh motis-api.mesh.diegonmarcos.com:8093, public c3-pvt.diegonmarcos.com/motis-api behind the shared gate (fleet bearer). Held until oci-apps has the disk (#1994).",
+      "description": "#2107 the fleet's own MOTIS 2 timetable service (official image, MIT) on open-licence GTFS / GTFS-RT feeds only: the SuperApp Mobility board's departures (/api/v6/stoptimes). Mesh motis-api.mesh.diegonmarcos.com:8093, public c3-pvt.diegonmarcos.com/motis-api behind the shared gate (fleet bearer).",
       "api": {
         "has_api": true,
         "has_web_ui": false,
@@ -2132,7 +2132,10 @@
         },
         "admin": {
           "name": "me",
-          "pass_env": "ME_PASSWORD"
+          "pass_env": "ME_PASSWORD",
+          "aliases": [
+            "postmaster"
+          ]
         },
         "noreply": {
           "name": "no-reply",
@@ -2235,7 +2238,10 @@
         },
         "admin": {
           "name": "me",
-          "pass_env": "ME_PASSWORD"
+          "pass_env": "ME_PASSWORD",
+          "aliases": [
+            "postmaster"
+          ]
         },
         "noreply": {
           "name": "no-reply",
@@ -2811,7 +2817,7 @@
       "_doc": "#2110 the generated catalogue is fresh; every tool has a full schema and an untruncated description with access and identity; no write tool in a read-only group; the router surface is exactly search_tools/describe_tool/call_tool/list_servers under 2048 B; every router server and -mcp alias has a c3-pvt route (vault excepted); the two example searches top-rank. 12 planted mutants must go red."
     },
     "router-unit": {
-      "cmd": "node --test mcp/router.test.ts mcp/facade.test.ts mcp/errclass.test.ts mcp/mail-switches.test.ts mcp/redact.test.ts",
+      "cmd": "node --test mcp/router.test.ts mcp/facade.test.ts mcp/errclass.test.ts mcp/legs.test.ts mcp/mail-switches.test.ts mcp/redact.test.ts",
       "cwd": "src/code"
     }
   }

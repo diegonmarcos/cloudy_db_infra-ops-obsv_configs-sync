@@ -3508,6 +3508,11 @@
         ]
       },
       "tests": {
+        "nonblocking": {
+          "cmd": "node --experimental-strip-types --no-warnings test-nonblocking.mts",
+          "cwd": "src/code",
+          "_doc": "#2427 tools use the async SSH path, one transport per request, a repeated idempotency key acts once."
+        },
         "fleet-maint": {
           "cmd": "node --experimental-strip-types --no-warnings test-fleet-maint.mts",
           "cwd": "src/code"
@@ -5210,7 +5215,7 @@
           "_doc": "#2110 the generated catalogue is fresh; every tool has a full schema and an untruncated description with access and identity; no write tool in a read-only group; the router surface is exactly search_tools/describe_tool/call_tool/list_servers under 2048 B; every router server and -mcp alias has a c3-pvt route (vault excepted); the two example searches top-rank. 12 planted mutants must go red."
         },
         "router-unit": {
-          "cmd": "node --test mcp/router.test.ts mcp/facade.test.ts mcp/errclass.test.ts mcp/mail-switches.test.ts mcp/redact.test.ts",
+          "cmd": "node --test mcp/router.test.ts mcp/facade.test.ts mcp/errclass.test.ts mcp/legs.test.ts mcp/mail-switches.test.ts mcp/redact.test.ts",
           "cwd": "src/code"
         }
       },
@@ -6970,7 +6975,7 @@
       "category": "data",
       "vm": "oci-A1-f_0",
       "folder": "infra-api_motis-api",
-      "description": "#2107 the fleet's own MOTIS 2 timetable service (official image, MIT) on open-licence GTFS / GTFS-RT feeds only: the SuperApp Mobility board's departures (/api/v6/stoptimes). Mesh motis-api.mesh.diegonmarcos.com:8093, public c3-pvt.diegonmarcos.com/motis-api behind the shared gate (fleet bearer). Held until oci-apps has the disk (#1994).",
+      "description": "#2107 the fleet's own MOTIS 2 timetable service (official image, MIT) on open-licence GTFS / GTFS-RT feeds only: the SuperApp Mobility board's departures (/api/v6/stoptimes). Mesh motis-api.mesh.diegonmarcos.com:8093, public c3-pvt.diegonmarcos.com/motis-api behind the shared gate (fleet bearer).",
       "enabled": true,
       "flake": "infra-api_motis-api",
       "port": 8093,
@@ -7055,9 +7060,11 @@
         "disk_gate": {
           "host": "oci-apps",
           "min_free_gb": 15,
+          "measured_free_gb": 16,
+          "measured_on": "2026-12-29",
           "ticket": "#1994",
           "dataset_estimate": "about 1 MB of GTFS and a few tens of MB of MOTIS data for the current feed list; the image is about 60 MB",
-          "_doc": "build.ship_hold stays while oci-apps has less than min_free_gb free."
+          "_doc": "Released 2026-12-29: df on oci-apps showed 16.2 GB free, above min_free_gb plus the image and data estimate."
         }
       },
       "tests": {
@@ -8789,13 +8796,16 @@
         "group": "Infra Apps",
         "category": "Ops-Observability"
       },
-      "_doc_2152": "#2152/#2178 configs-sync runs ON DEMAND, not as a container: the data repo's GitHub Actions workflow .github/workflows/configs-sync.yml (cron 4,19,34,49 * * * *, workflow_dispatch) builds src/code on the runner and runs `entrypoint.sh once` with that repo's own GITHUB_TOKEN, so the published containers-declared.json (the app's and the c3 API's /configs/containers) stays fresh without a resident container on oci-apps. The container declaration is kept for the day the ship_hold lifts.",
+      "_doc_2152": "#2152/#2178/#2462 configs-sync runs ON DEMAND, not as a container: the data repo workflow .github/workflows/configs-sync.yml builds src/code on the runner and runs `entrypoint.sh once` with that repo's own GITHUB_TOKEN. Its clock is the Dagu job `runner.dagu` (every 15 min); GitHub's own cron for the workflow fires only every few hours. The container declaration is kept for the day the ship_hold lifts.",
+      "runner": {
+        "dagu": "infra-obs_dagu/src/dags/ops_configs-sync.yaml"
+      },
       "timezone": "Europe/Berlin",
       "resources": {
         "mem_reservation": "128m"
       },
       "on_demand": true,
-      "_doc_on_demand": "#2178 stopped by design: the engine is run every 15 minutes by the data repo workflow configs-sync.yml (GitHub Actions), not by a resident container, so the liveness guard and the health probe do not expect a running container. fleet-liveness-guard checks that the published containers-declared.json is fresh instead.",
+      "_doc_on_demand": "#2178 stopped by design: the engine is run by the data repo workflow configs-sync.yml (GitHub Actions), started every 15 minutes by the Dagu job runner.dagu, not by a resident container, so the liveness guard and the health probe do not expect a running container. fleet-liveness-guard checks that the published containers-declared.json is fresh instead.",
       "tests": {
         "containers-guard": {
           "cmd": "bash test/test-containers-guard.sh",
@@ -8943,6 +8953,10 @@
         "ops_private-repo-jobs": {
           "cmd": "python3 src/dags/test_ops_private-repo-jobs.py",
           "_doc": "#2437 the private-repo jobs off GitHub Actions: backlog build, test, commit and push as the former workflow did; nothing pushed on red; mutants red."
+        },
+        "ops_configs-sync": {
+          "cmd": "python3 src/dags/test_ops_configs-sync.py",
+          "_doc": "#2462 the configs-sync workflow is started every 15 min from the fleet; a refused start or a failed run is red; mutants red."
         },
         "ops_idle-stopper": {
           "cmd": "python3 src/dags/test_ops_idle-stopper.py",
@@ -17125,7 +17139,10 @@
         },
         "admin": {
           "name": "me",
-          "pass_env": "ME_PASSWORD"
+          "pass_env": "ME_PASSWORD",
+          "aliases": [
+            "postmaster"
+          ]
         },
         "noreply": {
           "name": "no-reply",
@@ -17470,7 +17487,10 @@
         },
         "admin": {
           "name": "me",
-          "pass_env": "ME_PASSWORD"
+          "pass_env": "ME_PASSWORD",
+          "aliases": [
+            "postmaster"
+          ]
         },
         "noreply": {
           "name": "no-reply",
@@ -17637,6 +17657,10 @@
         },
         "tls-cert-reload": {
           "cmd": "python3 test-apply-tls-cert.py",
+          "cwd": "src"
+        },
+        "aliases": {
+          "cmd": "python3 test-apply-aliases.py",
           "cwd": "src"
         }
       },
