@@ -7055,8 +7055,9 @@
         "num_days": 365,
         "rt_update_s": 60,
         "attribution": "https://mobilitydatabase.org/feeds/gtfs/mdb-3490",
-        "_doc_feeds": "#2107 only feeds whose own licence allows reuse (open GTFS); each entry names its licence and source. Region list decided 2026-12-14: Sri Lanka, plus the owner's frequent regions declared in the repos (none is declared anywhere in cloudy-u-containers, cloudy-u-android or cloud-me-pvt-configs as of 2026-12-14, so the list is Sri Lanka only). Sri Lanka: the ONLY open GTFS is Lanka Metro Transit (Colombo District buses, Mobility Database mdb-3490, CC BY 4.0, plus its GTFS-RT trip updates); NO open GTFS exists for Sri Lanka Railways, the SLTB / private intercity buses, or the south coast (Weligama, Galle, Matara), so those cards keep their stop and No timetable data for this area. Flights: no GTFS for SriLankan Airlines or the airports. To add a region, append a feed here with its licence (an open one only; never a keyed or paid feed).",
-        "gtfs_feeds": [
+        "_doc_feeds": "2026-12-29 (Fable ruling): NO feed is declared. lk-lmt is kept in retired_feeds (its calendar ended 2026-11-25); the import skips any feed whose calendar ended before today (src/feed-live.sh) and with none left serves no timetable. History: #2107 only feeds whose own licence allows reuse (open GTFS); each entry names its licence and source. Region list decided 2026-12-14: Sri Lanka, plus the owner's frequent regions declared in the repos (none is declared anywhere in cloudy-u-containers, cloudy-u-android or cloud-me-pvt-configs as of 2026-12-14, so the list is Sri Lanka only). Sri Lanka: the ONLY open GTFS is Lanka Metro Transit (Colombo District buses, Mobility Database mdb-3490, CC BY 4.0, plus its GTFS-RT trip updates); NO open GTFS exists for Sri Lanka Railways, the SLTB / private intercity buses, or the south coast (Weligama, Galle, Matara), so those cards keep their stop and No timetable data for this area. Flights: no GTFS for SriLankan Airlines or the airports. To add a region, append a feed here with its licence (an open one only; never a keyed or paid feed).",
+        "gtfs_feeds": [],
+        "retired_feeds": [
           {
             "tag": "lk-lmt",
             "region": "Sri Lanka (Colombo District)",
@@ -7069,7 +7070,9 @@
             "size_bytes_2026_12_14": 989816,
             "rt": [
               "https://api.transit.seyone.dev/api/v1/realtime/trip-updates"
-            ]
+            ],
+            "retired_on": "2026-12-29",
+            "note": "expired 2026-11-25, inactive upstream, CC BY 4.0 disputed by host terms"
           }
         ],
         "disk_gate": {
