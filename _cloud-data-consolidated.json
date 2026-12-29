@@ -7779,11 +7779,11 @@
           "_doc": "Gitea honours its reverse-proxy user header from ANY peer: REVERSE_PROXY_TRUSTED_PROXIES only feeds the X-Forwarded-For rewrite (gitea v28.0.0 routers/common/middleware.go:33); services/auth/reverseproxy.go never checks the source. With 0.0.0.0:3002 reachable from every wg0/wg-public peer and ~40 host-network containers on oci-apps, enabling reverse-proxy auth on that listener would let any of them become `diego` with one header. So gitea listens only on a unix socket in a tmpfs volume that no other container mounts, and this caddy owns :3002: it forwards `identity.header` (and X-Real-IP) only when the peer is in trusted_proxies AND the Host is this service's domain — the .app catalog routes the hub also serves from 10.0.0.1 carry Host gitea.mesh.diegonmarcos.com, so they cannot mint an identity either. Everything else reaches gitea exactly as before, anonymous."
         },
         "mirrors": {
-          "cloudy-u-android": {
-            "upstream": "https://github.com/diegonmarcos/cloudy-u-android.git"
-          },
           "cloudy-u-containers": {
             "upstream": "https://github.com/diegonmarcos/cloudy-u-containers.git"
+          },
+          "cloudy-u-android": {
+            "upstream": "https://github.com/diegonmarcos/cloudy-u-android.git"
           },
           "cloudy-t-infra": {
             "upstream": "https://github.com/diegonmarcos/cloudy-t-infra.git"
@@ -7791,6 +7791,9 @@
           "cloud-me-pvt-tasks": {
             "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-tasks.git",
             "private": true
+          },
+          "cloudy_db_infra-ops-obsv_configs-sync": {
+            "upstream": "https://github.com/diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync.git"
           },
           "cloud-me-pvt-data": {
             "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-data.git",
@@ -7856,9 +7859,6 @@
           },
           "cloud-me-___": {
             "upstream": "https://github.com/diegonmarcos/cloud-me-___.git"
-          },
-          "cloudy_db_infra-ops-obsv_configs-sync": {
-            "upstream": "https://github.com/diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync.git"
           },
           "cloudy-h-webapps-desk": {
             "upstream": "https://github.com/diegonmarcos/cloudy-h-webapps-desk.git"
@@ -20619,51 +20619,6 @@
         }
       },
       {
-        "id": "git#gh/cloudy-u-android",
-        "service": "cloud-cgc-pub-mcp",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "github",
-        "repo": "diegonmarcos/cloudy-u-android",
-        "visibility": "public",
-        "fork": false,
-        "pushed_at": "2026-12-29T18:11:47Z",
-        "indexed": true,
-        "local_dir": "cloudy-u-android",
-        "mirrored": true,
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloudy-u-android.git",
-          "mount": null
-        },
-        "vm": null,
-        "backup": {
-          "enabled": false,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gitea/cloudy-u-android",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "gitea",
-        "repo": "cloudy-u-android",
-        "upstream": "https://github.com/diegonmarcos/cloudy-u-android.git",
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloudy-u-android.git",
-          "mount": null
-        },
-        "vm": "oci-A1-f_0",
-        "backup": {
-          "enabled": true,
-          "strategy": null
-        }
-      },
-      {
         "id": "git#gh/cloudy-u-containers",
         "service": "cloud-cgc-pub-mcp",
         "container": null,
@@ -20673,7 +20628,7 @@
         "repo": "diegonmarcos/cloudy-u-containers",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:11:29Z",
+        "pushed_at": "2026-12-29T18:36:21Z",
         "indexed": true,
         "local_dir": "cloudy-u-containers",
         "mirrored": true,
@@ -20709,6 +20664,51 @@
         }
       },
       {
+        "id": "git#gh/cloudy-u-android",
+        "service": "cloud-cgc-pub-mcp",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "github",
+        "repo": "diegonmarcos/cloudy-u-android",
+        "visibility": "public",
+        "fork": false,
+        "pushed_at": "2026-12-29T18:35:46Z",
+        "indexed": true,
+        "local_dir": "cloudy-u-android",
+        "mirrored": true,
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloudy-u-android.git",
+          "mount": null
+        },
+        "vm": null,
+        "backup": {
+          "enabled": false,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gitea/cloudy-u-android",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "gitea",
+        "repo": "cloudy-u-android",
+        "upstream": "https://github.com/diegonmarcos/cloudy-u-android.git",
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloudy-u-android.git",
+          "mount": null
+        },
+        "vm": "oci-A1-f_0",
+        "backup": {
+          "enabled": true,
+          "strategy": null
+        }
+      },
+      {
         "id": "git#gh/cloudy-t-infra",
         "service": "cloud-cgc-pub-mcp",
         "container": null,
@@ -20718,7 +20718,7 @@
         "repo": "diegonmarcos/cloudy-t-infra",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:11:24Z",
+        "pushed_at": "2026-12-29T18:35:15Z",
         "indexed": true,
         "local_dir": "cloudy-t-infra",
         "mirrored": true,
@@ -20763,7 +20763,7 @@
         "repo": "diegonmarcos/cloud-me-pvt-tasks",
         "visibility": "private",
         "fork": false,
-        "pushed_at": "2026-12-29T18:10:22Z",
+        "pushed_at": "2026-12-29T18:33:30Z",
         "indexed": false,
         "local_dir": null,
         "mirrored": true,
@@ -20799,6 +20799,51 @@
         }
       },
       {
+        "id": "git#gh/cloudy_db_infra-ops-obsv_configs-sync",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "github",
+        "repo": "diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync",
+        "visibility": "public",
+        "fork": false,
+        "pushed_at": "2026-12-29T18:31:34Z",
+        "indexed": false,
+        "local_dir": null,
+        "mirrored": true,
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync.git",
+          "mount": null
+        },
+        "vm": null,
+        "backup": {
+          "enabled": false,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gitea/cloudy_db_infra-ops-obsv_configs-sync",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "gitea",
+        "repo": "cloudy_db_infra-ops-obsv_configs-sync",
+        "upstream": "https://github.com/diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync.git",
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync.git",
+          "mount": null
+        },
+        "vm": "oci-A1-f_0",
+        "backup": {
+          "enabled": true,
+          "strategy": null
+        }
+      },
+      {
         "id": "git#gh/cloud-me-pvt-data",
         "service": "cloud-cgc-pub-mcp",
         "container": null,
@@ -20808,7 +20853,7 @@
         "repo": "diegonmarcos/cloud-me-pvt-data",
         "visibility": "private",
         "fork": false,
-        "pushed_at": "2026-12-29T18:08:26Z",
+        "pushed_at": "2026-12-29T18:26:29Z",
         "indexed": true,
         "local_dir": "cloud-me-pvt-data",
         "mirrored": true,
@@ -20853,7 +20898,7 @@
         "repo": "diegonmarcos/cloudy-h-webapps-mob",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:07:30Z",
+        "pushed_at": "2026-12-29T18:23:18Z",
         "indexed": true,
         "local_dir": "cloudy-h-webapps-mob",
         "mirrored": true,
@@ -21715,51 +21760,6 @@
         "persistence": {
           "type": "git",
           "ref": "https://github.com/diegonmarcos/cloud-me-___.git",
-          "mount": null
-        },
-        "vm": "oci-A1-f_0",
-        "backup": {
-          "enabled": true,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gh/cloudy_db_infra-ops-obsv_configs-sync",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "github",
-        "repo": "diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync",
-        "visibility": "public",
-        "fork": false,
-        "pushed_at": "2026-12-29T18:01:15Z",
-        "indexed": false,
-        "local_dir": null,
-        "mirrored": true,
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync.git",
-          "mount": null
-        },
-        "vm": null,
-        "backup": {
-          "enabled": false,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gitea/cloudy_db_infra-ops-obsv_configs-sync",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "gitea",
-        "repo": "cloudy_db_infra-ops-obsv_configs-sync",
-        "upstream": "https://github.com/diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync.git",
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync.git",
           "mount": null
         },
         "vm": "oci-A1-f_0",
