@@ -592,7 +592,7 @@
         "send",
         "vaultwarden"
       ],
-      "container_count": 136
+      "container_count": 135
     },
     "gcp-E2-f_0": {
       "ip": "35.226.147.64",
@@ -8642,38 +8642,12 @@
             }
           },
           "read_only": false
-        },
-        "github-rss": {
-          "container_name": "capital-stack-news-github-rss-api",
-          "image": "python:3.11-slim",
-          "port": null,
-          "port_env": null,
-          "dns": null,
-          "public": false,
-          "proxy": null,
-          "healthcheck": null,
-          "monitoring": null,
-          "volumes": [
-            "./github-rss-to-ntfy.py:/app/github-rss-to-ntfy.py:ro",
-            "./cache:/var/cache/ntfy"
-          ],
-          "env_file": false,
-          "depends_on": [
-            "app"
-          ],
-          "resources": {
-            "reservations": {
-              "memory": "8M"
-            }
-          },
-          "read_only": false
         }
       },
       "container_names": [
         "ntfy",
         "syslog-bridge",
-        "capital-stack-news-rss-api",
-        "capital-stack-news-github-rss-api"
+        "capital-stack-news-rss-api"
       ],
       "all_ports": [
         "8090",
@@ -9014,6 +8988,7 @@
           ]
         }
       ],
+      "_doc_github_rss": "#1878 2026-12-29: the Python github-rss sender is retired; ntfy-go-github-rss (infra-obs_ntfy-go) sends pull requests and releases, the dev_commits-feed DAG sends commits. src/code/github-rss-to-ntfy.py stays until 2027-01-12: rollback is reverting the commit and setting NTFY_DRY_RUN=1 on the Go sender.",
       "legacy_aliases": {
         "names": [
           "github-rss",
@@ -9190,6 +9165,7 @@
       },
       "_doc_live_2026-12-14": "#1878: notify-broker and topic-scanner are live (notify-broker without NTFY_DRY_RUN): the Python notify-broker.py and topic-scanner.py are not running on any VM (confirmed on oci-apps, oci-analytics, oci-mail, gcp-proxy: no container, process or systemd unit; both files are only assets mounted for the ntfy image). github-rss and syslog-bridge stay NTFY_DRY_RUN=1 beside their live Python twins; the 7-day clean side-by-side run restarted 2026-12-14 (Python is the contract: the Go log line is 'Sent [other] -> dev_releases: ...' and a dry-run records one publish per event, the topic=all inbox copy as a mirror).",
       "_doc_live_2026-12-22": "#1878: syslog-bridge is live too (no NTFY_DRY_RUN; the Python one cannot deliver its emoji title, so nothing is sent twice; it stays declared until 2027-01-05). github-rss stays dry-run: the Python classifier changed on 2026-12-14 (#2117) and the Go one followed only on 2026-12-22, so its 7-day run starts again with that deploy (earliest switch 2026-12-29). Both keep state on a named volume.",
+      "_doc_live_2026-12-29": "#1878: github-rss is live (no NTFY_DRY_RUN) after a clean 7-day run (443 Python and 443 Go send lines) and the Python container is retired. It no longer posts pushes or branch events: the dev_commits-feed DAG is the sender of dev_commits.",
       "_doc_cutover": "#1878 2026-11-25: rss-gateway cut over. The Go gateway listens on 10.0.0.6:8091 (the Caddy /feed upstream, unchanged); the Python gateway container stays declared in infra-obs_ntfy and republishes on :8092 for rollback (stop ntfy-go-rss-gateway, start capital-stack-news-rss-api with host port 8091 by reverting this change). Parity: every route (health, profiles.json, channels.json, 5 profile atoms, 15 channel atoms, 404s, trailing slash, query strings) byte-identical live. Senders stay dry-run: only the read-only gateway took over.",
       "_doc_shadow": "Shadow stage (#1878). The live Python sidecars (containers syslog-bridge, rss-gateway, github-rss of the ntfy service) are untouched. These containers run the Go binary with NTFY_DRY_RUN=1: every sender logs what it WOULD publish and never reaches a ntfy topic, so no notification is duplicated. rss-gateway and topic-scanner only READ (ntfy poll, cache.db) on their own ports. The broker keeps its state on a tmpfs, never in the live notify state file. Switch-over (real publishing, public route for the gateway) is a separate step after the shadow has run clean next to the Python sidecars.",
       "_doc_addressing": "No mesh name, no Caddy route and no client wiring on purpose during the shadow stage: only the containers themselves and operators on the mesh dial the bind addresses (10.0.0.6:8191 gateway, :8192 scanner, :8193 broker), so no Hickory row and no Caddy fallback-map entry are needed.",

@@ -33,12 +33,12 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/kg-delta",
   "counts": {
-    "nodes": 476,
-    "edges": 649,
+    "nodes": 475,
+    "edges": 648,
     "by_table": {
       "vm": 3,
       "service": 120,
-      "container": 158,
+      "container": 157,
       "domain": 44,
       "repo": 3,
       "module": 120,
@@ -1671,18 +1671,6 @@
         "image": "python:3.11-slim",
         "role": "rss-gateway",
         "port": 8091,
-        "public": false
-      }
-    },
-    {
-      "table": "container",
-      "id": "capital_stack_news_github_rss_api",
-      "key": "container:capital_stack_news_github_rss_api",
-      "properties": {
-        "name": "capital-stack-news-github-rss-api",
-        "image": "python:3.11-slim",
-        "role": "github-rss",
-        "port": null,
         "public": false
       }
     },
@@ -6662,15 +6650,6 @@
       "key": "service:ntfy->runs_container->container:capital_stack_news_rss_api",
       "properties": {
         "role": "rss-gateway"
-      }
-    },
-    {
-      "table": "runs_container",
-      "from": "service:ntfy",
-      "to": "container:capital_stack_news_github_rss_api",
-      "key": "service:ntfy->runs_container->container:capital_stack_news_github_rss_api",
-      "properties": {
-        "role": "github-rss"
       }
     },
     {

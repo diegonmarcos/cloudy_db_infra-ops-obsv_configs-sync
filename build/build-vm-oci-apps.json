@@ -406,7 +406,6 @@
       "images": [
         "binwiederhier/ntfy",
         "python:3.11-slim",
-        "python:3.11-slim",
         "python:3.11-slim"
       ],
       "has_docker_build": true,

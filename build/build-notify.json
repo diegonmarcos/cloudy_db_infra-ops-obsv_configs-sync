@@ -124,7 +124,6 @@
     "logs_ntfy",
     "logs_syslog-bridge",
     "logs_capital-stack-news-rss-api",
-    "logs_capital-stack-news-github-rss-api",
     "logs_ntfy-go-rss-gateway",
     "logs_ntfy-go-topic-scanner",
     "logs_ntfy-go-notify-broker",

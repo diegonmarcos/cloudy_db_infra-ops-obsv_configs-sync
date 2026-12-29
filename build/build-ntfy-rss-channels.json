@@ -6,9 +6,9 @@
   "base": "https://rss.diegonmarcos.com/feed",
   "counts": {
     "declared": 28,
-    "logs": 158,
+    "logs": 157,
     "apps": 50,
-    "total": 236
+    "total": 235
   },
   "channels": [
     {
@@ -998,17 +998,6 @@
       "source": "logs",
       "vm": "oci-apps",
       "feed": "/feed/c/logs_capital-stack-news-rss-api.atom",
-      "quiet": true
-    },
-    {
-      "id": "logs_capital-stack-news-github-rss-api",
-      "topic": "logs_capital-stack-news-github-rss-api",
-      "title": "capital-stack-news-github-rss-api",
-      "path": "Cloud-Infra/Logs/oci-apps/capital-stack-news-github-rss-api",
-      "category": "logs",
-      "source": "logs",
-      "vm": "oci-apps",
-      "feed": "/feed/c/logs_capital-stack-news-github-rss-api.atom",
       "quiet": true
     },
     {

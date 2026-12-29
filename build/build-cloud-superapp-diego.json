@@ -1793,16 +1793,6 @@
         "db_engine": null
       },
       {
-        "name": "capital-stack-news-github-rss-api",
-        "service": "ntfy",
-        "vm": "oci-A1-f_0",
-        "private_dns": "capital-stack-news-github-rss-api",
-        "port": null,
-        "protocol": "tcp",
-        "category": "tools",
-        "db_engine": null
-      },
-      {
         "name": "ntfy-go-rss-gateway",
         "service": "ntfy-go",
         "vm": "oci-A1-f_0",
