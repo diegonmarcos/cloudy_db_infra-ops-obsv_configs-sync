@@ -28,7 +28,9 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/container-configs",
   "container": {
-    "container_name": "grist_app",
+    "container_name": "Cloud_Data-Apps_Grist",
+    "short_name": "Grist",
+    "old_name": "grist_app",
     "image": "gristlabs/grist:latest",
     "port": 3011,
     "port_env": "PORT",

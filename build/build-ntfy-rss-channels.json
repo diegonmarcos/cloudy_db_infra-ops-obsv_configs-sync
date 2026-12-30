@@ -1870,14 +1870,14 @@
       "quiet": true
     },
     {
-      "id": "logs_cloud-notes-web",
-      "topic": "logs_cloud-notes-web",
-      "title": "cloud-notes-web",
-      "path": "Cloud-Infra/Logs/oci-apps/cloud-notes-web",
+      "id": "logs_Cloud_Data-Apps_Cloud-Notes-Web",
+      "topic": "logs_Cloud_Data-Apps_Cloud-Notes-Web",
+      "title": "Cloud_Data-Apps_Cloud-Notes-Web",
+      "path": "Cloud-Infra/Logs/oci-apps/Cloud_Data-Apps_Cloud-Notes-Web",
       "category": "logs",
       "source": "logs",
       "vm": "oci-apps",
-      "feed": "/feed/c/logs_cloud-notes-web.atom",
+      "feed": "/feed/c/logs_Cloud_Data-Apps_Cloud-Notes-Web.atom",
       "quiet": true
     },
     {
@@ -1925,25 +1925,25 @@
       "quiet": true
     },
     {
-      "id": "logs_filebrowser_app",
-      "topic": "logs_filebrowser_app",
-      "title": "filebrowser_app",
-      "path": "Cloud-Infra/Logs/oci-apps/filebrowser_app",
+      "id": "logs_Cloud_Data-Apps_FileBrowser",
+      "topic": "logs_Cloud_Data-Apps_FileBrowser",
+      "title": "Cloud_Data-Apps_FileBrowser",
+      "path": "Cloud-Infra/Logs/oci-apps/Cloud_Data-Apps_FileBrowser",
       "category": "logs",
       "source": "logs",
       "vm": "oci-apps",
-      "feed": "/feed/c/logs_filebrowser_app.atom",
+      "feed": "/feed/c/logs_Cloud_Data-Apps_FileBrowser.atom",
       "quiet": true
     },
     {
-      "id": "logs_grist_app",
-      "topic": "logs_grist_app",
-      "title": "grist_app",
-      "path": "Cloud-Infra/Logs/oci-apps/grist_app",
+      "id": "logs_Cloud_Data-Apps_Grist",
+      "topic": "logs_Cloud_Data-Apps_Grist",
+      "title": "Cloud_Data-Apps_Grist",
+      "path": "Cloud-Infra/Logs/oci-apps/Cloud_Data-Apps_Grist",
       "category": "logs",
       "source": "logs",
       "vm": "oci-apps",
-      "feed": "/feed/c/logs_grist_app.atom",
+      "feed": "/feed/c/logs_Cloud_Data-Apps_Grist.atom",
       "quiet": true
     },
     {

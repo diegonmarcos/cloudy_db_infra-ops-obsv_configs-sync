@@ -2799,6 +2799,10 @@
   },
   "upstream_image": "ghcr.io/diegonmarcos/hermes-agent:upstream",
   "tests": {
+    "slim-images": {
+      "cmd": "python3 test/slim-images-test.py",
+      "cwd": "../_shared"
+    },
     "jev-gate": {
       "cmd": "python3 test-jev-gate.py",
       "cwd": "../_shared"

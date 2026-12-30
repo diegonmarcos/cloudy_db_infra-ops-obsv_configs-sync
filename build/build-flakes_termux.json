@@ -9958,6 +9958,11 @@
           "class": "cache"
         }
       ],
+      "_doc_cache_volumes": "#2483: volumes holding only reproducible caches (the owner of each declares them with the label com.diegonmarcos.cache=reproducible). The janitor empties them as the LAST resort: an --aggressive pass that still leaves less than ALERT_FREE_GB free. Never a data volume.",
+      "cache_volumes": [
+        "hermes-agent-cache-toolchain",
+        "hermes-agent-cache-nixroot"
+      ],
       "image_prune_all_until_hours": 336,
       "tests": {
         "policy-dry-run": {
@@ -14232,6 +14237,10 @@
       },
       "upstream_image": "ghcr.io/diegonmarcos/hermes-agent:upstream",
       "tests": {
+        "slim-images": {
+          "cmd": "python3 test/slim-images-test.py",
+          "cwd": "../_shared"
+        },
         "jev-gate": {
           "cmd": "python3 test-jev-gate.py",
           "cwd": "../_shared"
@@ -17939,7 +17948,9 @@
       "upstream": "10.0.0.6:8097",
       "containers": {
         "app": {
-          "container_name": "cloud-notes-web",
+          "container_name": "Cloud_Data-Apps_Cloud-Notes-Web",
+          "short_name": "Cloud-Notes-Web",
+          "old_name": "cloud-notes-web",
           "image": "ghcr.io/diegonmarcos/cloud-notes-web-binaries:latest",
           "port": 8097,
           "port_env": null,
@@ -17964,7 +17975,7 @@
         }
       },
       "container_names": [
-        "cloud-notes-web"
+        "Cloud_Data-Apps_Cloud-Notes-Web"
       ],
       "all_ports": [
         "8097"
@@ -18358,7 +18369,9 @@
       "upstream": "10.0.0.6:3015",
       "containers": {
         "app": {
-          "container_name": "filebrowser_app",
+          "container_name": "Cloud_Data-Apps_FileBrowser",
+          "short_name": "FileBrowser",
+          "old_name": "filebrowser_app",
           "image": "filebrowser/filebrowser:latest",
           "port": 3015,
           "port_env": null,
@@ -18395,7 +18408,7 @@
         }
       },
       "container_names": [
-        "filebrowser_app"
+        "Cloud_Data-Apps_FileBrowser"
       ],
       "all_ports": [
         "3015"
@@ -18476,7 +18489,9 @@
       "upstream": "10.0.0.6:3011",
       "containers": {
         "app": {
-          "container_name": "grist_app",
+          "container_name": "Cloud_Data-Apps_Grist",
+          "short_name": "Grist",
+          "old_name": "grist_app",
           "image": "gristlabs/grist:latest",
           "port": 3011,
           "port_env": "PORT",
@@ -18504,7 +18519,7 @@
         }
       },
       "container_names": [
-        "grist_app"
+        "Cloud_Data-Apps_Grist"
       ],
       "all_ports": [
         "3011"
