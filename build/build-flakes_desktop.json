@@ -5020,6 +5020,11 @@
           "cwd": "src",
           "_doc": "#2248 edge status codes from the Caddy log, the declared devices the hub probes, DAG and runner events."
         },
+        "probe-cadence": {
+          "cmd": "node test-probe-cadence.ts",
+          "cwd": "src",
+          "_doc": "#2486 micro hosts are probed less often (declared in _shared/host-classes.json), a probe of a host never overlaps itself, one shell on the remote."
+        },
         "host-probe": {
           "cmd": "node test-host-probe.ts",
           "cwd": "src",

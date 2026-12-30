@@ -5875,6 +5875,11 @@
           "cwd": "src",
           "_doc": "#2248 edge status codes from the Caddy log, the declared devices the hub probes, DAG and runner events."
         },
+        "probe-cadence": {
+          "cmd": "node test-probe-cadence.ts",
+          "cwd": "src",
+          "_doc": "#2486 micro hosts are probed less often (declared in _shared/host-classes.json), a probe of a host never overlaps itself, one shell on the remote."
+        },
         "host-probe": {
           "cmd": "node test-host-probe.ts",
           "cwd": "src",
@@ -23510,6 +23515,8 @@
           "host_literal": true
         },
         "protection": {
+          "c3_store_command_poll_s": 60,
+          "cpu_psi_avg300_max": 40,
           "_doc": "Per-VM overrides for the protection stack; merged over native.protection defaults (config.json). Mail stack: maddy+mail-puller are tier-1 (survive graduated shed until last resort).",
           "tier1_services": [
             "maddy",
@@ -23584,6 +23591,8 @@
           "host_literal": true
         },
         "protection": {
+          "c3_store_command_poll_s": 60,
+          "cpu_psi_avg300_max": 40,
           "_doc": "Per-VM overrides for the protection stack; merged over native.protection defaults (config.json). THE FLEET'S ONLY PUBLIC EDGE — tier-1 is the edge data path itself: caddy-public terminates TLS, unbound-dns64 resolves for it, and c3-public-api (which took over inbound off-mesh traffic when cf-worker-http-to-wg-public-bridge was retired 2026-06-23; its container was removed 2026-10-17) plus git-proxy-api are the public APIs served off-mesh from this VM. Analytics (umami, umami-db) is the sheddable demand. Empty tier1 here made shed_non_tier1() return 1 and escalate straight to `systemctl stop docker` — that amputated the public edge twice in 24h (2026-09-05 ~70min, 2026-09-06 seven hours).",
           "tier1_services": [
             "caddy-public",
