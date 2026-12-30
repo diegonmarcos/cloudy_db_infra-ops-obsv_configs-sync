@@ -927,6 +927,39 @@
           "public_url": "https://messenger.diegonmarcos.com"
         },
         {
+          "id": "matrix-mautrix-instagram",
+          "name": "matrix-mautrix-instagram",
+          "vm": "oci-A1-f_0",
+          "category": "app",
+          "subgroup": "Productivity",
+          "port": 29330,
+          "private_ip": "10.0.0.6",
+          "private_url": "https://matrix-mautrix-instagram.mesh.diegonmarcos.com",
+          "public_url": null
+        },
+        {
+          "id": "matrix-mautrix-messenger",
+          "name": "matrix-mautrix-messenger",
+          "vm": "oci-A1-f_0",
+          "category": "app",
+          "subgroup": "Productivity",
+          "port": 29319,
+          "private_ip": "10.0.0.6",
+          "private_url": "https://matrix-mautrix-messenger.mesh.diegonmarcos.com",
+          "public_url": null
+        },
+        {
+          "id": "matrix-mautrix-signal",
+          "name": "matrix-mautrix-signal",
+          "vm": "oci-A1-f_0",
+          "category": "app",
+          "subgroup": "Productivity",
+          "port": 29328,
+          "private_ip": "10.0.0.6",
+          "private_url": "https://matrix-mautrix-signal.mesh.diegonmarcos.com",
+          "public_url": null
+        },
+        {
           "id": "matrix-mautrix-whatsapp",
           "name": "matrix-mautrix-whatsapp",
           "vm": "oci-A1-f_0",

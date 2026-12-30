@@ -2323,6 +2323,36 @@
         "db_engine": null
       },
       {
+        "name": "Cloud_Inboxes_Mautrix-Instagram",
+        "service": "matrix-mautrix-instagram",
+        "vm": "oci-A1-f_0",
+        "private_dns": "matrix-mautrix-instagram.mesh.diegonmarcos.com:29330",
+        "port": 29330,
+        "protocol": "http",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "Cloud_Inboxes_Mautrix-Messenger",
+        "service": "matrix-mautrix-messenger",
+        "vm": "oci-A1-f_0",
+        "private_dns": "matrix-mautrix-messenger.mesh.diegonmarcos.com:29319",
+        "port": 29319,
+        "protocol": "http",
+        "category": "app",
+        "db_engine": null
+      },
+      {
+        "name": "Cloud_Inboxes_Mautrix-Signal",
+        "service": "matrix-mautrix-signal",
+        "vm": "oci-A1-f_0",
+        "private_dns": "matrix-mautrix-signal.mesh.diegonmarcos.com:29328",
+        "port": 29328,
+        "protocol": "http",
+        "category": "app",
+        "db_engine": null
+      },
+      {
         "name": "mautrix-whatsapp",
         "service": "matrix-mautrix-whatsapp",
         "vm": "oci-A1-f_0",

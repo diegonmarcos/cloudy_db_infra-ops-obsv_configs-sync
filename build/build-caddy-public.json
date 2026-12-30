@@ -2104,6 +2104,63 @@
         "type": "no-api"
       }
     },
+    "matrix-mautrix-instagram": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 29330
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/_matrix/mau/live",
+      "description": "mautrix Instagram bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links an Instagram account (Instagram login).",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/_matrix/mau/live"
+        ],
+        "type": "no-api"
+      }
+    },
+    "matrix-mautrix-messenger": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 29319
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/_matrix/mau/live",
+      "description": "mautrix Messenger bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links a Facebook Messenger account (web cookies or Messenger Lite login).",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/_matrix/mau/live"
+        ],
+        "type": "no-api"
+      }
+    },
+    "matrix-mautrix-signal": {
+      "ip": "10.0.0.6",
+      "ports": {
+        "app": 29328
+      },
+      "vm": "oci-apps",
+      "healthcheck": "/_matrix/mau/live",
+      "description": "mautrix Signal bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links a Signal account as a secondary device (QR).",
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/_matrix/mau/live"
+        ],
+        "type": "no-api"
+      }
+    },
     "matrix-mautrix-whatsapp": {
       "ip": "10.0.0.6",
       "ports": {

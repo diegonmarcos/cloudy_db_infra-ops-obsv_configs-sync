@@ -1687,6 +1687,45 @@
         "path": "/"
       }
     },
+    "matrix-mautrix-instagram": {
+      "name": "matrix-mautrix-instagram",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 29330
+      },
+      "health": {
+        "path": "/_matrix/mau/live"
+      }
+    },
+    "matrix-mautrix-messenger": {
+      "name": "matrix-mautrix-messenger",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 29319
+      },
+      "health": {
+        "path": "/_matrix/mau/live"
+      }
+    },
+    "matrix-mautrix-signal": {
+      "name": "matrix-mautrix-signal",
+      "vm": "oci-A1-f_0",
+      "domain": null,
+      "enabled": true,
+      "category": "app",
+      "ports": {
+        "app": 29328
+      },
+      "health": {
+        "path": "/_matrix/mau/live"
+      }
+    },
     "matrix-mautrix-whatsapp": {
       "name": "matrix-mautrix-whatsapp",
       "vm": "oci-A1-f_0",
@@ -2636,6 +2675,33 @@
       "dns": "matrix-element.mesh.diegonmarcos.com"
     },
     {
+      "service": "matrix-mautrix-instagram",
+      "dns": "matrix-mautrix-instagram.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-mautrix-instagram",
+      "container": "app",
+      "dns": "matrix-mautrix-instagram.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-mautrix-messenger",
+      "dns": "matrix-mautrix-messenger.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-mautrix-messenger",
+      "container": "app",
+      "dns": "matrix-mautrix-messenger.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-mautrix-signal",
+      "dns": "matrix-mautrix-signal.mesh.diegonmarcos.com"
+    },
+    {
+      "service": "matrix-mautrix-signal",
+      "container": "app",
+      "dns": "matrix-mautrix-signal.mesh.diegonmarcos.com"
+    },
+    {
       "service": "matrix-mautrix-whatsapp",
       "dns": "matrix-mautrix-whatsapp.mesh.diegonmarcos.com"
     },
@@ -3030,6 +3096,9 @@
           "cloud-webmail",
           "matrix-continuwuity",
           "matrix-element",
+          "matrix-mautrix-instagram",
+          "matrix-mautrix-messenger",
+          "matrix-mautrix-signal",
           "matrix-mautrix-whatsapp",
           "stalwart",
           "cloudy-browser-headless",
@@ -4295,6 +4364,45 @@
         },
         "health": {
           "path": "/"
+        }
+      },
+      "matrix-mautrix-instagram": {
+        "name": "matrix-mautrix-instagram",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 29330
+        },
+        "health": {
+          "path": "/_matrix/mau/live"
+        }
+      },
+      "matrix-mautrix-messenger": {
+        "name": "matrix-mautrix-messenger",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 29319
+        },
+        "health": {
+          "path": "/_matrix/mau/live"
+        }
+      },
+      "matrix-mautrix-signal": {
+        "name": "matrix-mautrix-signal",
+        "vm": "oci-A1-f_0",
+        "domain": null,
+        "enabled": true,
+        "category": "app",
+        "ports": {
+          "app": 29328
+        },
+        "health": {
+          "path": "/_matrix/mau/live"
         }
       },
       "matrix-mautrix-whatsapp": {

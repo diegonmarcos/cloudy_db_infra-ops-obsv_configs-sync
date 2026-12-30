@@ -33,15 +33,15 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/kg-delta",
   "counts": {
-    "nodes": 477,
-    "edges": 650,
+    "nodes": 486,
+    "edges": 662,
     "by_table": {
       "vm": 3,
-      "service": 120,
-      "container": 159,
+      "service": 123,
+      "container": 162,
       "domain": 44,
       "repo": 3,
-      "module": 120,
+      "module": 123,
       "package": 28
     }
   },
@@ -3020,6 +3020,84 @@
     },
     {
       "table": "service",
+      "id": "matrix_mautrix_instagram",
+      "key": "service:matrix_mautrix_instagram",
+      "properties": {
+        "name": "matrix-mautrix-instagram",
+        "category": "app",
+        "description": "mautrix Instagram bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links an Instagram account (Instagram login).",
+        "domain": null,
+        "port": 29330,
+        "vm": "oci-apps",
+        "folder": "user-comm_matrix-mautrix-instagram"
+      }
+    },
+    {
+      "table": "container",
+      "id": "Cloud_Inboxes_Mautrix_Instagram",
+      "key": "container:Cloud_Inboxes_Mautrix_Instagram",
+      "properties": {
+        "name": "Cloud_Inboxes_Mautrix-Instagram",
+        "image": "ghcr.io/diegonmarcos/matrix-mautrix-instagram-binaries:latest",
+        "role": "app",
+        "port": 29330,
+        "public": false
+      }
+    },
+    {
+      "table": "service",
+      "id": "matrix_mautrix_messenger",
+      "key": "service:matrix_mautrix_messenger",
+      "properties": {
+        "name": "matrix-mautrix-messenger",
+        "category": "app",
+        "description": "mautrix Messenger bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links a Facebook Messenger account (web cookies or Messenger Lite login).",
+        "domain": null,
+        "port": 29319,
+        "vm": "oci-apps",
+        "folder": "user-comm_matrix-mautrix-messenger"
+      }
+    },
+    {
+      "table": "container",
+      "id": "Cloud_Inboxes_Mautrix_Messenger",
+      "key": "container:Cloud_Inboxes_Mautrix_Messenger",
+      "properties": {
+        "name": "Cloud_Inboxes_Mautrix-Messenger",
+        "image": "ghcr.io/diegonmarcos/matrix-mautrix-messenger-binaries:latest",
+        "role": "app",
+        "port": 29319,
+        "public": false
+      }
+    },
+    {
+      "table": "service",
+      "id": "matrix_mautrix_signal",
+      "key": "service:matrix_mautrix_signal",
+      "properties": {
+        "name": "matrix-mautrix-signal",
+        "category": "app",
+        "description": "mautrix Signal bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links a Signal account as a secondary device (QR).",
+        "domain": null,
+        "port": 29328,
+        "vm": "oci-apps",
+        "folder": "user-comm_matrix-mautrix-signal"
+      }
+    },
+    {
+      "table": "container",
+      "id": "Cloud_Inboxes_Mautrix_Signal",
+      "key": "container:Cloud_Inboxes_Mautrix_Signal",
+      "properties": {
+        "name": "Cloud_Inboxes_Mautrix-Signal",
+        "image": "ghcr.io/diegonmarcos/matrix-mautrix-signal-binaries:latest",
+        "role": "app",
+        "port": 29328,
+        "public": false
+      }
+    },
+    {
+      "table": "service",
       "id": "matrix_mautrix_whatsapp",
       "key": "service:matrix_mautrix_whatsapp",
       "properties": {
@@ -5114,6 +5192,39 @@
         "repo": "cloud",
         "category": "app",
         "service": "matrix-element"
+      }
+    },
+    {
+      "table": "module",
+      "id": "user_comm_matrix_mautrix_instagram",
+      "key": "module:user_comm_matrix_mautrix_instagram",
+      "properties": {
+        "name": "user-comm_matrix-mautrix-instagram",
+        "repo": "cloud",
+        "category": "app",
+        "service": "matrix-mautrix-instagram"
+      }
+    },
+    {
+      "table": "module",
+      "id": "user_comm_matrix_mautrix_messenger",
+      "key": "module:user_comm_matrix_mautrix_messenger",
+      "properties": {
+        "name": "user-comm_matrix-mautrix-messenger",
+        "repo": "cloud",
+        "category": "app",
+        "service": "matrix-mautrix-messenger"
+      }
+    },
+    {
+      "table": "module",
+      "id": "user_comm_matrix_mautrix_signal",
+      "key": "module:user_comm_matrix_mautrix_signal",
+      "properties": {
+        "name": "user-comm_matrix-mautrix-signal",
+        "repo": "cloud",
+        "category": "app",
+        "service": "matrix-mautrix-signal"
       }
     },
     {
@@ -7530,6 +7641,54 @@
       "from": "service:matrix_element",
       "to": "container:matrix_element",
       "key": "service:matrix_element->runs_container->container:matrix_element",
+      "properties": {
+        "role": "app"
+      }
+    },
+    {
+      "table": "hosted_on",
+      "from": "service:matrix_mautrix_instagram",
+      "to": "vm:oci_apps",
+      "key": "service:matrix_mautrix_instagram->hosted_on->vm:oci_apps",
+      "properties": {}
+    },
+    {
+      "table": "runs_container",
+      "from": "service:matrix_mautrix_instagram",
+      "to": "container:Cloud_Inboxes_Mautrix_Instagram",
+      "key": "service:matrix_mautrix_instagram->runs_container->container:Cloud_Inboxes_Mautrix_Instagram",
+      "properties": {
+        "role": "app"
+      }
+    },
+    {
+      "table": "hosted_on",
+      "from": "service:matrix_mautrix_messenger",
+      "to": "vm:oci_apps",
+      "key": "service:matrix_mautrix_messenger->hosted_on->vm:oci_apps",
+      "properties": {}
+    },
+    {
+      "table": "runs_container",
+      "from": "service:matrix_mautrix_messenger",
+      "to": "container:Cloud_Inboxes_Mautrix_Messenger",
+      "key": "service:matrix_mautrix_messenger->runs_container->container:Cloud_Inboxes_Mautrix_Messenger",
+      "properties": {
+        "role": "app"
+      }
+    },
+    {
+      "table": "hosted_on",
+      "from": "service:matrix_mautrix_signal",
+      "to": "vm:oci_apps",
+      "key": "service:matrix_mautrix_signal->hosted_on->vm:oci_apps",
+      "properties": {}
+    },
+    {
+      "table": "runs_container",
+      "from": "service:matrix_mautrix_signal",
+      "to": "container:Cloud_Inboxes_Mautrix_Signal",
+      "key": "service:matrix_mautrix_signal->runs_container->container:Cloud_Inboxes_Mautrix_Signal",
       "properties": {
         "role": "app"
       }
@@ -10153,6 +10312,48 @@
       "from": "module:user_comm_matrix_element",
       "to": "service:matrix_element",
       "key": "module:user_comm_matrix_element->implements->service:matrix_element",
+      "properties": {}
+    },
+    {
+      "table": "belongs_to_repo",
+      "from": "module:user_comm_matrix_mautrix_instagram",
+      "to": "repo:cloud",
+      "key": "module:user_comm_matrix_mautrix_instagram->belongs_to_repo->repo:cloud",
+      "properties": {}
+    },
+    {
+      "table": "implements",
+      "from": "module:user_comm_matrix_mautrix_instagram",
+      "to": "service:matrix_mautrix_instagram",
+      "key": "module:user_comm_matrix_mautrix_instagram->implements->service:matrix_mautrix_instagram",
+      "properties": {}
+    },
+    {
+      "table": "belongs_to_repo",
+      "from": "module:user_comm_matrix_mautrix_messenger",
+      "to": "repo:cloud",
+      "key": "module:user_comm_matrix_mautrix_messenger->belongs_to_repo->repo:cloud",
+      "properties": {}
+    },
+    {
+      "table": "implements",
+      "from": "module:user_comm_matrix_mautrix_messenger",
+      "to": "service:matrix_mautrix_messenger",
+      "key": "module:user_comm_matrix_mautrix_messenger->implements->service:matrix_mautrix_messenger",
+      "properties": {}
+    },
+    {
+      "table": "belongs_to_repo",
+      "from": "module:user_comm_matrix_mautrix_signal",
+      "to": "repo:cloud",
+      "key": "module:user_comm_matrix_mautrix_signal->belongs_to_repo->repo:cloud",
+      "properties": {}
+    },
+    {
+      "table": "implements",
+      "from": "module:user_comm_matrix_mautrix_signal",
+      "to": "service:matrix_mautrix_signal",
+      "key": "module:user_comm_matrix_mautrix_signal->implements->service:matrix_mautrix_signal",
       "properties": {}
     },
     {

@@ -256,6 +256,9 @@
         "cloud-webmail",
         "matrix-continuwuity",
         "matrix-element",
+        "matrix-mautrix-instagram",
+        "matrix-mautrix-messenger",
+        "matrix-mautrix-signal",
         "matrix-mautrix-whatsapp",
         "stalwart",
         "cloudy-browser-headless",
@@ -279,7 +282,7 @@
         "send",
         "vaultwarden"
       ],
-      "container_count": 137
+      "container_count": 140
     },
     "gcp-E2-f_0": {
       "ip": "35.226.147.64",
@@ -16832,13 +16835,68 @@
       },
       "timezone": "Europe/Madrid",
       "appservices": [
-        "user-comm_matrix-mautrix-whatsapp"
+        "user-comm_matrix-mautrix-whatsapp",
+        "user-comm_matrix-mautrix-signal",
+        "user-comm_matrix-mautrix-messenger",
+        "user-comm_matrix-mautrix-instagram"
       ],
+      "push": {
+        "_doc": "#2498 Matrix push goes to the fleet ntfy gateway on this same VM. Continuwuity refuses private addresses by default; ip_range_denylist is its default list with exactly gateway_ip/32 carved out of 10.0.0.0/8 (guard: src/test-push-denylist.py).",
+        "gateway_ip": "10.0.0.6",
+        "ip_range_denylist": [
+          "127.0.0.0/8",
+          "10.0.0.0/30",
+          "10.0.0.4/31",
+          "10.0.0.7/32",
+          "10.0.0.8/29",
+          "10.0.0.16/28",
+          "10.0.0.32/27",
+          "10.0.0.64/26",
+          "10.0.0.128/25",
+          "10.0.1.0/24",
+          "10.0.2.0/23",
+          "10.0.4.0/22",
+          "10.0.8.0/21",
+          "10.0.16.0/20",
+          "10.0.32.0/19",
+          "10.0.64.0/18",
+          "10.0.128.0/17",
+          "10.1.0.0/16",
+          "10.2.0.0/15",
+          "10.4.0.0/14",
+          "10.8.0.0/13",
+          "10.16.0.0/12",
+          "10.32.0.0/11",
+          "10.64.0.0/10",
+          "10.128.0.0/9",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "100.64.0.0/10",
+          "192.0.0.0/24",
+          "169.254.0.0/16",
+          "192.88.99.0/24",
+          "198.18.0.0/15",
+          "192.0.2.0/24",
+          "198.51.100.0/24",
+          "203.0.113.0/24",
+          "224.0.0.0/4",
+          "::1/128",
+          "fe80::/10",
+          "fc00::/7",
+          "2001:db8::/32",
+          "ff00::/8",
+          "fec0::/10"
+        ]
+      },
       "upstream_image": "forgejo.ellis.link/continuwuation/continuwuity:latest",
       "resources": {
         "mem_reservation": "128M"
       },
       "tests": {
+        "push-denylist": {
+          "cmd": "python3 test-push-denylist.py",
+          "cwd": "src"
+        },
         "appservice-registration-render": {
           "cmd": "bash test-compose-pre-hook.sh",
           "cwd": "src"
@@ -16945,6 +17003,276 @@
         "api_url": null,
         "healthcheck_paths": [
           "/"
+        ],
+        "type": "no-api"
+      }
+    },
+    "matrix-mautrix-instagram": {
+      "category": "app",
+      "vm": "oci-A1-f_0",
+      "folder": "user-comm_matrix-mautrix-instagram",
+      "description": "mautrix Instagram bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links an Instagram account (Instagram login).",
+      "enabled": true,
+      "flake": "user-comm_matrix-mautrix-instagram",
+      "port": 29330,
+      "dns": "matrix-mautrix-instagram.mesh.diegonmarcos.com",
+      "upstream": "10.0.0.6:29330",
+      "containers": {
+        "app": {
+          "container_name": "Cloud_Inboxes_Mautrix-Instagram",
+          "short_name": "Mautrix-Instagram",
+          "old_name": "mautrix-instagram",
+          "image": "ghcr.io/diegonmarcos/matrix-mautrix-instagram-binaries:latest",
+          "port": 29330,
+          "port_env": null,
+          "dns": "matrix-mautrix-instagram.mesh.diegonmarcos.com",
+          "public": false,
+          "healthcheck": "/_matrix/mau/live",
+          "monitoring": null,
+          "volumes": [
+            "./data:/data"
+          ],
+          "env_file": true,
+          "depends_on": [],
+          "resources": null,
+          "read_only": false,
+          "db_path": "/data/mautrix-instagram.db",
+          "protocol": "http"
+        }
+      },
+      "container_names": [
+        "Cloud_Inboxes_Mautrix-Instagram"
+      ],
+      "all_ports": [
+        "29330"
+      ],
+      "all_dns": [
+        "matrix-mautrix-instagram.mesh.diegonmarcos.com"
+      ],
+      "compose": {
+        "containers": [],
+        "ports": [],
+        "networks": []
+      },
+      "declared_ports": {
+        "app": 29330
+      },
+      "health": {
+        "path": "/_matrix/mau/live"
+      },
+      "monitoring": {
+        "tls_check": false,
+        "dns_check": false,
+        "endpoint_check": false
+      },
+      "backup": {
+        "enabled": true,
+        "volumes": [
+          "mautrix_instagram_data"
+        ]
+      },
+      "taxonomy": {
+        "group": "Cloud Apps",
+        "category": "Inboxes"
+      },
+      "timezone": "Europe/Madrid",
+      "upstream_image": "dock.mau.dev/mautrix/meta:ig-latest",
+      "resources": {
+        "mem_reservation": "64M"
+      },
+      "tests": {
+        "token-pair-follows-sops": {
+          "cmd": "bash test-compose-pre-hook.sh",
+          "cwd": "src"
+        }
+      },
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/_matrix/mau/live"
+        ],
+        "type": "no-api"
+      }
+    },
+    "matrix-mautrix-messenger": {
+      "category": "app",
+      "vm": "oci-A1-f_0",
+      "folder": "user-comm_matrix-mautrix-messenger",
+      "description": "mautrix Messenger bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links a Facebook Messenger account (web cookies or Messenger Lite login).",
+      "enabled": true,
+      "flake": "user-comm_matrix-mautrix-messenger",
+      "port": 29319,
+      "dns": "matrix-mautrix-messenger.mesh.diegonmarcos.com",
+      "upstream": "10.0.0.6:29319",
+      "containers": {
+        "app": {
+          "container_name": "Cloud_Inboxes_Mautrix-Messenger",
+          "short_name": "Mautrix-Messenger",
+          "old_name": "mautrix-messenger",
+          "image": "ghcr.io/diegonmarcos/matrix-mautrix-messenger-binaries:latest",
+          "port": 29319,
+          "port_env": null,
+          "dns": "matrix-mautrix-messenger.mesh.diegonmarcos.com",
+          "public": false,
+          "healthcheck": "/_matrix/mau/live",
+          "monitoring": null,
+          "volumes": [
+            "./data:/data"
+          ],
+          "env_file": true,
+          "depends_on": [],
+          "resources": null,
+          "read_only": false,
+          "db_path": "/data/mautrix-messenger.db",
+          "protocol": "http"
+        }
+      },
+      "container_names": [
+        "Cloud_Inboxes_Mautrix-Messenger"
+      ],
+      "all_ports": [
+        "29319"
+      ],
+      "all_dns": [
+        "matrix-mautrix-messenger.mesh.diegonmarcos.com"
+      ],
+      "compose": {
+        "containers": [],
+        "ports": [],
+        "networks": []
+      },
+      "declared_ports": {
+        "app": 29319
+      },
+      "health": {
+        "path": "/_matrix/mau/live"
+      },
+      "monitoring": {
+        "tls_check": false,
+        "dns_check": false,
+        "endpoint_check": false
+      },
+      "backup": {
+        "enabled": true,
+        "volumes": [
+          "mautrix_messenger_data"
+        ]
+      },
+      "taxonomy": {
+        "group": "Cloud Apps",
+        "category": "Inboxes"
+      },
+      "timezone": "Europe/Madrid",
+      "upstream_image": "dock.mau.dev/mautrix/meta:latest",
+      "resources": {
+        "mem_reservation": "64M"
+      },
+      "tests": {
+        "token-pair-follows-sops": {
+          "cmd": "bash test-compose-pre-hook.sh",
+          "cwd": "src"
+        }
+      },
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/_matrix/mau/live"
+        ],
+        "type": "no-api"
+      }
+    },
+    "matrix-mautrix-signal": {
+      "category": "app",
+      "vm": "oci-A1-f_0",
+      "folder": "user-comm_matrix-mautrix-signal",
+      "description": "mautrix Signal bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links a Signal account as a secondary device (QR).",
+      "enabled": true,
+      "flake": "user-comm_matrix-mautrix-signal",
+      "port": 29328,
+      "dns": "matrix-mautrix-signal.mesh.diegonmarcos.com",
+      "upstream": "10.0.0.6:29328",
+      "containers": {
+        "app": {
+          "container_name": "Cloud_Inboxes_Mautrix-Signal",
+          "short_name": "Mautrix-Signal",
+          "old_name": "mautrix-signal",
+          "image": "ghcr.io/diegonmarcos/matrix-mautrix-signal-binaries:latest",
+          "port": 29328,
+          "port_env": null,
+          "dns": "matrix-mautrix-signal.mesh.diegonmarcos.com",
+          "public": false,
+          "healthcheck": "/_matrix/mau/live",
+          "monitoring": null,
+          "volumes": [
+            "./data:/data"
+          ],
+          "env_file": true,
+          "depends_on": [],
+          "resources": null,
+          "read_only": false,
+          "db_path": "/data/mautrix-signal.db",
+          "protocol": "http"
+        }
+      },
+      "container_names": [
+        "Cloud_Inboxes_Mautrix-Signal"
+      ],
+      "all_ports": [
+        "29328"
+      ],
+      "all_dns": [
+        "matrix-mautrix-signal.mesh.diegonmarcos.com"
+      ],
+      "compose": {
+        "containers": [],
+        "ports": [],
+        "networks": []
+      },
+      "declared_ports": {
+        "app": 29328
+      },
+      "health": {
+        "path": "/_matrix/mau/live"
+      },
+      "monitoring": {
+        "tls_check": false,
+        "dns_check": false,
+        "endpoint_check": false
+      },
+      "backup": {
+        "enabled": true,
+        "volumes": [
+          "mautrix_signal_data"
+        ]
+      },
+      "taxonomy": {
+        "group": "Cloud Apps",
+        "category": "Inboxes"
+      },
+      "timezone": "Europe/Madrid",
+      "upstream_image": "dock.mau.dev/mautrix/signal:latest",
+      "resources": {
+        "mem_reservation": "64M"
+      },
+      "tests": {
+        "token-pair-follows-sops": {
+          "cmd": "bash test-compose-pre-hook.sh",
+          "cwd": "src"
+        }
+      },
+      "api": {
+        "has_api": false,
+        "has_web_ui": false,
+        "api_path": null,
+        "api_url": null,
+        "healthcheck_paths": [
+          "/_matrix/mau/live"
         ],
         "type": "no-api"
       }
@@ -22878,6 +23206,24 @@
         "service": "matrix-element"
       },
       {
+        "name": "matrix-mautrix-instagram.mesh.diegonmarcos.com",
+        "type": "A",
+        "value": "10.0.0.6",
+        "service": "matrix-mautrix-instagram"
+      },
+      {
+        "name": "matrix-mautrix-messenger.mesh.diegonmarcos.com",
+        "type": "A",
+        "value": "10.0.0.6",
+        "service": "matrix-mautrix-messenger"
+      },
+      {
+        "name": "matrix-mautrix-signal.mesh.diegonmarcos.com",
+        "type": "A",
+        "value": "10.0.0.6",
+        "service": "matrix-mautrix-signal"
+      },
+      {
         "name": "matrix-mautrix-whatsapp.mesh.diegonmarcos.com",
         "type": "A",
         "value": "10.0.0.6",
@@ -23732,6 +24078,9 @@
           "cloud-webmail",
           "matrix-continuwuity",
           "matrix-element",
+          "matrix-mautrix-instagram",
+          "matrix-mautrix-messenger",
+          "matrix-mautrix-signal",
           "matrix-mautrix-whatsapp",
           "stalwart",
           "cloudy-browser-headless",
@@ -24675,6 +25024,21 @@
       },
       "matrix-element": {
         "dir": "user-comm_matrix-element",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "matrix-mautrix-instagram": {
+        "dir": "user-comm_matrix-mautrix-instagram",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "matrix-mautrix-messenger": {
+        "dir": "user-comm_matrix-mautrix-messenger",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "matrix-mautrix-signal": {
+        "dir": "user-comm_matrix-mautrix-signal",
         "vm": "oci-apps",
         "has_docker": true
       },

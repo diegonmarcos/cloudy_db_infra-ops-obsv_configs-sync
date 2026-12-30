@@ -796,6 +796,36 @@
       "on_demand": false
     },
     {
+      "name": "matrix-mautrix-instagram",
+      "dir": "user-comm_matrix-mautrix-instagram",
+      "compose_path": "/opt/containers/matrix-mautrix-instagram",
+      "images": [
+        "ghcr.io/diegonmarcos/matrix-mautrix-instagram-binaries:latest"
+      ],
+      "has_docker_build": true,
+      "on_demand": false
+    },
+    {
+      "name": "matrix-mautrix-messenger",
+      "dir": "user-comm_matrix-mautrix-messenger",
+      "compose_path": "/opt/containers/matrix-mautrix-messenger",
+      "images": [
+        "ghcr.io/diegonmarcos/matrix-mautrix-messenger-binaries:latest"
+      ],
+      "has_docker_build": true,
+      "on_demand": false
+    },
+    {
+      "name": "matrix-mautrix-signal",
+      "dir": "user-comm_matrix-mautrix-signal",
+      "compose_path": "/opt/containers/matrix-mautrix-signal",
+      "images": [
+        "ghcr.io/diegonmarcos/matrix-mautrix-signal-binaries:latest"
+      ],
+      "has_docker_build": true,
+      "on_demand": false
+    },
+    {
       "name": "matrix-mautrix-whatsapp",
       "dir": "user-comm_matrix-mautrix-whatsapp",
       "compose_path": "/opt/containers/matrix-mautrix-whatsapp",

@@ -6,9 +6,9 @@
   "base": "https://rss.diegonmarcos.com/feed",
   "counts": {
     "declared": 28,
-    "logs": 162,
-    "apps": 50,
-    "total": 240
+    "logs": 168,
+    "apps": 53,
+    "total": 249
   },
   "channels": [
     {
@@ -1694,6 +1694,72 @@
       "quiet": true
     },
     {
+      "id": "logs_Cloud_Inboxes_Mautrix-Instagram",
+      "topic": "logs_Cloud_Inboxes_Mautrix-Instagram",
+      "title": "Cloud_Inboxes_Mautrix-Instagram",
+      "path": "Cloud-Infra/Logs/oci-apps/Cloud_Inboxes_Mautrix-Instagram",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_Cloud_Inboxes_Mautrix-Instagram.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_mautrix-instagram",
+      "topic": "logs_mautrix-instagram",
+      "title": "mautrix-instagram",
+      "path": "Cloud-Infra/Logs/oci-apps/mautrix-instagram",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_mautrix-instagram.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_Cloud_Inboxes_Mautrix-Messenger",
+      "topic": "logs_Cloud_Inboxes_Mautrix-Messenger",
+      "title": "Cloud_Inboxes_Mautrix-Messenger",
+      "path": "Cloud-Infra/Logs/oci-apps/Cloud_Inboxes_Mautrix-Messenger",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_Cloud_Inboxes_Mautrix-Messenger.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_mautrix-messenger",
+      "topic": "logs_mautrix-messenger",
+      "title": "mautrix-messenger",
+      "path": "Cloud-Infra/Logs/oci-apps/mautrix-messenger",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_mautrix-messenger.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_Cloud_Inboxes_Mautrix-Signal",
+      "topic": "logs_Cloud_Inboxes_Mautrix-Signal",
+      "title": "Cloud_Inboxes_Mautrix-Signal",
+      "path": "Cloud-Infra/Logs/oci-apps/Cloud_Inboxes_Mautrix-Signal",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_Cloud_Inboxes_Mautrix-Signal.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_mautrix-signal",
+      "topic": "logs_mautrix-signal",
+      "title": "mautrix-signal",
+      "path": "Cloud-Infra/Logs/oci-apps/mautrix-signal",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_mautrix-signal.atom",
+      "quiet": true
+    },
+    {
       "id": "logs_mautrix-whatsapp",
       "topic": "logs_mautrix-whatsapp",
       "title": "mautrix-whatsapp",
@@ -2353,6 +2419,36 @@
       "category": "apps",
       "source": "apps",
       "feed": "/feed/c/app_matrix-element.atom",
+      "quiet": true
+    },
+    {
+      "id": "app_matrix-mautrix-instagram",
+      "topic": "app_matrix-mautrix-instagram",
+      "title": "mautrix Instagram bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links an Instagram account (Instagram login).",
+      "path": "Cloud-Apps/app/matrix-mautrix-instagram",
+      "category": "apps",
+      "source": "apps",
+      "feed": "/feed/c/app_matrix-mautrix-instagram.atom",
+      "quiet": true
+    },
+    {
+      "id": "app_matrix-mautrix-messenger",
+      "topic": "app_matrix-mautrix-messenger",
+      "title": "mautrix Messenger bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links a Facebook Messenger account (web cookies or Messenger Lite login).",
+      "path": "Cloud-Apps/app/matrix-mautrix-messenger",
+      "category": "apps",
+      "source": "apps",
+      "feed": "/feed/c/app_matrix-mautrix-messenger.atom",
+      "quiet": true
+    },
+    {
+      "id": "app_matrix-mautrix-signal",
+      "topic": "app_matrix-mautrix-signal",
+      "title": "mautrix Signal bridge (appservice) for the Continuwuity homeserver. WG-only, no public route. Links a Signal account as a secondary device (QR).",
+      "path": "Cloud-Apps/app/matrix-mautrix-signal",
+      "category": "apps",
+      "source": "apps",
+      "feed": "/feed/c/app_matrix-mautrix-signal.atom",
       "quiet": true
     },
     {

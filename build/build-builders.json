@@ -505,6 +505,21 @@
         "vm": "oci-apps",
         "has_docker": true
       },
+      "matrix-mautrix-instagram": {
+        "dir": "user-comm_matrix-mautrix-instagram",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "matrix-mautrix-messenger": {
+        "dir": "user-comm_matrix-mautrix-messenger",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
+      "matrix-mautrix-signal": {
+        "dir": "user-comm_matrix-mautrix-signal",
+        "vm": "oci-apps",
+        "has_docker": true
+      },
       "matrix-mautrix-whatsapp": {
         "dir": "user-comm_matrix-mautrix-whatsapp",
         "vm": "oci-apps",
