@@ -2792,6 +2792,10 @@
     "containers-guard": {
       "cmd": "bash test/test-containers-guard.sh",
       "cwd": "src"
+    },
+    "fetch-retry": {
+      "cmd": "bash test/test-fetch-retry.sh",
+      "cwd": "src"
     }
   }
 }
