@@ -771,69 +771,6 @@
       "comment": "APK cloud-c3: web target wasm bundle cloud-c3 (Authelia-gated)"
     },
     {
-      "domain": "cloud-c3-morpheus.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
-      "landing": "https://diegonmarcos.github.io/c__Cloud/",
-      "apk": "cloud-c3-morpheus",
-      "web": {
-        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of its Ship runs <module>:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. docs: the parts of this file the page reads (public); nothing else of it reaches the page.",
-        "kind": "wasm",
-        "module": ":app",
-        "host": "ubuntu-latest",
-        "entry": "index.html",
-        "artifact": "C3-Morpheus.wasm.zip",
-        "gh_asset": "C3-Morpheus.wasm.zip",
-        "portal_slug": "c3-morpheus",
-        "size_budget_mb": 20,
-        "docs": {
-          "surfaces.dagu_url": "build.json::surfaces.dagu_url",
-          "surfaces.paca_url": "build.json::surfaces.paca_url",
-          "surfaces.paca_direct": "build.json::surfaces.paca_direct",
-          "surfaces.superapp_package": "build.json::surfaces.superapp_package"
-        },
-        "serve_path": "/cloud-web/apps/c3-morpheus/"
-      },
-      "comment": "APK cloud-c3-morpheus: web target wasm bundle c3-morpheus (Authelia-gated)"
-    },
-    {
-      "domain": "cloud-c3-watchdog.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
-      "landing": "https://diegonmarcos.github.io/c__Cloud/",
-      "apk": "cloud-c3-watchdog",
-      "web": {
-        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of its Ship runs <module>:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. docs: the parts of this file the page reads (public); nothing else of it reaches the page.",
-        "kind": "wasm",
-        "module": ":app",
-        "host": "ubuntu-latest",
-        "entry": "index.html",
-        "artifact": "C3-Watchdog.wasm.zip",
-        "gh_asset": "C3-Watchdog.wasm.zip",
-        "portal_slug": "c3-watchdog",
-        "size_budget_mb": 20,
-        "serve_path": "/cloud-web/apps/c3-watchdog/"
-      },
-      "comment": "APK cloud-c3-watchdog: web target wasm bundle c3-watchdog (Authelia-gated)"
-    },
-    {
-      "domain": "cloud-c3-watchtower.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
-      "landing": "https://diegonmarcos.github.io/c__Cloud/",
-      "apk": "cloud-c3-watchtower",
-      "web": {
-        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of its Ship runs <module>:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. docs: the parts of this file the page reads (public); nothing else of it reaches the page.",
-        "kind": "wasm",
-        "module": ":app",
-        "host": "ubuntu-latest",
-        "entry": "index.html",
-        "artifact": "C3-Watchtower.wasm.zip",
-        "gh_asset": "C3-Watchtower.wasm.zip",
-        "portal_slug": "c3-watchtower",
-        "size_budget_mb": 20,
-        "serve_path": "/cloud-web/apps/c3-watchtower/"
-      },
-      "comment": "APK cloud-c3-watchtower: web target wasm bundle c3-watchtower (Authelia-gated)"
-    },
-    {
       "domain": "cloud-calc.diegonmarcos.com",
       "upstream": "https://diegonmarcos.github.io",
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
@@ -900,14 +837,45 @@
     },
     {
       "domain": "cloud-canvas.diegonmarcos.com",
-      "landing_only": true,
+      "upstream": "https://diegonmarcos.github.io",
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-canvas",
       "web": {
-        "kind": "none",
-        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
+        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of ship-cloud-canvas.yml runs <module>:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. Board and Painter are not in the page yet and say so.",
+        "kind": "wasm",
+        "module": ":app",
+        "host": "ubuntu-latest",
+        "entry": "index.html",
+        "artifact": "Cloud-Canvas.wasm.zip",
+        "gh_asset": "Cloud-Canvas.wasm.zip",
+        "portal_slug": "cloud-canvas",
+        "size_budget_mb": 20,
+        "testers": [
+          "test-canvas-web.sh"
+        ],
+        "static_assets": {
+          "samples": [
+            "app/src/main/assets/samples"
+          ],
+          "models": [
+            "../ab_cloud-libs-shared/libs/model-catalogue/src/main/assets/models/catalogue.json"
+          ],
+          "data": [
+            "../data/fleet/app/com.diegonmarcos.cloudcanvas/enhance-presets.json"
+          ]
+        },
+        "walk_extra": [
+          "ai"
+        ],
+        "docs": {
+          "ui.sections": "build.json::ui.sections",
+          "ui.bottom_nav": "build.json::ui.bottom_nav",
+          "ui.default_section": "build.json::ui.default_section",
+          "audio.default_engine": "build.json::audio.default_engine"
+        },
+        "serve_path": "/cloud-web/apps/cloud-canvas/"
       },
-      "comment": "APK cloud-canvas: no web target, landing redirect"
+      "comment": "APK cloud-canvas: web target wasm bundle cloud-canvas (Authelia-gated)"
     },
     {
       "domain": "cloud-chat.diegonmarcos.com",
@@ -1315,7 +1283,8 @@
           "declared-apps": "https://raw.githubusercontent.com/diegonmarcos/cloudy-u-android/main/aa_cloud-superapp/build.json",
           "release": "https://api.github.com/repos/diegonmarcos/cloudy-u-android/releases/tags/latest",
           "runs": "https://api.github.com/repos/diegonmarcos/cloudy-u-android/actions/runs?branch=main&per_page=100",
-          "commits": "https://api.github.com/repos/diegonmarcos/cloudy-u-android/commits?sha=main&per_page=100"
+          "commits": "https://api.github.com/repos/diegonmarcos/cloudy-u-android/commits?sha=main&per_page=100",
+          "web-apps": "https://raw.githubusercontent.com/diegonmarcos/cloudy-u-android/main/ac_cloud-c3/data/webapps_declared.json"
         },
         "docs": {
           "sources": "build.json::web.data",
