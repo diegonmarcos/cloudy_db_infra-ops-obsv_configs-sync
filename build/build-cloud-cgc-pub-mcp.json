@@ -3175,6 +3175,11 @@
       "cmd": "python3 test-octocode-index-status.py",
       "cwd": "src/code"
     },
+    "kg-export-repo-label": {
+      "_comment": "#2502: the KG export labels a graph with the repo the index itself names (.cgc-status-<phase>.json repo, else octocode's own project key), never by path or commit overlap.",
+      "cmd": "python3 test-octocode-export.py",
+      "cwd": "src/code"
+    },
     "pub-surface-isolation": {
       "_comment": "Fails when any private repo (runtime.octocode.private_repos + sync_exclude + the surface.ts hard floor) is reachable through cloud-cgc-pub-mcp: evaluates compose.nix (pub mounts only public repos, by subpath), checks surface.ts fail-closed policy, and registers the REAL tool modules against a capturing fake server over a scratch GIT_ROOT that DOES hold private checkouts, asserting enums and handlers refuse every private name. Audit 2026-10-13.",
       "cmd": "node --experimental-strip-types test-pub-surface-isolation.mjs",
