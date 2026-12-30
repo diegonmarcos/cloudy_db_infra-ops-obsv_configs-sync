@@ -1355,7 +1355,7 @@
           "port": 7997,
           "cloud_run_standby": {
             "state": "retired",
-            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, suspended) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:7997; the former gcp-idtoken-bridge upstream 10.0.0.1:7997 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
+            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, shut down 2026-12-23, #2123) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:7997; the former gcp-idtoken-bridge upstream 10.0.0.1:7997 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
           },
           "port_env": null,
           "dns": null,
@@ -1676,7 +1676,7 @@
           "port": 8010,
           "cloud_run_standby": {
             "state": "retired",
-            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, suspended) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:8010; the former gcp-idtoken-bridge upstream 10.0.0.1:8010 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
+            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, shut down 2026-12-23, #2123) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:8010; the former gcp-idtoken-bridge upstream 10.0.0.1:8010 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
           },
           "port_env": null,
           "dns": "languagetool.mesh.diegonmarcos.com",
@@ -12640,7 +12640,7 @@
           "protocol": "http",
           "cloud_run_standby": {
             "state": "retired",
-            "_doc": "#2128: the Cloud Run service agy (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json) is retired/standby while the GCP project is suspended."
+            "_doc": "#2128: the Cloud Run service agy (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json) is retired/standby: GCP project diegonmarcos-infra-prod was shut down 2026-12-23 (#2123)."
           }
         }
       },
@@ -16848,7 +16848,7 @@
           "port": 3118,
           "cloud_run_standby": {
             "state": "retired",
-            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, suspended) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:3118; the former gcp-idtoken-bridge upstream 10.0.0.1:3118 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
+            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, shut down 2026-12-23, #2123) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:3118; the former gcp-idtoken-bridge upstream 10.0.0.1:3118 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
           },
           "port_env": "PORT",
           "protocol": "http",
@@ -16957,7 +16957,7 @@
           "port": 3020,
           "cloud_run_standby": {
             "state": "retired",
-            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, suspended) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:3020; the former gcp-idtoken-bridge upstream 10.0.0.1:3020 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
+            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, shut down 2026-12-23, #2123) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:3020; the former gcp-idtoken-bridge upstream 10.0.0.1:3020 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
           },
           "port_env": "PORT",
           "protocol": "http",
@@ -17087,7 +17087,7 @@
           "port": 8340,
           "cloud_run_standby": {
             "state": "retired",
-            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, suspended) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:8340; the former gcp-idtoken-bridge upstream 10.0.0.1:8340 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
+            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, shut down 2026-12-23, #2123) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:8340; the former gcp-idtoken-bridge upstream 10.0.0.1:8340 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
           },
           "port_env": "FIN_API_PORT",
           "dns": "capital-stack-finterm-api.mesh.diegonmarcos.com",
@@ -17211,7 +17211,7 @@
           "port": 8341,
           "cloud_run_standby": {
             "state": "retired",
-            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, suspended) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:8341; the former gcp-idtoken-bridge upstream 10.0.0.1:8341 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
+            "_doc": "#2128: the Cloud Run service (GCP project diegonmarcos-infra-prod, shut down 2026-12-23, #2123) is retired/standby (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json). The service runs on oci-apps again, listener 10.0.0.6:8341; the former gcp-idtoken-bridge upstream 10.0.0.1:8341 is gone (#2124). Replaces the #1686 cloud_run_bridge key, which put the container in compose profile cloud-run (stopped)."
           },
           "port_env": null,
           "dns": "capital-stack-finterminal-web.mesh.diegonmarcos.com",

@@ -50,7 +50,7 @@
     "protocol": "http",
     "cloud_run_standby": {
       "state": "retired",
-      "_doc": "#2128: the Cloud Run service agy (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json) is retired/standby while the GCP project is suspended."
+      "_doc": "#2128: the Cloud Run service agy (declaration kept in cloudy-t-infra c_vps/vps_gcloud/src/terraform.json) is retired/standby: GCP project diegonmarcos-infra-prod was shut down 2026-12-23 (#2123)."
     }
   },
   "service": "antigravity",
