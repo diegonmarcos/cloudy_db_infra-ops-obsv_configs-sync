@@ -6,9 +6,9 @@
   "base": "https://rss.diegonmarcos.com/feed",
   "counts": {
     "declared": 28,
-    "logs": 159,
+    "logs": 162,
     "apps": 50,
-    "total": 237
+    "total": 240
   },
   "channels": [
     {
@@ -1881,6 +1881,17 @@
       "quiet": true
     },
     {
+      "id": "logs_cloud-notes-web",
+      "topic": "logs_cloud-notes-web",
+      "title": "cloud-notes-web",
+      "path": "Cloud-Infra/Logs/oci-apps/cloud-notes-web",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_cloud-notes-web.atom",
+      "quiet": true
+    },
+    {
       "id": "logs_code-server",
       "topic": "logs_code-server",
       "title": "code-server",
@@ -1936,6 +1947,17 @@
       "quiet": true
     },
     {
+      "id": "logs_filebrowser_app",
+      "topic": "logs_filebrowser_app",
+      "title": "filebrowser_app",
+      "path": "Cloud-Infra/Logs/oci-apps/filebrowser_app",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_filebrowser_app.atom",
+      "quiet": true
+    },
+    {
       "id": "logs_Cloud_Data-Apps_Grist",
       "topic": "logs_Cloud_Data-Apps_Grist",
       "title": "Cloud_Data-Apps_Grist",
@@ -1944,6 +1966,17 @@
       "source": "logs",
       "vm": "oci-apps",
       "feed": "/feed/c/logs_Cloud_Data-Apps_Grist.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_grist_app",
+      "topic": "logs_grist_app",
+      "title": "grist_app",
+      "path": "Cloud-Infra/Logs/oci-apps/grist_app",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_grist_app.atom",
       "quiet": true
     },
     {

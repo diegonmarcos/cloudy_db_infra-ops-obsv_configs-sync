@@ -1167,12 +1167,12 @@
       "comment": "c3 container cloud-notes-sync (mesh-only; cloud-notes-sync-http-8098.mesh.diegonmarcos.com)"
     },
     {
-      "domain": "c3-cloud-data-apps-cloud-notes-web.diegonmarcos.com",
+      "domain": "c3-cloud-notes-web.diegonmarcos.com",
       "upstream": "10.0.0.6:8097",
       "auth": "none",
       "wg_only": true,
-      "container": "Cloud_Data-Apps_Cloud-Notes-Web",
-      "comment": "c3 container Cloud_Data-Apps_Cloud-Notes-Web (mesh-only; cloud-notes-web-http-8097.mesh.diegonmarcos.com)"
+      "container": "cloud-notes-web",
+      "comment": "c3 container cloud-notes-web (mesh-only; cloud-notes-web-http-8097.mesh.diegonmarcos.com)"
     },
     {
       "domain": "c3-code-server.diegonmarcos.com",
@@ -1199,20 +1199,20 @@
       "comment": "c3 container etherpad_app (mesh-only; etherpad_app-http-3012.mesh.diegonmarcos.com)"
     },
     {
-      "domain": "c3-cloud-data-apps-filebrowser.diegonmarcos.com",
+      "domain": "c3-filebrowser-app.diegonmarcos.com",
       "upstream": "10.0.0.6:3015",
       "auth": "none",
       "wg_only": true,
-      "container": "Cloud_Data-Apps_FileBrowser",
-      "comment": "c3 container Cloud_Data-Apps_FileBrowser (mesh-only; filebrowser_app-http-3015.mesh.diegonmarcos.com)"
+      "container": "filebrowser_app",
+      "comment": "c3 container filebrowser_app (mesh-only; filebrowser_app-http-3015.mesh.diegonmarcos.com)"
     },
     {
-      "domain": "c3-cloud-data-apps-grist.diegonmarcos.com",
+      "domain": "c3-grist-app.diegonmarcos.com",
       "upstream": "10.0.0.6:3011",
       "auth": "none",
       "wg_only": true,
-      "container": "Cloud_Data-Apps_Grist",
-      "comment": "c3 container Cloud_Data-Apps_Grist (mesh-only; grist_app-http-3011.mesh.diegonmarcos.com)"
+      "container": "grist_app",
+      "comment": "c3 container grist_app (mesh-only; grist_app-http-3011.mesh.diegonmarcos.com)"
     },
     {
       "domain": "c3-hedgedoc-app.diegonmarcos.com",
@@ -3166,25 +3166,19 @@
       "source": "all_app_urls"
     },
     {
-      "service": "cloud.cloud-data-apps-cloud-notes-web.mesh.diegonmarcos.com",
-      "upstream": "10.0.0.6:8097",
-      "alias_of": "cloud-notes-web-http-8097.mesh.diegonmarcos.com",
-      "source": "all_app_urls"
-    },
-    {
       "service": "cloud.etherpad-app.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:3012",
       "alias_of": "etherpad_app-http-3012.mesh.diegonmarcos.com",
       "source": "all_app_urls"
     },
     {
-      "service": "cloud.cloud-data-apps-filebrowser.mesh.diegonmarcos.com",
+      "service": "cloud.filebrowser-app.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:3015",
       "alias_of": "filebrowser_app-http-3015.mesh.diegonmarcos.com",
       "source": "all_app_urls"
     },
     {
-      "service": "cloud.cloud-data-apps-grist.mesh.diegonmarcos.com",
+      "service": "cloud.grist-app.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:3011",
       "alias_of": "grist_app-http-3011.mesh.diegonmarcos.com",
       "source": "all_app_urls"
@@ -3472,7 +3466,7 @@
       "source": "url_scheme"
     },
     {
-      "service": "c3-cloud-data-apps-cloud-notes-web.mesh.diegonmarcos.com",
+      "service": "c3-cloud-notes-web.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:8097",
       "scheme": "c3",
       "source": "url_scheme"
@@ -3496,13 +3490,13 @@
       "source": "url_scheme"
     },
     {
-      "service": "c3-cloud-data-apps-filebrowser.mesh.diegonmarcos.com",
+      "service": "c3-filebrowser-app.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:3015",
       "scheme": "c3",
       "source": "url_scheme"
     },
     {
-      "service": "c3-cloud-data-apps-grist.mesh.diegonmarcos.com",
+      "service": "c3-grist-app.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:3011",
       "scheme": "c3",
       "source": "url_scheme"
@@ -3846,9 +3840,9 @@
         "private": "c3-cloud-notes-sync.mesh.diegonmarcos.com"
       },
       {
-        "host": "c3-cloud-data-apps-cloud-notes-web.diegonmarcos.com",
-        "container": "Cloud_Data-Apps_Cloud-Notes-Web",
-        "private": "c3-cloud-data-apps-cloud-notes-web.mesh.diegonmarcos.com"
+        "host": "c3-cloud-notes-web.diegonmarcos.com",
+        "container": "cloud-notes-web",
+        "private": "c3-cloud-notes-web.mesh.diegonmarcos.com"
       },
       {
         "host": "c3-code-server.diegonmarcos.com",
@@ -3866,14 +3860,14 @@
         "private": "c3-etherpad-app.mesh.diegonmarcos.com"
       },
       {
-        "host": "c3-cloud-data-apps-filebrowser.diegonmarcos.com",
-        "container": "Cloud_Data-Apps_FileBrowser",
-        "private": "c3-cloud-data-apps-filebrowser.mesh.diegonmarcos.com"
+        "host": "c3-filebrowser-app.diegonmarcos.com",
+        "container": "filebrowser_app",
+        "private": "c3-filebrowser-app.mesh.diegonmarcos.com"
       },
       {
-        "host": "c3-cloud-data-apps-grist.diegonmarcos.com",
-        "container": "Cloud_Data-Apps_Grist",
-        "private": "c3-cloud-data-apps-grist.mesh.diegonmarcos.com"
+        "host": "c3-grist-app.diegonmarcos.com",
+        "container": "grist_app",
+        "private": "c3-grist-app.mesh.diegonmarcos.com"
       },
       {
         "host": "c3-hedgedoc-app.diegonmarcos.com",
@@ -5546,7 +5540,7 @@
       "kind": "redirect",
       "service": "cloud-notes-web.mesh.diegonmarcos.com",
       "redirect_to": "https://cloud-notes-web-http-8097.mesh.diegonmarcos.com",
-      "container": "Cloud_Data-Apps_Cloud-Notes-Web",
+      "container": "cloud-notes-web",
       "container_key": "app",
       "svc": "cloud-notes-web",
       "vm": "oci-A1-f_0"
@@ -5554,7 +5548,7 @@
     {
       "kind": "canonical",
       "service": "cloud-notes-web-http-8097.mesh.diegonmarcos.com",
-      "container": "Cloud_Data-Apps_Cloud-Notes-Web",
+      "container": "cloud-notes-web",
       "container_key": "app",
       "svc": "cloud-notes-web",
       "vm": "oci-A1-f_0",
@@ -5630,7 +5624,7 @@
       "kind": "redirect",
       "service": "filebrowser_app.mesh.diegonmarcos.com",
       "redirect_to": "https://filebrowser_app-http-3015.mesh.diegonmarcos.com",
-      "container": "Cloud_Data-Apps_FileBrowser",
+      "container": "filebrowser_app",
       "container_key": "app",
       "svc": "filebrowser",
       "vm": "oci-A1-f_0"
@@ -5638,7 +5632,7 @@
     {
       "kind": "canonical",
       "service": "filebrowser_app-http-3015.mesh.diegonmarcos.com",
-      "container": "Cloud_Data-Apps_FileBrowser",
+      "container": "filebrowser_app",
       "container_key": "app",
       "svc": "filebrowser",
       "vm": "oci-A1-f_0",
@@ -5651,7 +5645,7 @@
       "kind": "redirect",
       "service": "grist_app.mesh.diegonmarcos.com",
       "redirect_to": "https://grist_app-http-3011.mesh.diegonmarcos.com",
-      "container": "Cloud_Data-Apps_Grist",
+      "container": "grist_app",
       "container_key": "app",
       "svc": "grist",
       "vm": "oci-A1-f_0"
@@ -5659,7 +5653,7 @@
     {
       "kind": "canonical",
       "service": "grist_app-http-3011.mesh.diegonmarcos.com",
-      "container": "Cloud_Data-Apps_Grist",
+      "container": "grist_app",
       "container_key": "app",
       "svc": "grist",
       "vm": "oci-A1-f_0",
@@ -5836,7 +5830,7 @@
     {
       "kind": "embedded",
       "service": "filebrowser_app-sqlite-null.db",
-      "container": "Cloud_Data-Apps_FileBrowser",
+      "container": "filebrowser_app",
       "container_key": "app",
       "svc": "filebrowser",
       "vm": "oci-A1-f_0",
@@ -6804,14 +6798,14 @@
       "notes": "c3 container cloud-notes-sync (mesh-only; cloud-notes-sync-http-8098.mesh.diegonmarcos.com)"
     },
     {
-      "host": "c3-cloud-data-apps-cloud-notes-web.diegonmarcos.com",
+      "host": "c3-cloud-notes-web.diegonmarcos.com",
       "path": null,
       "upstream": "10.0.0.6:8097",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "c3 container Cloud_Data-Apps_Cloud-Notes-Web (mesh-only; cloud-notes-web-http-8097.mesh.diegonmarcos.com)"
+      "notes": "c3 container cloud-notes-web (mesh-only; cloud-notes-web-http-8097.mesh.diegonmarcos.com)"
     },
     {
       "host": "c3-code-server.diegonmarcos.com",
@@ -6844,24 +6838,24 @@
       "notes": "c3 container etherpad_app (mesh-only; etherpad_app-http-3012.mesh.diegonmarcos.com)"
     },
     {
-      "host": "c3-cloud-data-apps-filebrowser.diegonmarcos.com",
+      "host": "c3-filebrowser-app.diegonmarcos.com",
       "path": null,
       "upstream": "10.0.0.6:3015",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "c3 container Cloud_Data-Apps_FileBrowser (mesh-only; filebrowser_app-http-3015.mesh.diegonmarcos.com)"
+      "notes": "c3 container filebrowser_app (mesh-only; filebrowser_app-http-3015.mesh.diegonmarcos.com)"
     },
     {
-      "host": "c3-cloud-data-apps-grist.diegonmarcos.com",
+      "host": "c3-grist-app.diegonmarcos.com",
       "path": null,
       "upstream": "10.0.0.6:3011",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "c3 container Cloud_Data-Apps_Grist (mesh-only; grist_app-http-3011.mesh.diegonmarcos.com)"
+      "notes": "c3 container grist_app (mesh-only; grist_app-http-3011.mesh.diegonmarcos.com)"
     },
     {
       "host": "c3-hedgedoc-app.diegonmarcos.com",
@@ -8805,7 +8799,7 @@
       "tls": "on_demand",
       "zone": "com",
       "service": "cloud-notes-web",
-      "notes": "underscore → TLS broken"
+      "notes": null
     },
     {
       "host": "code-server-http-8443.mesh.diegonmarcos.com",
