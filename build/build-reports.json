@@ -1274,8 +1274,7 @@
         "wake_revealmd": 23014,
         "wake_zap": 28102,
         "wake_steel_browser": 23010,
-        "wake_openclaw": 28789,
-        "wake_paca": 28095
+        "wake_openclaw": 28789
       },
       "health": null
     },
@@ -3885,8 +3884,7 @@
           "wake_revealmd": 23014,
           "wake_zap": 28102,
           "wake_steel_browser": 23010,
-          "wake_openclaw": 28789,
-          "wake_paca": 28095
+          "wake_openclaw": 28789
         },
         "health": null
       },
