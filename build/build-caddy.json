@@ -1240,23 +1240,14 @@
     },
     {
       "domain": "cloud-browser.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-browser",
       "web": {
-        "_doc": "#876 Cloud Browser as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-browser-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-browser-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Browser.wasm.zip",
-        "gh_asset": "Cloud-Browser.wasm.zip",
-        "portal_slug": "cloud-browser",
-        "entry": "index.html",
-        "tester": "test-browser-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-browser/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-browser: web target wasm bundle cloud-browser (Authelia-gated)"
+      "comment": "APK cloud-browser: no web target, landing redirect"
     },
     {
       "domain": "cloud-c3.diegonmarcos.com",
@@ -1265,101 +1256,125 @@
       "apk": "cloud-c3",
       "web": {
         "kind": "none",
-        "reason": "#2203: the SvelteKit mimic in cloudy-h-webapps-mob serves /cloud-webapps/cloud-c3/ until the wasm renders the real screens from the ui module; flipped to wasm in that commit",
-        "_doc_retired": "#1320 retired: the web edition of this app is now the SvelteKit mimic in diegonmarcos/cloudy-h-webapps-mob (https://diegonmarcos.github.io/cloud-webapps/cloud-c3/), so ship-cloud-c3-wasm.yml is no longer rendered (the workflow engine renders kind wasm only). The last Kotlin/Wasm zip stays on the rolling release until the /cloud-web/ cut-over.",
-        "_doc": "#876 Cloud C3 as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-c3-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-c3-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-C3.wasm.zip",
-        "gh_asset": "Cloud-C3.wasm.zip",
-        "portal_slug": "cloud-c3",
-        "entry": "index.html",
-        "tester": "test-c3-web.sh",
-        "size_budget_mb": 20
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
       "comment": "APK cloud-c3: no web target, landing redirect"
     },
     {
       "domain": "cloud-c3-morpheus.diegonmarcos.com",
-      "landing_only": true,
+      "upstream": "https://diegonmarcos.github.io",
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-c3-morpheus",
-      "comment": "APK cloud-c3-morpheus: no web target, landing redirect"
+      "web": {
+        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of its Ship runs <module>:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. docs: the parts of this file the page reads (public); nothing else of it reaches the page.",
+        "kind": "wasm",
+        "module": ":app",
+        "host": "ubuntu-latest",
+        "entry": "index.html",
+        "artifact": "C3-Morpheus.wasm.zip",
+        "gh_asset": "C3-Morpheus.wasm.zip",
+        "portal_slug": "c3-morpheus",
+        "size_budget_mb": 20,
+        "docs": {
+          "surfaces.dagu_url": "build.json::surfaces.dagu_url",
+          "surfaces.paca_url": "build.json::surfaces.paca_url",
+          "surfaces.paca_direct": "build.json::surfaces.paca_direct",
+          "surfaces.superapp_package": "build.json::surfaces.superapp_package"
+        },
+        "serve_path": "/cloud-web/apps/c3-morpheus/"
+      },
+      "comment": "APK cloud-c3-morpheus: web target wasm bundle c3-morpheus (Authelia-gated)"
     },
     {
       "domain": "cloud-c3-watchdog.diegonmarcos.com",
-      "landing_only": true,
+      "upstream": "https://diegonmarcos.github.io",
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-c3-watchdog",
-      "comment": "APK cloud-c3-watchdog: no web target, landing redirect"
+      "web": {
+        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of its Ship runs <module>:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. docs: the parts of this file the page reads (public); nothing else of it reaches the page.",
+        "kind": "wasm",
+        "module": ":app",
+        "host": "ubuntu-latest",
+        "entry": "index.html",
+        "artifact": "C3-Watchdog.wasm.zip",
+        "gh_asset": "C3-Watchdog.wasm.zip",
+        "portal_slug": "c3-watchdog",
+        "size_budget_mb": 20,
+        "serve_path": "/cloud-web/apps/c3-watchdog/"
+      },
+      "comment": "APK cloud-c3-watchdog: web target wasm bundle c3-watchdog (Authelia-gated)"
     },
     {
       "domain": "cloud-c3-watchtower.diegonmarcos.com",
-      "landing_only": true,
+      "upstream": "https://diegonmarcos.github.io",
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-c3-watchtower",
-      "comment": "APK cloud-c3-watchtower: no web target, landing redirect"
+      "web": {
+        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of its Ship runs <module>:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. docs: the parts of this file the page reads (public); nothing else of it reaches the page.",
+        "kind": "wasm",
+        "module": ":app",
+        "host": "ubuntu-latest",
+        "entry": "index.html",
+        "artifact": "C3-Watchtower.wasm.zip",
+        "gh_asset": "C3-Watchtower.wasm.zip",
+        "portal_slug": "c3-watchtower",
+        "size_budget_mb": 20,
+        "serve_path": "/cloud-web/apps/c3-watchtower/"
+      },
+      "comment": "APK cloud-c3-watchtower: web target wasm bundle c3-watchtower (Authelia-gated)"
     },
     {
       "domain": "cloud-calc.diegonmarcos.com",
-      "landing_only": true,
+      "upstream": "https://diegonmarcos.github.io",
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-calc",
       "web": {
-        "kind": "none",
-        "reason": "#1320: the SvelteKit mimic in cloudy-h-webapps-mob serves Cloud Calc; pending shared-UI rollout (#2203)",
-        "_doc_retired": "#1320 retired: the web edition of this app is now the SvelteKit mimic in diegonmarcos/cloudy-h-webapps-mob (https://diegonmarcos.github.io/cloud-webapps/cloud-calc/), so ship-cloud-calc-wasm.yml is no longer rendered (the workflow engine renders kind wasm only). The last Kotlin/Wasm zip stays on the rolling release until the /cloud-web/ cut-over.",
-        "_doc": "#876 the calculator as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-calc-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-calc-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`, then diegonmarcos.github.io is told (repository_dispatch cloud-web-refresh). The page is a mocked shell: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, Calculator > Calc is a working keypad, every other page says it lives in the Android app (no libqalculate engine on the web). The APK's own ship ignores this directory.",
-        "dir": "web",
+        "_doc": "#2463 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of ship-cloud-calc.yml runs <module>:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. docs: the parts of this file the page reads (public); nothing else of it reaches the page.",
+        "kind": "wasm",
+        "module": ":app",
         "host": "ubuntu-latest",
+        "entry": "index.html",
         "artifact": "Cloud-Calc.wasm.zip",
         "gh_asset": "Cloud-Calc.wasm.zip",
         "portal_slug": "cloud-calc",
-        "entry": "index.html",
-        "tester": "test-calc-web.sh",
-        "size_budget_mb": 20
+        "size_budget_mb": 20,
+        "docs": {
+          "ui.sections": "build.json::ui.sections",
+          "ui.bottom_nav": "build.json::ui.bottom_nav",
+          "ui.default_section": "build.json::ui.default_section",
+          "ui.tile_columns": "build.json::ui.tile_columns",
+          "ui.modes": "build.json::ui.modes",
+          "jev": "build.json::jev",
+          "sound": "build.json::sound",
+          "camera": "build.json::camera",
+          "sensors": "build.json::sensors",
+          "latex": "build.json::latex"
+        },
+        "serve_path": "/cloud-web/apps/cloud-calc/"
       },
-      "comment": "APK cloud-calc: no web target, landing redirect"
+      "comment": "APK cloud-calc: web target wasm bundle cloud-calc (Authelia-gated)"
     },
     {
       "domain": "cloud-camera.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-camera",
       "web": {
-        "_doc": "#876 Cloud Camera as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-camera-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-camera-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Camera.wasm.zip",
-        "gh_asset": "Cloud-Camera.wasm.zip",
-        "portal_slug": "cloud-camera",
-        "entry": "index.html",
-        "tester": "test-camera-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-camera/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-camera: web target wasm bundle cloud-camera (Authelia-gated)"
+      "comment": "APK cloud-camera: no web target, landing redirect"
     },
     {
       "domain": "cloud-canvas.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-canvas",
       "web": {
-        "_doc": "#876 Cloud Canvas as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-canvas-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-cloud-canvas-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Canvas.wasm.zip",
-        "gh_asset": "Cloud-Canvas.wasm.zip",
-        "portal_slug": "cloud-canvas",
-        "entry": "index.html",
-        "tester": "test-cloud-canvas-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-canvas/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-canvas: web target wasm bundle cloud-canvas (Authelia-gated)"
+      "comment": "APK cloud-canvas: no web target, landing redirect"
     },
     {
       "domain": "cloud-chat.diegonmarcos.com",
@@ -1367,6 +1382,7 @@
       "landing": "https://diegonmarcos.github.io/c__Cloud/c_inboxes/cloud-chat/",
       "apk": "cloud-chat",
       "web": {
+        "reason": "#2490 third-party fork (Mattermost React Native app): the Android app is not rewritten; the web build is Mattermost's own web app, built from its source in its container.",
         "kind": "container",
         "target": "mattermost"
       },
@@ -1374,23 +1390,15 @@
     },
     {
       "domain": "cloud-code.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "10.0.0.6:8443",
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-code",
       "web": {
-        "_doc": "#876 Cloud Code as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-code-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-code-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: this app declares no bottom-nav island, so the page is one dense list of mock data. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Code.wasm.zip",
-        "gh_asset": "Cloud-Code.wasm.zip",
-        "portal_slug": "cloud-code",
-        "entry": "index.html",
-        "tester": "test-code-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-code/"
+        "kind": "container",
+        "target": "code-server",
+        "reason": "#2490 Cordova fork (Acode): its www/ needs native plugins and does not run in a browser; the web editor is the fleet's code-server, served by its container."
       },
-      "comment": "APK cloud-code: web target wasm bundle cloud-code (Authelia-gated)"
+      "comment": "APK cloud-code: web target container code-server"
     },
     {
       "domain": "cloud-contacts.diegonmarcos.com",
@@ -1405,44 +1413,26 @@
     },
     {
       "domain": "cloud-dialer.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-dialer",
       "web": {
-        "_doc": "#876 Cloud Dialer as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-dialer-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-dialer-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Dialer.wasm.zip",
-        "gh_asset": "Cloud-Dialer.wasm.zip",
-        "portal_slug": "cloud-dialer",
-        "entry": "index.html",
-        "tester": "test-dialer-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-dialer/"
+        "kind": "none",
+        "reason": "#2490 telephony fork without an upstream web; its contact data is served by Cloud Contacts web."
       },
-      "comment": "APK cloud-dialer: web target wasm bundle cloud-dialer (Authelia-gated)"
+      "comment": "APK cloud-dialer: no web target, landing redirect"
     },
     {
       "domain": "cloud-drive.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-drive",
       "web": {
-        "_doc": "#876 Cloud Drive as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-drive-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-drive-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
+        "kind": "none",
         "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Drive.wasm.zip",
-        "gh_asset": "Cloud-Drive.wasm.zip",
-        "portal_slug": "cloud-drive",
-        "entry": "index.html",
-        "tester": "test-drive-web.sh",
-        "size_budget_mb": 20,
-        "gradle_extra": " --refresh-dependencies",
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-drive/"
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-drive: web target wasm bundle cloud-drive (Authelia-gated)"
+      "comment": "APK cloud-drive: no web target, landing redirect"
     },
     {
       "domain": "cloud-gallery.diegonmarcos.com",
@@ -1450,6 +1440,7 @@
       "landing": "https://diegonmarcos.github.io/c__Cloud/c_data-apps/cloud-gallery/",
       "apk": "cloud-gallery",
       "web": {
+        "reason": "#2490 third-party fork (ReFra gallery): the Android app is not rewritten; the web build is PhotoPrism's own web app, built from its source in its container.",
         "kind": "container",
         "target": "photoprism_app"
       },
@@ -1457,54 +1448,60 @@
     },
     {
       "domain": "cloud-keyboard.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-keyboard",
       "web": {
-        "_doc": "#876 Cloud Keyboard as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-keyboard-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-cloud-keyboard-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Keyboard.wasm.zip",
-        "gh_asset": "Cloud-Keyboard.wasm.zip",
-        "portal_slug": "cloud-keyboard",
-        "entry": "index.html",
-        "tester": "test-cloud-keyboard-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-keyboard/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-keyboard: web target wasm bundle cloud-keyboard (Authelia-gated)"
+      "comment": "APK cloud-keyboard: no web target, landing redirect"
     },
     {
       "domain": "cloud-kg-store.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-kg-store",
       "web": {
-        "_doc": "#876 Cloud KG Store as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-kg-store-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-cloud-kg-store-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-KG-Store.wasm.zip",
-        "gh_asset": "Cloud-KG-Store.wasm.zip",
-        "portal_slug": "cloud-kg-store",
-        "entry": "index.html",
-        "tester": "test-cloud-kg-store-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-kg-store/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-kg-store: web target wasm bundle cloud-kg-store (Authelia-gated)"
+      "comment": "APK cloud-kg-store: no web target, landing redirect"
     },
     {
       "domain": "cloud-mail.diegonmarcos.com",
-      "upstream": "10.0.0.6:3000",
+      "upstream": "https://diegonmarcos.github.io",
       "landing": "https://diegonmarcos.github.io/c__Cloud/c_inboxes/cloud-mail/",
       "apk": "cloud-mail",
       "web": {
-        "kind": "container",
-        "target": "cloud-webmail"
+        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module (commonMain + wasmJsMain), compiled by the WASM-MANAGED job of its Ship from the same commit as the APK (app/web.gradle). docs: the parts of this file the page reads (public); nothing else of it reaches the page, and mail is read from the fleet at runtime only. container: the fleet's webmail container, listed beside it (Home > Webmail opens it).",
+        "kind": "wasm",
+        "module": ":app",
+        "host": "ubuntu-latest",
+        "entry": "index.html",
+        "artifact": "Cloud-Mail.wasm.zip",
+        "gh_asset": "Cloud-Mail.wasm.zip",
+        "portal_slug": "cloud-mail",
+        "size_budget_mb": 20,
+        "modules": [
+          "libs:platform",
+          "libs:ui-kit",
+          "libs:bottomnav",
+          "libs:ui-nav-bars",
+          "libs:theme-background",
+          "libs:ui-icons"
+        ],
+        "docs": {
+          "ui.sections": "build.json::ui.sections",
+          "ui.bottom_nav": "build.json::ui.bottom_nav",
+          "ui.default_section": "build.json::ui.default_section"
+        },
+        "container": {
+          "target": "cloud-webmail"
+        },
+        "serve_path": "/cloud-web/apps/cloud-mail/"
       },
-      "comment": "APK cloud-mail: web target container cloud-webmail"
+      "comment": "APK cloud-mail: web target wasm bundle cloud-mail (Authelia-gated)"
     },
     {
       "domain": "cloud-matrix.diegonmarcos.com",
@@ -1512,6 +1509,7 @@
       "landing": "https://diegonmarcos.github.io/c__Cloud/c_inboxes/cloud-matrix/",
       "apk": "cloud-matrix",
       "web": {
+        "reason": "#2490 third-party fork (Element X): the Android app is not rewritten; the web build is Element Web, built from its own source in its container.",
         "kind": "container",
         "target": "matrix-element"
       },
@@ -1523,20 +1521,30 @@
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-me",
       "web": {
-        "_doc": "#876 Cloud Me as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-me-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-me-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
+        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of ship-cloud-me.yml runs <module>:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. docs: the parts of this file and the public declarations the page reads; no private data reaches the page (the family tree is imported in the browser).",
+        "kind": "wasm",
+        "module": ":app",
         "host": "ubuntu-latest",
+        "entry": "index.html",
         "artifact": "Cloud-Me.wasm.zip",
         "gh_asset": "Cloud-Me.wasm.zip",
         "portal_slug": "cloud-me",
-        "entry": "index.html",
-        "tester": "test-me-web.sh",
-        "_doc_inputs": "#1367 files of this app the page bakes in: the nav is build.json::ui (me-nav.json), so the wasm ship watches and hashes build.json and a nav edit regenerates the web mirror.",
-        "inputs": [
-          "build.json"
-        ],
         "size_budget_mb": 20,
-        "kind": "wasm",
+        "inputs": [
+          "data/ui/buro/nav-value.json",
+          "data/ui/buro/performance.json",
+          "data/health/health_gym.json"
+        ],
+        "testers": [
+          "test-me-web.sh"
+        ],
+        "docs": {
+          "sections.json": "build.json::ui.sections",
+          "bottom_nav.json": "build.json::ui.bottom_nav",
+          "nav-value.json": "data/ui/buro/nav-value.json",
+          "performance.json": "data/ui/buro/performance.json",
+          "health_gym.json": "data/health/health_gym.json"
+        },
         "serve_path": "/cloud-web/apps/cloud-me/"
       },
       "comment": "APK cloud-me: web target wasm bundle cloud-me (Authelia-gated)"
@@ -1547,9 +1555,12 @@
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-media-center",
       "web": {
-        "_doc": "#2212 web.kind none: this app has no Kotlin/Wasm page; the reason is declared, the WebApps tile stays visible and grey.",
+        "_doc": "#2352 the web build IS the APK's own UI: static_dir (tauri.conf.json::build.frontendDist) zipped as gh_asset by 1_cicd/src/cicd/static-web.yml and served at portal_slug.",
         "kind": "none",
-        "reason": "a Tauri 2 shell whose one webview already shows its seven static web pages (music, videos, gallery, books, feed, movies, documentaries); there is no Compose UI to compile to Kotlin/Wasm"
+        "reason": "no Kotlin/Wasm page: a Tauri 2 shell whose one webview shows static web pages; that same web/ is published as the web build (static_dir)",
+        "static_dir": "web",
+        "gh_asset": "Cloud-Media-Center.wasm.zip",
+        "portal_slug": "cloud-media-center"
       },
       "comment": "APK cloud-media-center: no web target, landing redirect"
     },
@@ -1559,119 +1570,80 @@
       "landing": "https://diegonmarcos.github.io/c__Cloud/c_agi/cloud-myterminal/",
       "apk": "cloud-myterminal",
       "web": {
-        "_doc": "#876 Cloud My Terminal as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-myterminal-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-myterminal-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: this app declares no bottom-nav island, so the page is one dense list of mock data. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Myterminal.wasm.zip",
-        "gh_asset": "Cloud-Myterminal.wasm.zip",
-        "portal_slug": "cloud-myterminal",
-        "entry": "index.html",
-        "tester": "test-myterminal-web.sh",
-        "size_budget_mb": 20,
+        "_doc": "#2490 the web build is this app's own module: the WASM-MANAGED job of its Ship runs :hub:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. Configs is the APK's page; the terminal needs the phone and says so. docs: the public parts the page reads.",
         "kind": "wasm",
+        "module": ":hub",
+        "host": "ubuntu-latest",
+        "entry": "index.html",
+        "artifact": "Cloud-MyTerminal.wasm.zip",
+        "gh_asset": "Cloud-MyTerminal.wasm.zip",
+        "portal_slug": "cloud-myterminal",
+        "size_budget_mb": 20,
+        "testers": [
+          "test-myterminal-web.sh"
+        ],
+        "docs": {
+          "terminal-targets": "data/terminal-targets.json",
+          "terminal-backend-default": "build.json::ui.terminal_backend_default"
+        },
         "serve_path": "/cloud-web/apps/cloud-myterminal/"
       },
       "comment": "APK cloud-myterminal: web target wasm bundle cloud-myterminal (Authelia-gated)"
     },
     {
       "domain": "cloud-nav.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-nav",
       "web": {
-        "_doc": "#876 Cloud Nav as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-nav-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-nav-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked shell: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, one page has mock data, the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Nav.wasm.zip",
-        "gh_asset": "Cloud-Nav.wasm.zip",
-        "portal_slug": "cloud-nav",
-        "entry": "index.html",
-        "tester": "test-nav-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-nav/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-nav: web target wasm bundle cloud-nav (Authelia-gated)"
+      "comment": "APK cloud-nav: no web target, landing redirect"
     },
     {
       "domain": "cloud-news.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-news",
       "web": {
-        "_doc": "#876 Cloud News as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-news-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-news-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: this app declares no bottom-nav island, so the page is one dense list of mock data. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-News.wasm.zip",
-        "gh_asset": "Cloud-News.wasm.zip",
-        "portal_slug": "cloud-news",
-        "entry": "index.html",
-        "tester": "test-news-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-news/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-news: web target wasm bundle cloud-news (Authelia-gated)"
+      "comment": "APK cloud-news: no web target, landing redirect"
     },
     {
       "domain": "cloud-notes.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-notes",
       "web": {
-        "_doc": "#876 Cloud Notes as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-notes-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-notes-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Notes.wasm.zip",
-        "gh_asset": "Cloud-Notes.wasm.zip",
-        "portal_slug": "cloud-notes",
-        "entry": "index.html",
-        "tester": "test-notes-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-notes/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-notes: web target wasm bundle cloud-notes (Authelia-gated)"
+      "comment": "APK cloud-notes: no web target, landing redirect"
     },
     {
       "domain": "cloud-office.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-office",
       "web": {
-        "_doc": "#876 Cloud Office as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-office-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by tests/test-office-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: this app declares no bottom-nav island, so the page is one dense list of mock data. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Office.wasm.zip",
-        "gh_asset": "Cloud-Office.wasm.zip",
-        "portal_slug": "cloud-office",
-        "entry": "index.html",
-        "tester": "test-office-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-office/"
+        "kind": "none",
+        "reason": "#2490 Collabora Online server is not deployed in the fleet."
       },
-      "comment": "APK cloud-office: web target wasm bundle cloud-office (Authelia-gated)"
+      "comment": "APK cloud-office: no web target, landing redirect"
     },
     {
       "domain": "cloud-search.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-search",
       "web": {
-        "_doc": "#876 Cloud Search as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-search-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-search-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows sample data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Search.wasm.zip",
-        "gh_asset": "Cloud-Search.wasm.zip",
-        "portal_slug": "cloud-search",
-        "entry": "index.html",
-        "tester": "test-search-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-search/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-search: web target wasm bundle cloud-search (Authelia-gated)"
+      "comment": "APK cloud-search: no web target, landing redirect"
     },
     {
       "domain": "cloud-shopping.diegonmarcos.com",
@@ -1679,79 +1651,57 @@
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-shopping",
       "web": {
-        "_doc": "#876 Cloud Shopping as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-shopping-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-cloud-shopping-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
+        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of its Ship runs <module>:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. docs: the parts of this file the page reads (public); nothing else of it reaches the page.",
+        "kind": "wasm",
+        "module": ":app",
         "host": "ubuntu-latest",
+        "entry": "index.html",
         "artifact": "Cloud-Shopping.wasm.zip",
         "gh_asset": "Cloud-Shopping.wasm.zip",
         "portal_slug": "cloud-shopping",
-        "entry": "index.html",
-        "tester": "test-cloud-shopping-web.sh",
         "size_budget_mb": 20,
-        "kind": "wasm",
+        "docs": {
+          "ui.sections": "build.json::ui.sections",
+          "ui.bottom_nav": "build.json::ui.bottom_nav",
+          "ui.default_section": "build.json::ui.default_section",
+          "shop": "app/src/debug/assets/shop/shop.json"
+        },
         "serve_path": "/cloud-web/apps/cloud-shopping/"
       },
       "comment": "APK cloud-shopping: web target wasm bundle cloud-shopping (Authelia-gated)"
     },
     {
       "domain": "cloud-store.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-store",
       "web": {
-        "_doc": "#876 the store as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-store-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-store-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`, then diegonmarcos.github.io is told (repository_dispatch cloud-web-refresh). portal_slug is the tile's apps/<slug>/ folder on the cloud-web portal; entry is the page inside it. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Store.wasm.zip",
-        "gh_asset": "Cloud-Store.wasm.zip",
-        "portal_slug": "cloud-store",
-        "entry": "index.html",
-        "tester": "test-store-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-store/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-store: web target wasm bundle cloud-store (Authelia-gated)"
+      "comment": "APK cloud-store: no web target, landing redirect"
     },
     {
       "domain": "cloud-superapp.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-superapp",
       "web": {
-        "_doc": "#876 Cloud SuperApp as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-superapp-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-superapp-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-SuperApp.wasm.zip",
-        "gh_asset": "Cloud-SuperApp.wasm.zip",
-        "portal_slug": "cloud-superapp",
-        "entry": "index.html",
-        "tester": "test-superapp-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-superapp/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-superapp: web target wasm bundle cloud-superapp (Authelia-gated)"
+      "comment": "APK cloud-superapp: no web target, landing redirect"
     },
     {
       "domain": "cloud-superintel.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-superintel",
       "web": {
-        "_doc": "#876 Cloud SuperIntel as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-superintel-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-cloud-superintel-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-SuperIntel.wasm.zip",
-        "gh_asset": "Cloud-SuperIntel.wasm.zip",
-        "portal_slug": "cloud-superintel",
-        "entry": "index.html",
-        "tester": "test-cloud-superintel-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-superintel/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-superintel: web target wasm bundle cloud-superintel (Authelia-gated)"
+      "comment": "APK cloud-superintel: no web target, landing redirect"
     },
     {
       "domain": "cloud-tasks.diegonmarcos.com",
@@ -1766,27 +1716,101 @@
     },
     {
       "domain": "cloud-terminal-nix.diegonmarcos.com",
-      "landing_only": true,
+      "upstream": "https://diegonmarcos.github.io",
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-terminal-nix",
       "web": {
-        "_doc": "#2212 web.kind none: this app has no Kotlin/Wasm page; the reason is declared, the WebApps tile stays visible and grey.",
-        "kind": "none",
-        "reason": "a native Nix-on-Droid userland and terminal (PTY over the device's processes and rootfs); there is no browser equivalent"
+        "_doc": "#2490 the web build is this app's :web module: the shared Compose settings pages (ab_cloud-libs-shared/terminal-pages) with the app's own res/values strings, and the terminal page saying it needs the phone. The WASM-MANAGED job of the Ship named in workflow builds it (-Pfleet.wasm=true configures :web only) and publishes gh_asset. testers: the testers that job runs (the APK job runs the whole suite). inputs: sources outside :web that the page is built from. pages: what the headless walk opens (#<id>).",
+        "kind": "wasm",
+        "module": ":web",
+        "host": "ubuntu-latest",
+        "workflow": "ship-cloud-nix-on-droid.yml",
+        "entry": "index.html",
+        "artifact": "Cloud-Terminal-Nix.wasm.zip",
+        "gh_asset": "Cloud-Terminal-Nix.wasm.zip",
+        "portal_slug": "cloud-terminal-nix",
+        "size_budget_mb": 30,
+        "testers": [
+          "test-terminal-pages.sh"
+        ],
+        "inputs": [
+          "../ab_cloud-libs-shared/terminal-pages",
+          "../ab_cloud-libs-shared/web-host",
+          "app/src/main/res/values",
+          "termux-shared/src/main/res/values"
+        ],
+        "pages": [
+          {
+            "id": "terminal"
+          },
+          {
+            "id": "settings"
+          },
+          {
+            "id": "termux"
+          },
+          {
+            "id": "debugging"
+          },
+          {
+            "id": "terminal_io"
+          },
+          {
+            "id": "terminal_view"
+          }
+        ],
+        "serve_path": "/cloud-web/apps/cloud-terminal-nix/"
       },
-      "comment": "APK cloud-terminal-nix: no web target, landing redirect"
+      "comment": "APK cloud-terminal-nix: web target wasm bundle cloud-terminal-nix (Authelia-gated)"
     },
     {
       "domain": "cloud-terminal-termux.diegonmarcos.com",
-      "landing_only": true,
+      "upstream": "https://diegonmarcos.github.io",
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-terminal-termux",
       "web": {
-        "_doc": "#2212 web.kind none: this app has no Kotlin/Wasm page; the reason is declared, the WebApps tile stays visible and grey.",
-        "kind": "none",
-        "reason": "a native Linux userland and terminal emulator (PTY over the device's processes and rootfs); there is no browser equivalent"
+        "_doc": "#2490 the web build is this app's :web module: the shared Compose settings pages (ab_cloud-libs-shared/terminal-pages) with the app's own res/values strings, and the terminal page saying it needs the phone. The WASM-MANAGED job of the Ship named in workflow builds it (-Pfleet.wasm=true configures :web only) and publishes gh_asset. testers: the testers that job runs (the APK job runs the whole suite). inputs: sources outside :web that the page is built from. pages: what the headless walk opens (#<id>).",
+        "kind": "wasm",
+        "module": ":web",
+        "host": "ubuntu-latest",
+        "workflow": "ship-cloud-termux.yml",
+        "entry": "index.html",
+        "artifact": "Cloud-Terminal-Termux.wasm.zip",
+        "gh_asset": "Cloud-Terminal-Termux.wasm.zip",
+        "portal_slug": "cloud-terminal-termux",
+        "size_budget_mb": 30,
+        "testers": [
+          "test-terminal-pages.sh"
+        ],
+        "inputs": [
+          "../ab_cloud-libs-shared/terminal-pages",
+          "../ab_cloud-libs-shared/web-host",
+          "app/src/main/res/values",
+          "termux-shared/src/main/res/values"
+        ],
+        "pages": [
+          {
+            "id": "terminal"
+          },
+          {
+            "id": "settings"
+          },
+          {
+            "id": "termux"
+          },
+          {
+            "id": "debugging"
+          },
+          {
+            "id": "terminal_io"
+          },
+          {
+            "id": "terminal_view"
+          }
+        ],
+        "serve_path": "/cloud-web/apps/cloud-terminal-termux/"
       },
-      "comment": "APK cloud-terminal-termux: no web target, landing redirect"
+      "comment": "APK cloud-terminal-termux: web target wasm bundle cloud-terminal-termux (Authelia-gated)"
     },
     {
       "domain": "cloud-tools-small-llms.diegonmarcos.com",
@@ -1794,59 +1818,49 @@
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-tools-small-llms",
       "web": {
-        "_doc": "#876 Cloud Tools Small LLMs as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-tools-small-llms-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-tools-small-llms-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
+        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of ship-cloud-tools-small-llms.yml runs :app:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. Models, MLs and Apps are the APK's commonMain pages; AI, Store, Sensors and Settings act on the phone and say so. docs: the public files the page reads.",
+        "kind": "wasm",
+        "module": ":app",
         "host": "ubuntu-latest",
+        "entry": "index.html",
         "artifact": "Cloud-Tools-Small-LLMs.wasm.zip",
         "gh_asset": "Cloud-Tools-Small-LLMs.wasm.zip",
         "portal_slug": "cloud-tools-small-llms",
-        "entry": "index.html",
-        "tester": "test-tools-small-llms-web.sh",
         "size_budget_mb": 20,
-        "kind": "wasm",
+        "docs": {
+          "tools-models": "../data/fleet/app/com.diegonmarcos.cloudtoolssmallllms/tools-models.json",
+          "constellation-fleet": "../aa_cloud-superapp/data/constellation-fleet.json",
+          "ml-pages": "build.json::ui.ml_pages",
+          "ui.sections": "build.json::ui.sections",
+          "ui.bottom_nav": "build.json::ui.bottom_nav",
+          "ui.default_section": "build.json::ui.default_section"
+        },
         "serve_path": "/cloud-web/apps/cloud-tools-small-llms/"
       },
       "comment": "APK cloud-tools-small-llms: web target wasm bundle cloud-tools-small-llms (Authelia-gated)"
     },
     {
       "domain": "cloud-vault.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "10.0.0.6:8880",
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-vault",
       "web": {
-        "_doc": "#876 Cloud Vault as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-vault-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-vault-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Vault.wasm.zip",
-        "gh_asset": "Cloud-Vault.wasm.zip",
-        "portal_slug": "cloud-vault",
-        "entry": "index.html",
-        "tester": "test-vault-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-vault/"
+        "kind": "container",
+        "target": "vaultwarden",
+        "reason": "#2490 third-party fork (Bitwarden): the Android app is not rewritten; the web build is the Vaultwarden web vault served by its container."
       },
-      "comment": "APK cloud-vault: web target wasm bundle cloud-vault (Authelia-gated)"
+      "comment": "APK cloud-vault: web target container vaultwarden"
     },
     {
       "domain": "cloud-wallet.diegonmarcos.com",
-      "upstream": "https://diegonmarcos.github.io",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-wallet",
       "web": {
-        "_doc": "#876 Cloud Wallet as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-wallet-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-wallet-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
-        "host": "ubuntu-latest",
-        "artifact": "Cloud-Wallet.wasm.zip",
-        "gh_asset": "Cloud-Wallet.wasm.zip",
-        "portal_slug": "cloud-wallet",
-        "entry": "index.html",
-        "tester": "test-wallet-web.sh",
-        "size_budget_mb": 20,
-        "kind": "wasm",
-        "serve_path": "/cloud-web/apps/cloud-wallet/"
+        "kind": "none",
+        "reason": "#2463: the web bridge is deleted (owner order); this app is listed in WebApps again when its Kotlin Multiplatform module builds its own wasm."
       },
-      "comment": "APK cloud-wallet: web target wasm bundle cloud-wallet (Authelia-gated)"
+      "comment": "APK cloud-wallet: no web target, landing redirect"
     },
     {
       "domain": "cloud-wiki.diegonmarcos.com",
@@ -1854,16 +1868,20 @@
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-wiki",
       "web": {
-        "_doc": "#876 Cloud Wiki as a Kotlin/Wasm page (web/ is its own gradle root; the shared libs' pure-Compose sources arrive through the ab_cloud-libs-shared/web composite). Rendered into 1_cicd/src/cicd/ship-cloud-wiki-wasm.yml by the workflow generator: `./gradlew wasmJsBrowserDistribution` in `dir`, tested by test/test-cloud-wiki-web.sh, `build/dist/wasmJs/productionExecutable` zipped to `artifact` and attached to the rolling release as `gh_asset`. A mocked page: the island and tab strips are ui.bottom_nav / ui.sections as the Android shell reads them, the first section shows mock data and the rest say they live in the Android app. The APK's own ship ignores this directory.",
-        "dir": "web",
+        "_doc": "#2490 the web build is this app's own Kotlin Multiplatform module: the WASM-MANAGED job of ship-cloud-wiki.yml runs :app:wasmJsBrowserDistribution from the same commit as the APK and publishes gh_asset. The hubs, topics and graph are the APK's commonMain pages; Chronos and Sacred Geometry need the repository clone the phone keeps and say so. dataset_url: the content repo's generated wiki.json, read at run time.",
+        "kind": "wasm",
+        "module": ":app",
         "host": "ubuntu-latest",
+        "entry": "index.html",
         "artifact": "Cloud-Wiki.wasm.zip",
         "gh_asset": "Cloud-Wiki.wasm.zip",
         "portal_slug": "cloud-wiki",
-        "entry": "index.html",
-        "tester": "test-cloud-wiki-web.sh",
         "size_budget_mb": 20,
-        "kind": "wasm",
+        "dataset_url": "https://raw.githubusercontent.com/diegonmarcos/Projects-Library-KG/main/wiki.json",
+        "docs": {
+          "ui.sections": "build.json::ui.sections",
+          "dataset_url": "build.json::web.dataset_url"
+        },
         "serve_path": "/cloud-web/apps/cloud-wiki/"
       },
       "comment": "APK cloud-wiki: web target wasm bundle cloud-wiki (Authelia-gated)"
@@ -3538,6 +3556,12 @@
       "source": "url_scheme"
     },
     {
+      "service": "cloud-code.mesh.diegonmarcos.com",
+      "upstream": "10.0.0.6:8443",
+      "scheme": "apk",
+      "source": "url_scheme"
+    },
+    {
       "service": "cloud-contacts.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:5233",
       "scheme": "apk",
@@ -3550,12 +3574,6 @@
       "source": "url_scheme"
     },
     {
-      "service": "cloud-mail.mesh.diegonmarcos.com",
-      "upstream": "10.0.0.6:3000",
-      "scheme": "apk",
-      "source": "url_scheme"
-    },
-    {
       "service": "cloud-matrix.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:8083",
       "scheme": "apk",
@@ -3564,6 +3582,12 @@
     {
       "service": "cloud-tasks.mesh.diegonmarcos.com",
       "upstream": "10.0.0.6:5232",
+      "scheme": "apk",
+      "source": "url_scheme"
+    },
+    {
+      "service": "cloud-vault.mesh.diegonmarcos.com",
+      "upstream": "10.0.0.6:8880",
       "scheme": "apk",
       "source": "url_scheme"
     }
@@ -3989,7 +4013,7 @@
       {
         "host": "cloud-browser.diegonmarcos.com",
         "apk": "cloud-browser",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
@@ -4001,37 +4025,37 @@
       {
         "host": "cloud-c3-morpheus.diegonmarcos.com",
         "apk": "cloud-c3-morpheus",
-        "web_kind": null,
+        "web_kind": "wasm",
         "private": null
       },
       {
         "host": "cloud-c3-watchdog.diegonmarcos.com",
         "apk": "cloud-c3-watchdog",
-        "web_kind": null,
+        "web_kind": "wasm",
         "private": null
       },
       {
         "host": "cloud-c3-watchtower.diegonmarcos.com",
         "apk": "cloud-c3-watchtower",
-        "web_kind": null,
+        "web_kind": "wasm",
         "private": null
       },
       {
         "host": "cloud-calc.diegonmarcos.com",
         "apk": "cloud-calc",
-        "web_kind": "none",
+        "web_kind": "wasm",
         "private": null
       },
       {
         "host": "cloud-camera.diegonmarcos.com",
         "apk": "cloud-camera",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
         "host": "cloud-canvas.diegonmarcos.com",
         "apk": "cloud-canvas",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
@@ -4043,8 +4067,8 @@
       {
         "host": "cloud-code.diegonmarcos.com",
         "apk": "cloud-code",
-        "web_kind": "wasm",
-        "private": null
+        "web_kind": "container",
+        "private": "cloud-code.mesh.diegonmarcos.com"
       },
       {
         "host": "cloud-contacts.diegonmarcos.com",
@@ -4055,13 +4079,13 @@
       {
         "host": "cloud-dialer.diegonmarcos.com",
         "apk": "cloud-dialer",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
         "host": "cloud-drive.diegonmarcos.com",
         "apk": "cloud-drive",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
@@ -4073,20 +4097,20 @@
       {
         "host": "cloud-keyboard.diegonmarcos.com",
         "apk": "cloud-keyboard",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
         "host": "cloud-kg-store.diegonmarcos.com",
         "apk": "cloud-kg-store",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
         "host": "cloud-mail.diegonmarcos.com",
         "apk": "cloud-mail",
-        "web_kind": "container",
-        "private": "cloud-mail.mesh.diegonmarcos.com"
+        "web_kind": "wasm",
+        "private": null
       },
       {
         "host": "cloud-matrix.diegonmarcos.com",
@@ -4115,31 +4139,31 @@
       {
         "host": "cloud-nav.diegonmarcos.com",
         "apk": "cloud-nav",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
         "host": "cloud-news.diegonmarcos.com",
         "apk": "cloud-news",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
         "host": "cloud-notes.diegonmarcos.com",
         "apk": "cloud-notes",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
         "host": "cloud-office.diegonmarcos.com",
         "apk": "cloud-office",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
         "host": "cloud-search.diegonmarcos.com",
         "apk": "cloud-search",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
@@ -4151,19 +4175,19 @@
       {
         "host": "cloud-store.diegonmarcos.com",
         "apk": "cloud-store",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
         "host": "cloud-superapp.diegonmarcos.com",
         "apk": "cloud-superapp",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
         "host": "cloud-superintel.diegonmarcos.com",
         "apk": "cloud-superintel",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
@@ -4175,13 +4199,13 @@
       {
         "host": "cloud-terminal-nix.diegonmarcos.com",
         "apk": "cloud-terminal-nix",
-        "web_kind": "none",
+        "web_kind": "wasm",
         "private": null
       },
       {
         "host": "cloud-terminal-termux.diegonmarcos.com",
         "apk": "cloud-terminal-termux",
-        "web_kind": "none",
+        "web_kind": "wasm",
         "private": null
       },
       {
@@ -4193,13 +4217,13 @@
       {
         "host": "cloud-vault.diegonmarcos.com",
         "apk": "cloud-vault",
-        "web_kind": "wasm",
-        "private": null
+        "web_kind": "container",
+        "private": "cloud-vault.mesh.diegonmarcos.com"
       },
       {
         "host": "cloud-wallet.diegonmarcos.com",
         "apk": "cloud-wallet",
-        "web_kind": "wasm",
+        "web_kind": "none",
         "private": null
       },
       {
@@ -6890,12 +6914,12 @@
     {
       "host": "cloud-browser.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-browser: web target wasm bundle cloud-browser (Authelia-gated)"
+      "notes": "APK cloud-browser: no web target, landing redirect"
     },
     {
       "host": "cloud-c3.diegonmarcos.com",
@@ -6910,62 +6934,62 @@
     {
       "host": "cloud-c3-morpheus.diegonmarcos.com",
       "path": null,
-      "upstream": "?",
+      "upstream": "https://diegonmarcos.github.io",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-c3-morpheus: no web target, landing redirect"
+      "notes": "APK cloud-c3-morpheus: web target wasm bundle c3-morpheus (Authelia-gated)"
     },
     {
       "host": "cloud-c3-watchdog.diegonmarcos.com",
       "path": null,
-      "upstream": "?",
+      "upstream": "https://diegonmarcos.github.io",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-c3-watchdog: no web target, landing redirect"
+      "notes": "APK cloud-c3-watchdog: web target wasm bundle c3-watchdog (Authelia-gated)"
     },
     {
       "host": "cloud-c3-watchtower.diegonmarcos.com",
       "path": null,
-      "upstream": "?",
+      "upstream": "https://diegonmarcos.github.io",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-c3-watchtower: no web target, landing redirect"
+      "notes": "APK cloud-c3-watchtower: web target wasm bundle c3-watchtower (Authelia-gated)"
     },
     {
       "host": "cloud-calc.diegonmarcos.com",
       "path": null,
+      "upstream": "https://diegonmarcos.github.io",
+      "kind": "reverse_proxy",
+      "tls": "public",
+      "zone": "com",
+      "service": null,
+      "notes": "APK cloud-calc: web target wasm bundle cloud-calc (Authelia-gated)"
+    },
+    {
+      "host": "cloud-camera.diegonmarcos.com",
+      "path": null,
       "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-calc: no web target, landing redirect"
-    },
-    {
-      "host": "cloud-camera.diegonmarcos.com",
-      "path": null,
-      "upstream": "https://diegonmarcos.github.io",
-      "kind": "reverse_proxy",
-      "tls": "public",
-      "zone": "com",
-      "service": null,
-      "notes": "APK cloud-camera: web target wasm bundle cloud-camera (Authelia-gated)"
+      "notes": "APK cloud-camera: no web target, landing redirect"
     },
     {
       "host": "cloud-canvas.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-canvas: web target wasm bundle cloud-canvas (Authelia-gated)"
+      "notes": "APK cloud-canvas: no web target, landing redirect"
     },
     {
       "host": "cloud-chat.diegonmarcos.com",
@@ -6980,12 +7004,12 @@
     {
       "host": "cloud-code.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "10.0.0.6:8443",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-code: web target wasm bundle cloud-code (Authelia-gated)"
+      "notes": "APK cloud-code: web target container code-server"
     },
     {
       "host": "cloud-contacts.diegonmarcos.com",
@@ -7000,22 +7024,22 @@
     {
       "host": "cloud-dialer.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-dialer: web target wasm bundle cloud-dialer (Authelia-gated)"
+      "notes": "APK cloud-dialer: no web target, landing redirect"
     },
     {
       "host": "cloud-drive.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-drive: web target wasm bundle cloud-drive (Authelia-gated)"
+      "notes": "APK cloud-drive: no web target, landing redirect"
     },
     {
       "host": "cloud-gallery.diegonmarcos.com",
@@ -7030,32 +7054,32 @@
     {
       "host": "cloud-keyboard.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-keyboard: web target wasm bundle cloud-keyboard (Authelia-gated)"
+      "notes": "APK cloud-keyboard: no web target, landing redirect"
     },
     {
       "host": "cloud-kg-store.diegonmarcos.com",
       "path": null,
+      "upstream": "?",
+      "kind": "reverse_proxy",
+      "tls": "public",
+      "zone": "com",
+      "service": null,
+      "notes": "APK cloud-kg-store: no web target, landing redirect"
+    },
+    {
+      "host": "cloud-mail.diegonmarcos.com",
+      "path": null,
       "upstream": "https://diegonmarcos.github.io",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-kg-store: web target wasm bundle cloud-kg-store (Authelia-gated)"
-    },
-    {
-      "host": "cloud-mail.diegonmarcos.com",
-      "path": null,
-      "upstream": "10.0.0.6:3000",
-      "kind": "reverse_proxy",
-      "tls": "public",
-      "zone": "com",
-      "service": null,
-      "notes": "APK cloud-mail: web target container cloud-webmail"
+      "notes": "APK cloud-mail: web target wasm bundle cloud-mail (Authelia-gated)"
     },
     {
       "host": "cloud-matrix.diegonmarcos.com",
@@ -7100,52 +7124,52 @@
     {
       "host": "cloud-nav.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-nav: web target wasm bundle cloud-nav (Authelia-gated)"
+      "notes": "APK cloud-nav: no web target, landing redirect"
     },
     {
       "host": "cloud-news.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-news: web target wasm bundle cloud-news (Authelia-gated)"
+      "notes": "APK cloud-news: no web target, landing redirect"
     },
     {
       "host": "cloud-notes.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-notes: web target wasm bundle cloud-notes (Authelia-gated)"
+      "notes": "APK cloud-notes: no web target, landing redirect"
     },
     {
       "host": "cloud-office.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-office: web target wasm bundle cloud-office (Authelia-gated)"
+      "notes": "APK cloud-office: no web target, landing redirect"
     },
     {
       "host": "cloud-search.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-search: web target wasm bundle cloud-search (Authelia-gated)"
+      "notes": "APK cloud-search: no web target, landing redirect"
     },
     {
       "host": "cloud-shopping.diegonmarcos.com",
@@ -7160,32 +7184,32 @@
     {
       "host": "cloud-store.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-store: web target wasm bundle cloud-store (Authelia-gated)"
+      "notes": "APK cloud-store: no web target, landing redirect"
     },
     {
       "host": "cloud-superapp.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-superapp: web target wasm bundle cloud-superapp (Authelia-gated)"
+      "notes": "APK cloud-superapp: no web target, landing redirect"
     },
     {
       "host": "cloud-superintel.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-superintel: web target wasm bundle cloud-superintel (Authelia-gated)"
+      "notes": "APK cloud-superintel: no web target, landing redirect"
     },
     {
       "host": "cloud-tasks.diegonmarcos.com",
@@ -7200,22 +7224,22 @@
     {
       "host": "cloud-terminal-nix.diegonmarcos.com",
       "path": null,
-      "upstream": "?",
+      "upstream": "https://diegonmarcos.github.io",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-terminal-nix: no web target, landing redirect"
+      "notes": "APK cloud-terminal-nix: web target wasm bundle cloud-terminal-nix (Authelia-gated)"
     },
     {
       "host": "cloud-terminal-termux.diegonmarcos.com",
       "path": null,
-      "upstream": "?",
+      "upstream": "https://diegonmarcos.github.io",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-terminal-termux: no web target, landing redirect"
+      "notes": "APK cloud-terminal-termux: web target wasm bundle cloud-terminal-termux (Authelia-gated)"
     },
     {
       "host": "cloud-tools-small-llms.diegonmarcos.com",
@@ -7230,22 +7254,22 @@
     {
       "host": "cloud-vault.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "10.0.0.6:8880",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-vault: web target wasm bundle cloud-vault (Authelia-gated)"
+      "notes": "APK cloud-vault: web target container vaultwarden"
     },
     {
       "host": "cloud-wallet.diegonmarcos.com",
       "path": null,
-      "upstream": "https://diegonmarcos.github.io",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-wallet: web target wasm bundle cloud-wallet (Authelia-gated)"
+      "notes": "APK cloud-wallet: no web target, landing redirect"
     },
     {
       "host": "cloud-wiki.diegonmarcos.com",
