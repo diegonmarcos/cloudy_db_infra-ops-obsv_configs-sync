@@ -1841,7 +1841,7 @@
     },
     {
       "domain": "cloud-vault.diegonmarcos.com",
-      "upstream": "10.0.0.6:8880",
+      "landing_only": true,
       "landing": "https://diegonmarcos.github.io/c__Cloud/",
       "apk": "cloud-vault",
       "web": {
@@ -1849,7 +1849,7 @@
         "target": "vaultwarden",
         "reason": "#2490 third-party fork (Bitwarden): the Android app is not rewritten; the web build is the Vaultwarden web vault served by its container."
       },
-      "comment": "APK cloud-vault: web target container vaultwarden"
+      "comment": "APK cloud-vault: web target container vaultwarden authenticates itself, served on the mesh name only"
     },
     {
       "domain": "cloud-wallet.diegonmarcos.com",
@@ -7254,12 +7254,12 @@
     {
       "host": "cloud-vault.diegonmarcos.com",
       "path": null,
-      "upstream": "10.0.0.6:8880",
+      "upstream": "?",
       "kind": "reverse_proxy",
       "tls": "public",
       "zone": "com",
       "service": null,
-      "notes": "APK cloud-vault: web target container vaultwarden"
+      "notes": "APK cloud-vault: web target container vaultwarden authenticates itself, served on the mesh name only"
     },
     {
       "host": "cloud-wallet.diegonmarcos.com",

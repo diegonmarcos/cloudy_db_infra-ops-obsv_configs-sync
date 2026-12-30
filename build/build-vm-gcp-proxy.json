@@ -8,7 +8,7 @@
       "dir": "infra-api_cloudy-mail-http-to-smtp-api",
       "compose_path": "/opt/containers/cloudy-mail-http-to-smtp-api",
       "images": [],
-      "has_docker_build": true,
+      "has_docker_build": false,
       "on_demand": false
     }
   ],

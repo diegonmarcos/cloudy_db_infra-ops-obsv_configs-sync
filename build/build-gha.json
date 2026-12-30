@@ -49,13 +49,6 @@
       "runner_label": "oci-apps-ship",
       "min_free_gb": 12,
       "wg_ip": "10.0.0.6"
-    },
-    "gcp-proxy": {
-      "ssh_secret": "GCP_PROXY_SSH_KEY",
-      "user": "diego",
-      "host_secret": "GCP_PROXY_HOST",
-      "user_secret": "GCP_PROXY_USER",
-      "wg_ip": null
     }
   },
   "services": {
@@ -197,11 +190,6 @@
     "cloudy-drive-git-proxy-go-api": {
       "dir": "infra-api_cloudy-drive-git-proxy-go-api",
       "vm": "oci-analytics",
-      "has_docker": true
-    },
-    "cloudy-mail-http-to-smtp-api": {
-      "dir": "infra-api_cloudy-mail-http-to-smtp-api",
-      "vm": "gcp-proxy",
       "has_docker": true
     },
     "google-personal-mcp": {
@@ -627,6 +615,21 @@
     "vaultwarden": {
       "dir": "user-vault_vaultwarden",
       "vm": "oci-apps",
+      "has_docker": true
+    }
+  },
+  "standby_vms": {
+    "gcp-proxy": {
+      "ssh_secret": "GCP_PROXY_SSH_KEY",
+      "user": "diego",
+      "host_secret": "GCP_PROXY_HOST",
+      "user_secret": "GCP_PROXY_USER"
+    }
+  },
+  "standby_services": {
+    "cloudy-mail-http-to-smtp-api": {
+      "dir": "infra-api_cloudy-mail-http-to-smtp-api",
+      "vm": "gcp-proxy",
       "has_docker": true
     }
   }
