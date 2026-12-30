@@ -14483,6 +14483,7 @@
           "volumes": [
             "./ntfy-bridge.py:/app/ntfy-bridge.py:ro",
             "./mm-provision.py:/app/mm-provision.py:ro",
+            "./push-relay.py:/app/push-relay.py:ro",
             "./requirements-bridge.txt:/app/requirements.txt:ro",
             "./data/provision:/state"
           ],
@@ -14553,6 +14554,11 @@
       "c3": {
         "api_url": "http://c3-infra-api:8081",
         "port": 8887
+      },
+      "push": {
+        "_doc": "#2498 the push proxy of this server (src/code/push-relay.py, in the bots container, mesh only). Devices registered as fleet_ntfy:<topic> are published to the fleet ntfy; all others are forwarded to upstream_url, the push server the fork has always used.",
+        "port": 8889,
+        "upstream_url": "https://push-test.mattermost.com"
       },
       "agents": {
         "llm_url": "http://localhost:3117",
@@ -15479,6 +15485,10 @@
         },
         "poll": {
           "cmd": "python3 -I test-poll.py",
+          "cwd": "src/code"
+        },
+        "push-relay": {
+          "cmd": "python3 -I test-push-relay.py",
           "cwd": "src/code"
         }
       },
