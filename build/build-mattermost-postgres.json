@@ -3162,6 +3162,10 @@
     "port": 8889,
     "upstream_url": "https://push-test.mattermost.com"
   },
+  "calls": {
+    "_doc": "#2498 the Calls plugin's media port, UDP and TCP, bound to the mesh address only. Its default 8443 is held by user-prod_code-server on oci-apps, so the plugin failed to start (bind: address already in use) and no call ever worked.",
+    "rtc_port": 8445
+  },
   "agents": {
     "llm_url": "http://localhost:3117",
     "llm_model": "claude-sonnet-4-6"

@@ -13176,6 +13176,11 @@
           "cmd": "node test-git-reader-block.mjs",
           "cwd": "src/code"
         },
+        "index-status": {
+          "_comment": "#2502: cgc.octocode.status reports the project octocode opens for a repo (sha256 of its normalized origin), never a path-overlap guess that shows another repo's counts.",
+          "cmd": "python3 test-octocode-index-status.py",
+          "cwd": "src/code"
+        },
         "pub-surface-isolation": {
           "_comment": "Fails when any private repo (runtime.octocode.private_repos + sync_exclude + the surface.ts hard floor) is reachable through cloud-cgc-pub-mcp: evaluates compose.nix (pub mounts only public repos, by subpath), checks surface.ts fail-closed policy, and registers the REAL tool modules against a capturing fake server over a scratch GIT_ROOT that DOES hold private checkouts, asserting enums and handlers refuse every private name. Audit 2026-10-13.",
           "cmd": "node --experimental-strip-types test-pub-surface-isolation.mjs",
@@ -14559,6 +14564,10 @@
         "_doc": "#2498 the push proxy of this server (src/code/push-relay.py, in the bots container, mesh only). Devices registered as fleet_ntfy:<topic> are published to the fleet ntfy; all others are forwarded to upstream_url, the push server the fork has always used.",
         "port": 8889,
         "upstream_url": "https://push-test.mattermost.com"
+      },
+      "calls": {
+        "_doc": "#2498 the Calls plugin's media port, UDP and TCP, bound to the mesh address only. Its default 8443 is held by user-prod_code-server on oci-apps, so the plugin failed to start (bind: address already in use) and no call ever worked.",
+        "rtc_port": 8445
       },
       "agents": {
         "llm_url": "http://localhost:3117",
