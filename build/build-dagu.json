@@ -2889,6 +2889,10 @@
     "health_mail-reconcile": {
       "cmd": "python3 src/dags/test_health_mail-reconcile.py"
     },
+    "ops_repo-clone-cleanup": {
+      "cmd": "python3 src/dags/test_ops_repo-clone-cleanup.py",
+      "_doc": "#2492 one-off cleanup: only what has a copy elsewhere is removed, archived first where it is not a cache; a dry run changes nothing; mutants red."
+    },
     "ops_retire-paca": {
       "cmd": "python3 src/dags/test_ops_retire-paca.py",
       "_doc": "paca retirement one-shot: no container removed unless the backup restored from the store matches; named volumes are only listed and read."
