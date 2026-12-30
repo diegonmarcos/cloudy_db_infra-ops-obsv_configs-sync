@@ -8164,7 +8164,7 @@
         },
         "dev_commits-feed": {
           "cmd": "python3 src/dags/test_dev_commits-feed.py",
-          "_doc": "#2243 commits channel from the authenticated commits API; mutants red."
+          "_doc": "#2243 #2478 commits channel by head SHA and the compare API, each commit once; mutants red."
         },
         "ops_backup-mail": {
           "cmd": "python3 src/dags/test_ops_backup-mail.py",
