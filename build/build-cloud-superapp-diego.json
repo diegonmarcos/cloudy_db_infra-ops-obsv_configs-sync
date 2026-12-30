@@ -1663,6 +1663,16 @@
         "db_engine": null
       },
       {
+        "name": "gitea-gate",
+        "service": "gitea",
+        "vm": "oci-A1-f_0",
+        "private_dns": "gitea-gate",
+        "port": null,
+        "protocol": "http",
+        "category": "data",
+        "db_engine": null
+      },
+      {
         "name": "redis",
         "service": "redis",
         "vm": "oci-A1-f_0",
@@ -2179,6 +2189,16 @@
         "private_dns": "cloudy-ai-agents-api.mesh.diegonmarcos.com:3217",
         "port": 3217,
         "protocol": "http",
+        "category": "agi",
+        "db_engine": null
+      },
+      {
+        "name": "cloud-agi-bots",
+        "service": "cloudy-ai-agents-api",
+        "vm": "oci-A1-f_0",
+        "private_dns": "cloud-agi-bots",
+        "port": null,
+        "protocol": "none",
         "category": "agi",
         "db_engine": null
       },

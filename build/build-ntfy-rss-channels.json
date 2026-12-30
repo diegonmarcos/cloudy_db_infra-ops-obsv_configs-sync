@@ -6,9 +6,9 @@
   "base": "https://rss.diegonmarcos.com/feed",
   "counts": {
     "declared": 28,
-    "logs": 157,
+    "logs": 159,
     "apps": 50,
-    "total": 235
+    "total": 237
   },
   "channels": [
     {
@@ -814,6 +814,17 @@
       "quiet": true
     },
     {
+      "id": "logs_gitea-gate",
+      "topic": "logs_gitea-gate",
+      "title": "gitea-gate",
+      "path": "Cloud-Infra/Logs/oci-apps/gitea-gate",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_gitea-gate.atom",
+      "quiet": true
+    },
+    {
       "id": "logs_redis",
       "topic": "logs_redis",
       "title": "redis",
@@ -1504,6 +1515,17 @@
       "source": "logs",
       "vm": "oci-apps",
       "feed": "/feed/c/logs_cloud-agi-goose.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_cloud-agi-bots",
+      "topic": "logs_cloud-agi-bots",
+      "title": "cloud-agi-bots",
+      "path": "Cloud-Infra/Logs/oci-apps/cloud-agi-bots",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_cloud-agi-bots.atom",
       "quiet": true
     },
     {

@@ -677,6 +677,7 @@
       "dir": "user-ai_cloudy-ai-agents-api",
       "compose_path": "/opt/containers/cloudy-ai-agents-api",
       "images": [
+        "ghcr.io/diegonmarcos/cloudy-ai-agents-api:latest",
         "ghcr.io/diegonmarcos/cloudy-ai-agents-api:latest"
       ],
       "has_docker_build": true,

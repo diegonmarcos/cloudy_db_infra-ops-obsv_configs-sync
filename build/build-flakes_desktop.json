@@ -592,7 +592,7 @@
         "send",
         "vaultwarden"
       ],
-      "container_count": 135
+      "container_count": 137
     },
     "gcp-E2-f_0": {
       "ip": "35.226.147.64",
@@ -6833,10 +6833,16 @@
               "path": "/data/gitea/gitea.db"
             }
           ]
+        },
+        "gate": {
+          "container_name": "gitea-gate",
+          "public": false,
+          "protocol": "http"
         }
       },
       "container_names": [
-        "gitea"
+        "gitea",
+        "gitea-gate"
       ],
       "all_ports": [
         "3002"
@@ -13380,10 +13386,18 @@
           "resources": null,
           "read_only": false,
           "protocol": "http"
+        },
+        "bots": {
+          "container_name": "cloud-agi-bots",
+          "image": "ghcr.io/diegonmarcos/cloudy-ai-agents-api:latest",
+          "public": false,
+          "env_file": true,
+          "protocol": "none"
         }
       },
       "container_names": [
-        "cloud-agi-goose"
+        "cloud-agi-goose",
+        "cloud-agi-bots"
       ],
       "all_ports": [
         "3217"

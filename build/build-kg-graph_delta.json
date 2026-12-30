@@ -33,12 +33,12 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/kg-delta",
   "counts": {
-    "nodes": 475,
-    "edges": 648,
+    "nodes": 477,
+    "edges": 650,
     "by_table": {
       "vm": 3,
       "service": 120,
-      "container": 157,
+      "container": 159,
       "domain": 44,
       "repo": 3,
       "module": 120,
@@ -1258,6 +1258,18 @@
         "role": "app",
         "port": 3002,
         "public": true
+      }
+    },
+    {
+      "table": "container",
+      "id": "gitea_gate",
+      "key": "container:gitea_gate",
+      "properties": {
+        "name": "gitea-gate",
+        "image": null,
+        "role": "gate",
+        "port": null,
+        "public": false
       }
     },
     {
@@ -2629,6 +2641,18 @@
         "image": "ghcr.io/diegonmarcos/cloudy-ai-agents-api:latest",
         "role": "app",
         "port": 3217,
+        "public": false
+      }
+    },
+    {
+      "table": "container",
+      "id": "cloud_agi_bots",
+      "key": "container:cloud_agi_bots",
+      "properties": {
+        "name": "cloud-agi-bots",
+        "image": "ghcr.io/diegonmarcos/cloudy-ai-agents-api:latest",
+        "role": "bots",
+        "port": null,
         "public": false
       }
     },
@@ -6395,6 +6419,15 @@
       }
     },
     {
+      "table": "runs_container",
+      "from": "service:gitea",
+      "to": "container:gitea_gate",
+      "key": "service:gitea->runs_container->container:gitea_gate",
+      "properties": {
+        "role": "gate"
+      }
+    },
+    {
       "table": "hosted_on",
       "from": "service:redis",
       "to": "vm:oci_apps",
@@ -7271,6 +7304,15 @@
       "key": "service:cloudy_ai_agents_api->runs_container->container:cloud_agi_goose",
       "properties": {
         "role": "app"
+      }
+    },
+    {
+      "table": "runs_container",
+      "from": "service:cloudy_ai_agents_api",
+      "to": "container:cloud_agi_bots",
+      "key": "service:cloudy_ai_agents_api->runs_container->container:cloud_agi_bots",
+      "properties": {
+        "role": "bots"
       }
     },
     {
