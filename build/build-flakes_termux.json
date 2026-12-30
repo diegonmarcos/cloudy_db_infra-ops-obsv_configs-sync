@@ -10201,6 +10201,12 @@
         "cookie_expire": "12h",
         "cookie_expire_seconds": 43200,
         "rd_domain": "diegonmarcos.com",
+        "_doc_sign_in_hosts": "The hosts that show the sign-in chooser (infra-sec_caddy edge_auth.multi_sso.hosts). One with no redirect URI of its own in a web flow borrows the provider's first registered URI; the single-use state cookie is then set for cookie_domain and the sign-in returns to the calling host.",
+        "sign_in_hosts": [
+          "auth.diegonmarcos.com",
+          "account.diegonmarcos.com",
+          "sso.diegonmarcos.com"
+        ],
         "session_origins": [
           "https://cloud.diegonmarcos.com",
           "https://auth.diegonmarcos.com",
@@ -11524,6 +11530,10 @@
         },
         "multi-sso": {
           "cmd": "bash test/test-multi-sso.sh",
+          "cwd": "src"
+        },
+        "edge-errors-mesh-web": {
+          "cmd": "bash test/test-edge-errors-mesh-web.sh",
           "cwd": "src"
         },
         "authed-rate-limit": {
