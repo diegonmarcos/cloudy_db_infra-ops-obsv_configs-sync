@@ -2795,6 +2795,7 @@
       }
     }
   },
+  "configs_image": "mail-puller-cfg",
   "taxonomy": {
     "group": "Cloud Apps",
     "category": "Inboxes"

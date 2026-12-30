@@ -2804,6 +2804,7 @@
       }
     }
   },
+  "configs_image": "wireguard-mesh-ws-tunnel-cfg",
   "taxonomy": {
     "group": "Infra Apps",
     "category": "Net-Mesh"

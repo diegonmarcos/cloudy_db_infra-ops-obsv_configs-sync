@@ -7357,6 +7357,7 @@
         "mem_limit": "24M",
         "mem_reservation": "16M"
       },
+      "configs_image": "hickory-dns-cfg",
       "taxonomy": {
         "group": "Infra Apps",
         "category": "Net-Mesh"
@@ -7771,6 +7772,7 @@
         "dns_check": true,
         "endpoint_check": false
       },
+      "configs_image": "wireguard-mesh-ws-tunnel-cfg",
       "taxonomy": {
         "group": "Infra Apps",
         "category": "Net-Mesh"
@@ -15863,6 +15865,7 @@
           "mail_puller_state"
         ]
       },
+      "configs_image": "mail-puller-cfg",
       "taxonomy": {
         "group": "Cloud Apps",
         "category": "Inboxes"
@@ -16313,6 +16316,7 @@
           "maddy_data"
         ]
       },
+      "configs_image": "tools-maddy-cfg",
       "taxonomy": {
         "group": "Cloud Apps",
         "category": "Inboxes"
@@ -16656,6 +16660,7 @@
           "stalwart_data"
         ]
       },
+      "configs_image": "tools-stalwart-configs",
       "taxonomy": {
         "group": "Cloud Apps",
         "category": "Inboxes"

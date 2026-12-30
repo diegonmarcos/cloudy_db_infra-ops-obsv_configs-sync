@@ -2858,6 +2858,7 @@
       }
     }
   },
+  "configs_image": "tools-maddy-cfg",
   "taxonomy": {
     "group": "Cloud Apps",
     "category": "Inboxes"

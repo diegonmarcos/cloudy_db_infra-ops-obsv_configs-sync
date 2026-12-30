@@ -2793,6 +2793,7 @@
     "mem_limit": "24M",
     "mem_reservation": "16M"
   },
+  "configs_image": "hickory-dns-cfg",
   "taxonomy": {
     "group": "Infra Apps",
     "category": "Net-Mesh"
