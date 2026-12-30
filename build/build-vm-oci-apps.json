@@ -728,9 +728,9 @@
       "dir": "user-ai_openclaw",
       "compose_path": "/opt/containers/openclaw",
       "images": [
-        "ghcr.io/openclaw/openclaw:2026.9.9"
+        "ghcr.io/diegonmarcos/openclaw:latest"
       ],
-      "has_docker_build": false,
+      "has_docker_build": true,
       "on_demand": false
     },
     {

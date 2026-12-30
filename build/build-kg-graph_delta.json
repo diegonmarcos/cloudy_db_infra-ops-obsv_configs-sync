@@ -2793,7 +2793,7 @@
       "properties": {
         "name": "openclaw",
         "category": "agi",
-        "description": "OpenClaw (MIT, github.com/openclaw/openclaw) on oci-apps — the open-source personal agent gateway, as a fourth fleet agent next to hermes, goose and claude. Upstream's own image, unmodified. Its gateway listens on 127.0.0.1 only (host network, auth mode none, the documented trusted-loopback setup) with the OpenAI-compatible /v1/chat/completions enabled; the fleet reaches it ONLY through the agent gateway my-ai-api (X-Agent-Mode: openclaw). Its model calls go back through that same gateway's OpenRouter face, which holds the key, so this service has no secret at all. Never public, never on the mesh directly.",
+        "description": "OpenClaw (MIT, github.com/openclaw/openclaw) on oci-apps — the open-source personal agent gateway, as a fourth fleet agent next to hermes, goose and claude. Upstream's image with the unreachable packages, qa and docs pruned (src/Dockerfile). Its gateway listens on 127.0.0.1 only (host network, auth mode none, the documented trusted-loopback setup) with the OpenAI-compatible /v1/chat/completions enabled; the fleet reaches it ONLY through the agent gateway my-ai-api (X-Agent-Mode: openclaw). Its model calls go back through that same gateway's OpenRouter face, which holds the key, so this service has no secret at all. Never public, never on the mesh directly.",
         "domain": null,
         "port": 18789,
         "vm": "oci-apps",
@@ -2806,7 +2806,7 @@
       "key": "container:cloud_agi_openclaw",
       "properties": {
         "name": "cloud-agi-openclaw",
-        "image": "ghcr.io/openclaw/openclaw:2026.9.9",
+        "image": "ghcr.io/diegonmarcos/openclaw:latest",
         "role": "app",
         "port": 18789,
         "public": false

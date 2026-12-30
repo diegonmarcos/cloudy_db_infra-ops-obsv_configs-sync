@@ -479,7 +479,7 @@
       "openclaw": {
         "dir": "user-ai_openclaw",
         "vm": "oci-apps",
-        "has_docker": false
+        "has_docker": true
       },
       "chat-mattermost": {
         "dir": "user-comm_chat-mattermost",
