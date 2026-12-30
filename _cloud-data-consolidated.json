@@ -7803,14 +7803,19 @@
           "_doc": "Gitea honours its reverse-proxy user header from ANY peer: REVERSE_PROXY_TRUSTED_PROXIES only feeds the X-Forwarded-For rewrite (gitea v28.0.0 routers/common/middleware.go:33); services/auth/reverseproxy.go never checks the source. With 0.0.0.0:3002 reachable from every wg0/wg-public peer and ~40 host-network containers on oci-apps, enabling reverse-proxy auth on that listener would let any of them become `diego` with one header. So gitea listens only on a unix socket in a tmpfs volume that no other container mounts, and this caddy owns :3002: it forwards `identity.header` (and X-Real-IP) only when the peer is in trusted_proxies AND the Host is this service's domain — the .app catalog routes the hub also serves from 10.0.0.1 carry Host gitea.mesh.diegonmarcos.com, so they cannot mint an identity either. Everything else reaches gitea exactly as before, anonymous."
         },
         "mirrors": {
-          "cloudy-u-containers": {
-            "upstream": "https://github.com/diegonmarcos/cloudy-u-containers.git"
+          "cloudy-t-infra": {
+            "upstream": "https://github.com/diegonmarcos/cloudy-t-infra.git"
           },
           "cloudy-u-android": {
             "upstream": "https://github.com/diegonmarcos/cloudy-u-android.git"
           },
-          "cloudy-t-infra": {
-            "upstream": "https://github.com/diegonmarcos/cloudy-t-infra.git"
+          "cloud-me-pvt-data": {
+            "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-data.git",
+            "private": true
+          },
+          "cloud-me-pvt-configs": {
+            "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-configs.git",
+            "private": true
           },
           "cloud-me-pvt-tasks": {
             "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-tasks.git",
@@ -7818,24 +7823,6 @@
           },
           "cloudy_db_infra-ops-obsv_configs-sync": {
             "upstream": "https://github.com/diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync.git"
-          },
-          "cloud-me-pvt-data": {
-            "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-data.git",
-            "private": true
-          },
-          "cloudy-h-webapps-mob": {
-            "upstream": "https://github.com/diegonmarcos/cloudy-h-webapps-mob.git"
-          },
-          "cloud-me-pvt-configs": {
-            "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-configs.git",
-            "private": true
-          },
-          "_git-repos-master": {
-            "upstream": "https://github.com/diegonmarcos/_git-repos-master.git"
-          },
-          "cloud-me-pvt-cgc": {
-            "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-cgc.git",
-            "private": true
           },
           "Projects-endeavours": {
             "upstream": "https://github.com/diegonmarcos/Projects-endeavours.git"
@@ -7848,6 +7835,10 @@
           },
           "cloud-me-pvt-notes": {
             "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-notes.git",
+            "private": true
+          },
+          "cloud-me-pvt-cgc": {
+            "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-cgc.git",
             "private": true
           },
           "cloud-me-pvt-my-ai": {
@@ -7887,6 +7878,12 @@
           "cloudy-h-webapps-desk": {
             "upstream": "https://github.com/diegonmarcos/cloudy-h-webapps-desk.git"
           },
+          "cloudy-h-webapps-mob": {
+            "upstream": "https://github.com/diegonmarcos/cloudy-h-webapps-mob.git"
+          },
+          "cloudy-u-containers": {
+            "upstream": "https://github.com/diegonmarcos/cloudy-u-containers.git"
+          },
           "cloudy-u-linux": {
             "upstream": "https://github.com/diegonmarcos/cloudy-u-linux.git"
           },
@@ -7909,6 +7906,9 @@
           },
           "cloudy-___": {
             "upstream": "https://github.com/diegonmarcos/cloudy-___.git"
+          },
+          "_git-repos-master": {
+            "upstream": "https://github.com/diegonmarcos/_git-repos-master.git"
           },
           "z-archived_cloud-me-pub-data": {
             "upstream": "https://github.com/diegonmarcos/z-archived_cloud-me-pub-data.git"
@@ -20666,96 +20666,6 @@
         }
       },
       {
-        "id": "git#gh/cloudy-u-containers",
-        "service": "cloud-cgc-pub-mcp",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "github",
-        "repo": "diegonmarcos/cloudy-u-containers",
-        "visibility": "public",
-        "fork": false,
-        "pushed_at": "2026-12-29T18:36:21Z",
-        "indexed": true,
-        "local_dir": "cloudy-u-containers",
-        "mirrored": true,
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloudy-u-containers.git",
-          "mount": null
-        },
-        "vm": null,
-        "backup": {
-          "enabled": false,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gitea/cloudy-u-containers",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "gitea",
-        "repo": "cloudy-u-containers",
-        "upstream": "https://github.com/diegonmarcos/cloudy-u-containers.git",
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloudy-u-containers.git",
-          "mount": null
-        },
-        "vm": "oci-A1-f_0",
-        "backup": {
-          "enabled": true,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gh/cloudy-u-android",
-        "service": "cloud-cgc-pub-mcp",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "github",
-        "repo": "diegonmarcos/cloudy-u-android",
-        "visibility": "public",
-        "fork": false,
-        "pushed_at": "2026-12-29T18:35:46Z",
-        "indexed": true,
-        "local_dir": "cloudy-u-android",
-        "mirrored": true,
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloudy-u-android.git",
-          "mount": null
-        },
-        "vm": null,
-        "backup": {
-          "enabled": false,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gitea/cloudy-u-android",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "gitea",
-        "repo": "cloudy-u-android",
-        "upstream": "https://github.com/diegonmarcos/cloudy-u-android.git",
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloudy-u-android.git",
-          "mount": null
-        },
-        "vm": "oci-A1-f_0",
-        "backup": {
-          "enabled": true,
-          "strategy": null
-        }
-      },
-      {
         "id": "git#gh/cloudy-t-infra",
         "service": "cloud-cgc-pub-mcp",
         "container": null,
@@ -20765,7 +20675,7 @@
         "repo": "diegonmarcos/cloudy-t-infra",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:35:15Z",
+        "pushed_at": "2026-12-30T09:08:37Z",
         "indexed": true,
         "local_dir": "cloudy-t-infra",
         "mirrored": true,
@@ -20801,6 +20711,166 @@
         }
       },
       {
+        "id": "git#gh/cloudy-u-android",
+        "service": "cloud-cgc-pub-mcp",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "github",
+        "repo": "diegonmarcos/cloudy-u-android",
+        "visibility": "public",
+        "fork": false,
+        "pushed_at": "2026-12-30T09:06:52Z",
+        "indexed": true,
+        "local_dir": "cloudy-u-android",
+        "mirrored": true,
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloudy-u-android.git",
+          "mount": null
+        },
+        "vm": null,
+        "backup": {
+          "enabled": false,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gitea/cloudy-u-android",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "gitea",
+        "repo": "cloudy-u-android",
+        "upstream": "https://github.com/diegonmarcos/cloudy-u-android.git",
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloudy-u-android.git",
+          "mount": null
+        },
+        "vm": "oci-A1-f_0",
+        "backup": {
+          "enabled": true,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gh/cloud-me-pvt-data",
+        "service": "cloud-cgc-pub-mcp",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "github",
+        "repo": "diegonmarcos/cloud-me-pvt-data",
+        "visibility": "private",
+        "fork": false,
+        "pushed_at": "2026-12-30T09:05:00Z",
+        "indexed": true,
+        "local_dir": "cloud-me-pvt-data",
+        "mirrored": true,
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-data.git",
+          "mount": null
+        },
+        "vm": null,
+        "backup": {
+          "enabled": false,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gitea/cloud-me-pvt-data",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "gitea",
+        "repo": "cloud-me-pvt-data",
+        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-data.git",
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-data.git",
+          "mount": null
+        },
+        "vm": "oci-A1-f_0",
+        "backup": {
+          "enabled": true,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gh/cloud-me-pvt-vault",
+        "service": null,
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "github",
+        "repo": "diegonmarcos/cloud-me-pvt-vault",
+        "visibility": "private",
+        "fork": false,
+        "pushed_at": "2026-12-30T08:58:59Z",
+        "indexed": false,
+        "local_dir": null,
+        "mirrored": false,
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-vault.git",
+          "mount": null
+        },
+        "vm": null,
+        "backup": {
+          "enabled": false,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gh/cloud-me-pvt-configs",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "github",
+        "repo": "diegonmarcos/cloud-me-pvt-configs",
+        "visibility": "private",
+        "fork": false,
+        "pushed_at": "2026-12-30T08:57:52Z",
+        "indexed": false,
+        "local_dir": null,
+        "mirrored": true,
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-configs.git",
+          "mount": null
+        },
+        "vm": null,
+        "backup": {
+          "enabled": false,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gitea/cloud-me-pvt-configs",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "gitea",
+        "repo": "cloud-me-pvt-configs",
+        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-configs.git",
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-configs.git",
+          "mount": null
+        },
+        "vm": "oci-A1-f_0",
+        "backup": {
+          "enabled": true,
+          "strategy": null
+        }
+      },
+      {
         "id": "git#gh/cloud-me-pvt-tasks",
         "service": "gitea",
         "container": null,
@@ -20810,7 +20880,7 @@
         "repo": "diegonmarcos/cloud-me-pvt-tasks",
         "visibility": "private",
         "fork": false,
-        "pushed_at": "2026-12-29T18:33:30Z",
+        "pushed_at": "2026-12-30T08:53:16Z",
         "indexed": false,
         "local_dir": null,
         "mirrored": true,
@@ -20855,7 +20925,7 @@
         "repo": "diegonmarcos/cloudy_db_infra-ops-obsv_configs-sync",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:31:34Z",
+        "pushed_at": "2026-12-30T08:46:51Z",
         "indexed": false,
         "local_dir": null,
         "mirrored": true,
@@ -20891,231 +20961,6 @@
         }
       },
       {
-        "id": "git#gh/cloud-me-pvt-data",
-        "service": "cloud-cgc-pub-mcp",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "github",
-        "repo": "diegonmarcos/cloud-me-pvt-data",
-        "visibility": "private",
-        "fork": false,
-        "pushed_at": "2026-12-29T18:26:29Z",
-        "indexed": true,
-        "local_dir": "cloud-me-pvt-data",
-        "mirrored": true,
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-data.git",
-          "mount": null
-        },
-        "vm": null,
-        "backup": {
-          "enabled": false,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gitea/cloud-me-pvt-data",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "gitea",
-        "repo": "cloud-me-pvt-data",
-        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-data.git",
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-data.git",
-          "mount": null
-        },
-        "vm": "oci-A1-f_0",
-        "backup": {
-          "enabled": true,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gh/cloudy-h-webapps-mob",
-        "service": "cloud-cgc-pub-mcp",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "github",
-        "repo": "diegonmarcos/cloudy-h-webapps-mob",
-        "visibility": "public",
-        "fork": false,
-        "pushed_at": "2026-12-29T18:23:18Z",
-        "indexed": true,
-        "local_dir": "cloudy-h-webapps-mob",
-        "mirrored": true,
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloudy-h-webapps-mob.git",
-          "mount": null
-        },
-        "vm": null,
-        "backup": {
-          "enabled": false,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gitea/cloudy-h-webapps-mob",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "gitea",
-        "repo": "cloudy-h-webapps-mob",
-        "upstream": "https://github.com/diegonmarcos/cloudy-h-webapps-mob.git",
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloudy-h-webapps-mob.git",
-          "mount": null
-        },
-        "vm": "oci-A1-f_0",
-        "backup": {
-          "enabled": true,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gh/cloud-me-pvt-configs",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "github",
-        "repo": "diegonmarcos/cloud-me-pvt-configs",
-        "visibility": "private",
-        "fork": false,
-        "pushed_at": "2026-12-29T18:06:35Z",
-        "indexed": false,
-        "local_dir": null,
-        "mirrored": true,
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-configs.git",
-          "mount": null
-        },
-        "vm": null,
-        "backup": {
-          "enabled": false,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gitea/cloud-me-pvt-configs",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "gitea",
-        "repo": "cloud-me-pvt-configs",
-        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-configs.git",
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-configs.git",
-          "mount": null
-        },
-        "vm": "oci-A1-f_0",
-        "backup": {
-          "enabled": true,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gh/_git-repos-master",
-        "service": "cloud-cgc-pub-mcp",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "github",
-        "repo": "diegonmarcos/_git-repos-master",
-        "visibility": "public",
-        "fork": false,
-        "pushed_at": "2026-12-29T18:06:31Z",
-        "indexed": true,
-        "local_dir": "_git-repos-master",
-        "mirrored": true,
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/_git-repos-master.git",
-          "mount": null
-        },
-        "vm": null,
-        "backup": {
-          "enabled": false,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gitea/_git-repos-master",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "gitea",
-        "repo": "_git-repos-master",
-        "upstream": "https://github.com/diegonmarcos/_git-repos-master.git",
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/_git-repos-master.git",
-          "mount": null
-        },
-        "vm": "oci-A1-f_0",
-        "backup": {
-          "enabled": true,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gh/cloud-me-pvt-cgc",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "github",
-        "repo": "diegonmarcos/cloud-me-pvt-cgc",
-        "visibility": "private",
-        "fork": false,
-        "pushed_at": "2026-12-29T18:04:31Z",
-        "indexed": false,
-        "local_dir": null,
-        "mirrored": true,
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-cgc.git",
-          "mount": null
-        },
-        "vm": null,
-        "backup": {
-          "enabled": false,
-          "strategy": null
-        }
-      },
-      {
-        "id": "git#gitea/cloud-me-pvt-cgc",
-        "service": "gitea",
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "gitea",
-        "repo": "cloud-me-pvt-cgc",
-        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-cgc.git",
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-cgc.git",
-          "mount": null
-        },
-        "vm": "oci-A1-f_0",
-        "backup": {
-          "enabled": true,
-          "strategy": null
-        }
-      },
-      {
         "id": "git#gh/Projects-endeavours",
         "service": "cloud-cgc-pub-mcp",
         "container": null,
@@ -21125,7 +20970,7 @@
         "repo": "diegonmarcos/Projects-endeavours",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:04:01Z",
+        "pushed_at": "2026-12-30T08:46:05Z",
         "indexed": true,
         "local_dir": "Projects-endeavours",
         "mirrored": true,
@@ -21170,7 +21015,7 @@
         "repo": "diegonmarcos/CG-circus",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:02:36Z",
+        "pushed_at": "2026-12-30T08:44:51Z",
         "indexed": true,
         "local_dir": "CG-circus",
         "mirrored": true,
@@ -21215,7 +21060,7 @@
         "repo": "diegonmarcos/CG-galaxy",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:02:21Z",
+        "pushed_at": "2026-12-30T08:44:36Z",
         "indexed": true,
         "local_dir": "CG-galaxy",
         "mirrored": true,
@@ -21251,31 +21096,6 @@
         }
       },
       {
-        "id": "git#gh/cloud-me-pvt-vault",
-        "service": null,
-        "container": null,
-        "engine": "git",
-        "kind": "git-remote",
-        "host": "github",
-        "repo": "diegonmarcos/cloud-me-pvt-vault",
-        "visibility": "private",
-        "fork": false,
-        "pushed_at": "2026-12-29T18:02:14Z",
-        "indexed": false,
-        "local_dir": null,
-        "mirrored": false,
-        "persistence": {
-          "type": "git",
-          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-vault.git",
-          "mount": null
-        },
-        "vm": null,
-        "backup": {
-          "enabled": false,
-          "strategy": null
-        }
-      },
-      {
         "id": "git#gh/cloud-me-pvt-notes",
         "service": "gitea",
         "container": null,
@@ -21285,7 +21105,7 @@
         "repo": "diegonmarcos/cloud-me-pvt-notes",
         "visibility": "private",
         "fork": false,
-        "pushed_at": "2026-12-29T18:02:11Z",
+        "pushed_at": "2026-12-30T08:44:25Z",
         "indexed": false,
         "local_dir": null,
         "mirrored": true,
@@ -21321,6 +21141,51 @@
         }
       },
       {
+        "id": "git#gh/cloud-me-pvt-cgc",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "github",
+        "repo": "diegonmarcos/cloud-me-pvt-cgc",
+        "visibility": "private",
+        "fork": false,
+        "pushed_at": "2026-12-30T08:44:13Z",
+        "indexed": false,
+        "local_dir": null,
+        "mirrored": true,
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-cgc.git",
+          "mount": null
+        },
+        "vm": null,
+        "backup": {
+          "enabled": false,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gitea/cloud-me-pvt-cgc",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "gitea",
+        "repo": "cloud-me-pvt-cgc",
+        "upstream": "https://github.com/diegonmarcos/cloud-me-pvt-cgc.git",
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloud-me-pvt-cgc.git",
+          "mount": null
+        },
+        "vm": "oci-A1-f_0",
+        "backup": {
+          "enabled": true,
+          "strategy": null
+        }
+      },
+      {
         "id": "git#gh/cloud-me-pvt-my-ai",
         "service": "cloud-cgc-pub-mcp",
         "container": null,
@@ -21330,7 +21195,7 @@
         "repo": "diegonmarcos/cloud-me-pvt-my-ai",
         "visibility": "private",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:55Z",
+        "pushed_at": "2026-12-30T08:44:10Z",
         "indexed": true,
         "local_dir": "cloud-me-pvt-my-ai",
         "mirrored": true,
@@ -21375,7 +21240,7 @@
         "repo": "diegonmarcos/cloud-me-pvt-___",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:51Z",
+        "pushed_at": "2026-12-30T08:44:06Z",
         "indexed": false,
         "local_dir": null,
         "mirrored": true,
@@ -21420,7 +21285,7 @@
         "repo": "diegonmarcos/cloud-me-pub-shared",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:47Z",
+        "pushed_at": "2026-12-30T08:44:01Z",
         "indexed": true,
         "local_dir": "cloud-me-pub-shared",
         "mirrored": true,
@@ -21465,7 +21330,7 @@
         "repo": "diegonmarcos/cloud-me-pub-profiles-stark.x",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:43Z",
+        "pushed_at": "2026-12-30T08:43:57Z",
         "indexed": true,
         "local_dir": "cloud-me-pub-profiles-stark.x",
         "mirrored": true,
@@ -21510,7 +21375,7 @@
         "repo": "diegonmarcos/cloud-me-pub-profiles-prf-prs",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:39Z",
+        "pushed_at": "2026-12-30T08:43:53Z",
         "indexed": true,
         "local_dir": "cloud-me-pub-profiles-prf-prs",
         "mirrored": true,
@@ -21555,7 +21420,7 @@
         "repo": "diegonmarcos/cloud-me-pub-profiles-nexus.z",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:35Z",
+        "pushed_at": "2026-12-30T08:43:49Z",
         "indexed": true,
         "local_dir": "cloud-me-pub-profiles-nexus.z",
         "mirrored": true,
@@ -21600,7 +21465,7 @@
         "repo": "diegonmarcos/cloud-me-pub-profiles-leaf.y",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:32Z",
+        "pushed_at": "2026-12-30T08:43:45Z",
         "indexed": true,
         "local_dir": "cloud-me-pub-profiles-leaf.y",
         "mirrored": true,
@@ -21645,7 +21510,7 @@
         "repo": "diegonmarcos/cloud-me-pub-profiles-_lnktree",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:28Z",
+        "pushed_at": "2026-12-30T08:43:42Z",
         "indexed": true,
         "local_dir": "cloud-me-pub-profiles-_lnktree",
         "mirrored": true,
@@ -21690,7 +21555,7 @@
         "repo": "diegonmarcos/cloud-me-pub-profiles-___",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:24Z",
+        "pushed_at": "2026-12-30T08:43:38Z",
         "indexed": false,
         "local_dir": null,
         "mirrored": true,
@@ -21735,7 +21600,7 @@
         "repo": "diegonmarcos/cloud-me-pub-___",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:21Z",
+        "pushed_at": "2026-12-30T08:43:34Z",
         "indexed": false,
         "local_dir": null,
         "mirrored": true,
@@ -21780,7 +21645,7 @@
         "repo": "diegonmarcos/cloud-me-___",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:17Z",
+        "pushed_at": "2026-12-30T08:43:31Z",
         "indexed": false,
         "local_dir": null,
         "mirrored": true,
@@ -21825,7 +21690,7 @@
         "repo": "diegonmarcos/cloudy-h-webapps-desk",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:01:13Z",
+        "pushed_at": "2026-12-30T08:43:28Z",
         "indexed": true,
         "local_dir": "cloudy-h-webapps-desk",
         "mirrored": true,
@@ -21861,6 +21726,96 @@
         }
       },
       {
+        "id": "git#gh/cloudy-h-webapps-mob",
+        "service": "cloud-cgc-pub-mcp",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "github",
+        "repo": "diegonmarcos/cloudy-h-webapps-mob",
+        "visibility": "public",
+        "fork": false,
+        "pushed_at": "2026-12-30T08:43:24Z",
+        "indexed": true,
+        "local_dir": "cloudy-h-webapps-mob",
+        "mirrored": true,
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloudy-h-webapps-mob.git",
+          "mount": null
+        },
+        "vm": null,
+        "backup": {
+          "enabled": false,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gitea/cloudy-h-webapps-mob",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "gitea",
+        "repo": "cloudy-h-webapps-mob",
+        "upstream": "https://github.com/diegonmarcos/cloudy-h-webapps-mob.git",
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloudy-h-webapps-mob.git",
+          "mount": null
+        },
+        "vm": "oci-A1-f_0",
+        "backup": {
+          "enabled": true,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gh/cloudy-u-containers",
+        "service": "cloud-cgc-pub-mcp",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "github",
+        "repo": "diegonmarcos/cloudy-u-containers",
+        "visibility": "public",
+        "fork": false,
+        "pushed_at": "2026-12-30T08:43:13Z",
+        "indexed": true,
+        "local_dir": "cloudy-u-containers",
+        "mirrored": true,
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloudy-u-containers.git",
+          "mount": null
+        },
+        "vm": null,
+        "backup": {
+          "enabled": false,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gitea/cloudy-u-containers",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "gitea",
+        "repo": "cloudy-u-containers",
+        "upstream": "https://github.com/diegonmarcos/cloudy-u-containers.git",
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/cloudy-u-containers.git",
+          "mount": null
+        },
+        "vm": "oci-A1-f_0",
+        "backup": {
+          "enabled": true,
+          "strategy": null
+        }
+      },
+      {
         "id": "git#gh/cloudy-u-linux",
         "service": "cloud-cgc-pub-mcp",
         "container": null,
@@ -21870,7 +21825,7 @@
         "repo": "diegonmarcos/cloudy-u-linux",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:00:23Z",
+        "pushed_at": "2026-12-30T08:42:42Z",
         "indexed": true,
         "local_dir": "cloudy-u-linux",
         "mirrored": true,
@@ -21915,7 +21870,7 @@
         "repo": "diegonmarcos/cloudy-u-desktop",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:00:18Z",
+        "pushed_at": "2026-12-30T08:42:38Z",
         "indexed": true,
         "local_dir": "cloudy-u-desktop",
         "mirrored": true,
@@ -21960,7 +21915,7 @@
         "repo": "diegonmarcos/cloudy-u-containers_cgc",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T18:00:14Z",
+        "pushed_at": "2026-12-30T08:42:34Z",
         "indexed": true,
         "local_dir": "cloudy-u-containers_cgc",
         "mirrored": true,
@@ -22005,7 +21960,7 @@
         "repo": "diegonmarcos/cloudy-a-docs",
         "visibility": "private",
         "fork": false,
-        "pushed_at": "2026-12-29T18:00:06Z",
+        "pushed_at": "2026-12-30T08:42:27Z",
         "indexed": true,
         "local_dir": "cloudy-a-docs",
         "mirrored": true,
@@ -22050,7 +22005,7 @@
         "repo": "diegonmarcos/cloudy_db_LFS",
         "visibility": "private",
         "fork": false,
-        "pushed_at": "2026-12-29T18:00:02Z",
+        "pushed_at": "2026-12-30T08:42:23Z",
         "indexed": false,
         "local_dir": null,
         "mirrored": true,
@@ -22095,7 +22050,7 @@
         "repo": "diegonmarcos/cloudy_db_assets-cdn",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T17:59:52Z",
+        "pushed_at": "2026-12-30T08:42:16Z",
         "indexed": false,
         "local_dir": null,
         "mirrored": true,
@@ -22140,7 +22095,7 @@
         "repo": "diegonmarcos/cloudy-___",
         "visibility": "public",
         "fork": false,
-        "pushed_at": "2026-12-29T17:59:39Z",
+        "pushed_at": "2026-12-30T08:42:05Z",
         "indexed": false,
         "local_dir": null,
         "mirrored": true,
@@ -22167,6 +22122,51 @@
         "persistence": {
           "type": "git",
           "ref": "https://github.com/diegonmarcos/cloudy-___.git",
+          "mount": null
+        },
+        "vm": "oci-A1-f_0",
+        "backup": {
+          "enabled": true,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gh/_git-repos-master",
+        "service": "cloud-cgc-pub-mcp",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "github",
+        "repo": "diegonmarcos/_git-repos-master",
+        "visibility": "public",
+        "fork": false,
+        "pushed_at": "2026-12-30T08:42:01Z",
+        "indexed": true,
+        "local_dir": "_git-repos-master",
+        "mirrored": true,
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/_git-repos-master.git",
+          "mount": null
+        },
+        "vm": null,
+        "backup": {
+          "enabled": false,
+          "strategy": null
+        }
+      },
+      {
+        "id": "git#gitea/_git-repos-master",
+        "service": "gitea",
+        "container": null,
+        "engine": "git",
+        "kind": "git-remote",
+        "host": "gitea",
+        "repo": "_git-repos-master",
+        "upstream": "https://github.com/diegonmarcos/_git-repos-master.git",
+        "persistence": {
+          "type": "git",
+          "ref": "https://github.com/diegonmarcos/_git-repos-master.git",
           "mount": null
         },
         "vm": "oci-A1-f_0",
