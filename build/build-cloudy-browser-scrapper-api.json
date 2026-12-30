@@ -2848,6 +2848,24 @@
     "oom_score_adj": 600,
     "_why_oom_score_adj": "#2128 sacrificial tier (killed before the c3 control plane): scraper API (ffmpeg/instaloader/yt-dlp jobs, 1G cap): restartable, scrape output is re-creatable. Ordering: _shared/oom-priority.json."
   },
+  "tags": [
+    "scraper"
+  ],
+  "web_data": {
+    "_doc": "#2502 what Cloud Search > Web KG Store > Scrappers > SelfHosted lists for this service; generated from here (tags headless-browser | scraper), never retyped in an app.",
+    "title": "Cloud Scrapers API",
+    "tagline": "Unified scrapers API (formerly scrappers-api)",
+    "engine": "Python FastAPI with httpx + selectolax, instaloader, gallery-dl, trafilatura, yt-dlp (no browser)",
+    "proxy": "none",
+    "stealth": "none — the price and crawl targets are robots.txt gated",
+    "output": "flat JSON (Instagram, Pinterest, LinkedIn, generic crawl, /prices JSON-LD offers); YouTube video and audio files",
+    "note": "",
+    "link": {
+      "label": "",
+      "url": "",
+      "detail": ""
+    }
+  },
   "taxonomy": {
     "group": "Project Apps",
     "category": "Data"

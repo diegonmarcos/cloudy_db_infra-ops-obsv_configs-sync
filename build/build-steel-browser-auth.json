@@ -2850,6 +2850,24 @@
     "oom_score_adj": 700,
     "_why_oom_score_adj": "#1641 sacrificial tier (killed before the c3 control plane): Chromium farm (2G cap): the most memory-hungry thing per MB of value, restartable on demand. Ordering: _shared/oom-priority.json."
   },
+  "tags": [
+    "headless-browser"
+  ],
+  "web_data": {
+    "_doc": "#2502 what Cloud Search > Web KG Store > Scrappers > SelfHosted lists for this service; generated from here (tags headless-browser | scraper), never retyped in an app.",
+    "title": "Cloud Stealth",
+    "tagline": "Steel Browser — authorized security testing",
+    "engine": "upstream Steel Browser (ghcr.io/steel-dev/steel-browser, Apache-2.0) behind a Caddy bearer sidecar",
+    "proxy": "none configured (optional ZAP route 10.0.0.6:8086)",
+    "stealth": "upstream Steel defaults only — no residential/mobile proxy pool, no CAPTCHA solver configured by the fleet",
+    "output": "full stateful session browser",
+    "note": "Mesh-only, no public route; for owner-authorized security testing of own services.",
+    "link": {
+      "label": "Steel API",
+      "url": "",
+      "detail": "mesh-only, Bearer STEEL_API_KEY"
+    }
+  },
   "taxonomy": {
     "group": "Infra Apps",
     "category": "Net-Routing & Security"

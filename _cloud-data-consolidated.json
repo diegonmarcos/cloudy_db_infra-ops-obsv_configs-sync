@@ -13420,6 +13420,24 @@
         "oom_score_adj": 700,
         "_why_oom_score_adj": "#1641 sacrificial tier (killed before the c3 control plane): Chromium farm (2G cap): the most memory-hungry thing per MB of value, restartable on demand. Ordering: _shared/oom-priority.json."
       },
+      "tags": [
+        "headless-browser"
+      ],
+      "web_data": {
+        "_doc": "#2502 what Cloud Search > Web KG Store > Scrappers > SelfHosted lists for this service; generated from here (tags headless-browser | scraper), never retyped in an app.",
+        "title": "Cloud Stealth",
+        "tagline": "Steel Browser — authorized security testing",
+        "engine": "upstream Steel Browser (ghcr.io/steel-dev/steel-browser, Apache-2.0) behind a Caddy bearer sidecar",
+        "proxy": "none configured (optional ZAP route 10.0.0.6:8086)",
+        "stealth": "upstream Steel defaults only — no residential/mobile proxy pool, no CAPTCHA solver configured by the fleet",
+        "output": "full stateful session browser",
+        "note": "Mesh-only, no public route; for owner-authorized security testing of own services.",
+        "link": {
+          "label": "Steel API",
+          "url": "",
+          "detail": "mesh-only, Bearer STEEL_API_KEY"
+        }
+      },
       "taxonomy": {
         "group": "Infra Apps",
         "category": "Net-Routing & Security"
@@ -18156,6 +18174,24 @@
         "oom_score_adj": 600,
         "_why_oom_score_adj": "#1641 sacrificial tier (killed before the c3 control plane): headless Chromium scrape/OCR backend (2G cap): sessions are re-creatable. Ordering: _shared/oom-priority.json."
       },
+      "tags": [
+        "headless-browser"
+      ],
+      "web_data": {
+        "_doc": "#2502 what Cloud Search > Web KG Store > Scrappers > SelfHosted lists for this service; generated from here (tags headless-browser | scraper), never retyped in an app.",
+        "title": "Cloud Headless",
+        "tagline": "Self-hosted Playwright browser — the default",
+        "engine": "Playwright 1.55 + Chromium (mcr.microsoft.com/playwright:v1.55.0-noble) + Node, on oci-apps:3118",
+        "proxy": "none (only a per-session URL blocklist)",
+        "stealth": "none — detects a bot wall, never evades it",
+        "output": "HTML, text, readable→markdown/json/xml, screenshot, PDF, OCR (tesseract+paddle), links, scrape; stateful sessions with persistent cookies + run(steps)",
+        "note": "",
+        "link": {
+          "label": "MCP endpoint",
+          "url": "https://mcp.diegonmarcos.com/cloudy-browser-headless",
+          "detail": "WireGuard-only, BROWSER_TOKEN bearer"
+        }
+      },
       "taxonomy": {
         "group": "Project Apps",
         "category": "Data"
@@ -18258,6 +18294,24 @@
       "runtime": {
         "oom_score_adj": 600,
         "_why_oom_score_adj": "#2128 sacrificial tier (killed before the c3 control plane): scraper API (ffmpeg/instaloader/yt-dlp jobs, 1G cap): restartable, scrape output is re-creatable. Ordering: _shared/oom-priority.json."
+      },
+      "tags": [
+        "scraper"
+      ],
+      "web_data": {
+        "_doc": "#2502 what Cloud Search > Web KG Store > Scrappers > SelfHosted lists for this service; generated from here (tags headless-browser | scraper), never retyped in an app.",
+        "title": "Cloud Scrapers API",
+        "tagline": "Unified scrapers API (formerly scrappers-api)",
+        "engine": "Python FastAPI with httpx + selectolax, instaloader, gallery-dl, trafilatura, yt-dlp (no browser)",
+        "proxy": "none",
+        "stealth": "none — the price and crawl targets are robots.txt gated",
+        "output": "flat JSON (Instagram, Pinterest, LinkedIn, generic crawl, /prices JSON-LD offers); YouTube video and audio files",
+        "note": "",
+        "link": {
+          "label": "",
+          "url": "",
+          "detail": ""
+        }
       },
       "taxonomy": {
         "group": "Project Apps",

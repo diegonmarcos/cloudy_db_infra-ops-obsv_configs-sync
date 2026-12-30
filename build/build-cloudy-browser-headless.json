@@ -2857,6 +2857,24 @@
     "oom_score_adj": 600,
     "_why_oom_score_adj": "#1641 sacrificial tier (killed before the c3 control plane): headless Chromium scrape/OCR backend (2G cap): sessions are re-creatable. Ordering: _shared/oom-priority.json."
   },
+  "tags": [
+    "headless-browser"
+  ],
+  "web_data": {
+    "_doc": "#2502 what Cloud Search > Web KG Store > Scrappers > SelfHosted lists for this service; generated from here (tags headless-browser | scraper), never retyped in an app.",
+    "title": "Cloud Headless",
+    "tagline": "Self-hosted Playwright browser — the default",
+    "engine": "Playwright 1.55 + Chromium (mcr.microsoft.com/playwright:v1.55.0-noble) + Node, on oci-apps:3118",
+    "proxy": "none (only a per-session URL blocklist)",
+    "stealth": "none — detects a bot wall, never evades it",
+    "output": "HTML, text, readable→markdown/json/xml, screenshot, PDF, OCR (tesseract+paddle), links, scrape; stateful sessions with persistent cookies + run(steps)",
+    "note": "",
+    "link": {
+      "label": "MCP endpoint",
+      "url": "https://mcp.diegonmarcos.com/cloudy-browser-headless",
+      "detail": "WireGuard-only, BROWSER_TOKEN bearer"
+    }
+  },
   "taxonomy": {
     "group": "Project Apps",
     "category": "Data"
