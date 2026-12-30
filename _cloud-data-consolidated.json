@@ -9022,6 +9022,10 @@
         "health_mail-reconcile": {
           "cmd": "python3 src/dags/test_health_mail-reconcile.py"
         },
+        "ops_retire-paca": {
+          "cmd": "python3 src/dags/test_ops_retire-paca.py",
+          "_doc": "paca retirement one-shot: no container removed unless the backup restored from the store matches; named volumes are only listed and read."
+        },
         "health_service-endpoints": {
           "cmd": "python3 src/dags/test_health_service-endpoints.py"
         },
