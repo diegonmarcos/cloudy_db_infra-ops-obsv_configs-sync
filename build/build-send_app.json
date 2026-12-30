@@ -2800,6 +2800,7 @@
       }
     }
   },
+  "configs_image": "send-cfg",
   "taxonomy": {
     "group": "Project Apps",
     "category": "Productivity"

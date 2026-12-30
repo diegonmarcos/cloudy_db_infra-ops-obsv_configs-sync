@@ -2797,6 +2797,7 @@
       }
     }
   },
+  "configs_image": "wireguard-mesh-cfg",
   "taxonomy": {
     "group": "Infra Apps",
     "category": "Net-Mesh"

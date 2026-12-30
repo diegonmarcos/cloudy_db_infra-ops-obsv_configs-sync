@@ -7676,6 +7676,7 @@
         "dns_scope": "mesh",
         "endpoint_check": true
       },
+      "configs_image": "wireguard-mesh-cfg",
       "taxonomy": {
         "group": "Infra Apps",
         "category": "Net-Mesh"
@@ -18897,6 +18898,7 @@
         "dns_check": true,
         "endpoint_check": true
       },
+      "configs_image": "send-cfg",
       "taxonomy": {
         "group": "Project Apps",
         "category": "Productivity"
