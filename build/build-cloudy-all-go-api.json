@@ -28,7 +28,9 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/container-configs",
   "container": {
-    "container_name": "cloudy-all-go-api",
+    "container_name": "Infra_Ops_API-MCP_Cloudy-All-Go-API",
+    "short_name": "Cloudy-All-Go-API",
+    "old_name": "cloudy-all-go-api",
     "image": "ghcr.io/diegonmarcos/cloudy-all-go-api:latest",
     "port": 8096,
     "port_env": "PORT",

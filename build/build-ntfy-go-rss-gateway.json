@@ -28,7 +28,9 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/container-configs",
   "container": {
-    "container_name": "ntfy-go-rss-gateway",
+    "container_name": "Infra_Ops_API-MCP_Ntfy-Go-RSS-Gateway",
+    "short_name": "Ntfy-Go-RSS-Gateway",
+    "old_name": "ntfy-go-rss-gateway",
     "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
     "port": 8091,
     "port_env": "LISTEN",

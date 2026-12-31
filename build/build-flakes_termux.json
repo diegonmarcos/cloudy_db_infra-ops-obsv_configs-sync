@@ -2011,7 +2011,9 @@
       "upstream": "10.0.0.6:8100",
       "containers": {
         "app": {
-          "container_name": "c3-public-go-api",
+          "container_name": "Infra_Ops_API-MCP_C3-Public-Go-API",
+          "short_name": "C3-Public-Go-API",
+          "old_name": "c3-public-go-api",
           "image": "ghcr.io/diegonmarcos/c3-public-go-api:latest",
           "port": 8100,
           "port_env": "PORT",
@@ -2028,7 +2030,7 @@
         }
       },
       "container_names": [
-        "c3-public-go-api"
+        "Infra_Ops_API-MCP_C3-Public-Go-API"
       ],
       "all_ports": [
         "8100"
@@ -4074,7 +4076,9 @@
       "upstream": "10.0.0.6:8096",
       "containers": {
         "app": {
-          "container_name": "cloudy-all-go-api",
+          "container_name": "Infra_Ops_API-MCP_Cloudy-All-Go-API",
+          "short_name": "Cloudy-All-Go-API",
+          "old_name": "cloudy-all-go-api",
           "image": "ghcr.io/diegonmarcos/cloudy-all-go-api:latest",
           "port": 8096,
           "port_env": "PORT",
@@ -4091,7 +4095,7 @@
         }
       },
       "container_names": [
-        "cloudy-all-go-api"
+        "Infra_Ops_API-MCP_Cloudy-All-Go-API"
       ],
       "all_ports": [
         "8096"
@@ -9083,7 +9087,9 @@
       "upstream": "10.0.0.6:8091",
       "containers": {
         "app": {
-          "container_name": "ntfy-go-rss-gateway",
+          "container_name": "Infra_Ops_API-MCP_Ntfy-Go-RSS-Gateway",
+          "short_name": "Ntfy-Go-RSS-Gateway",
+          "old_name": "ntfy-go-rss-gateway",
           "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
           "port": 8091,
           "port_env": "LISTEN",
@@ -9099,7 +9105,9 @@
           "protocol": "http"
         },
         "topic-scanner": {
-          "container_name": "ntfy-go-topic-scanner",
+          "container_name": "Infra_Ops_API-MCP_Ntfy-Go-Topic-Scanner",
+          "short_name": "Ntfy-Go-Topic-Scanner",
+          "old_name": "ntfy-go-topic-scanner",
           "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
           "port": 8192,
           "port_env": "LISTEN",
@@ -9115,7 +9123,9 @@
           "protocol": "http"
         },
         "notify-broker": {
-          "container_name": "ntfy-go-notify-broker",
+          "container_name": "Infra_Ops_API-MCP_Ntfy-Go-Notify-Broker",
+          "short_name": "Ntfy-Go-Notify-Broker",
+          "old_name": "ntfy-go-notify-broker",
           "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
           "port": 8193,
           "port_env": "LISTEN",
@@ -9131,7 +9141,9 @@
           "protocol": "http"
         },
         "github-rss": {
-          "container_name": "ntfy-go-github-rss",
+          "container_name": "Infra_Ops_API-MCP_Ntfy-Go-GitHub-RSS",
+          "short_name": "Ntfy-Go-GitHub-RSS",
+          "old_name": "ntfy-go-github-rss",
           "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
           "port": null,
           "port_env": null,
@@ -9146,7 +9158,9 @@
           "read_only": true
         },
         "syslog-bridge": {
-          "container_name": "ntfy-go-syslog-bridge",
+          "container_name": "Infra_Ops_API-MCP_Ntfy-Go-Syslog-Bridge",
+          "short_name": "Ntfy-Go-Syslog-Bridge",
+          "old_name": "ntfy-go-syslog-bridge",
           "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
           "port": null,
           "port_env": null,
@@ -9162,11 +9176,11 @@
         }
       },
       "container_names": [
-        "ntfy-go-rss-gateway",
-        "ntfy-go-topic-scanner",
-        "ntfy-go-notify-broker",
-        "ntfy-go-github-rss",
-        "ntfy-go-syslog-bridge"
+        "Infra_Ops_API-MCP_Ntfy-Go-RSS-Gateway",
+        "Infra_Ops_API-MCP_Ntfy-Go-Topic-Scanner",
+        "Infra_Ops_API-MCP_Ntfy-Go-Notify-Broker",
+        "Infra_Ops_API-MCP_Ntfy-Go-GitHub-RSS",
+        "Infra_Ops_API-MCP_Ntfy-Go-Syslog-Bridge"
       ],
       "all_ports": [
         "8091",

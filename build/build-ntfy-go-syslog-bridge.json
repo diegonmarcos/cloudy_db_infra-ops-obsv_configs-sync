@@ -28,7 +28,9 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/container-configs",
   "container": {
-    "container_name": "ntfy-go-syslog-bridge",
+    "container_name": "Infra_Ops_API-MCP_Ntfy-Go-Syslog-Bridge",
+    "short_name": "Ntfy-Go-Syslog-Bridge",
+    "old_name": "ntfy-go-syslog-bridge",
     "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
     "port": null,
     "port_env": null,

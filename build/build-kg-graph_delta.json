@@ -362,10 +362,10 @@
     },
     {
       "table": "container",
-      "id": "c3_public_go_api",
-      "key": "container:c3_public_go_api",
+      "id": "Infra_Ops_API_MCP_C3_Public_Go_API",
+      "key": "container:Infra_Ops_API_MCP_C3_Public_Go_API",
       "properties": {
-        "name": "c3-public-go-api",
+        "name": "Infra_Ops_API-MCP_C3-Public-Go-API",
         "image": "ghcr.io/diegonmarcos/c3-public-go-api:latest",
         "role": "app",
         "port": 8100,
@@ -648,10 +648,10 @@
     },
     {
       "table": "container",
-      "id": "cloudy_all_go_api",
-      "key": "container:cloudy_all_go_api",
+      "id": "Infra_Ops_API_MCP_Cloudy_All_Go_API",
+      "key": "container:Infra_Ops_API_MCP_Cloudy_All_Go_API",
       "properties": {
-        "name": "cloudy-all-go-api",
+        "name": "Infra_Ops_API-MCP_Cloudy-All-Go-API",
         "image": "ghcr.io/diegonmarcos/cloudy-all-go-api:latest",
         "role": "app",
         "port": 8096,
@@ -1702,10 +1702,10 @@
     },
     {
       "table": "container",
-      "id": "ntfy_go_rss_gateway",
-      "key": "container:ntfy_go_rss_gateway",
+      "id": "Infra_Ops_API_MCP_Ntfy_Go_RSS_Gateway",
+      "key": "container:Infra_Ops_API_MCP_Ntfy_Go_RSS_Gateway",
       "properties": {
-        "name": "ntfy-go-rss-gateway",
+        "name": "Infra_Ops_API-MCP_Ntfy-Go-RSS-Gateway",
         "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
         "role": "app",
         "port": 8091,
@@ -1714,10 +1714,10 @@
     },
     {
       "table": "container",
-      "id": "ntfy_go_topic_scanner",
-      "key": "container:ntfy_go_topic_scanner",
+      "id": "Infra_Ops_API_MCP_Ntfy_Go_Topic_Scanner",
+      "key": "container:Infra_Ops_API_MCP_Ntfy_Go_Topic_Scanner",
       "properties": {
-        "name": "ntfy-go-topic-scanner",
+        "name": "Infra_Ops_API-MCP_Ntfy-Go-Topic-Scanner",
         "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
         "role": "topic-scanner",
         "port": 8192,
@@ -1726,10 +1726,10 @@
     },
     {
       "table": "container",
-      "id": "ntfy_go_notify_broker",
-      "key": "container:ntfy_go_notify_broker",
+      "id": "Infra_Ops_API_MCP_Ntfy_Go_Notify_Broker",
+      "key": "container:Infra_Ops_API_MCP_Ntfy_Go_Notify_Broker",
       "properties": {
-        "name": "ntfy-go-notify-broker",
+        "name": "Infra_Ops_API-MCP_Ntfy-Go-Notify-Broker",
         "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
         "role": "notify-broker",
         "port": 8193,
@@ -1738,10 +1738,10 @@
     },
     {
       "table": "container",
-      "id": "ntfy_go_github_rss",
-      "key": "container:ntfy_go_github_rss",
+      "id": "Infra_Ops_API_MCP_Ntfy_Go_GitHub_RSS",
+      "key": "container:Infra_Ops_API_MCP_Ntfy_Go_GitHub_RSS",
       "properties": {
-        "name": "ntfy-go-github-rss",
+        "name": "Infra_Ops_API-MCP_Ntfy-Go-GitHub-RSS",
         "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
         "role": "github-rss",
         "port": null,
@@ -1750,10 +1750,10 @@
     },
     {
       "table": "container",
-      "id": "ntfy_go_syslog_bridge",
-      "key": "container:ntfy_go_syslog_bridge",
+      "id": "Infra_Ops_API_MCP_Ntfy_Go_Syslog_Bridge",
+      "key": "container:Infra_Ops_API_MCP_Ntfy_Go_Syslog_Bridge",
       "properties": {
-        "name": "ntfy-go-syslog-bridge",
+        "name": "Infra_Ops_API-MCP_Ntfy-Go-Syslog-Bridge",
         "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
         "role": "syslog-bridge",
         "port": null,
@@ -5997,8 +5997,8 @@
     {
       "table": "runs_container",
       "from": "service:c3_public_go_api",
-      "to": "container:c3_public_go_api",
-      "key": "service:c3_public_go_api->runs_container->container:c3_public_go_api",
+      "to": "container:Infra_Ops_API_MCP_C3_Public_Go_API",
+      "key": "service:c3_public_go_api->runs_container->container:Infra_Ops_API_MCP_C3_Public_Go_API",
       "properties": {
         "role": "app"
       }
@@ -6173,8 +6173,8 @@
     {
       "table": "runs_container",
       "from": "service:cloudy_all_go_api",
-      "to": "container:cloudy_all_go_api",
-      "key": "service:cloudy_all_go_api->runs_container->container:cloudy_all_go_api",
+      "to": "container:Infra_Ops_API_MCP_Cloudy_All_Go_API",
+      "key": "service:cloudy_all_go_api->runs_container->container:Infra_Ops_API_MCP_Cloudy_All_Go_API",
       "properties": {
         "role": "app"
       }
@@ -6806,8 +6806,8 @@
     {
       "table": "runs_container",
       "from": "service:ntfy_go",
-      "to": "container:ntfy_go_rss_gateway",
-      "key": "service:ntfy_go->runs_container->container:ntfy_go_rss_gateway",
+      "to": "container:Infra_Ops_API_MCP_Ntfy_Go_RSS_Gateway",
+      "key": "service:ntfy_go->runs_container->container:Infra_Ops_API_MCP_Ntfy_Go_RSS_Gateway",
       "properties": {
         "role": "app"
       }
@@ -6815,8 +6815,8 @@
     {
       "table": "runs_container",
       "from": "service:ntfy_go",
-      "to": "container:ntfy_go_topic_scanner",
-      "key": "service:ntfy_go->runs_container->container:ntfy_go_topic_scanner",
+      "to": "container:Infra_Ops_API_MCP_Ntfy_Go_Topic_Scanner",
+      "key": "service:ntfy_go->runs_container->container:Infra_Ops_API_MCP_Ntfy_Go_Topic_Scanner",
       "properties": {
         "role": "topic-scanner"
       }
@@ -6824,8 +6824,8 @@
     {
       "table": "runs_container",
       "from": "service:ntfy_go",
-      "to": "container:ntfy_go_notify_broker",
-      "key": "service:ntfy_go->runs_container->container:ntfy_go_notify_broker",
+      "to": "container:Infra_Ops_API_MCP_Ntfy_Go_Notify_Broker",
+      "key": "service:ntfy_go->runs_container->container:Infra_Ops_API_MCP_Ntfy_Go_Notify_Broker",
       "properties": {
         "role": "notify-broker"
       }
@@ -6833,8 +6833,8 @@
     {
       "table": "runs_container",
       "from": "service:ntfy_go",
-      "to": "container:ntfy_go_github_rss",
-      "key": "service:ntfy_go->runs_container->container:ntfy_go_github_rss",
+      "to": "container:Infra_Ops_API_MCP_Ntfy_Go_GitHub_RSS",
+      "key": "service:ntfy_go->runs_container->container:Infra_Ops_API_MCP_Ntfy_Go_GitHub_RSS",
       "properties": {
         "role": "github-rss"
       }
@@ -6842,8 +6842,8 @@
     {
       "table": "runs_container",
       "from": "service:ntfy_go",
-      "to": "container:ntfy_go_syslog_bridge",
-      "key": "service:ntfy_go->runs_container->container:ntfy_go_syslog_bridge",
+      "to": "container:Infra_Ops_API_MCP_Ntfy_Go_Syslog_Bridge",
+      "key": "service:ntfy_go->runs_container->container:Infra_Ops_API_MCP_Ntfy_Go_Syslog_Bridge",
       "properties": {
         "role": "syslog-bridge"
       }

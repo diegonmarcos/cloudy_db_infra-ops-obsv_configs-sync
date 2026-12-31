@@ -1413,7 +1413,7 @@
         "db_engine": null
       },
       {
-        "name": "c3-public-go-api",
+        "name": "Infra_Ops_API-MCP_C3-Public-Go-API",
         "service": "c3-public-go-api",
         "vm": "oci-A1-f_0",
         "private_dns": "c3-public-go-api:8100",
@@ -1453,7 +1453,7 @@
         "db_engine": null
       },
       {
-        "name": "cloudy-all-go-api",
+        "name": "Infra_Ops_API-MCP_Cloudy-All-Go-API",
         "service": "cloudy-all-go-api",
         "vm": "oci-A1-f_0",
         "private_dns": "cloudy-all-go-api:8096",
@@ -1803,7 +1803,7 @@
         "db_engine": null
       },
       {
-        "name": "ntfy-go-rss-gateway",
+        "name": "Infra_Ops_API-MCP_Ntfy-Go-RSS-Gateway",
         "service": "ntfy-go",
         "vm": "oci-A1-f_0",
         "private_dns": "ntfy-go-rss-gateway:8091",
@@ -1813,7 +1813,7 @@
         "db_engine": null
       },
       {
-        "name": "ntfy-go-topic-scanner",
+        "name": "Infra_Ops_API-MCP_Ntfy-Go-Topic-Scanner",
         "service": "ntfy-go",
         "vm": "oci-A1-f_0",
         "private_dns": "ntfy-go-topic-scanner:8192",
@@ -1823,7 +1823,7 @@
         "db_engine": null
       },
       {
-        "name": "ntfy-go-notify-broker",
+        "name": "Infra_Ops_API-MCP_Ntfy-Go-Notify-Broker",
         "service": "ntfy-go",
         "vm": "oci-A1-f_0",
         "private_dns": "ntfy-go-notify-broker:8193",
@@ -1833,7 +1833,7 @@
         "db_engine": null
       },
       {
-        "name": "ntfy-go-github-rss",
+        "name": "Infra_Ops_API-MCP_Ntfy-Go-GitHub-RSS",
         "service": "ntfy-go",
         "vm": "oci-A1-f_0",
         "private_dns": "ntfy-go-github-rss",
@@ -1843,7 +1843,7 @@
         "db_engine": null
       },
       {
-        "name": "ntfy-go-syslog-bridge",
+        "name": "Infra_Ops_API-MCP_Ntfy-Go-Syslog-Bridge",
         "service": "ntfy-go",
         "vm": "oci-A1-f_0",
         "private_dns": "ntfy-go-syslog-bridge",

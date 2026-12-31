@@ -28,7 +28,9 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/container-configs",
   "container": {
-    "container_name": "ntfy-go-github-rss",
+    "container_name": "Infra_Ops_API-MCP_Ntfy-Go-GitHub-RSS",
+    "short_name": "Ntfy-Go-GitHub-RSS",
+    "old_name": "ntfy-go-github-rss",
     "image": "ghcr.io/diegonmarcos/ntfy-go:latest",
     "port": null,
     "port_env": null,

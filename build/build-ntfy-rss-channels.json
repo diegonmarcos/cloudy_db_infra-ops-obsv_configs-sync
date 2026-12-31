@@ -6,9 +6,9 @@
   "base": "https://rss.diegonmarcos.com/feed",
   "counts": {
     "declared": 28,
-    "logs": 168,
+    "logs": 175,
     "apps": 53,
-    "total": 249
+    "total": 256
   },
   "channels": [
     {
@@ -374,6 +374,17 @@
       "quiet": true
     },
     {
+      "id": "logs_Infra_Ops_API-MCP_C3-Public-Go-API",
+      "topic": "logs_Infra_Ops_API-MCP_C3-Public-Go-API",
+      "title": "Infra_Ops_API-MCP_C3-Public-Go-API",
+      "path": "Cloud-Infra/Logs/oci-apps/Infra_Ops_API-MCP_C3-Public-Go-API",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_Infra_Ops_API-MCP_C3-Public-Go-API.atom",
+      "quiet": true
+    },
+    {
       "id": "logs_c3-public-go-api",
       "topic": "logs_c3-public-go-api",
       "title": "c3-public-go-api",
@@ -492,6 +503,17 @@
       "source": "logs",
       "vm": "oci-apps",
       "feed": "/feed/c/logs_cloudy-all-api.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_Infra_Ops_API-MCP_Cloudy-All-Go-API",
+      "topic": "logs_Infra_Ops_API-MCP_Cloudy-All-Go-API",
+      "title": "Infra_Ops_API-MCP_Cloudy-All-Go-API",
+      "path": "Cloud-Infra/Logs/oci-apps/Infra_Ops_API-MCP_Cloudy-All-Go-API",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_Infra_Ops_API-MCP_Cloudy-All-Go-API.atom",
       "quiet": true
     },
     {
@@ -1009,6 +1031,61 @@
       "source": "logs",
       "vm": "oci-apps",
       "feed": "/feed/c/logs_capital-stack-news-rss-api.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_Infra_Ops_API-MCP_Ntfy-Go-RSS-Gateway",
+      "topic": "logs_Infra_Ops_API-MCP_Ntfy-Go-RSS-Gateway",
+      "title": "Infra_Ops_API-MCP_Ntfy-Go-RSS-Gateway",
+      "path": "Cloud-Infra/Logs/oci-apps/Infra_Ops_API-MCP_Ntfy-Go-RSS-Gateway",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_Infra_Ops_API-MCP_Ntfy-Go-RSS-Gateway.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_Infra_Ops_API-MCP_Ntfy-Go-Topic-Scanner",
+      "topic": "logs_Infra_Ops_API-MCP_Ntfy-Go-Topic-Scanner",
+      "title": "Infra_Ops_API-MCP_Ntfy-Go-Topic-Scanner",
+      "path": "Cloud-Infra/Logs/oci-apps/Infra_Ops_API-MCP_Ntfy-Go-Topic-Scanner",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_Infra_Ops_API-MCP_Ntfy-Go-Topic-Scanner.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_Infra_Ops_API-MCP_Ntfy-Go-Notify-Broker",
+      "topic": "logs_Infra_Ops_API-MCP_Ntfy-Go-Notify-Broker",
+      "title": "Infra_Ops_API-MCP_Ntfy-Go-Notify-Broker",
+      "path": "Cloud-Infra/Logs/oci-apps/Infra_Ops_API-MCP_Ntfy-Go-Notify-Broker",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_Infra_Ops_API-MCP_Ntfy-Go-Notify-Broker.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_Infra_Ops_API-MCP_Ntfy-Go-GitHub-RSS",
+      "topic": "logs_Infra_Ops_API-MCP_Ntfy-Go-GitHub-RSS",
+      "title": "Infra_Ops_API-MCP_Ntfy-Go-GitHub-RSS",
+      "path": "Cloud-Infra/Logs/oci-apps/Infra_Ops_API-MCP_Ntfy-Go-GitHub-RSS",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_Infra_Ops_API-MCP_Ntfy-Go-GitHub-RSS.atom",
+      "quiet": true
+    },
+    {
+      "id": "logs_Infra_Ops_API-MCP_Ntfy-Go-Syslog-Bridge",
+      "topic": "logs_Infra_Ops_API-MCP_Ntfy-Go-Syslog-Bridge",
+      "title": "Infra_Ops_API-MCP_Ntfy-Go-Syslog-Bridge",
+      "path": "Cloud-Infra/Logs/oci-apps/Infra_Ops_API-MCP_Ntfy-Go-Syslog-Bridge",
+      "category": "logs",
+      "source": "logs",
+      "vm": "oci-apps",
+      "feed": "/feed/c/logs_Infra_Ops_API-MCP_Ntfy-Go-Syslog-Bridge.atom",
       "quiet": true
     },
     {

@@ -28,7 +28,9 @@
   "_generated": "",
   "_source": "_cloud-data-consolidated.json via cloud-data-config-derive.ts/container-configs",
   "container": {
-    "container_name": "c3-public-go-api",
+    "container_name": "Infra_Ops_API-MCP_C3-Public-Go-API",
+    "short_name": "C3-Public-Go-API",
+    "old_name": "c3-public-go-api",
     "image": "ghcr.io/diegonmarcos/c3-public-go-api:latest",
     "port": 8100,
     "port_env": "PORT",
