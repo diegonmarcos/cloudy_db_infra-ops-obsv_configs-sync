@@ -3160,7 +3160,7 @@
           "known_hosts": "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
         },
         "datasets": {
-          "_doc": "name -> {builtin} | {repo,path}. The c3-* front ends fetch /me/config/<site>. builtin = real fleet config generated from this repo's build.json files by src/gen-c3-datasets.mjs into src/code/data/ (shipped in the image, never hand-edited; the test fails when stale). No placeholder seed is read.",
+          "_doc": "name -> {builtin} | {repo,path}. The c3-* front ends fetch /me/config/<site>. builtin = real fleet config generated from this repo's build.json files by src/gen-c3-datasets.mjs into src/code/data/ (shipped in the image, never hand-edited; the test fails when stale). No placeholder seed is read. {repo,path} = a file of a declared private repo: the drive-* lists of the Cloud Drive web page, written by cloud-me-pvt-configs drive/gen.mjs.",
           "c3-mail": {
             "builtin": "data/c3-mail.json"
           },
@@ -3175,6 +3175,18 @@
           },
           "c3-mcp-apis": {
             "builtin": "data/c3-mcp-apis.json"
+          },
+          "drive-connections": {
+            "repo": "cloud-me_configs",
+            "path": "drive/connections.json"
+          },
+          "drive-remotes": {
+            "repo": "cloud-me_configs",
+            "path": "drive/remotes.json"
+          },
+          "drive-repos": {
+            "repo": "cloud-me_configs",
+            "path": "drive/repos.json"
           }
         },
         "files": {
@@ -3370,7 +3382,7 @@
           "known_hosts": "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
         },
         "datasets": {
-          "_doc": "name -> {builtin} | {repo,path}. The c3-* front ends fetch /me/config/<site>. builtin = real fleet config generated from this repo's build.json files by src/gen-c3-datasets.mjs into src/code/data/ (shipped in the image, never hand-edited; the test fails when stale). No placeholder seed is read.",
+          "_doc": "name -> {builtin} | {repo,path}. The c3-* front ends fetch /me/config/<site>. builtin = real fleet config generated from this repo's build.json files by src/gen-c3-datasets.mjs into src/code/data/ (shipped in the image, never hand-edited; the test fails when stale). No placeholder seed is read. {repo,path} = a file of a declared private repo: the drive-* lists of the Cloud Drive web page, written by cloud-me-pvt-configs drive/gen.mjs.",
           "c3-mail": {
             "builtin": "data/c3-mail.json"
           },
@@ -3385,6 +3397,18 @@
           },
           "c3-mcp-apis": {
             "builtin": "data/c3-mcp-apis.json"
+          },
+          "drive-connections": {
+            "repo": "cloud-me_configs",
+            "path": "drive/connections.json"
+          },
+          "drive-remotes": {
+            "repo": "cloud-me_configs",
+            "path": "drive/remotes.json"
+          },
+          "drive-repos": {
+            "repo": "cloud-me_configs",
+            "path": "drive/repos.json"
           }
         },
         "files": {
