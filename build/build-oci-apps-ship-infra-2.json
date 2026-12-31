@@ -2853,7 +2853,7 @@
         "container_name": "gha-runner"
       },
       {
-        "repo_url": "https://github.com/diegonmarcos/cloudy-u-desktop",
+        "repo_url": "https://github.com/diegonmarcos/cloud-me-pub-stack",
         "runner_name": "oci-apps-arm64-unix"
       },
       {

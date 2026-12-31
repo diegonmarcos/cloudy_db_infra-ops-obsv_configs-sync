@@ -3156,22 +3156,22 @@
             }
           },
           {
-            "id": "git#gh/cloudy-u-desktop",
+            "id": "git#gh/cloud-me-pub-stack",
             "service": "cloud-cgc-pub-mcp",
             "container": null,
             "engine": "git",
             "kind": "git-remote",
             "host": "github",
-            "repo": "diegonmarcos/cloudy-u-desktop",
+            "repo": "diegonmarcos/cloud-me-pub-stack",
             "visibility": "public",
             "fork": false,
             "pushed_at": "2026-12-30T08:42:38Z",
             "indexed": true,
-            "local_dir": "cloudy-u-desktop",
+            "local_dir": "cloud-me-pub-stack",
             "mirrored": true,
             "persistence": {
               "type": "git",
-              "ref": "https://github.com/diegonmarcos/cloudy-u-desktop.git",
+              "ref": "https://github.com/diegonmarcos/cloud-me-pub-stack.git",
               "mount": null
             },
             "vm": null,
@@ -4028,17 +4028,17 @@
             }
           },
           {
-            "id": "git#gitea/cloudy-u-desktop",
+            "id": "git#gitea/cloud-me-pub-stack",
             "service": "gitea",
             "container": null,
             "engine": "git",
             "kind": "git-remote",
             "host": "gitea",
-            "repo": "cloudy-u-desktop",
-            "upstream": "https://github.com/diegonmarcos/cloudy-u-desktop.git",
+            "repo": "cloud-me-pub-stack",
+            "upstream": "https://github.com/diegonmarcos/cloud-me-pub-stack.git",
             "persistence": {
               "type": "git",
-              "ref": "https://github.com/diegonmarcos/cloudy-u-desktop.git",
+              "ref": "https://github.com/diegonmarcos/cloud-me-pub-stack.git",
               "mount": null
             },
             "vm": "oci-A1-f_0",
@@ -7044,22 +7044,22 @@
           }
         },
         {
-          "id": "git#gh/cloudy-u-desktop",
+          "id": "git#gh/cloud-me-pub-stack",
           "service": "cloud-cgc-pub-mcp",
           "container": null,
           "engine": "git",
           "kind": "git-remote",
           "host": "github",
-          "repo": "diegonmarcos/cloudy-u-desktop",
+          "repo": "diegonmarcos/cloud-me-pub-stack",
           "visibility": "public",
           "fork": false,
           "pushed_at": "2026-12-30T08:42:38Z",
           "indexed": true,
-          "local_dir": "cloudy-u-desktop",
+          "local_dir": "cloud-me-pub-stack",
           "mirrored": true,
           "persistence": {
             "type": "git",
-            "ref": "https://github.com/diegonmarcos/cloudy-u-desktop.git",
+            "ref": "https://github.com/diegonmarcos/cloud-me-pub-stack.git",
             "mount": null
           },
           "vm": null,
@@ -7916,17 +7916,17 @@
           }
         },
         {
-          "id": "git#gitea/cloudy-u-desktop",
+          "id": "git#gitea/cloud-me-pub-stack",
           "service": "gitea",
           "container": null,
           "engine": "git",
           "kind": "git-remote",
           "host": "gitea",
-          "repo": "cloudy-u-desktop",
-          "upstream": "https://github.com/diegonmarcos/cloudy-u-desktop.git",
+          "repo": "cloud-me-pub-stack",
+          "upstream": "https://github.com/diegonmarcos/cloud-me-pub-stack.git",
           "persistence": {
             "type": "git",
-            "ref": "https://github.com/diegonmarcos/cloudy-u-desktop.git",
+            "ref": "https://github.com/diegonmarcos/cloud-me-pub-stack.git",
             "mount": null
           },
           "vm": "oci-A1-f_0",

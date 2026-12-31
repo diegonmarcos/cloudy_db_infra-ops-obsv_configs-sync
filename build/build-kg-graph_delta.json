@@ -5818,10 +5818,10 @@
     },
     {
       "table": "repo",
-      "id": "cloudy_u_desktop",
-      "key": "repo:cloudy_u_desktop",
+      "id": "cloud_me_pub_stack",
+      "key": "repo:cloud_me_pub_stack",
       "properties": {
-        "name": "cloudy-u-desktop"
+        "name": "cloud-me-pub-stack"
       }
     },
     {
@@ -10932,9 +10932,9 @@
     },
     {
       "table": "consumes",
-      "from": "repo:cloudy_u_desktop",
+      "from": "repo:cloud_me_pub_stack",
       "to": "repo:cloud",
-      "key": "repo:cloudy_u_desktop->consumes->repo:cloud",
+      "key": "repo:cloud_me_pub_stack->consumes->repo:cloud",
       "properties": {
         "consumer": "flakes_desktop",
         "via": "cloud-data slice"
@@ -10942,9 +10942,9 @@
     },
     {
       "table": "consumes",
-      "from": "repo:cloudy_u_desktop",
+      "from": "repo:cloud_me_pub_stack",
       "to": "repo:cloud",
-      "key": "repo:cloudy_u_desktop->consumes->repo:cloud",
+      "key": "repo:cloud_me_pub_stack->consumes->repo:cloud",
       "properties": {
         "consumer": "flakes_termux",
         "via": "cloud-data slice"
@@ -10952,9 +10952,9 @@
     },
     {
       "table": "consumes",
-      "from": "repo:cloudy_u_desktop",
+      "from": "repo:cloud_me_pub_stack",
       "to": "repo:cloud",
-      "key": "repo:cloudy_u_desktop->consumes->repo:cloud",
+      "key": "repo:cloud_me_pub_stack->consumes->repo:cloud",
       "properties": {
         "consumer": "builders",
         "via": "cloud-data slice"

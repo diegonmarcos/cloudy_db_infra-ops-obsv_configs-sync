@@ -4794,7 +4794,7 @@
       "repos": [
         "diegonmarcos/cloudy-t-infra",
         "diegonmarcos/cloud-data",
-        "diegonmarcos/cloudy-u-desktop",
+        "diegonmarcos/cloud-me-pub-stack",
         "diegonmarcos/cloudy-u-linux",
         "diegonmarcos/front",
         "diegonmarcos/cloud-mykonsole-dtk"
@@ -4875,7 +4875,7 @@
         "scan_tree": true
       },
       {
-        "path": "/repos/cloudy-u-desktop",
+        "path": "/repos/cloud-me-pub-stack",
         "visibility": "public",
         "scan_history": true,
         "scan_tree": true
@@ -8182,7 +8182,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "aws_access_key"
         ],
@@ -8197,7 +8197,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "bcrypt_hash"
         ],
@@ -8212,7 +8212,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "db_password_env"
         ],
@@ -8234,7 +8234,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_high_entropy"
         ],
@@ -8256,7 +8256,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -8314,7 +8314,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -8357,7 +8357,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -8371,7 +8371,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -8705,7 +8705,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "github_app_install"
         ],
@@ -8720,7 +8720,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "github_pat_classic"
         ],
@@ -8735,7 +8735,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "openai_api_key"
         ],
@@ -8750,7 +8750,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "openai_api_key"
         ],
@@ -8764,7 +8764,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "pbkdf2_hash"
         ],
@@ -8778,7 +8778,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "pem_private_key"
         ],
@@ -8791,7 +8791,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "pem_private_key"
         ],
@@ -8809,7 +8809,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "pgp_private_key"
         ],
@@ -8822,7 +8822,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "pgp_private_key"
         ],
@@ -8836,7 +8836,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "resend_api_key"
         ],
@@ -8853,7 +8853,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "url_embedded_creds"
         ],
@@ -10231,7 +10231,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -10253,7 +10253,7 @@
         "history_only": true
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -10269,7 +10269,7 @@
         "history_only": true
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -10283,7 +10283,7 @@
         "history_only": true
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -10297,7 +10297,7 @@
         "history_only": true
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -10311,7 +10311,7 @@
         "history_only": true
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -10332,7 +10332,7 @@
         "history_only": true
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -10346,7 +10346,7 @@
         "history_only": true
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -10367,7 +10367,7 @@
         "history_only": true
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -10383,7 +10383,7 @@
         "history_only": true
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "table_password"
         ],
@@ -10399,7 +10399,7 @@
         "history_only": true
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "table_password"
         ],
@@ -10425,7 +10425,7 @@
         "history_only": true
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "generic_password_env"
         ],
@@ -10441,7 +10441,7 @@
         ]
       },
       {
-        "repo": "cloudy-u-desktop",
+        "repo": "cloud-me-pub-stack",
         "rules": [
           "url_embedded_creds"
         ],
