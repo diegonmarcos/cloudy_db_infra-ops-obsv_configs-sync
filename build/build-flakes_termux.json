@@ -1075,6 +1075,45 @@
             },
             "_doc": "disk_budget_mb (release 1) and ceiling_mb (all releases) bound the declared bytes of data/models.json (test). A pull is refused under min_free_gb free on the volume filesystem. A loaded session is dropped after idle_unload_s without a call; files stay. auto_pull: the first call to a model that is not installed starts its pull in the background and answers expert_not_installed. #2217 G4 memory (risk 11, measured 2026-12-22 with the arena on: 457 MiB loaded, 349 MiB after the unload): cpu_arena and memory_pattern off (the arena keeps every peak buffer for the session's life; one text per run gives the planner nothing to reuse), trim_on_unload hands the freed heap back to the kernel after an idle unload. mem_limit stays 768M. Re-measured 2026-12-22 23:55Z with the arena and memory pattern off (image a8430d2d): 466,252 kB RSS loaded (cgroup anon 429 MiB), 1 input p50 12.4 ms p95 17.7 ms (n=60), 32 inputs p50 287.3 ms p95 305.0 ms (n=20), still over 400 MB, so risk 11's next step: intra_threads 1 was tried (cf0c06ea) and measured 2026-12-23 00:06Z: 467,516 kB loaded, no gain, 32 inputs p50 339.4 / p95 396.6 ms (18% slower), so intra_threads is back to 2. Next: prepacking false (session.disable_prepacking: no second reordered copy of the MatMul weights), measured after its deploy; if loaded RSS stays over about 300 MiB, an int8 e5-small with a cosine parity test is next."
           },
+          "rules": {
+            "_doc": "#2524 the routing rules Cloud SuperIntel lists. A caller names one in X-C3-Rule; without it `default` applies. balanced: the caller's model, then the fallbacks that cost less, when it fails with a fallback_on status, cannot be reached or does not fit a cost cap. cheap: the caller's model and the fallbacks, cheapest estimate first. private: nothing leaves the fleet (chat, decisions and external embeddings are refused; /v1/route and the fleet embeddings answer). The fallback order is each rule's `fallback` list; its models are the ones `aliases` already declares. A request with pictures or audio keeps the caller's model.",
+            "default": "balanced",
+            "fallback_on": [
+              402,
+              408,
+              429,
+              500,
+              502,
+              503,
+              504
+            ],
+            "rule": {
+              "balanced": {
+                "external": true,
+                "order": "cheaper",
+                "fallback": [
+                  "mistralai/mistral-small-3.2-24b-instruct",
+                  "meta-llama/llama-3.1-8b-instruct"
+                ]
+              },
+              "cheap": {
+                "external": true,
+                "order": "cheapest",
+                "fallback": [
+                  "mistralai/mistral-small-3.2-24b-instruct",
+                  "meta-llama/llama-3.1-8b-instruct"
+                ]
+              },
+              "private": {
+                "external": false
+              }
+            }
+          },
+          "alert": {
+            "_doc": "#2524 once the month's spend reaches at_pct of the global monthly cap, one message to the c3-bot through the relay's POST /send (mesh, bearer C3ML_ALERT_RELAY_TOKEN), once per month and cap. A cap of 0 sends nothing.",
+            "at_pct": 80,
+            "relay_url": "http://c3bot-relay.mesh.diegonmarcos.com:3119/send"
+          },
           "aliases": {
             "c3/cheap-json": "mistralai/mistral-small-3.2-24b-instruct",
             "c3/mail-triage": "meta-llama/llama-3.1-8b-instruct",
@@ -1201,6 +1240,13 @@
       },
       "secrets_from": [
         {
+          "service": "infra-ops_c3bot-relay",
+          "keys": {
+            "C3BOT_RELAY_TOKEN": "C3ML_ALERT_RELAY_TOKEN"
+          },
+          "_doc": "#2524 the c3bot relay bearer for the monthly-cap alert (one vault copy, per-key import by the Ship step, the way c3-public-api's owner alerts hold it)."
+        },
+        {
           "service": "user-ai_cloudy-ai-agents-api",
           "keys": {
             "OPENROUTER_API_KEY": "C3ML_OPENROUTER_API_KEY"
@@ -1209,7 +1255,7 @@
         }
       ],
       "_doc_volumes": "Declared in src/compose.nix: c3-ml-models:/models (model files, budgeted by runtime.gateway.models, filled from slice G4) and c3-ml-data:/data (ledger, sealed keys, switch and budget overrides, trained classifiers).",
-      "_doc_secrets": "Private vault cloud-me-pvt-vault Linux-Containers/infra-ai_c3-ml-routing-api/src/secrets.yaml (sops, fleet age recipient). C3ML_KEK: 32 random bytes, base64, the key that seals what the owner enters at runtime. C3ML_OPENROUTER_API_KEY: optional bootstrap until the first app entry (an app-entered key wins). Keys the binary reads: C3ML_KEK (required for key entry), C3ML_OPENROUTER_API_KEY (optional).",
+      "_doc_secrets": "Private vault cloud-me-pvt-vault Linux-Containers/infra-ai_c3-ml-routing-api/src/secrets.yaml (sops, fleet age recipient). C3ML_KEK: 32 random bytes, base64, the key that seals what the owner enters at runtime. C3ML_OPENROUTER_API_KEY: optional bootstrap until the first app entry (an app-entered key wins). C3ML_ALERT_RELAY_TOKEN: the c3bot relay bearer of the cap alert (imported, see secrets_from). Keys the binary reads: C3ML_KEK (required for key entry), C3ML_OPENROUTER_API_KEY (optional).",
       "api": {
         "has_api": true,
         "has_web_ui": false,
