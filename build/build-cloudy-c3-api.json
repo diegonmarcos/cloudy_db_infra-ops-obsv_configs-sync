@@ -128,7 +128,7 @@
         "description": "OpenAI-compatible chat, OpenRouter Decisions, catalogue and key shapes; typed /v1/route to local tiny and lite experts; /v1/train; usage ledger; owner admin plane (keys, budgets, switches, classifiers) behind a fleet bearer.",
         "auth": "none",
         "_doc_auth": "Data plane: no auth on the mesh; the public path (G5) takes the fleet bearer at the edge. Admin plane: a fleet bearer always, checked by the service.",
-        "endpoint_count": 27
+        "endpoint_count": 29
       }
     },
     "cloudy-ai-api": {
